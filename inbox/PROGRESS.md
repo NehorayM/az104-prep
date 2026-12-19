@@ -27,5 +27,14 @@ Read this first after a context refresh, then `git log --oneline`.
 - [ ] Phase 4 — build and test locally
 - [ ] Phase 5 — GitHub, Pages, Supabase
 
-## Next step
-Wait for the conversion workflow; then merge conv/b*.json → inbox/work/wb_conv.json.
+## Next step (paused 2026-12-19: usage limit reached)
+Two workflows were stopped mid-run; finished agent calls are cached, so resume them:
+- Conversion: Workflow scriptPath ~/.claude/projects/-home-nehoray-Downloads-az-104/7371628e-de09-4026-895d-94ffebf86b54/workflows/scripts/convert-workbook-questions-wf_995efed1-ed7.js, resumeFromRunId wf_995efed1-ed7
+  (writes inbox/work/conv/bNN.json; batches whose verify/judge did not finish must be re-run).
+- Study chapters: .../workflows/scripts/write-study-chapters-wf_9e840f46-ac2.js, resumeFromRunId wf_9e840f46-ac2
+  (writes exam/study/NN-*.md; check each with inbox/work/check_study.py).
+If resume is unavailable (new session), re-run the same scripts; they only overwrite their own files.
+Then: `python3 inbox/work/bank_tools.py check` → count per domain/objective → author ~222 original
+questions into inbox/work/auth/aNN.json (same record shape, key "aid", "(#i)" placeholders) with a
+convert→verify→judge style workflow → `bank_tools.py build` → table → build.py --check.
+Tools ready: inbox/work/dump_workbook.js, parse_wb.py, extract_en.py (wb_text/), check_study.py, bank_tools.py.

@@ -1,0 +1,409 @@
+[
+ {
+  "wid": 261,
+  "type": "multi",
+  "s": 12,
+  "obj": "3.4.6",
+  "lvl": 1,
+  "q": "Which two statements about App Service backup are true? (Select TWO.)",
+  "o": [
+   "Backup is available from the Basic tier up",
+   "A custom backup is stored in a storage account you choose",
+   "The Free tier has automatic backup",
+   "The backup always includes the database connected to the app"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Backup and restore is supported from the Basic tier up, meaning Basic, Standard, Premium and Isolated (#0), and a custom backup is written to a storage account and container that you choose (#1). The Free tier (#2), like Shared, has no backup at all, automatic or custom. A backup does not always include the database (#3): automatic backups never include a linked database, and custom backups include one only for supported types, a feature Microsoft is retiring.",
+  "x": "App Service backup needs Basic or higher; custom backups go to your storage account, automatic ones run hourly and are kept 30 days.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 262,
+  "type": "multi",
+  "s": 12,
+  "obj": "3.4.7",
+  "lvl": 1,
+  "q": "You connect a web app to a virtual network VNet integration. Which two requirements apply to the subnet? (Select TWO.)",
+  "o": [
+   "It is delegated to Microsoft.Web/serverFarms",
+   "Its size is at least /28, and /26 is recommended",
+   "It must have a NAT gateway",
+   "It must be named AppServiceSubnet"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "The integration subnet must be delegated to Microsoft.Web/serverFarms (#0), and it must be at least a /28, with a /26 recommended because the subnet size cannot change after assignment and a /26 covers the maximum scale of one plan (#1). A NAT gateway (#2) is optional and only gives a dedicated outbound IP or avoids SNAT port exhaustion. Unlike GatewaySubnet or AzureBastionSubnet, the integration subnet has no required name (#3); it only has to be a dedicated, unused subnet.",
+  "src_ok": true,
+  "review": "Nuance: /28 is the minimum only for a subnet that already exists; a subnet created in the portal during integration must be at least /27, and multi-plan subnet join needs /26. The '/28 minimum, /26 recommended' option is still the intended true statement. https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 263,
+  "type": "multi",
+  "s": 9,
+  "obj": "3.2.4",
+  "lvl": 1,
+  "q": "You resize a VM. Which two statements are true? (Select TWO.)",
+  "o": [
+   "Resizing a running VM restarts it",
+   "If the size is not available on the current cluster, you deallocate the VM and then see more sizes",
+   "Resizing does not cause a restart",
+   "Resizing always changes the public IP"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Changing the size of a running VM always restarts it (#0), and if the new size is not offered on the hardware cluster that hosts the VM, you deallocate (stop) the VM so that more sizes become available (#1). A resize without a restart (#2) is not possible for a running VM, so treat a resize as a disruptive operation. A resize does not change the public IP (#3); only deallocation releases dynamic IPs, and a static public IP, which every Standard SKU public IP is, never changes.",
+  "x": "Resize = restart. Size not listed? Deallocate the VM to see sizes from other hardware clusters.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 264,
+  "type": "multi",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 1,
+  "q": "Which two do you set in an autoscale rule of a scale set? (Select TWO.)",
+  "o": [
+   "A metric and a threshold, for example CPU above 70 percent",
+   "How many instances to add or remove, and a cool down between actions",
+   "The operating system image",
+   "The region of the scale set"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "An autoscale rule pairs a condition, a metric with an operator, a threshold and a duration such as CPU above 70 percent (#0), with an action that adds or removes a count or percentage of instances followed by a cool down period (#1). The operating system image (#2) is part of the scale set model, not of an autoscale rule. The region (#3) is fixed when the scale set is created, and autoscale cannot set it.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 265,
+  "type": "multi",
+  "s": 11,
+  "obj": "3.3.2",
+  "lvl": 1,
+  "q": "Which two statements about Azure Container Instances are true? (Select TWO.)",
+  "o": [
+   "Containers in one group share lifecycle, network and storage",
+   "You can mount a file share as a volume",
+   "It has built-in autoscale",
+   "It has deployment slots"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Containers in one container group run on the same host and share a lifecycle, resources, local network and storage volumes (#0), and a group can mount an Azure Files share as a volume, which is supported for Linux containers only (#1). Container Instances has no built-in autoscale (#2); for scale rules you use Azure Container Apps or AKS. Deployment slots (#3) are an App Service feature and do not exist in Container Instances.",
+  "x": "ACI = simple containers, no autoscale and no slots. Need scale rules? Container Apps. Need slots? App Service.",
+  "src_ok": true,
+  "review": "Unstated condition: Azure Files volume mounts in Container Instances work only for Linux containers (running as root); the option does not say so but is still the intended true statement. https://learn.microsoft.com/en-us/azure/container-instances/container-instances-volume-azure-files",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 266,
+  "type": "multi",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 1,
+  "q": "Which two statements about template deployment modes to a resource group are true? (Select TWO.)",
+  "o": [
+   "Complete mode deletes resources in the group that are not in the template",
+   "Incremental mode is the default",
+   "Complete mode deletes the resource group itself",
+   "The what-if preview does not work with complete mode"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "In complete mode Resource Manager deletes resources in the resource group that are not in the template (#0), and incremental mode, which leaves such resources unchanged, is the default (#1). Complete mode never deletes the resource group itself (#2), and a lock on the group even stops it from deleting resources. What-if does support complete mode (#3), and Microsoft says to always run it before a complete-mode deployment to see what will be deleted.",
+  "x": "Incremental (default) adds and updates only; complete also deletes resources missing from the template, never the group.",
+  "src_ok": true,
+  "review": "Currency note: Microsoft now marks complete mode as not recommended and gradually deprecated in favor of deployment stacks; the answer key is still correct. https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 267,
+  "type": "multi",
+  "s": 16,
+  "obj": "4.2.5",
+  "lvl": 2,
+  "q": "A computer in the office must resolve a storage account name to the IP of its private endpoint. Which two ways work? (Select TWO.)",
+  "o": [
+   "The office DNS server forwards queries to an inbound endpoint of a Private Resolver in an Azure network",
+   "An entry in the computer's local hosts file, for testing only",
+   "A service endpoint on the subnet",
+   "Changing the account's public DNS record"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "The office DNS server can conditionally forward queries for the storage zone, for example blob.core.windows.net, to an inbound endpoint of Azure DNS Private Resolver in a virtual network linked to the privatelink private DNS zone (#0), and a hosts file entry that maps the name to the private IP also works, but only for testing (#1). A service endpoint (#2) only changes how traffic from an Azure subnet reaches the service and does nothing for name resolution from the office. The public DNS record of the account (#3) is managed by Microsoft and cannot be changed, and a private IP does not belong in public DNS anyway.",
+  "x": "Office to private endpoint: on-premises DNS forwards to a Private Resolver inbound endpoint, which answers from the private DNS zone.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 268,
+  "type": "multi",
+  "s": 13,
+  "obj": "4.1.2",
+  "lvl": 1,
+  "q": "Which two statements about virtual network Peering are true? (Select TWO.)",
+  "o": [
+   "It works across regions too",
+   "The address spaces cannot overlap",
+   "It is transitive",
+   "It needs a virtual network gateway"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Peering works within a region and across regions as global peering over the Microsoft backbone (#0), and the address spaces of the peered networks must not overlap (#1). Peering is not transitive (#2): if VNet1 peers with VNet2 and VNet2 with VNet3, VNet1 cannot reach VNet3 without its own peering or a routing device such as an NVA in the hub. Peering needs no virtual network gateway (#3); a gateway matters only when you use gateway transit to reach on-premises.",
+  "x": "Peering: same or cross region, no overlapping ranges, not transitive, no gateway needed.",
+  "src_ok": true,
+  "review": "Nuance: subnet peering (behind subscription allow-listing, CLI/API/templates only) can connect VNets with overlapping ranges if the peered subnets are unique; standard VNet peering still forbids overlap, so the key stands. https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 269,
+  "type": "multi",
+  "s": 15,
+  "obj": "4.2.1",
+  "lvl": 1,
+  "q": "What can be the source of a network security group rule? (Select TWO.)",
+  "o": [
+   "A Service tag",
+   "An application security group ASG",
+   "A domain name",
+   "A route table"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "The source of an NSG rule can be Any, an IP address or CIDR range, a service tag such as Internet or Storage (#0), or an application security group (#1). NSG rules cannot filter by domain name (#2); FQDN filtering needs Azure Firewall. A route table (#3) sets next hops for a subnet and is never the source of a security rule.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 270,
+  "type": "multi",
+  "s": 18,
+  "obj": "4.3.2",
+  "lvl": 1,
+  "q": "Which two statements about a Standard load balancer are true? (Select TWO.)",
+  "o": [
+   "It is closed by default, and an NSG must allow the traffic",
+   "It supports availability zones",
+   "It routes by URL path",
+   "It terminates TLS"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "A Standard load balancer is secure by default, so inbound flows are blocked until an NSG on the backend subnet or NIC allows them (#0), and it supports availability zones with zone-redundant or zonal frontends (#1). It works at layer 4 and cannot route by URL path (#2); path-based routing is an Application Gateway feature. It does not terminate TLS (#3) either, because it passes TCP and UDP flows through without decrypting them.",
+  "x": "Load Balancer = layer 4 (TCP/UDP). URL path routing or TLS termination means Application Gateway.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 271,
+  "type": "multi",
+  "s": 17,
+  "obj": "4.3.1",
+  "lvl": 1,
+  "q": "Where can an Alias record in a public DNS zone point? (Select TWO.)",
+  "o": [
+   "A public IP resource",
+   "A Traffic Manager profile",
+   "A VM's network interface",
+   "A container in a storage account"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "An alias record set can point to a Standard SKU public IP resource (#0) or a Traffic Manager profile (#1), as well as an Azure CDN endpoint, an Azure Front Door endpoint or another record set in the same zone, and it updates itself when the target changes. A VM network interface (#2) is not a supported alias target; you alias the public IP attached to the VM instead. A storage account container (#3) is not a target either; a static website is reached through a CDN or Front Door alias.",
+  "src_ok": true,
+  "review": "Currency note: Microsoft now suggests Traffic Manager Linked Records for new Traffic Manager configurations, but alias records to a Traffic Manager profile remain supported, so the key stands. https://learn.microsoft.com/en-us/azure/dns/dns-alias",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 272,
+  "type": "multi",
+  "s": 13,
+  "obj": "4.1.1",
+  "lvl": 1,
+  "q": "You set up an encrypted connection between the office and an Azure network Site-to-site VPN. Which two resources do you create in Azure? (Select TWO.)",
+  "o": [
+   "A virtual network gateway in a subnet named GatewaySubnet",
+   "A Local network gateway with the office's public IP and its prefixes",
+   "An ExpressRoute circuit",
+   "Bastion"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "A site-to-site VPN needs a VPN-type virtual network gateway in a subnet named exactly GatewaySubnet (#0) and a local network gateway that holds the office VPN device's public IP and on-premises address prefixes (#1), joined by a connection that uses a shared key. An ExpressRoute circuit (#2) is a private dedicated link through a connectivity provider, is not IPsec-encrypted by default, and is not part of a VPN. Azure Bastion (#3) gives browser-based RDP and SSH to VMs and does not connect a network to the office.",
+  "x": "S2S VPN = VPN gateway in GatewaySubnet + local network gateway (office public IP and prefixes) + connection with a shared key.",
+  "src_ok": true,
+  "review": "out-of-outline: site-to-site VPN (VPN Gateway is not in the April 17, 2026 skills outline); filed under 4.1.1 because of the GatewaySubnet requirement.",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 273,
+  "type": "multi",
+  "s": 22,
+  "obj": "5.2.2",
+  "lvl": 1,
+  "q": "Which two workloads are backed up in a Backup vault, not a Recovery Services vault? (Select TWO.)",
+  "o": [
+   "Blobs",
+   "Managed disks",
+   "Virtual machines",
+   "File shares"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Azure Blobs (#0) and Azure managed disks (#1) are protected in a Backup vault, together with newer workloads such as Azure Database for PostgreSQL and AKS. Azure virtual machines (#2) are backed up to a Recovery Services vault. Azure file shares (#3) also use a Recovery Services vault, for both snapshot and vaulted backup.",
+  "x": "Backup vault: blobs, disks, PostgreSQL, AKS. Recovery Services vault: VMs, Azure Files, SQL or SAP HANA in VMs, MARS.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 274,
+  "type": "multi",
+  "s": 23,
+  "obj": "5.2.6",
+  "lvl": 1,
+  "q": "Which two statements about a Test failover are true? (Select TWO.)",
+  "o": [
+   "It does not affect replication or production",
+   "You run it to an isolated network, and clean it up at the end",
+   "You must stop the source VM before running it",
+   "It is committed automatically at the end"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "A test failover creates a VM in the target region from a recovery point while the source keeps running and replicating, so neither replication nor production is affected (#0), and you run it into an isolated, non-production network and end it with Cleanup test failover, which deletes the test VMs (#1). The source VM does not need to be stopped (#2); shutting it down is an option only for a real failover. Commit (#3) applies only to a real failover, and a test failover is never committed but cleaned up.",
+  "src_ok": true,
+  "review": "Minor: an isolated network is the recommended practice, not a hard requirement (docs: select a non-production network if possible). https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-dr-drill",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 275,
+  "type": "multi",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 1,
+  "q": "What can an action group do when an alert fires? (Select TWO.)",
+  "o": [
+   "Send email or SMS",
+   "Run a function, a logic app or a Webhook",
+   "Change the VM size directly",
+   "Delete the resource that caused the alert"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "An action group sends notifications such as email, SMS, push or voice (#0) and runs actions such as an Azure Function, a Logic App, a webhook or secure webhook, an Automation runbook, ITSM or Event Hubs (#1). It cannot change a VM size directly (#2); a runbook or function that it calls must do that. It cannot delete the resource that caused the alert (#3) by itself either, only through automation that it triggers.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 276,
+  "type": "multi",
+  "s": 19,
+  "obj": "5.1.2",
+  "lvl": 1,
+  "q": "Which destinations can a diagnostic setting send logs to? (Select THREE.)",
+  "o": [
+   "A Log Analytics workspace",
+   "A storage account",
+   "An event hub",
+   "Azure SQL Database"
+  ],
+  "correct": [
+   0,
+   1,
+   2
+  ],
+  "w": "A diagnostic setting can send platform logs and metrics to a Log Analytics workspace for KQL queries (#0), a storage account for archiving (#1), and an event hub for streaming to other systems (#2), plus Azure Monitor partner solutions. Azure SQL Database (#3) is not a diagnostic setting destination.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose three)' with '(Select THREE.)'."
+ },
+ {
+  "wid": 277,
+  "type": "multi",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "Which two operators reduce the number of rows in the result? (Select TWO.)",
+  "o": [
+   "where",
+   "take",
+   "extend",
+   "project"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "In KQL, where keeps only the rows that match a condition (#0), and take returns at most the number of rows you specify (#1). The extend operator (#2) adds calculated columns and keeps every row. The project operator (#3) selects, renames or computes columns and also keeps every row.",
+  "src_ok": true,
+  "review": "Stem does not name the query language; KQL (Azure Monitor Logs) is implied by context.",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 278,
+  "type": "multi",
+  "s": 22,
+  "obj": "5.2.4",
+  "lvl": 1,
+  "q": "Which two statements about Cross Region Restore are true? (Select TWO.)",
+  "o": [
+   "It needs geo-redundant storage on the vault",
+   "You can restore in the secondary region at any time, not only during an outage",
+   "It also works on a vault with locally redundant storage",
+   "It doubles the number of backups in the primary region"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Cross Region Restore works only on a vault that uses geo-redundant storage (#0), and once enabled it lets you restore from the paired secondary region at any time, for drills or audits as well as during an outage (#1). A vault with locally redundant storage (#2) keeps no copy in another region, so the option is not available there. It does not add backups in the primary region (#3); it uses the copy that GRS already replicates to the secondary region, at extra cost.",
+  "x": "CRR = GRS vault + restore in the paired region at any time. Without CRR, GRS data is usable only after Microsoft declares an outage.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ }
+]

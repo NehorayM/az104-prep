@@ -1,0 +1,39 @@
+## From AWS to Azure: what your experience gives you and where it misleads
+
+The AWS architect certification gives you most of the concepts. This exam is an administrator exam, not an architect exam. It asks where you click, which setting is missing and what the least privilege is. These are the differences that trip up people coming from AWS:
+
+| Topic | In AWS | In Azure, and the trap | 
+
+| Permissions | A policy attached to an identity | A role assignment that joins an identity, a role and a scope. Access **is inherited downward**: management group, subscription, resource group, resource. There is no hand-written deny policy as in AWS. Denies are created mainly by managed services. | 
+ 
+| Identities | IAM users inside an account | One identity service for the whole organization (Entra ID) that every subscription trusts. Entra roles and Azure resource roles are **two separate systems**. | 
+ 
+| Accounts | Account, organizational unit and service control policy | Subscription, management group and Azure Policy. Policy can also audit, append and remediate, not only deny. | 
+ 
+| Resource group | No exact equivalent | Every resource must be in exactly one group. Deleting the group deletes everything. Many questions are built on this scope. | 
+ 
+| Network | A VPC spanning zones, and a subnet belongs to one availability zone | A regional virtual network, and **a subnet spans all availability zones**. You choose a zone for the VM, not for the subnet. | 
+ 
+| Firewall | Allow-only security groups on a NIC, and stateless NACLs on a subnet | One network security group with **allow and deny, by priority**, stateful, associated with a subnet or a NIC. When there are two, traffic must pass both. | 
+ 
+| Internet egress | Internet gateway and route table | There is no internet gateway. Egress goes through a public IP, a load balancer or a NAT gateway. Microsoft is gradually retiring default outbound access in new networks, so you must know how to set explicit egress. | 
+ 
+| Network connectivity | VPC peering or Transit Gateway | Peering, not transitive, exactly like yours. To pass through a hub you need a network appliance, route tables and forwarded traffic. | 
+ 
+| Object storage | A bucket with a unique name | A **storage account** with a unique name, containing containers. Redundancy, firewall and encryption are set at the account level. | 
+ 
+| Temporary link | Presigned URL | A SAS in three types, and a stored access policy for fast revocation. | 
+ 
+| Redundancy | Cross-region replication you configure | Built-in geo-redundancy to a **fixed paired region** that you do not choose. | 
+ 
+| Templates | Stack, stack deletion, change set | A deployment template to a resource group, with no stack. Complete mode deletes anything not in the template, and what-if shows changes before deploying. | 
+ 
+| Identity for a resource | Instance role | A managed identity, system or user assigned, then a role assignment to the identity. | 
+ 
+| VMs | Stop ends billing | **Only stop with deallocation ends billing.** Shutting down from inside the OS keeps billing. | 
+ 
+| Monitoring | Metrics and logs, and tracking of API calls | One monitoring platform. Resource logs **are not collected** until you create diagnostic settings. The activity log is kept for 90 days. | 
+ 
+| Backup | Backup vault | Two different vaults, each for different resources. The backup vault is in the same region as the VM, and the Site Recovery vault is in the target region. | 
+ 
+| Tags | Not inherited | Not here either. You need a policy with the Modify effect and a remediation task. |

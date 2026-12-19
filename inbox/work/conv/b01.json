@@ -1,0 +1,433 @@
+[
+ {
+  "wid": 1,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.5",
+  "lvl": 2,
+  "q": "An admin wants only the support staff to be able to reset their own passwords. What do you configure?",
+  "o": [
+   "A Conditional Access policy that requires MFA for the support group",
+   "Self-service password reset with the Selected scope, set to the support group",
+   "Privileged Identity Management for the support staff",
+   "An administrative unit that contains all support staff"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Self-service password reset with the Selected scope (#1) turns SSPR on only for the members of the chosen group, so only the support staff can reset their own passwords. A Conditional Access policy (#0) controls conditions at sign-in, such as requiring MFA, and does not enable password reset. Privileged Identity Management (#2) gives just-in-time activation of privileged roles and has nothing to do with users resetting their own passwords. An administrative unit (#3) limits what delegated administrators can manage and does not enable SSPR for its members.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 2,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.1",
+  "lvl": 2,
+  "q": "A user has Contributor on a subscription. They can create resources but cannot grant a colleague access. Which role lets them manage access only, without managing resources?",
+  "o": [
+   "Owner",
+   "Reader",
+   "User Access Administrator",
+   "Security Administrator"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "User Access Administrator (#2) lets a user manage access to Azure resources through role assignments, without rights to manage the resources themselves. Owner (#0) also grants full control of resources, which is more than the requirement. Reader (#1) can only view resources and cannot assign roles. Security Administrator (#3) is a Microsoft Entra role for security settings, not an Azure RBAC role for resource access.",
+  "x": "Owner = resources + access. Contributor = resources only. User Access Administrator = access only.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 3,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.3",
+  "lvl": 1,
+  "q": "Employees must be added to a group automatically based on the Department field in their profile. What is the minimum license?",
+  "o": [
+   "Free, included with every subscription",
+   "Premium P1",
+   "Premium P2",
+   "No license, only an admin role"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Dynamic membership groups, which add users automatically from attributes such as Department, need a Microsoft Entra ID P1 license (#1) for each user who is a member of a dynamic group. The Free edition (#0) supports groups with assigned membership but not dynamic membership rules. P2 (#2) includes dynamic groups too, but it costs more and is not the minimum. An admin role (#3) gives permission to create groups but does not replace the license that dynamic membership requires.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 4,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.2",
+  "lvl": 2,
+  "q": "A resource group has a CanNotDelete lock. A user with the Owner role tries to delete a VM in the group. What happens?",
+  "o": [
+   "The delete succeeds because they are Owner",
+   "The delete fails until the lock is removed",
+   "The delete succeeds, but the disks are kept",
+   "The VM is stopped, not deleted"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "The delete fails until the lock is removed (#1), because a CanNotDelete lock on a resource group is inherited by every resource in it and applies to all users, including Owners. Being Owner (#0) does not bypass a lock: an Owner can remove the lock first, but the delete is blocked while the lock exists. The lock blocks the whole delete request, so the VM is not deleted with its disks kept (#2). A lock never turns a delete into a stop operation (#3); the request is simply rejected.",
+  "x": "Locks override RBAC: even an Owner must remove a CanNotDelete lock before deleting.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 5,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "Every new resource must automatically get the cost-center tag from its resource group. Which policy effect do you use?",
+  "o": [
+   "Audit",
+   "Deny",
+   "Modify",
+   "AuditIfNotExists"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "The Modify effect (#2) adds, updates or removes tags on resources when they are created or updated, and the built-in policy that inherits a tag from the resource group uses it. Audit (#0) only flags non-compliant resources in the compliance report and changes nothing. Deny (#1) blocks a non-compliant request instead of adding the missing tag. AuditIfNotExists (#3) only reports when a related resource is missing and never writes tags.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 6,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "You assigned a policy with the Modify effect. New resources are fixed, but existing ones are still non-compliant. What do you do?",
+  "o": [
+   "Delete and reassign the policy",
+   "Create a remediation task",
+   "Add a lock to the resource group",
+   "Wait 24 hours for the next evaluation"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A remediation task (#1) applies the policy's Modify operations, through the assignment's managed identity, to non-compliant resources that already exist. Deleting and reassigning the policy (#0) still affects only resources created or updated afterwards, so the existing ones stay non-compliant. A resource lock (#2) blocks changes and does nothing to make resources compliant. The regular evaluation cycle (#3) runs about every 24 hours but only updates the compliance state and does not change the resources.",
+  "x": "Modify and DeployIfNotExists fix existing resources only through a remediation task.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 7,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "Five subscriptions sit under the same management group. An auditors group needs view access to all of them, with the fewest assignments. How many assignments?",
+  "o": [
+   "One",
+   "Five",
+   "Ten",
+   "One per resource group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "One role assignment (#0), such as Reader for the auditors group at the management group, is inherited by all five subscriptions and everything inside them. Five assignments (#1), one per subscription, would work but are not the fewest. Ten assignments (#2) has no basis, because one group needs only one assignment at the right scope. Assigning per resource group (#3) needs even more assignments and misses resource groups created later.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 8,
+  "type": "single",
+  "s": 6,
+  "obj": "2.3.3",
+  "lvl": 2,
+  "q": "Some logs are read once a quarter, but when needed they must be available immediately. What is the cheapest suitable tier?",
+  "o": [
+   "Hot",
+   "Cool",
+   "Cold",
+   "Archive"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "The Cold tier (#2) is an online tier with millisecond access and a lower storage price than Cool, meant for data that is rarely accessed and kept at least 90 days, which fits logs read once a quarter. Hot (#0) has the highest storage price and is meant for data that is accessed often. Cool (#1) is also online, but it stores data at a higher price than Cold and is meant for data accessed more often and kept at least 30 days. Archive (#3) is cheaper still, but it is offline and a blob must first be rehydrated, which can take up to 15 hours, so the data is not available immediately.",
+  "x": "Online tiers: Hot, Cool (30 days), Cold (90 days). Archive (180 days) is offline and needs rehydration.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 9,
+  "type": "single",
+  "s": 5,
+  "obj": "2.1.3",
+  "lvl": 2,
+  "q": "An external app needs read access to one container for 30 days. You want to be able to revoke it immediately without rotating keys. What is the solution?",
+  "o": [
+   "An account SAS valid for 30 days",
+   "A service SAS tied to a stored access policy",
+   "Hand over the second access key and rotate it at the end",
+   "Make the container public read-only for 30 days"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A service SAS tied to a stored access policy (#1) can be revoked at once by deleting or changing the policy on the container, with no key rotation. An account SAS (#0) cannot use a stored access policy, so the only way to revoke it early is to rotate the key that signed it. Handing over an access key (#2) gives full control of the whole storage account, and revoking it means rotating the key, which the requirement rules out. Public read access on the container (#3) lets anyone read the data, not only the external app.",
+  "x": "Revoke a SAS without rotating keys: service SAS + stored access policy (up to 5 per container).",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 10,
+  "type": "single",
+  "s": 4,
+  "obj": "2.2.2",
+  "lvl": 2,
+  "q": "Data must survive a zone outage and a full regional outage, and be readable from the secondary region during an outage. Which redundancy?",
+  "o": [
+   "ZRS",
+   "GRS",
+   "RA-GRS",
+   "RA-GZRS"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "RA-GZRS (#3) copies data across availability zones in the primary region, replicates it to a secondary region, and gives read access to the secondary endpoint, so it meets all three requirements. ZRS (#0) survives a zone outage but keeps every copy in one region, so a regional outage makes the data unavailable. GRS (#1) uses LRS in the primary region, so a zone outage can take the primary copies offline, and the secondary cannot be read until a failover. RA-GRS (#2) adds read access to the secondary, but its primary copies still sit in a single datacenter, so the primary does not stay available through a zone outage.",
+  "x": "Zones + second region + readable secondary = RA-GZRS. The RA prefix adds read access to the secondary.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 11,
+  "type": "single",
+  "s": 4,
+  "obj": "2.2.3",
+  "lvl": 1,
+  "q": "You want to set up asynchronous copying of blobs to a storage account in another region. What must be enabled?",
+  "o": [
+   "Versioning on both accounts and change feed on the source",
+   "Soft delete on both accounts and lifecycle management on the source",
+   "Geo-redundancy on both accounts and a firewall on the destination",
+   "A lock on the source and a private endpoint on the destination"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Object replication requires blob versioning on both the source and destination accounts and change feed on the source account (#0). Soft delete and lifecycle management (#1) are separate data protection and tiering features that object replication does not need. Geo-redundancy and a firewall (#2) are not prerequisites, because object replication is configured separately from the account's redundancy setting. A lock and a private endpoint (#3) have nothing to do with replication rules and are not required.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 12,
+  "type": "single",
+  "s": 6,
+  "obj": "2.3.6",
+  "lvl": 1,
+  "q": "Blobs must move to Cool 30 days after last modification and be deleted after a year. What is the tool?",
+  "o": [
+   "Azure Policy",
+   "Lifecycle management",
+   "Object replication",
+   "The command-line copy tool"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Lifecycle management (#1) runs rule-based policies that move blobs to a cooler tier or delete them based on days since last modification, creation or last access. Azure Policy (#0) governs how resources are configured, not the age of the data inside a storage account. Object replication (#2) copies blobs to another storage account and does not change tiers or delete by age. The command-line copy tool, AzCopy (#3), copies data only when you run it and has no age-based rules.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 13,
+  "type": "single",
+  "s": 7,
+  "obj": "2.1.5",
+  "lvl": 2,
+  "q": "Employees on computers joined to on-premises Active Directory must open a cloud file share with their own identity and with folder permissions. What do you do?",
+  "o": [
+   "Give them the account key through Group Policy on the computers",
+   "Enable AD DS authentication, grant a share-level role and set folder permissions",
+   "Create a SAS for each employee, valid for a year with read and write",
+   "Enable a service endpoint on the subnet and add the computers to the firewall"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Identity-based access with on-premises AD DS (#1) needs three parts: AD DS authentication enabled on the storage account, a share-level Azure RBAC role such as Storage File Data SMB Share Contributor, and Windows (NTFS) permissions on folders and files. Distributing the storage account key (#0) gives every user full superuser access to the share, with no per-user identity or folder permissions. A SAS per employee (#2) works only over the REST API, not over SMB mounts, and cannot apply folder permissions. A service endpoint (#3) only controls network access from an Azure subnet, does not authenticate users, and on-premises computers are not in an Azure subnet.",
+  "x": "Azure Files identity access = identity source + share-level RBAC role + NTFS permissions.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 14,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 2,
+  "q": "You deployed a template in Complete mode to a resource group with three VMs. Only two appear in the template. What happens?",
+  "o": [
+   "All three VMs stay as they are",
+   "The VM that is not in the template is deleted",
+   "The deployment fails validation",
+   "The third VM is stopped and deallocated"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "In Complete mode, Resource Manager deletes resources in the resource group that are not in the template, so the VM that is not in the template is deleted (#1). Leaving all three VMs as they are (#0) is the behavior of Incremental mode, which is the default. The deployment does not fail validation (#2), because a resource missing from the template is not an error in either mode. Complete mode deletes the resource rather than stopping and deallocating it (#3).",
+  "x": "Incremental (default) leaves extra resources alone; Complete deletes them. Run what-if first.",
+  "src_ok": true,
+  "review": "Microsoft now marks Complete mode as not recommended and to be gradually deprecated in favor of deployment stacks; the portal does not support Complete mode. The behavior tested is still correct. https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes",
+  "changes": ""
+ },
+ {
+  "wid": 15,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 1,
+  "q": "An app requires 99.99% availability for its VMs. What do you do?",
+  "o": [
+   "One VM with a premium disk and an extra data disk",
+   "Two or more VMs in one availability set",
+   "Two or more VMs in at least two availability zones",
+   "One VM with daily backup and cross-region restore"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Two or more VMs spread across at least two availability zones (#2) qualify for the 99.99% VM SLA. A single VM (#0) reaches at most 99.9%, even when all its disks are Premium SSD, and an extra data disk does not change that. Two or more VMs in one availability set (#1) get 99.95%, because an availability set spreads VMs across racks in one datacenter, not across zones. Backup with cross-region restore (#3) protects the data, but a restore takes time, so it does not raise the uptime SLA of a single VM.",
+  "x": "VM SLA: single VM with Premium SSD 99.9%, availability set 99.95%, two or more zones 99.99%.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 16,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.1",
+  "lvl": 2,
+  "q": "An admin shut down a VM from inside the OS, but compute charges continue. Why?",
+  "o": [
+   "The VM's disks are still billed",
+   "The VM is stopped but not deallocated",
+   "The VM has a one-year reservation",
+   "The VM's public IP is billed"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Shutting down from inside the OS leaves the VM stopped but not deallocated (#1), so the hardware stays reserved and compute is still billed; only Stopped (deallocated), done from the portal, CLI or PowerShell, ends compute charges. Disks (#0) are billed in every state, but that is a storage charge, not a compute charge. A reservation (#2) is a prepaid billing discount, not a reason why an OS shutdown keeps the VM allocated. A public IP address (#3) is a networking charge, not a compute charge.",
+  "x": "Only Stopped (deallocated) ends compute billing; an OS shutdown leaves the VM allocated.",
+  "src_ok": true,
+  "review": "out-of-outline: VM power states and billing are not named in the 3.2 objectives; filed under the nearest, 3.2.1.",
+  "changes": ""
+ },
+ {
+  "wid": 17,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.4",
+  "lvl": 2,
+  "q": "You want to resize a VM, but the new size is not listed while the VM is running. What do you do?",
+  "o": [
+   "Re-create the VM",
+   "Deallocate the VM and check the size list again",
+   "Open a support ticket",
+   "Move the VM to another resource group"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Deallocating the VM (#1) releases it from its current hardware cluster, so the size list then shows sizes from other clusters in the region if capacity exists, and in an availability set you may need to deallocate every VM in the set. Re-creating the VM (#0) is unnecessary, because a resize keeps the disks and configuration. A support ticket (#2) is not the first step, because the size usually appears once the VM is deallocated. Moving the VM to another resource group (#3) changes only its management container, not the hardware it runs on, so the size list stays the same.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 18,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.8",
+  "lvl": 2,
+  "q": "A web app runs on a Basic plan. You want a staging environment with a zero-downtime swap. What is the first step?",
+  "o": [
+   "Create another Basic App Service plan",
+   "Scale the plan up to at least Standard",
+   "Add a second instance to the existing Basic plan",
+   "Enable backup and restore to a new app"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Deployment slots need the Standard, Premium or Isolated tier, so the first step is to scale the plan up to at least Standard (#1), which allows five slots. Another Basic plan (#0) still has no slots, and a swap works only between slots of the same app. Adding an instance (#2) scales out the Basic plan but does not add deployment slots. Backup and restore to a new app (#3) creates a separate app with its own hostname and offers no warmed-up swap.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 19,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.5",
+  "lvl": 1,
+  "q": "You are connecting a custom domain to a web app. Which records are required for CNAME-based verification?",
+  "o": [
+   "An MX record and an NS record",
+   "A CNAME record and a TXT record for verification",
+   "An A record only, with no verification",
+   "An NS record and an A record"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "For a subdomain mapped with a CNAME (#1), you add the CNAME that points to the app's default hostname and a TXT record named asuid plus the subdomain, such as asuid.www, that holds the domain verification ID. MX and NS records (#0) handle mail routing and zone delegation, not mapping a hostname to the app. An A record (#2) points to the app's IP address and also needs the asuid TXT record for verification, so the claim of no verification is wrong. NS and A records (#3) mix zone delegation with IP-based mapping and include no verification record.",
+  "x": "App Service custom domain: CNAME (subdomain) or A (root) plus a TXT asuid record with the verification ID.",
+  "src_ok": true,
+  "review": "Docs say the TXT asuid record is not strictly required for CNAME mapping but is highly recommended (it prevents subdomain takeover), and the portal lists both records; the key stands. https://learn.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-custom-domain",
+  "changes": ""
+ },
+ {
+  "wid": 20,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.4",
+  "lvl": 2,
+  "q": "You need to run a containerized microservice that scales with traffic and drops to zero when there are no requests, without managing a cluster. What fits?",
+  "o": [
+   "A single container instance",
+   "Azure Container Apps",
+   "A scale set with autoscale",
+   "A web app on a Basic plan"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Azure Container Apps (#1) is serverless, scales on HTTP traffic or events through scale rules, and can scale to zero replicas when there are no requests, with no cluster to manage. A single container instance (#0) runs a fixed container group with no built-in autoscaling and does not scale to zero. A scale set with autoscale (#2) means managing VMs and the container runtime yourself, which the requirement rules out. A Basic App Service plan (#3) supports only manual scaling, up to three instances, and never drops to zero.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ }
+]

@@ -1,0 +1,89 @@
+## Study chapters
+
+Five short chapters, one for each exam domain. Each chapter explains the main idea, gives textbook-style definitions, and shows a diagram and a comparison table. Read the chapter before the keywords of the domain, and the words will fit into one picture.
+
+### 1. Identities, access and governance
+
+Every organization has one Entra **tenant**. The tenant holds the users, groups and applications. Below it are **subscriptions**, and each subscription trusts exactly one tenant. Resources live inside subscriptions, in **resource groups**.
+**Scope.** The place where a setting applies: management group, subscription, resource group or resource. A setting at a scope applies to everything below it.
+**Role assignment.** The joining of an identity, a role and a scope. It is the only way to grant access to resources. No assignment, no access.
+**Policy.** A rule that checks resources on create and update. It does not ask who you are, but what the resource looks like. It can deny, audit, append, modify or deploy.
+**Lock.** Protection of a resource against deletion, or against any change. It beats even an Owner, and acts only on the management plane, not on data.
+The scope hierarchy. An assignment at a high scope applies to everything below it. So you grant access at the lowest scope that is enough, and put organization-wide policy on a management group.
+A role assignment joins three things. The same user can have several assignments, and the permissions add up. This is different from Entra roles, which grant management of users and the tenant, not of resources.
+
+| Tool | Asks | What it does | Exam example | 
+| Role assignment | Who are you? | Grants permission for actions | Contributor cannot grant access | 
+| Policy | What does the resource look like? | Denies, audits or remediates | Allowed locations, required tag | 
+| Lock | May it change at all? | Prevents deletion or change | ReadOnly blocks listing keys | 
+| Entra role | What is allowed in the tenant? | Manages users, groups and licenses | Helpdesk Administrator resets passwords | 
+
+### 2. Storage
+
+A **storage account** is the wrapper. Inside it are four services: blobs, files, queues and tables. All the important settings are set at the account level: redundancy, firewall, encryption and kind. That is why many questions ask "what do you change on the account", not "what do you change on the file".
+**Redundancy.** How many copies are kept and where. Local: three copies in one datacenter. Zone: three availability zones. Geo: another three copies in a paired region.
+**Access tier.** A balance between storage price and read price. Hot, cool, cold and archive. Archive is offline: you must rehydrate the blob before reading it.
+**Shared access signature (SAS).** A URL with a signature that grants limited access in time and actions. If it is signed with a key, revoking it needs a key rotation, unless it is linked to a stored access policy.
+**Data protection.** Soft delete brings back a deleted blob or container. Versioning keeps every change. Point-in-time restore returns containers to an earlier state, and needs versioning, change feed and soft delete.
+The four redundancy options. Each square is a copy of the data. The secondary region always holds three copies in one datacenter. The archive tier is supported only without zone redundancy.
+The blob access tiers. The further right, the cheaper the storage and the more expensive the reads. Deleting or moving before the minimum is billed for the remaining days.
+
+| Option | Copies | Survives | Read from secondary | Archive | 
+| LRS | 3, one datacenter | Server failure | No | Yes | 
+| ZRS | 3, three zones | Zone failure | No | No | 
+| GRS / RA-GRS | 6, two regions | Region failure | Only with RA | Yes | 
+| GZRS / RA-GZRS | 6, zones plus a region | Both | Only with RA | No | 
+
+### 3. Compute
+
+The exam has five ways to run a workload, from the most control to the least management: a VM, a scale set, App Service, Container Apps, and Container Instances. The question is always: what is the requirement, and what is the simplest thing that meets it.
+**Deallocation.** A stop that detaches the VM from the hardware. Only in this state does compute billing stop. Disks are still billed, and a dynamic public IP is released.
+**Fault domain and update domain.** A fault domain is a rack with shared power and network. An update domain is a group of VMs restarted together during maintenance. An availability set spreads VMs across both.
+**App Service plan.** The compute of App Service: region, OS, tier and instance count. The tier sets the features: deployment slots and autoscale from Standard, VNet integration from Basic.
+**Deployment template.** A file that describes resources and deploys them again and again the same way. Incremental mode adds and updates. Complete mode also deletes what is not in the template.
+An availability set spreads VMs across racks in the same datacenter. Availability zones spread them across datacenters. You choose one of the two when creating the VM, and cannot change it later.
+The plan is the compute you pay for. All apps in it run on the same instances. Deployment slots start at the Standard tier. On a swap the previous version moves to the staging slot, and you can return to it.
+
+| Service | When to choose | Scaling | Note | 
+| Virtual machine | Full control of the OS | Manual | Deallocate to stop billing | 
+| Scale set | Many identical VMs | By metric or schedule | Without a scale-in rule it does not shrink | 
+| App Service | Websites and APIs, no servers to manage | From Standard | Slots from Standard | 
+| Container Apps | Microservices in containers | Event-driven, to zero | Revisions and traffic split | 
+| Container Instances | One container, a short job | None | Simplest, no management | 
+
+### 4. Networking
+
+A virtual network is regional, and a subnet spans all availability zones. Traffic is decided in three layers: **routing** decides where a packet goes, the **NSG** decides whether it is allowed, and **DNS** decides which address it is sent to at all. Most networking questions are a fault in one of these three layers.
+**User-defined route (UDR).** A route you add to a route table and associate with a subnet. The most specific prefix wins first. When prefixes are equal, a user-defined route beats a BGP route, which beats a system route.
+**Peering.** A connection between two networks over the Microsoft backbone. It is not transitive, needs non-overlapping ranges, and is created in both directions.
+**Service endpoint.** Lets a subnet reach a service on its public address, while the service recognizes the subnet. It does not work from the office.
+**Private endpoint.** A NIC with a private IP that represents one resource. It works from the network, from peered networks and from the office, provided the name resolves to the private IP.
+A hub and spoke network. Peering is not transitive, so traffic between spokes goes through the firewall thanks to user-defined routes. The peerings must allow forwarded traffic, and if the firewall is a VM, IP forwarding must be enabled on it.
+When there is an NSG on both the subnet and the NIC, traffic must pass both. Inbound, the subnet is evaluated first, and outbound, the NIC. A deny in either one is enough.
+(1) The client asks for the address of storage1. (2) The private DNS zone, linked to the network, returns the private IP. (3) Traffic goes to the private endpoint. (4) The endpoint passes it to the account. If the name resolves to the public IP, traffic will not use the endpoint. Any DNS that returns the private IP works: a private zone, your own DNS server, or a hosts file for testing.
+How to choose a load balancing service: first ask whether it is web traffic, then whether it is global or within one region. On the exam, routing by URL path or a web application firewall points to Application Gateway.
+
+| | Service endpoint | Private endpoint | 
+| Service address | Public | Private, inside your network | 
+| From the office | Does not work | Works, over a private connection | 
+| Scope | The whole service, e.g. all storage accounts | One resource | 
+| DNS | No change | The name must resolve to the private IP | 
+| Cost | Free | Billed per hour and data | 
+
+### 5. Monitoring, backup and recovery
+
+Monitoring answers one question: what happened, and who needs to know. Backup answers another: how do you get back what was lost. Disaster recovery answers a third: how do you keep working when a whole region is down.
+**Diagnostic settings.** The setting that sends a resource's logs and metrics to a destination: a workspace, a storage account or an event hub. Without it, resource logs are not collected.
+**Data collection rule.** Defines what the Azure Monitor Agent collects from a machine, and where it sends it. It applies only to machines associated with it.
+**Action group.** A list of who is notified and what runs when an alert fires. Several alert rules can use the same group.
+**Recovery Services vault and Backup vault.** Two different vaults. The Recovery Services vault backs up VMs, file shares and databases in VMs, and manages Site Recovery. The Backup vault backs up blobs, disks and managed PostgreSQL.
+The flow of monitoring data. Metrics arrive on their own. Operating system logs need an agent and a data collection rule, and resource logs need diagnostic settings. Diagnostic settings can also send to a storage account, for archive, and to an event hub, for streaming.
+Backup and disaster recovery are two different things. The backup vault is in the same region as the VM. The Site Recovery vault is in the target region. A test failover does not affect production, and after a real failover you commit and re-protect.
+
+| | Recovery Services vault | Backup vault | 
+| VMs | Yes | No | 
+| File shares | Yes | No | 
+| Database in a VM | Yes | No | 
+| Blobs | No | Yes | 
+| Managed disks | No | Yes | 
+| Site Recovery | Yes | No |

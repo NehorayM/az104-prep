@@ -1,0 +1,436 @@
+[
+ {
+  "wid": 101,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.1",
+  "lvl": 2,
+  "q": "You need to install a web server on 20 VMs, automatically after deployment. What fits?",
+  "o": [
+   "The Custom Script Extension",
+   "A managed identity for each VM",
+   "A policy with the Audit effect",
+   "A lock on the resource group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Custom Script Extension (#0) downloads and runs a script on each VM after deployment, so it can install the web server on all 20 VMs without anyone signing in to them. A managed identity (#1) only gives a VM an identity in Microsoft Entra ID for calling Azure services and installs nothing. A policy with the Audit effect (#2) only marks resources as noncompliant and never changes what runs inside a VM. A lock on the resource group (#3) only blocks deletion or changes of the resources and has no effect on software inside the operating system.",
+  "x": "Run a script inside VMs after deployment (install software, configure the OS): Custom Script Extension.",
+  "src_ok": true,
+  "review": "out-of-outline: VM extensions (Custom Script Extension) are not named in the April 2026 outline; filed under 3.2.1 Create a virtual machine.",
+  "changes": ""
+ },
+ {
+  "wid": 102,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.1",
+  "lvl": 2,
+  "q": "The container registry must be replicated to two regions and reachable only through a private endpoint. Which tier?",
+  "o": [
+   "Premium",
+   "Standard",
+   "Basic",
+   "Any tier"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Only the Premium tier (#0) of Azure Container Registry supports both geo-replication and private endpoints (Private Link). Standard (#1) adds storage and throughput over Basic but supports neither geo-replication nor private endpoints. Basic (#2) is the entry-level tier and also lacks both features. Any tier (#3) is wrong because the registry SKU table lists both features as Premium only.",
+  "x": "ACR geo-replication, private endpoints and customer-managed keys need the Premium tier.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 103,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.2",
+  "lvl": 2,
+  "q": "A container runs a one-time job. If it succeeds it should stop, and if it fails it should retry. Which restart policy?",
+  "o": [
+   "OnFailure",
+   "Always",
+   "Never",
+   "There is no such policy"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "OnFailure (#0) restarts a container only when it exits with an error (a nonzero exit code), so a successful run stops and a failed run is retried. Always (#1) is the default policy and restarts the container even after it exits successfully, so the job would run again and again. Never (#2) never restarts the container, so a failed job is not retried. There is no such policy (#3) is wrong because Azure Container Instances supports three restart policies: Always, OnFailure and Never.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 104,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.2",
+  "lvl": 2,
+  "q": "A containerized app needs a second container that collects logs, on the same host, with the same IP and the same lifecycle. What fits?",
+  "o": [
+   "A container group with two containers",
+   "Two separate container instances in the same network",
+   "A scale set with two containers in each VM",
+   "Two container apps in the same environment"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A container group with two containers (#0) places both containers on the same host, where they share one IP address, local network, storage volumes and lifecycle, which is the sidecar pattern (multi-container groups support only Linux containers). Two separate container instances (#1) are two container groups, so they can run on different hosts with different IP addresses and independent lifecycles. A scale set (#2) is a set of VMs, not an Azure Container Instances feature, and adds VM management that the requirement does not ask for. Two container apps (#3) are separate apps that scale and restart independently, so they do not share one IP address and one lifecycle.",
+  "x": "ACI sidecar on the same host, IP and lifecycle: a multi-container group (Linux containers only).",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 105,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.3",
+  "lvl": 2,
+  "q": "You want to send 20% of traffic to a new version of a container app and 80% to the existing one. What do you configure?",
+  "o": [
+   "Multiple revision mode, with traffic weights",
+   "Two separate environments with a load balancer between them",
+   "A scale rule that sends 20% of requests to the new version",
+   "A container group with both versions of the image"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "In multiple revision mode (#0) several revisions of a container app stay active, and you set traffic weights such as 80% to the current revision and 20% to the new one. Two separate environments with a load balancer (#1) add infrastructure that is not needed, because Container Apps splits traffic between revisions natively. A scale rule (#2) decides how many replicas run, not how requests are divided between versions. A container group (#3) is an Azure Container Instances concept that runs containers side by side and has no traffic weights.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 106,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.4",
+  "lvl": 2,
+  "q": "A container app must scale by the number of messages waiting in a queue. What do you configure?",
+  "o": [
+   "A custom scale rule based on the queue",
+   "An HTTP scale rule",
+   "More CPU and memory",
+   "An OnFailure restart policy"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A custom scale rule (#0) uses a KEDA scaler, such as azure-queue for Azure Queue Storage or azure-servicebus, to add replicas as messages wait in the queue. An HTTP scale rule (#1) scales on concurrent HTTP requests, which does not reflect how many messages are waiting. More CPU and memory (#2) only makes each replica larger and does not add replicas when the queue grows. An OnFailure restart policy (#3) is an Azure Container Instances setting for restarting exited containers and does not scale anything.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 107,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.2",
+  "lvl": 1,
+  "q": "An App Service plan on the Basic tier. How many instances can you set, and how?",
+  "o": [
+   "Up to 3, manually",
+   "Up to 10, automatically",
+   "Up to 30, automatically",
+   "Only one"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Basic tier allows up to 3 dedicated instances, set manually (#0), because autoscale is not available on Basic. Up to 10 with autoscale (#1) describes the Standard tier. Up to 30 with autoscale (#2) describes Premium v2, v3 and v4. Only one instance (#3) applies to the Free and Shared tiers, which run on shared infrastructure.",
+  "x": "App Service max instances: Basic 3 (manual), Standard 10, Premium v2-v4 30, Isolated 100. Autoscale starts at Standard.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 108,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.8",
+  "lvl": 2,
+  "q": "The staging slot has a connection string to a test database. After a swap, production connected to the test database. What should have been configured?",
+  "o": [
+   "Mark the connection string as a deployment slot setting",
+   "Enable backup and restore the settings after the swap",
+   "Scale the plan to Premium before the swap",
+   "Use a separate domain for each slot, with its own certificate"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Marking the connection string as a deployment slot setting (#0) makes it sticky, so it stays with the staging slot during a swap and production keeps its own connection string. Backup and restore (#1) could only repair the damage afterward and does not stop the setting from moving with the swap. Scaling the plan to Premium (#2) changes capacity and the number of slots but not which settings are swapped. A separate domain and certificate for each slot (#3) affects host names and TLS bindings, which are not swapped anyway, and does nothing for connection strings.",
+  "x": "App settings and connection strings swap by default. Mark them as a deployment slot setting to keep them with the slot.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 109,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.1",
+  "lvl": 2,
+  "q": "You want to move a web app to an App Service plan in a different region. What is true?",
+  "o": [
+   "You cannot move between regions. Create or clone the app in the target region",
+   "Change the plan in the app settings, and the move happens without downtime",
+   "Move the app to a resource group in the target region, and the plan updates itself",
+   "Create a slot in the target region and swap it with production"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The region of an App Service plan cannot be changed, and an app can move only to another plan in the same resource group, region and OS type, so you create or clone the app in the target region (#0). Change plan in the app settings (#1) lists only plans in the same resource group and region, so it cannot move the app to another region. Moving the app to another resource group (#2) changes only its logical container, not the region where its plan runs. A deployment slot (#3) always runs in the same App Service plan as its app, so it cannot be placed in another region.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 110,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.7",
+  "lvl": 2,
+  "q": "A web app must be reachable only from a virtual network and from on-premises, on a private address. What do you configure?",
+  "o": [
+   "A private endpoint for the app",
+   "VNet integration for the app",
+   "HTTPS Only",
+   "A managed certificate"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A private endpoint (#0) gives the app a private IP address in the virtual network for inbound traffic, on-premises clients reach that address over VPN or ExpressRoute, and public network access can be turned off. VNet integration (#1) handles only outbound traffic from the app into the network and gives the app no private inbound address. HTTPS Only (#2) redirects HTTP to HTTPS but leaves the app on its public endpoint. A managed certificate (#3) only secures a custom domain with TLS and does not change who can reach the app.",
+  "x": "App Service networking: private endpoint = private inbound access; VNet integration = outbound into the VNet.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 111,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.7",
+  "lvl": 2,
+  "q": "A web app must reach a database running on a VM in a virtual network, on a private address. What do you configure?",
+  "o": [
+   "VNet integration for the app",
+   "A private endpoint for the app in the network",
+   "Access restrictions that allow the subnet",
+   "A CNAME record in a private DNS zone"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "VNet integration (#0) lets the app send outbound traffic into the virtual network, so it can reach the database VM on its private address. A private endpoint (#1) is for inbound traffic to the app and gives the app no path out to the VM. Access restrictions (#2) filter inbound requests to the app and create no outbound connectivity. A CNAME record in a private DNS zone (#3) only resolves a name and cannot route traffic from the app into the network.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 112,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.4",
+  "lvl": 1,
+  "q": "You need a free certificate for your custom domain on a web app, one that renews itself. What fits?",
+  "o": [
+   "An App Service managed certificate",
+   "A self-signed certificate",
+   "A Key Vault certificate you renew by hand",
+   "There is no free option"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An App Service managed certificate (#0) is free, is issued for a custom domain already mapped to the app, and renews automatically; it needs the Basic tier or higher and does not support wildcard domains. A self-signed certificate (#1) is not signed by a trusted certificate authority, so browsers reject it and App Service does not accept it for a custom-domain TLS binding. A Key Vault certificate renewed by hand (#2) usually costs money from a certificate authority and fails the requirement to renew itself. There is no free option (#3) is wrong because the managed certificate is free.",
+  "x": "Free App Service managed certificate: Basic tier or higher, auto-renews, no wildcard, not exportable.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 113,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.4",
+  "lvl": 1,
+  "q": "You need a cheap VM for a dev environment that is idle most of the time. Which family?",
+  "o": [
+   "B, burstable with credit accumulation",
+   "E, high memory-to-CPU ratio",
+   "F, high CPU-to-memory ratio",
+   "M, very high memory for databases"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The burstable B-series (#0) builds up CPU credits while the VM is idle and spends them during short peaks, which makes it the cheapest fit for a mostly idle dev VM. The memory-optimized family (#1) is sized for memory-heavy workloads such as databases and caches and costs more than this VM needs. The compute-optimized family (#2) targets sustained CPU-heavy work, which an idle dev VM does not have. The M-series (#3) offers very large memory for workloads such as SAP HANA and is among the most expensive sizes.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 114,
+  "type": "multi",
+  "s": 12,
+  "obj": "3.4.1",
+  "lvl": 2,
+  "q": "Which two capabilities require at least the Standard App Service plan tier? (Select TWO.)",
+  "o": [
+   "Deployment slots",
+   "Autoscale",
+   "Custom domain",
+   "App settings"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Deployment slots (#0) and autoscale (#1) both need at least the Standard tier, which supports 5 slots per app and autoscale up to 10 instances. Custom domains (#2) are available from the Shared tier, and TLS bindings for them from Basic, so they do not need Standard. App settings (#3) are available on every tier, including Free.",
+  "x": "Standard is the first App Service tier with deployment slots (5 per app) and autoscale (up to 10 instances).",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced '(Choose two)' with '(Select TWO.)'."
+ },
+ {
+  "wid": 115,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.1",
+  "lvl": 1,
+  "q": "How many VMs can you place in a /28 subnet?",
+  "o": [
+   "11",
+   "16",
+   "14",
+   "8"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A /28 subnet has 16 addresses, and Azure reserves 5 in every subnet (the first four and the last), so 11 (#0) are left for VMs. 16 (#1) is the total size of the range before the reserved addresses are removed. 14 (#2) is the usable count in traditional networking, which reserves only the network and broadcast addresses. 8 (#3) is the size of a /29, the smallest subnet Azure supports, which leaves only 3 usable addresses.",
+  "x": "Usable addresses in an Azure subnet = total minus 5. A /28 gives 11, a /29 (the smallest) gives 3.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 116,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.2",
+  "lvl": 1,
+  "q": "You want to peer two networks that have the same address range. What is true?",
+  "o": [
+   "You cannot. You must change one network's range",
+   "The peering works, because Azure translates the addresses automatically",
+   "You can, but only with global peering between different regions",
+   "You can, if you enable forwarded traffic on both sides"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Virtual network peering requires nonoverlapping address spaces, so you must change the range of one network before the two can be peered (#0). Azure does not translate addresses across a peering (#1), and it rejects a peering between networks with overlapping ranges. Global peering (#2) has the same rule, because overlap is checked whatever regions the networks are in. Allowing forwarded traffic (#3) only lets traffic that originates outside a peered network cross the peering and does nothing about overlapping ranges.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 117,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.2",
+  "lvl": 2,
+  "q": "You added an address range to a network that is already peered with another. The other network cannot reach the new range. What do you do?",
+  "o": [
+   "Sync the peering",
+   "Add a route in a route table",
+   "Enable gateway transit",
+   "Add an NSG rule"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "After the address space of a peered virtual network changes, you sync the peering (#0) so the other network learns the new range, without deleting and re-creating the peering. Adding a route in a route table (#1) does not make the peering carry the new range, because the peering itself must be updated by a sync. Gateway transit (#2) lets a network use a VPN or ExpressRoute gateway in the peered network and does not update peered address ranges. An NSG rule (#3) only filters traffic and cannot add the missing route to the new range.",
+  "x": "Changed the address space of a peered VNet? Sync the peering so the other side learns the new range.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 118,
+  "type": "single",
+  "s": 14,
+  "obj": "4.1.4",
+  "lvl": 2,
+  "q": "A hub network has a VM acting as a firewall between spokes. You configured route tables, but traffic is dropped at the VM. What is missing?",
+  "o": [
+   "IP forwarding on the VM's NIC",
+   "A static public IP for the VM's NIC",
+   "A service endpoint on the VM's subnet",
+   "An application security group for the VM's NIC"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure drops packets whose destination is not the NIC's own IP address unless IP forwarding (#0) is enabled on the NIC, so a firewall VM needs it on its network interface, and forwarding must also be on inside the guest OS. A static public IP (#1) only fixes the VM's internet-facing address and does not let the NIC forward traffic between spokes. A service endpoint (#2) gives a subnet an optimized route to Azure PaaS services and has nothing to do with forwarding. An application security group (#3) only groups NICs for use in NSG rules and does not enable forwarding.",
+  "x": "A VM used as an NVA needs IP forwarding on its Azure NIC and inside the guest OS.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 119,
+  "type": "single",
+  "s": 14,
+  "obj": "4.1.4",
+  "lvl": 2,
+  "q": "All traffic from a subnet to the internet must pass through a firewall VM at 10.0.0.4. Which route do you define?",
+  "o": [
+   "Prefix 0.0.0.0/0, next hop Virtual appliance, address 10.0.0.4",
+   "Prefix 0.0.0.0/0, next hop Internet, address 10.0.0.4",
+   "Prefix 10.0.0.4/32, next hop Virtual network, no address",
+   "Prefix 0.0.0.0/0, next hop None, address 10.0.0.4"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A user-defined route for 0.0.0.0/0 with next hop type Virtual appliance and next hop address 10.0.0.4 (#0) overrides the default system route, so all internet-bound traffic goes to the firewall VM. Next hop type Internet (#1) sends traffic straight to the internet, and a next hop address is allowed only with the Virtual appliance type. A route for 10.0.0.4/32 to Virtual network (#2) covers only traffic to the firewall's own address and does not catch internet-bound traffic. Next hop type None (#3) drops all matching traffic, and it does not take a next hop address either.",
+  "x": "Force traffic through an NVA: UDR 0.0.0.0/0, next hop type Virtual appliance, next hop address = the NVA's private IP.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 120,
+  "type": "single",
+  "s": 14,
+  "obj": "4.1.4",
+  "lvl": 1,
+  "q": "You want to drop all traffic from a subnet to a certain address range, without a firewall. Which next hop type?",
+  "o": [
+   "None",
+   "Internet",
+   "Virtual appliance",
+   "Virtual network"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A route with next hop type None (#0) drops all traffic to the address prefix, so it blocks the range without a firewall. Internet (#1) sends the traffic out to the internet instead of dropping it. Virtual appliance (#2) forwards the traffic to a VM such as a firewall, which the requirement rules out. Virtual network (#3) routes the traffic inside the virtual network instead of dropping it.",
+  "x": "UDR next hop type None is a black hole: traffic to that prefix is dropped.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ }
+]

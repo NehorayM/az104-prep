@@ -1,0 +1,7 @@
+## Keywords
+
+Each row is one term: a short definition, a textbook-style explanation, the AWS equivalent when there is one, and an exam trap when needed. **A term with ★ is especially important for the exam and worth learning in depth.** Starred terms are numbered in sequence, 1 to 105 across the whole workbook, so they are easy to copy into a notebook and find in your summary. Each domain heading shows its range of numbers. A term with numbers you must remember, such as limits, sizes and retention days, shows them in a green bar inside the term, even when the full explanation is off. Tick every term you can explain from memory. Your ticks are saved in the browser. For a quick review, turn off the full explanation.
+
+ ★ only
+ Only unticked
+ Full explanation

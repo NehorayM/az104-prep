@@ -1,0 +1,25 @@
+## How to know you are ready
+
+Version 1 of the workbook gave the language of the exam. Versions 2, 3 and 4 add what was missing, following two external reviews. This is how each gap is closed:
+
+| The gap | Where it is closed | 
+
+| Few questions, and few multiple-answer ones | A bank of 278 original questions, 35 of them multiple answer, plus yes or no, ordering, matching, four long case studies, and a timed mock exam. | 
+ 
+| The mock exam measures memory | The mock picks questions you have not seen first, then ones you got wrong. At the end it shows how many questions were new and your score on them, and a chart by domain. | 
+ 
+| Definitions too short | Every keyword has a textbook-style explanation, and the study chapters have architecture diagrams and comparison tables. | 
+ 
+| No advanced hands-on practice | 20 labs. The new ones: templates and queries (17), copy, replication and identity-based access (18), app backup and network integration (19), Backup vault and test failover (20). | 
+ 
+| Templates, commands and queries | Reading templates, recognizing commands, log queries, and lab 17 where you read real templates and change ready-made queries. | 
+ 
+| Inaccuracies | Fixed: a private endpoint works with any DNS that returns the private IP, not only a private DNS zone. A resize question no longer promises the size appears after deallocation. The mock weights match the official ranges. | 
+ 
+| The exam is in English | The whole workbook is also in English, with the button in the menu. Switching keeps you in the same place. | 
+ 
+| No link to the official labs | A table of the 14 official labs, with estimated time and the matching lab here for each. | 
+
+**Readiness checklist.** Tick when done. Your ticks are saved in the browser. When everything is ticked, book the exam.
+
+**Why there are no real exam questions here.** Banks that sell questions that appeared on the exam break the Microsoft non-disclosure agreement. Microsoft can revoke a certification and ban a candidate who uses them. Besides, many of the answers there are wrong or outdated. All questions here are original, in the style and difficulty of the exam, and based on the official skills outline.

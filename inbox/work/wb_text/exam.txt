@@ -1,0 +1,48 @@
+## How the exam works
+
+**100 minutes**Exam time without labs. If labs may appear: 120 minutes. Total seat time: 120 or 140 minutes. Proctored, from home or at a test center
+ 
+**40–60 questions**Roughly, the number varies
+ 
+**700 / 1000**Passing score, weighted by difficulty
+ 
+**12 months**Validity, free online renewal
+
+- Question types: single answer, multiple answers, drag and drop ordering, and business case studies with several questions about the same scenario.
+ 
+- There are problem and solution series where you answer yes or no, and you cannot go back to a question after answering it.
+ 
+- There may be hands-on tasks inside the exam (Interactive Components).
+ 
+- 700 is a scaled score, not 70% correct answers. Questions carry different weights, and you cannot calculate in advance how many mistakes are allowed. That is why the practice target is higher: 85% and then 90%.
+ 
+- There is no penalty for guessing, so answer every question. Some questions are unscored and you cannot tell which.
+ 
+- You can open the official Microsoft Learn documentation during the exam, but it eats time and suits only checking one detail.
+ 
+- The exam is not offered in Hebrew. You can request 30 extra minutes in advance because it is not in your native language. Practice the case studies here in English, with the toggle at the top.
+ 
+- Failed? After the first failure you can retake after 24 hours. After each further failure you wait 14 days, and there are up to 5 attempts a year.
+ 
+- Security is not a separate domain. It is spread across all domains: permissions, encryption, network security groups, private endpoints and backup.
+
+Identities and governance
+20–25%
+ 
+Compute resources
+20–25%
+ 
+Storage
+15–20%
+ 
+Virtual networking
+15–20%
+ 
+Monitoring and maintenance
+10–15%
+
+0%10%20%30%
+ 
+ The weight of each domain in the exam, per the official skills outline. The bar shows the range. The mock exam here splits 50 questions by the middle of each range: about 12 for identities, 12 for compute, 9 to 10 for storage and networking, and 7 for monitoring.
+
+**Out of scope:** Azure Kubernetes Service is not tested here, and VPN gateways to on-premises are not in the current skills outline. Old questions in online banks still ask about them. The outline changes, and a nearby question can appear, so know them at the concept level: what each one does, and that peering lets one network use another network's gateway (Gateway transit). Beyond that, do not invest in them.

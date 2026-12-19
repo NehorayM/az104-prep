@@ -1,0 +1,45 @@
+## Reading deployment templates
+
+The exam shows a template, or part of one, and asks what will be deployed, why the deployment failed, or what to complete. You do not need to write a template. You need to recognize the parts and know what each one does. Your equivalent is a CloudFormation template.
+
+| Template part | What it holds | What they ask about it | 
+
+| parameters | Values supplied at deployment time, with a type, a default value, and a list of allowedValues | A value not in the allowed list fails before anything is deployed. A secureString parameter is not saved in the deployment history | 
+ 
+| variables | Values computed inside the template, for example a name built from several parts | A variable does not change at deployment time. To change a value from outside you need a parameter | 
+ 
+| resources | The resources themselves: type, API version, name, location and properties | The type says what is deployed, for example Microsoft.Storage/storageAccounts. A dependent resource waits for another through dependsOn | 
+ 
+| outputs | Values the deployment returns, for example an address | Useful to pass a value to the next deployment | 
+ 
+| Parameter file | A separate file with values for one environment | Do not write a password in the file. Reference a Key Vault secret, and the vault must allow template deployment enabledForTemplateDeployment | 
+
+| What you will see | What it does | 
+
+| resourceGroup().location | Takes the location of the resource group. This deploys to the same region without writing it | 
+ 
+| uniqueString() | Generates a stable, unique string from a value, usually the group ID. Used for a storage account name that must be globally unique | 
+ 
+| concat(), format() | Join strings into one name | 
+ 
+| resourceId(), reference() | The ID of another resource, and reading properties of an existing resource | 
+ 
+| copy | A loop: deploys several copies of the same resource, for example five NICs. In Bicep it is a for loop | 
+ 
+| condition | Deploys the resource only if the condition is true. In Bicep it is if | 
+ 
+| dependsOn | Sets order: a resource is not deployed until the one it depends on is ready. In Bicep the dependency is created automatically when you reference the resource | 
+
+### Bicep in words
+
+- The same thing in a shorter syntax, compiled to a regular template before deployment. Any regular template can be converted to Bicep (Decompile).
+ 
+- The keywords: parameter param, variable var, resource resource, output output, a reusable module, and an existing resource.
+ 
+- Decorators before a parameter: allowed values @allowed, a secret @secure, and minimum and maximum length @minLength @maxLength.
+ 
+- The deployment scope targetScope: a resource group by default. To create a resource group itself, deploy at subscription scope.
+
+**About code in this workbook:** at your request, there is no code here, only tables and words. On the exam you will see real templates or Bicep. So lab 17 asks you to open three ready-made templates in the official gallery, in both versions, and fill in a table about them. That way you see the real shape without learning to write it.
+ 
+**How to answer a template question:** (1) What is the type of each resource. (2) Where each value comes from: parameter, variable or function. (3) Is there a loop or condition? How many copies are created? (4) What is the deployment mode, incremental or complete? (5) What is the scope: resource group, subscription or management group?

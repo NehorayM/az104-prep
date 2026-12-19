@@ -1,0 +1,47 @@
+## Log queries
+
+On the exam you will see a short query and need to understand what it returns, or choose the missing operator. A query starts with a table name, followed by stages separated by a pipe. Each stage takes the result of the stage before it, like a pipeline.
+ 
+**To see real queries:** in lab 17 you open ten ready-made queries in the workspace, read each one by the stages in the table, and change one thing in it. Do not write from scratch. Read, say what it returns, change it, and run it.
+
+| Operator | What it does | SQL equivalent | 
+
+| where | Filters rows by a condition | WHERE | 
+ 
+| project | Chooses which columns to show | SELECT | 
+ 
+| extend | Adds a calculated column | Calculated column | 
+ 
+| summarize ... by | Groups and calculates: count, average, maximum. Count is count(), average is avg() | GROUP BY | 
+ 
+| sort by, order by | Sorts, descending by default | ORDER BY | 
+ 
+| top | Returns the leaders by a column | TOP | 
+ 
+| take, limit | Returns some number of rows, in no order | LIMIT | 
+ 
+| ago() | A time relative to now, for example an hour or a day back | | 
+ 
+| bin() | Divides time into buckets, for example 5 minutes, for a chart | | 
+ 
+| render | Shows the result as a chart, for example a time chart | | 
+ 
+| join | Combines two tables by a shared column | JOIN | 
+
+| Table | What it holds | 
+
+| Heartbeat | A heartbeat from every machine with an agent. Used to find a machine that stopped reporting | 
+ 
+| Perf | Performance counters such as CPU, memory and disk | 
+ 
+| Event | Windows event logs | 
+ 
+| Syslog | Linux system logs | 
+ 
+| AzureActivity | The activity log: who did what on the management plane | 
+ 
+| AzureDiagnostics | Resource logs sent by diagnostic settings, in the legacy format | 
+ 
+| SecurityEvent | Windows security events, for example a failed sign-in | 
+
+**How to read a query:** read it like a sentence. For example: from the performance counters table, keep only CPU rows from the last hour, calculate an average per computer, and return the five computers with the highest average. The stages are Perf, then where, summarize and top.

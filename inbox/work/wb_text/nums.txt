@@ -1,0 +1,61 @@
+## Numbers you must remember
+
+The same numbers also appear inside the keywords, in a green bar. This table is for a quick review on exam morning.
+
+| What | The number | 
+
+| Addresses Azure reserves in every subnet | 5. A /28 subnet has 16 addresses, of which 11 are usable | 
+ 
+| Priority range of an NSG rule | 100 to 4096, lower is evaluated first | 
+ 
+| Management group depth below the root | 6 levels. Up to 10,000 management groups per tenant | 
+ 
+| Resource groups per subscription | Up to 980 | 
+ 
+| Fault and update domains in an availability set | Up to 3 fault domains and up to 20 update domains | 
+ 
+| SLA of VMs in an availability set | 99.95% | 
+ 
+| SLA of VMs in two or more availability zones | 99.99% | 
+ 
+| Minimum billing period for cool, cold and archive | 30, 90, 180 days. You may delete or move early, and pay for the remaining days | 
+ 
+| Rehydration time from archive | Up to 15 hours with standard priority. With high priority, usually under an hour for a blob under 10 GB | 
+ 
+| Archive tier | Available only on accounts with local or geo redundancy, not with zones (LRS, GRS, RA-GRS) | 
+ 
+| Retention for a deleted blob or container | 1 to 365 days | 
+ 
+| Stored access policies per container | Up to 5 | 
+ 
+| Maximum validity of a user delegation SAS | 7 days | 
+ 
+| Snapshots per file share | Up to 200 | 
+ 
+| Tags per resource | Up to 50 | 
+ 
+| Restoring a deleted user | 30 days | 
+ 
+| Activity log retention | 90 days. For longer retention, send it to a workspace | 
+ 
+| Workspace retention | 30 days by default, up to two years of interactive retention | 
+ 
+| New policy and compliance scan | About 30 minutes until a new assignment takes effect. A full scan every 24 hours | 
+ 
+| Minimum size of the Bastion subnet | /26 (that is, 64 addresses) | 
+ 
+| Subnet size for web app VNet integration | At least /28, /26 recommended. Delegated to App Service plans | 
+ 
+| Instances in an App Service plan | Basic up to 3, Standard up to 10, Premium up to 30 | 
+ 
+| Deployment slots in an App Service plan | Standard 5, Premium 20. Basic has none | 
+ 
+| Automatic backup of a web app | Every hour, from Basic. Free and Shared have no backup | 
+ 
+| Soft delete retention of a deleted backup | 14 days by default, extendable to 180 | 
+ 
+| Instant restore snapshot retention for a VM | 1 to 5 days in a standard policy, up to 30 in an enhanced policy | 
+ 
+| Access keys per storage account | 2 | 
+ 
+| Storage account name | 3 to 24 characters, lowercase letters and numbers only, globally unique |

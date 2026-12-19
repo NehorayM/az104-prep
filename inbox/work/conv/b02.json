@@ -1,0 +1,439 @@
+[
+ {
+  "wid": 21,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.2",
+  "lvl": 2,
+  "q": "VNet A is peered with VNet B, and B is peered with C. A VM in A cannot reach a VM in C. What is the simple fix?",
+  "o": [
+   "Enable forwarded traffic on B",
+   "Peer A directly with C",
+   "Add a public IP to the VM in C",
+   "Add a subnet to B"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Virtual network peering is not transitive, so the simple fix is a direct peering between A and C (#1), set up in both directions. Enabling forwarded traffic on B (#0) only lets peerings accept traffic forwarded by a network virtual appliance, and without an appliance in B and user-defined routes it creates no path from A to C. A public IP on the VM in C (#2) exposes it to the internet and creates no private connectivity between the networks. Adding a subnet to B (#3) changes nothing, because peering joins whole virtual networks and B still does not route traffic between its peers.",
+  "x": "Peering is not transitive: A-B plus B-C does not give A-C. Peer A and C, or use a hub with an NVA or firewall and UDRs.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 22,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 2,
+  "q": "An NSG has a deny-all rule at priority 100 and an allow rule for RDP at priority 200. What happens to an RDP connection?",
+  "o": [
+   "Allowed, because the allow rule is more specific",
+   "Denied, because priority 100 is evaluated first",
+   "Allowed only from inside the VNet",
+   "It depends on the default rules"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "NSG rules are processed in priority order, lowest number first, and processing stops at the first matching rule, so the deny-all rule at priority 100 (#1) blocks RDP before the allow rule at 200 is ever evaluated. Specificity plays no part in NSG evaluation, so the allow rule is not preferred for being more specific (#0). A deny-all rule matches every source, including traffic from inside the virtual network, so RDP from inside the VNet is denied as well (#2). The default rules sit at priorities 65000 to 65500 and are reached only when no custom rule matches, so they do not change the result here (#3).",
+  "x": "NSG: the lowest priority number wins and evaluation stops at the first match. Specificity is ignored.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 23,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.5",
+  "lvl": 2,
+  "q": "On-premises servers connect to Azure over an encrypted tunnel and must reach a storage account through a private address only. What do you configure?",
+  "o": [
+   "A service endpoint",
+   "A private endpoint",
+   "A static public IP",
+   "The account firewall alone"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A private endpoint (#1) gives the storage account a private IP address in the virtual network, and on-premises servers connected over VPN or ExpressRoute can reach that address, as long as DNS resolves the account name to it. A service endpoint (#0) keeps the account on its public endpoint and only optimizes traffic from subnets inside the virtual network, so it does not extend to on-premises clients. A static public IP (#2) is a public address, which breaks the private-address-only requirement. The account firewall alone (#3) can limit which networks and IP ranges reach the public endpoint, but the traffic still goes to a public address.",
+  "x": "Private access from on-premises over VPN or ExpressRoute needs a private endpoint plus DNS. Service endpoints work only from VNet subnets.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 24,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.3",
+  "lvl": 2,
+  "q": "You want remote access to VMs with no public IP and no ports open to the internet. What is required?",
+  "o": [
+   "A public load balancer with an inbound NAT rule per VM",
+   "Azure Bastion with a dedicated subnet of at least /26",
+   "A public IP on each VM with an NSG restricting addresses",
+   "A service endpoint on the VMs' subnet"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Azure Bastion (#1) gives RDP and SSH access to VMs over TLS through their private IPs, and the Basic, Standard and Premium SKUs need a dedicated subnet named AzureBastionSubnet of /26 or larger. A public load balancer with inbound NAT rules (#0) publishes RDP or SSH ports to the internet, which the requirement forbids. A public IP on each VM (#2) breaks the no-public-IP requirement, even when an NSG limits the source addresses. A service endpoint (#3) secures traffic from a subnet to Azure PaaS services and provides no remote access to VMs.",
+  "x": "Bastion Basic, Standard and Premium: dedicated subnet named AzureBastionSubnet, /26 or larger.",
+  "src_ok": true,
+  "review": "Ambiguity (minor): the Bastion Developer SKU needs no AzureBastionSubnet and no public IP, so 'required' holds only for Basic, Standard and Premium. Consider 'What do you deploy?' or naming the SKU. https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
+  "changes": ""
+ },
+ {
+  "wid": 25,
+  "type": "single",
+  "s": 17,
+  "obj": "4.3.1",
+  "lvl": 1,
+  "q": "New VMs should automatically get a name record in a private DNS zone. What do you configure?",
+  "o": [
+   "A manual CNAME record for each new VM",
+   "A virtual network link with auto-registration",
+   "A public zone with A records for the VMs",
+   "A DNS server VM forwarding to Azure"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A virtual network link with auto-registration enabled (#1) makes Azure create A records in the private zone for the VMs in that network, keep them current and remove them when a VM is deleted. A manual CNAME record per VM (#0) is not automatic, and a CNAME points to another name instead of holding the VM's IP. A public zone (#2) answers queries on the internet and does not register VMs automatically. A DNS server VM that forwards to Azure (#3) only resolves names and creates no records for new VMs.",
+  "x": "Private DNS auto-registration is a setting on the virtual network link. A VNet can auto-register into only one private zone.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 26,
+  "type": "single",
+  "s": 21,
+  "obj": "5.1.6",
+  "lvl": 1,
+  "q": "A VM does not receive traffic on port 443, and you want to know which NSG rule blocks it. Which tool?",
+  "o": [
+   "Next hop",
+   "IP flow verify",
+   "Connection monitor",
+   "Topology"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "IP flow verify (#1) tests a packet by direction, protocol, local and remote IP and port against the NSG and admin rules applied to the VM's network interface, and returns Access allowed or Access denied with the name of the rule that decided. Next hop (#0) shows where a packet is routed, so it diagnoses routing, not NSG rules. Connection monitor (#2) tracks reachability and latency between endpoints over time, and it is not the quick tool that names the blocking rule. Topology (#3) draws the resources in a network and their relationships, and it does not evaluate traffic.",
+  "x": "Which NSG rule blocks a port? IP flow verify. Which route does the traffic take? Next hop.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 27,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 1,
+  "q": "You must notify the on-call engineer when CPU utilization exceeds 80%. What do you configure?",
+  "o": [
+   "A metric alert rule with an action group",
+   "A diagnostic setting that sends the metric to a workspace",
+   "A workbook that shows CPU utilization",
+   "An Azure Policy with the Audit effect on CPU"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A metric alert rule on the VM's Percentage CPU metric with a threshold of 80 (#0) defines when to fire, and its action group defines who is notified and how, such as email, SMS or push notification. A diagnostic setting (#1) only sends the metric to a Log Analytics workspace and notifies nobody by itself. A workbook (#2) visualizes CPU data but cannot send a notification. Azure Policy with the Audit effect (#3) checks resource configuration for compliance, not runtime metrics such as CPU.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 28,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 1,
+  "q": "There is a maintenance window every Saturday night, and you want to silence alerts then without deleting them. What is the tool?",
+  "o": [
+   "Delete the action group",
+   "An alert processing rule",
+   "Turn off the agent",
+   "A ReadOnly lock"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "An alert processing rule (#1) can suppress the action groups for alerts in a chosen scope on a recurring schedule, such as every Saturday night, while the alert rules stay in place and keep evaluating. Deleting the action group (#0) breaks notifications for every rule that uses it, and you would have to rebuild it after each window. Turning off the agent (#2) stops data collection, so you lose monitoring data instead of only silencing alerts. A ReadOnly lock (#3) blocks management changes to resources and has no effect on whether alerts fire or notify.",
+  "x": "Silence alerts during a maintenance window with an alert processing rule that suppresses notifications on a schedule.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 29,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.2",
+  "lvl": 1,
+  "q": "You need to back up blobs and managed disks. In which vault?",
+  "o": [
+   "Recovery Services vault",
+   "Backup vault",
+   "Key Vault",
+   "Another storage account"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "The Backup vault (#1) holds backups for the newer workloads, including Azure Blobs and Azure managed disks, as well as Azure Database for PostgreSQL and AKS. The Recovery Services vault (#0) backs up Azure VMs, Azure Files, SQL Server and SAP HANA in VMs and MARS agent data, but not standalone blob or managed disk backups. Key Vault (#2) stores keys, secrets and certificates and holds no backup data. Another storage account (#3) could hold copies made with AzCopy or object replication, but that is not Azure Backup with policies and recovery points.",
+  "x": "Backup vault: blobs, managed disks, PostgreSQL, AKS. Recovery Services vault: VMs, Azure Files, SQL or SAP HANA in VMs, MARS.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 30,
+  "type": "single",
+  "s": 23,
+  "obj": "5.2.6",
+  "lvl": 1,
+  "q": "You want to verify that failover to a secondary region works, without affecting production. What do you do?",
+  "o": [
+   "A planned failover to the secondary region",
+   "A test failover to an isolated network",
+   "A restore from backup to the secondary region",
+   "Disable replication and enable it again"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A test failover (#1) brings up the replicated VMs in an isolated virtual network that you choose, while production and replication keep running, and you clean it up when the drill ends. A planned failover (#0) actually moves the workload to the secondary region, so it affects production. A restore from backup (#2) tests Azure Backup, not the Site Recovery failover process. Disabling and re-enabling replication (#3) removes the replication and forces a new initial replication, without testing failover at all.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 31,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.4",
+  "lvl": 1,
+  "q": "The organization wants to allow guest invitations only from one partner company's domain. Where do you set this?",
+  "o": [
+   "In external collaboration settings, in the allowed domains list",
+   "In a Conditional Access policy that blocks sign-in from other domains",
+   "In an administrative unit that holds all of the partner's guests",
+   "In the Guest Inviter role, given only to partner employees"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "External collaboration settings (#0) include collaboration restrictions where you allow invitations only to specified domains, so guests can come only from the partner's domain. A Conditional Access policy (#1) controls the conditions for signing in, not which domains may be invited. An administrative unit (#2) scopes admin roles over a set of objects and does not restrict invitations. The Guest Inviter role (#3) controls who may send invitations, not which domains the guests come from.",
+  "x": "Limit guest invitations by domain in External collaboration settings, with an allow list or a deny list.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 32,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.3",
+  "lvl": 2,
+  "q": "You assigned a license to a group, and assignment failed for some users. What is the most likely cause?",
+  "o": [
+   "They have no usage location",
+   "The group is a dynamic group",
+   "They do not have MFA",
+   "The group is not in an administrative unit"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Services in a license depend on country, so usage location (#0) is the property behind license failures for only some users: direct assignment requires it, and with group-based licensing the 'Usage location isn't allowed' error appears when a user's location is missing or not supported for a service in the license. Group-based licensing works with dynamic groups (#1) just as it does with assigned groups. MFA (#2) has nothing to do with license assignment. Administrative units (#3) scope administration and are not needed for group-based licensing.",
+  "x": "Licenses depend on usage location. With group licensing, a user with no usage location inherits the tenant's location.",
+  "src_ok": true,
+  "review": "Nuance: Microsoft docs say that in group-based licensing a user with no usage location inherits the tenant's location, and the 'Usage location isn't allowed' error covers a missing or unsupported location. 'Not enough licenses' is also a common cause but is not offered. The key is the best option; consider rewording it to 'Their usage location is missing or not supported for a service in the license'. https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses",
+  "changes": ""
+ },
+ {
+  "wid": 33,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.2",
+  "lvl": 2,
+  "q": "The Paris branch support team must reset passwords only for users of that branch. What do you do with least privilege?",
+  "o": [
+   "Create an administrative unit for the branch and give the team Helpdesk Administrator scoped to it",
+   "Give the team Helpdesk Administrator for the whole tenant, with MFA",
+   "Give the team User Administrator for the whole tenant, with Conditional Access",
+   "Create a resource group for the branch and give the team Owner on it"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An administrative unit (#0) holds the Paris users, and Helpdesk Administrator assigned with that unit as its scope lets the team reset passwords only for those users. Helpdesk Administrator for the whole tenant (#1) can reset passwords for every non-admin user, and MFA does not narrow that scope. User Administrator for the whole tenant (#2) is broader still, because it can also create and manage all users and groups, and Conditional Access does not limit its scope. Owner on a resource group (#3) is an Azure RBAC role for Azure resources and gives no rights over Microsoft Entra users.",
+  "x": "Scope a Microsoft Entra admin role to a subset of users by assigning it over an administrative unit.",
+  "src_ok": true,
+  "review": "out-of-outline: administrative units and scoped Microsoft Entra admin roles are not listed in the April 2026 outline; filed under 1.1.2 as the nearest objective. Password Administrator would be narrower still but is not offered.",
+  "changes": ""
+ },
+ {
+  "wid": 34,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.1",
+  "lvl": 1,
+  "q": "You need to create 400 new users from an HR file, from the portal and without a script. What do you do?",
+  "o": [
+   "Bulk create from a CSV file",
+   "Bulk invite guests",
+   "A dynamic group",
+   "Sync from on-premises Active Directory"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Bulk create (#0) in the Microsoft Entra admin center lets you download a CSV template, fill in the users and upload it, with no script. Bulk invite (#1) sends invitations to external guests and does not create member accounts. A dynamic group (#2) only groups users that already exist and creates no accounts. Sync from on-premises Active Directory (#3) needs an on-premises directory and Microsoft Entra Connect or Cloud Sync, and it does not create users from an HR file in the portal.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 35,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.1",
+  "lvl": 2,
+  "q": "You want one dynamic group that includes both the users and the devices of the Sales department. What is true?",
+  "o": [
+   "You cannot. A dynamic rule applies to users or to devices, so you create two groups",
+   "You create one rule with a condition on the user's department and one on the device's department",
+   "You create a dynamic Microsoft 365 group, which supports both users and devices",
+   "It is possible only with a P2 license, which adds combined groups"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A dynamic membership rule targets either users or devices and cannot contain both, so you create one group for Sales users and another for Sales devices (#0). One rule with a user condition and a device condition (#1) is not allowed, and device rules can reference only device attributes, not the owner's department. A dynamic Microsoft 365 group (#2) can contain only users, never devices. No license adds combined user and device groups (#3), since dynamic groups need Microsoft Entra ID P1 and P2 does not lift this limit.",
+  "x": "One dynamic group holds users only or devices only. Microsoft 365 groups hold users only.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 36,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.2",
+  "lvl": 1,
+  "q": "A user was deleted by mistake 12 days ago. What do you do so they come back with all their memberships and permissions?",
+  "o": [
+   "Restore them from the Deleted users list",
+   "Create them again with the same name and email",
+   "Restore the tenant from that day's backup",
+   "You cannot, because user deletion is final"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A deleted user stays in Deleted users for 30 days and is restored from there (#0) with all its properties and the same object ID, so the memberships and access tied to that ID come back. Creating the user again (#1) makes a new object with a new object ID, so the old memberships and role assignments do not apply to it. Restoring the whole tenant from a backup (#2) is not how you recover one user and is far broader than needed. Deletion is not final until the 30-day window ends or someone deletes the user permanently (#3), and 12 days is well within the window.",
+  "x": "Deleted users can be restored for 30 days with the same object ID. A re-created user is a new object.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 37,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.5",
+  "lvl": 3,
+  "q": "SSPR is set to a selected group only. Which users can, by default, reset their own password even outside that group?",
+  "o": [
+   "Admins who hold Entra admin roles",
+   "Guests invited from other organizations",
+   "Users with a P2 license",
+   "Nobody, the scope applies to all users"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Accounts with Microsoft Entra admin roles (#0) are enabled for SSPR by default under a separate administrator policy, usually a stronger two-gate policy, so the Selected group scope does not apply to them. Guests from other organizations (#1) reset their password in their home tenant, not through this tenant's SSPR. A P2 license (#2) does not put a user in SSPR scope, because the scope setting decides that. The scope does not apply to everyone (#3), because the portal setting covers regular users only and admins follow their own policy.",
+  "x": "Admin SSPR is on by default with a two-gate policy, whatever the SSPR scope set for users.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 38,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.1",
+  "lvl": 2,
+  "q": "A developer must create and manage VMs in a resource group, but must not change the virtual network. Which built-in role fits?",
+  "o": [
+   "Virtual Machine Contributor",
+   "Contributor",
+   "Network Contributor",
+   "Classic Virtual Machine Contributor"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Virtual Machine Contributor (#0) manages virtual machines, including their network interfaces and joining them to an existing subnet, but gives no write access to the virtual network itself. Contributor (#1) can also change the virtual network and every other resource in the group, which breaks the requirement. Network Contributor (#2) manages networks only and cannot create or manage the VMs. Classic Virtual Machine Contributor (#3) applies only to classic VMs, which are retired, not to Azure Resource Manager VMs.",
+  "x": "Virtual Machine Contributor manages VMs, but not the VNet or storage account they use, and not signing in to them.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 39,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.1",
+  "lvl": 2,
+  "q": "A user with Reader on a storage account sees the containers in the portal, but cannot open blobs with their identity. What do you grant with least privilege?",
+  "o": [
+   "Storage Blob Data Reader",
+   "Storage Account Contributor",
+   "Owner",
+   "Storage Blob Data Owner"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Storage Blob Data Reader (#0) grants read access to blob data with a Microsoft Entra identity, which Reader lacks because Reader covers the management plane only. Storage Account Contributor (#1) can list the account keys, which gives full access to all data and is far more than reading. Owner (#2) gives full control of the account plus the right to assign roles, which breaks least privilege. Storage Blob Data Owner (#3) gives full data access, including write, delete and POSIX ACL management, which is more than reading.",
+  "x": "Reader and other management roles give no identity-based data access. Grant a Storage Blob Data role.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 40,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "You created a custom role that can be assigned in one subscription. Now it must be assignable in a second subscription too. What do you change?",
+  "o": [
+   "Add the second subscription to the role's AssignableScopes",
+   "Re-create the role in the second subscription with the same name and permissions",
+   "Assign the role at tenant level so it applies to all subscriptions",
+   "Move the second subscription into the first one's management group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "AssignableScopes (#0) lists the management group, subscriptions and resource groups where a custom role can be assigned, so adding the second subscription makes the role available there. Re-creating the role (#1) fails because a custom role name must be unique in the Microsoft Entra tenant. Custom roles have no tenant-level scope (#2), because AssignableScopes cannot be set to the root scope. Moving the subscription into a management group (#3) does not help while AssignableScopes lists only the first subscription and not that management group.",
+  "x": "A custom role can be assigned only at the scopes in its AssignableScopes, and its name is unique per tenant.",
+  "src_ok": true,
+  "review": "out-of-outline: custom roles (AssignableScopes) are not listed in the April 2026 outline; filed under 1.2.2 (role scopes) as the nearest objective.",
+  "changes": ""
+ }
+]

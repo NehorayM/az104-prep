@@ -1,0 +1,67 @@
+## Recognizing commands
+
+Questions show a command with a missing part and give four options. You do not need to memorize parameters. You need to recognize the structure of the names.
+
+### The two rules
+
+- **Azure CLI:** starts with az, then the service name, sometimes a sub-service, and finally the action. The common actions: create, delete, show, list, update, start, stop. Parameters are lowercase with two dashes, for example --resource-group.
+ 
+- **PowerShell (Az module):** a verb, a dash, then Az and a noun. The common verbs: create New, read Get, change Set or Update, delete Remove, add to an object in memory Add, start Start, stop Stop. Parameters start with one dash, for example -ResourceGroupName.
+ 
+- **The most asked PowerShell pattern:** read an object, change it in memory, then **send it back**. Adding a subnet is not saved until Set-AzVirtualNetwork. Resizing a VM is not saved until Update-AzVM. A new NSG rule is not saved until Set-AzNetworkSecurityGroup.
+
+| Task | Azure CLI | PowerShell | 
+
+| Resource group | az group create | New-AzResourceGroup | 
+ 
+| Deploy a template to a resource group | az deployment group create | New-AzResourceGroupDeployment | 
+ 
+| Subscription-level deployment | az deployment sub create | New-AzSubscriptionDeployment | 
+ 
+| Deployment preview | az deployment group what-if | The -WhatIf parameter on the deployment command | 
+ 
+| Convert a template to Bicep | az bicep decompile | None. Use the CLI | 
+ 
+| Virtual machine | az vm create | New-AzVM | 
+ 
+| Stop with deallocation, no billing | az vm deallocate. Note: az vm stop does not deallocate and keeps billing | Stop-AzVM deallocates by default. With -StayProvisioned it does not | 
+ 
+| Resize a VM | az vm resize | Change the size in the object, then Update-AzVM | 
+ 
+| Data disk | az vm disk attach | Add-AzVMDataDisk then Update-AzVM | 
+ 
+| Storage account | az storage account create | New-AzStorageAccount | 
+ 
+| Blob container | az storage container create | New-AzStorageContainer, with a context from New-AzStorageContext | 
+ 
+| SAS | az storage container generate-sas, az storage blob generate-sas | New-AzStorageContainerSASToken, New-AzStorageBlobSASToken | 
+ 
+| Fast data copy | azcopy copy to copy, azcopy sync to sync. A separate tool, not part of either one | 
+ 
+| Virtual network | az network vnet create | New-AzVirtualNetwork | 
+ 
+| Subnet | az network vnet subnet create | Add-AzVirtualNetworkSubnetConfig then Set-AzVirtualNetwork | 
+ 
+| Peering | az network vnet peering create | Add-AzVirtualNetworkPeering, once for each direction | 
+ 
+| NSG rule | az network nsg rule create | Add-AzNetworkSecurityRuleConfig then Set-AzNetworkSecurityGroup | 
+ 
+| IP flow verify and next hop | az network watcher test-ip-flow, az network watcher show-next-hop | Test-AzNetworkWatcherIPFlow, Get-AzNetworkWatcherNextHop | 
+ 
+| Role assignment | az role assignment create | New-AzRoleAssignment | 
+ 
+| Policy assignment | az policy assignment create | New-AzPolicyAssignment | 
+ 
+| Lock | az lock create | New-AzResourceLock | 
+ 
+| Tags without deleting existing ones | az tag update with the Merge operation | Update-AzTag with -Operation Merge | 
+ 
+| Move resources | az resource move | Move-AzResource | 
+ 
+| Web app and slot | az webapp create, az webapp deployment slot create, az webapp deployment slot swap | New-AzWebApp, New-AzWebAppSlot, Switch-AzWebAppSlot | 
+ 
+| Containers | az acr create, az acr build, az container create, az containerapp create | New-AzContainerRegistry, New-AzContainerGroup | 
+ 
+| Enable VM backup | az backup protection enable-for-vm | Enable-AzRecoveryServicesBackupProtection | 
+ 
+| Users and groups | az ad user create, az ad group create | The old AzureAD module is retired. Today you use the Microsoft Graph module, for example New-MgUser |

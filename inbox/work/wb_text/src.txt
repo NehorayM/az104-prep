@@ -1,0 +1,25 @@
+## Sources
+
+- The official study guide, skills outline and change log
+ 
+- The official certification page: duration, proctoring, retakes and renewal
+ 
+- The official learning path, starting point
+ 
+- The official course labs, in Microsoft's open source repository
+ 
+- The quickstart template gallery, for lab 17
+ 
+- App Service backup and restore · App Service VNet integration
+ 
+- Object replication · Backup vault
+ 
+- Exam duration and experience, including documentation access
+ 
+- Exam scoring and score reports
+ 
+- Retake policy
+ 
+- Exam security and the NDA, including the ban on real question dumps
+ 
+- Official practice assessment · Exam demo · Azure free account

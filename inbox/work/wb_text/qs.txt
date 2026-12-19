@@ -1,0 +1,9 @@
+## Question bank
+
+278 original questions in exam style, of every type. The order of answers is shuffled on every load, so you do not memorize positions. In checkbox questions you choose all correct answers, and the question says how many. In ordering questions you choose a position for each step, and in matching questions you choose an answer for each row, like the exam's drag and drop questions. Every explanation says why the answer is right and why the others are not. The mock exam picks questions you have not seen first, then ones you got wrong, and at the end shows your score on new questions.
+
+### Full exams: Exam 1 to Exam 5
+
+All 278 questions are split into 5 fixed exams, with no repeats between them. Each exam has 55 or 56 questions, balanced by the domain weights, and 100 minutes on the clock. At the start you choose a mode: simulation, with two 6-minute breaks and no leaving, or practice, where you can stop and continue from the same question. After each answer you see at once if you were right, the explanation, and what the exam checks. Before each question there is a box with the terms the question turns on. At the bottom of the screen there is a map of all questions, and you can jump to any question and flag it. At the end you get a score out of 1000 (an estimate, with 700 to pass), a breakdown by domain against its weight in the real exam, your recent attempts, a review of the exam, and a CSV file with the questions you got wrong or flagged. Results are saved in the browser.
+
+### Free practice and random mock

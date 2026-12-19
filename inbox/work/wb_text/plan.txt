@@ -1,0 +1,35 @@
+## A 6-week plan, about 75 hours
+
+Built for someone with the AWS architect certification who works full time, meaning 12 to 14 hours a week. Without cloud experience, double the time. Each week follows the same order: the study chapter for the domain, starred keywords, the official learning path, labs, and finally the domain's questions.
+
+| Week | Topic | What to do | Hours | 
+
+| 1 | Identities and governance | The exam section, the AWS bridge, study chapter 1 and the domain's keywords. Labs 1 to 4. The domain's questions, and repeat every mistake | 12 | 
+ 
+| 2 | Storage | Study chapter 2 and keywords. Labs 5, 6 and 18. The domain's questions | 12 | 
+ 
+| 3 | Compute | Study chapter 3, keywords and the templates section. Labs 7 to 11, and the templates part of lab 17. The domain's questions | 14 | 
+ 
+| 4 | Networking | Study chapter 4 and keywords. Labs 12 to 15 and 19. The domain's questions and case 4 | 14 | 
+ 
+| 5 | Monitoring, backup, commands and queries | Study chapter 5, keywords and the commands and queries sections. Labs 16 and 20, and the queries part of lab 17. The domain's questions and the case studies | 12 | 
+ 
+| 6 | Review and exams | The 5 full exams here, the official practice assessment, the case studies in English on time, the exam demo, and review of the numbers and the questions you got wrong | 11 | 
+
+**When to sit the exam:** when the whole readiness checklist is ticked. Mainly: 85% or more on the first mock and 90% or more on the second, 80% or more on the official practice assessment in an attempt where most questions are new to you, and at least 70% in your weakest domain. If one domain is below 70%, give it another week.
+
+## A 3-day sprint, for final review only
+
+Three days do not replace six weeks. The sprint suits only someone who has already covered most of the material and done most of the labs, and wants a structured review before a date already booked. About 6 hours a day. Sort by what is worth the most points: heavy domains first, and stars before everything.
+
+| When | What to do | 
+
+| Day 1 | Morning: the official practice assessment, with no preparation, to see where you stand. Then: study chapters 1 and 2, the starred keywords in identities, governance and storage, the AWS bridge table, and the questions of the three domains. Evening: labs 3 and 4, or the 02a and 02b simulations. | 
+ 
+| Day 2 | Compute and networking: study chapters 3 and 4, the starred keywords, the templates and commands sections, and the questions of both domains, including case 4. Labs 8 and 13, or the 04 and 08 simulations. End of day: a mock exam here. | 
+ 
+| Day 3 | Monitoring and backup: study chapter 5, the keywords, the queries section and the domain questions. Then a full exam, and review of every question you got wrong. Evening: the numbers table only, and sleep. | 
+ 
+| Exam morning | Only the numbers table and the questions you got wrong. If testing from home, sign in half an hour early, with an empty room and a clear desk. | 
+
+**When to reschedule:** if at the end of day 2 you are below 70% on the mock exam, on new questions, reschedule. Free rescheduling is possible up to 24 hours before the appointment. A failed attempt costs money, and is followed by a wait of at least 24 hours.
