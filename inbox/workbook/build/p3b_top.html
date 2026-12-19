@@ -1,0 +1,171 @@
+<body>
+<script>try{var t=localStorage.getItem('az104-theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<svg class="svgdefs" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0L10,5L0,10z"/></marker></defs></svg>
+<header>
+  <div class="wrap">
+    <h1><span class="he">חוברת הכנה למבחן מנהל אז'ור <span class="ltr">(AZ-104)</span></span><span class="en">Azure Administrator exam workbook (AZ-104)</span></h1>
+    <div class="hintro" id="hIntro"><p class="he">גרסה 4, למי שמגיע עם הסמכת ארכיטקט של אמזון <span class="ltr">(SAA)</span>. בעברית ובאנגלית, עם כפתור מעבר שמשאיר אותך באותו מקום. פרקי לימוד עם תרשימים וטבלאות השוואה, 235 מילות מפתח עם הסבר מורחב כמו בספר, גשר מאמזון, 20 מעבדות צעד אחר צעד, קריאת Templates, זיהוי פקודות, שאילתות לוגים, מאגר של 278 שאלות מקוריות בכל הפורמטים של המבחן, ומבחן מדומה שבוחר קודם שאלות שלא ראית. מעודכן לפי רשימת הנושאים מ-17 באפריל 2026 ולפי העדכון שדווח ב-24 בנובמבר 2026. נבדק ב-16 בדצמבר 2026.</p>
+    <p class="en">Version 4, for someone who already holds the AWS Solutions Architect certification (SAA). In Hebrew and English, with a toggle that keeps you in the same place. Study chapters with diagrams and comparison tables, 235 keywords with textbook-style explanations, an AWS bridge, 20 step-by-step labs, reading templates, recognizing commands, log queries, a bank of 278 original questions in every exam format, and a mock exam that picks questions you have not seen first. Updated to the skills outline of April 17, 2026 and the update reported on November 24, 2026. Checked on December 16, 2026.</p></div>
+    <button type="button" class="hmore" id="hMore" aria-expanded="false"><span class="he">עוד</span><span class="en">More</span></button>
+  </div>
+</header>
+<nav><div class="wrap">
+  <div class="navlinks"><a href="#exam"><span class="he">המבחן</span><span class="en">Exam</span></a><a href="#ready"><span class="he">מוכנות</span><span class="en">Readiness</span></a><a href="#aws"><span class="he">מאמזון לאז'ור</span><span class="en">AWS to Azure</span></a><a href="#learn"><span class="he">פרקי לימוד</span><span class="en">Study chapters</span></a><a href="#kw"><span class="he">מילות מפתח</span><span class="en">Keywords</span></a><a href="#nums"><span class="he">מספרים</span><span class="en">Numbers</span></a><a href="#arm"><span class="he">Templates</span><span class="en">Templates</span></a><a href="#cmd"><span class="he">פקודות</span><span class="en">Commands</span></a><a href="#kql"><span class="he">שאילתות</span><span class="en">Queries</span></a><a href="#labs"><span class="he">מעבדות</span><span class="en">Labs</span></a><a href="#qs"><span class="he">שאלות</span><span class="en">Questions</span></a><a href="#plan"><span class="he">תוכנית</span><span class="en">Plan</span></a><a href="#src"><span class="he">מקורות</span><span class="en">Sources</span></a></div>
+  <button type="button" class="themebtn" id="themeBtn" data-aria-he="ערכת צבעים" data-aria-en="Color theme" aria-label="ערכת צבעים">◐</button>
+  <button type="button" class="langbtn" id="langBtn" lang="en">English</button>
+</div><div class="navprog"><i id="navBar"></i></div></nav>
+
+<div class="wrap">
+
+<section id="exam">
+  <h2><span class="he">איך המבחן עובד</span><span class="en">How the exam works</span></h2>
+  <div class="facts he">
+    <div class="fact"><b>100 דקות</b><span>זמן המבחן בלי מעבדות. אם ייתכנו מעבדות: 120 דקות. זמן הישיבה הכולל: 120 או 140 דקות. בהשגחה, מהבית או במרכז בחינות</span></div>
+    <div class="fact"><b>40–60 שאלות</b><span>בערך, המספר משתנה</span></div>
+    <div class="fact"><b>700 / 1000</b><span>ציון עובר, משוקלל לפי קושי</span></div>
+    <div class="fact"><b>12 חודשים</b><span>תוקף, חידוש בחינם באינטרנט</span></div>
+  </div>
+  <div class="facts en">
+    <div class="fact"><b>100 minutes</b><span>Exam time without labs. If labs may appear: 120 minutes. Total seat time: 120 or 140 minutes. Proctored, from home or at a test center</span></div>
+    <div class="fact"><b>40–60 questions</b><span>Roughly, the number varies</span></div>
+    <div class="fact"><b>700 / 1000</b><span>Passing score, weighted by difficulty</span></div>
+    <div class="fact"><b>12 months</b><span>Validity, free online renewal</span></div>
+  </div>
+  <div class="card he" style="margin-top:12px">
+    <ul>
+      <li>סוגי שאלות: בחירה אחת, בחירה מרובה, גרירה וסידור, ותרחישים עסקיים עם כמה שאלות על אותו מקרה (Case Study).</li>
+      <li>יש סדרות של בעיה ופתרון שבהן עונים כן או לא, ואי אפשר לחזור לשאלה אחרי שעונים עליה.</li>
+      <li>ייתכנו משימות מעשיות בתוך המבחן (Interactive Components).</li>
+      <li>700 הוא ציון משוקלל, לא 70% תשובות נכונות. שאלות שונות שוות משקל שונה, ואי אפשר לחשב מראש כמה טעויות מותר. לכן היעד בתרגול גבוה יותר: 85% ואז 90%.</li>
+      <li>אין קנס על ניחוש, לכן עונים על כל שאלה. חלק מהשאלות לא נספרות בציון ואי אפשר לדעת אילו.</li>
+      <li>אפשר לפתוח בתוך המבחן את התיעוד הרשמי של מיקרוסופט, אבל זה אוכל זמן ומתאים רק לבדיקת פרט אחד (Microsoft Learn).</li>
+      <li>המבחן לא קיים בעברית. אפשר לבקש מראש 30 דקות נוספות כי הוא לא בשפת האם שלך. תרגל את התרחישים כאן באנגלית, בכפתור שלמעלה.</li>
+      <li>נכשלת? אחרי הכישלון הראשון אפשר לגשת שוב אחרי 24 שעות. אחרי כל כישלון נוסף ממתינים 14 יום, ויש עד 5 ניסיונות בשנה.</li>
+      <li>אבטחה לא מופיעה כתחום נפרד. היא פזורה בכל התחומים: הרשאות, הצפנה, Firewalls, Private endpoints וגיבוי.</li>
+    </ul>
+  </div>
+  <div class="card en" style="margin-top:12px">
+    <ul>
+      <li>Question types: single answer, multiple answers, drag and drop ordering, and business case studies with several questions about the same scenario.</li>
+      <li>There are problem and solution series where you answer yes or no, and you cannot go back to a question after answering it.</li>
+      <li>There may be hands-on tasks inside the exam (Interactive Components).</li>
+      <li>700 is a scaled score, not 70% correct answers. Questions carry different weights, and you cannot calculate in advance how many mistakes are allowed. That is why the practice target is higher: 85% and then 90%.</li>
+      <li>There is no penalty for guessing, so answer every question. Some questions are unscored and you cannot tell which.</li>
+      <li>You can open the official Microsoft Learn documentation during the exam, but it eats time and suits only checking one detail.</li>
+      <li>The exam is not offered in Hebrew. You can request 30 extra minutes in advance because it is not in your native language. Practice the case studies here in English, with the toggle at the top.</li>
+      <li>Failed? After the first failure you can retake after 24 hours. After each further failure you wait 14 days, and there are up to 5 attempts a year.</li>
+      <li>Security is not a separate domain. It is spread across all domains: permissions, encryption, network security groups, private endpoints and backup.</li>
+    </ul>
+  </div>
+  <figure class="fig">
+    <div class="bars mockbars" role="img" aria-label="Exam weight by domain">
+      <div class="bar-row"><span><span class="he">ניהול זהויות וממשל</span><span class="en">Identities and governance</span></span><div class="bt"><span class="rg" style="inset-inline-start:66.67%;width:16.67%"></span></div><span class="bv" dir="ltr">20–25%</span></div>
+      <div class="bar-row"><span><span class="he">משאבי מחשוב</span><span class="en">Compute resources</span></span><div class="bt"><span class="rg" style="inset-inline-start:66.67%;width:16.67%"></span></div><span class="bv" dir="ltr">20–25%</span></div>
+      <div class="bar-row"><span><span class="he">אחסון</span><span class="en">Storage</span></span><div class="bt"><span class="rg" style="inset-inline-start:50%;width:16.67%"></span></div><span class="bv" dir="ltr">15–20%</span></div>
+      <div class="bar-row"><span><span class="he">VNets</span><span class="en">Virtual networking</span></span><div class="bt"><span class="rg" style="inset-inline-start:50%;width:16.67%"></span></div><span class="bv" dir="ltr">15–20%</span></div>
+      <div class="bar-row"><span><span class="he">ניטור ותחזוקה</span><span class="en">Monitoring and maintenance</span></span><div class="bt"><span class="rg" style="inset-inline-start:33.33%;width:16.67%"></span></div><span class="bv" dir="ltr">10–15%</span></div>
+    </div>
+    <div class="scale"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+    <figcaption class="he">משקל כל תחום במבחן, לפי רשימת הנושאים הרשמית. הפס מראה את הטווח. המבחן המדומה כאן מחלק 50 שאלות לפי אמצע הטווח: כ-12 לזהויות, 12 למחשוב, 9 עד 10 לאחסון ולרשתות, ו-7 לניטור.</figcaption>
+    <figcaption class="en">The weight of each domain in the exam, per the official skills outline. The bar shows the range. The mock exam here splits 50 questions by the middle of each range: about 12 for identities, 12 for compute, 9 to 10 for storage and networking, and 7 for monitoring.</figcaption>
+  </figure>
+  <div class="note he"><b>מחוץ ל-Scope:</b> האשכול המנוהל של קוברנטיס לא נבחן כאן, ושערי חיבור לאתר מקומי לא מופיעים ברשימת הנושאים הנוכחית <span class="ltr">(AKS, VPN Gateway)</span>. שאלות ישנות במאגרים ברשת עדיין שואלות עליהם. רשימת הנושאים משתנה, ושאלה סמוכה יכולה להופיע, לכן דע אותם ברמת מושג: מה כל אחד עושה, ושב-Peering בין רשתות אפשר לתת לרשת אחת להשתמש ב-Gateway של רשת אחרת (Gateway transit). מעבר לזה, אל תשקיע בהם.</div>
+  <div class="note en"><b>Out of scope:</b> Azure Kubernetes Service is not tested here, and VPN gateways to on-premises are not in the current skills outline. Old questions in online banks still ask about them. The outline changes, and a nearby question can appear, so know them at the concept level: what each one does, and that peering lets one network use another network's gateway (Gateway transit). Beyond that, do not invest in them.</div>
+</section>
+
+<section id="ready">
+  <h2><span class="he">איך יודעים שאתה מוכן</span><span class="en">How to know you are ready</span></h2>
+  <div class="card" id="myProgress"></div>
+  <div class="card he">
+    <p>גרסה 1 של החוברת נתנה את השפה של המבחן. גרסאות 2, 3 ו-4 מוסיפות את מה שהיה חסר, לפי שתי ביקורות חיצוניות. כך כל פער נסגר:</p>
+    <div class="tw"><table>
+      <thead><tr><th>הפער</th><th>איפה הוא נסגר</th></tr></thead>
+      <tbody>
+        <tr><td>מעט שאלות, ומעט בחירה מרובה</td><td><a href="#qs">מאגר של 278 שאלות מקוריות</a>, מהן 35 בחירה מרובה, וגם כן או לא, סידור, התאמה, ארבעה תרחישים ארוכים, ומבחן מדומה עם שעון.</td></tr>
+        <tr><td>המבחן המדומה מודד זיכרון</td><td>המבחן המדומה בוחר קודם שאלות שלא ראית, אחר כך שאלות שטעית בהן. בסוף הוא מראה כמה שאלות היו חדשות ומה הציון עליהן, וגרף לפי תחום.</td></tr>
+        <tr><td>הגדרות קצרות מדי</td><td>לכל מילת מפתח יש הסבר מורחב כמו בספר, ו<a href="#learn">פרקי לימוד</a> עם תרשימים של ארכיטקטורה וטבלאות השוואה.</td></tr>
+        <tr><td>אין תרגול מעשי מתקדם</td><td><a href="#labs">20 מעבדות</a>. החדשות: Templates ושאילתות (17), העתקה ושכפול וגישה לפי זהות (18), גיבוי וחיבור לרשת של אפליקציה (19), Backup vault ו-Test failover לאסון (20).</td></tr>
+        <tr><td>Templates, פקודות ושאילתות</td><td><a href="#arm">קריאת Templates</a>, <a href="#cmd">זיהוי פקודות</a>, <a href="#kql">שאילתות לוגים</a>, ומעבדה 17 שבה קוראים Templates אמיתיות ומשנים שאילתות מוכנות.</td></tr>
+        <tr><td>אי דיוקים</td><td>תוקנו: Private endpoint עובדת עם כל פתרון שמות שמחזיר את ה-Private IP, לא רק עם Private DNS zone. שאלה על שינוי גודל לא מבטיחה יותר שהגודל יופיע אחרי שחרור. משקלי המבחן המדומה תואמים את הטווחים הרשמיים.</td></tr>
+        <tr><td>המבחן באנגלית</td><td>כל החוברת גם באנגלית, בכפתור שבתפריט. המעבר משאיר אותך באותו מקום.</td></tr>
+        <tr><td>אין חיבור למעבדות הרשמיות</td><td><a href="#official">טבלה של 14 המעבדות הרשמיות</a>, עם זמן משוער ואיזו מעבדה כאן מקבילה לכל אחת.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card en">
+    <p>Version 1 of the workbook gave the language of the exam. Versions 2, 3 and 4 add what was missing, following two external reviews. This is how each gap is closed:</p>
+    <div class="tw"><table>
+      <thead><tr><th>The gap</th><th>Where it is closed</th></tr></thead>
+      <tbody>
+        <tr><td>Few questions, and few multiple-answer ones</td><td><a href="#qs">A bank of 278 original questions</a>, 35 of them multiple answer, plus yes or no, ordering, matching, four long case studies, and a timed mock exam.</td></tr>
+        <tr><td>The mock exam measures memory</td><td>The mock picks questions you have not seen first, then ones you got wrong. At the end it shows how many questions were new and your score on them, and a chart by domain.</td></tr>
+        <tr><td>Definitions too short</td><td>Every keyword has a textbook-style explanation, and the <a href="#learn">study chapters</a> have architecture diagrams and comparison tables.</td></tr>
+        <tr><td>No advanced hands-on practice</td><td><a href="#labs">20 labs</a>. The new ones: templates and queries (17), copy, replication and identity-based access (18), app backup and network integration (19), Backup vault and test failover (20).</td></tr>
+        <tr><td>Templates, commands and queries</td><td><a href="#arm">Reading templates</a>, <a href="#cmd">recognizing commands</a>, <a href="#kql">log queries</a>, and lab 17 where you read real templates and change ready-made queries.</td></tr>
+        <tr><td>Inaccuracies</td><td>Fixed: a private endpoint works with any DNS that returns the private IP, not only a private DNS zone. A resize question no longer promises the size appears after deallocation. The mock weights match the official ranges.</td></tr>
+        <tr><td>The exam is in English</td><td>The whole workbook is also in English, with the button in the menu. Switching keeps you in the same place.</td></tr>
+        <tr><td>No link to the official labs</td><td><a href="#official">A table of the 14 official labs</a>, with estimated time and the matching lab here for each.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card checklist" id="checklist">
+    <p class="he"><b>רשימת מוכנות.</b> סמן כשסיימת. הסימון נשמר בדפדפן. כשהכול מסומן, קבע תאריך.</p>
+    <p class="en"><b>Readiness checklist.</b> Tick when done. Your ticks are saved in the browser. When everything is ticked, book the exam.</p>
+  </div>
+  <div class="note he"><b>למה אין כאן שאלות אמיתיות מהמבחן.</b> מאגרים שמוכרים שאלות שהופיעו במבחן מפרים את הסכם הסודיות של מיקרוסופט. מיקרוסופט יכולה לבטל הסמכה ולחסום מועמד שמשתמש בהם. חוץ מזה, הרבה מהתשובות שם שגויות או ישנות. כל השאלות כאן מקוריות, בסגנון ובקושי של המבחן, ומבוססות על רשימת הנושאים הרשמית.</div>
+  <div class="note en"><b>Why there are no real exam questions here.</b> Banks that sell questions that appeared on the exam break the Microsoft non-disclosure agreement. Microsoft can revoke a certification and ban a candidate who uses them. Besides, many of the answers there are wrong or outdated. All questions here are original, in the style and difficulty of the exam, and based on the official skills outline.</div>
+</section>
+
+<section id="aws">
+  <h2><span class="he">מאמזון לאז'ור: מה הניסיון שלך נותן ואיפה הוא מטעה</span><span class="en">From AWS to Azure: what your experience gives you and where it misleads</span></h2>
+  <div class="he">
+  <p>הסמכת הארכיטקט של אמזון נותנת לך את רוב המושגים. המבחן הזה הוא מבחן של מנהל מערכת, לא של ארכיטקט. הוא שואל איפה לוחצים, איזו הגדרה חסרה ומה הרשאת המינימום. אלה ההבדלים שמכשילים אנשים שמגיעים מאמזון:</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>נושא</th><th>באמזון</th><th>באז'ור, ומה המלכודת</th></tr></thead>
+    <tbody>
+      <tr><td>הרשאות</td><td>Policy שמצמידים לזהות</td><td>Role assignment שמחברת זהות, תפקיד ו-Scope. ההרשאה <b>עוברת בירושה כלפי מטה</b>: Management group, Subscription, Resource group, משאב. אין Policy דחייה שכותבים ביד כמו באמזון. חסימות נוצרות בעיקר על ידי שירותים מנוהלים.</td></tr>
+      <tr><td>זהויות</td><td>משתמשי הרשאות בתוך חשבון</td><td>שירות זהויות אחד לכל הארגון (Entra ID) שכל ה-Subscriptions סומכים עליו. תפקידי ה-Entra ID ותפקידי המשאבים הם <b>שתי מערכות נפרדות</b>.</td></tr>
+      <tr><td>חשבונות</td><td>חשבון, יחידה ארגונית ו-Policy שירות</td><td>Subscription, Management group ו-Policy. ה-Policy יכולה גם לבקר, להוסיף ולתקן, ולא רק לחסום.</td></tr>
+      <tr><td>Resource group</td><td>אין מקבילה מדויקת</td><td>כל משאב חייב להיות בקבוצה אחת. מחיקת הקבוצה מוחקת הכול. הרבה שאלות בנויות על ה-Scope הזה.</td></tr>
+      <tr><td>רשת</td><td>רשת פרטית שמשתרעת על אזורים, ו-Subnet שייכת ל-Availability zone אחד</td><td>VNet אזורית, ו<b>Subnet משתרעת על כל ה-Availability zones</b>. בוחרים Availability zone ל-VM, לא ל-Subnet.</td></tr>
+      <tr><td>Firewall</td><td>Security group עם התרה בלבד על NIC, ורשימת גישה בלי מצב על Subnet</td><td>NSG אחת עם <b>התרה וגם חסימה, לפי עדיפות</b>, שזוכרת חיבורים, ומשויכת ל-Subnet או לכרטיס. כשיש שתיים, התעבורה צריכה לעבור את שתיהן.</td></tr>
+      <tr><td>יציאה לאינטרנט</td><td>Gateway אינטרנט ו-Route table</td><td>אין Gateway אינטרנט. היציאה עוברת ב-Public IP, ב-Load balancer או ב-Gateway תרגום כתובות. מיקרוסופט מבטלת בהדרגה את היציאה האוטומטית ברשתות חדשות, אז צריך לדעת להגדיר יציאה מפורשת.</td></tr>
+      <tr><td>חיבור בין רשתות</td><td>Peering או Gateway מעבר מרכזי</td><td>Peering ולא טרנזיטיבי, בדיוק כמו אצלך. למעבר דרך Hub network צריך Network appliance, Route tables והעברת תעבורה.</td></tr>
+      <tr><td>אחסון אובייקטים</td><td>דלי עם שם ייחודי</td><td><b>Storage account</b> עם שם ייחודי, ובתוכו Containers. ה-Redundancy, ה-Firewall וההצפנה מוגדרות ברמת החשבון.</td></tr>
+      <tr><td>קישור זמני</td><td>כתובת חתומה מראש</td><td>קישור מוגבל (SAS) בשלושה סוגים, ו-Stored access policy לביטול מהיר.</td></tr>
+      <tr><td>Redundancy</td><td>שכפול בין אזורים מוגדר ביד</td><td>GRS מובנית לאזור <b>מזווג קבוע</b>, שאתה לא בוחר.</td></tr>
+      <tr><td>Templates</td><td>מחסנית, מחיקה של המחסנית, ערכת שינויים</td><td>Deployment template ל-Resource group, בלי מחסנית. ב-Complete mode נמחק כל מה שלא ב-Template, ו-What-if preview מראה את השינויים לפני ה-Deployment.</td></tr>
+      <tr><td>זהות למשאב</td><td>תפקיד ל-VM</td><td>Managed identity, מערכתית או של משתמש, ואז Role assignment לזהות.</td></tr>
+      <tr><td>VMs</td><td>עצירה מפסיקה חיוב</td><td><b>רק עצירה עם שחרור מפסיקה חיוב.</b> כיבוי מתוך מערכת ההפעלה ממשיך לחייב.</td></tr>
+      <tr><td>ניטור</td><td>Metrics ולוגים, ומעקב אחרי קריאות ניהול</td><td>פלטפורמת ניטור אחת. לוגים של משאב <b>לא נאספים</b> עד שמגדירים Diagnostic settings. ה-Activity log נשמר 90 יום.</td></tr>
+      <tr><td>גיבוי</td><td>Backup vault</td><td>שתי Vaults שונות, כל אחת למשאבים אחרים. ה-Backup vault באותו אזור כמו ה-VM, וה-Site Recovery vault באזור היעד.</td></tr>
+      <tr><td>Tags</td><td>לא עוברות בירושה</td><td>גם כאן לא. צריך Policy עם Modify effect ו-Remediation task.</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <div class="en">
+  <p>The AWS architect certification gives you most of the concepts. This exam is an administrator exam, not an architect exam. It asks where you click, which setting is missing and what the least privilege is. These are the differences that trip up people coming from AWS:</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Topic</th><th>In AWS</th><th>In Azure, and the trap</th></tr></thead>
+    <tbody>
+      <tr><td>Permissions</td><td>A policy attached to an identity</td><td>A role assignment that joins an identity, a role and a scope. Access <b>is inherited downward</b>: management group, subscription, resource group, resource. There is no hand-written deny policy as in AWS. Denies are created mainly by managed services.</td></tr>
+      <tr><td>Identities</td><td>IAM users inside an account</td><td>One identity service for the whole organization (Entra ID) that every subscription trusts. Entra roles and Azure resource roles are <b>two separate systems</b>.</td></tr>
+      <tr><td>Accounts</td><td>Account, organizational unit and service control policy</td><td>Subscription, management group and Azure Policy. Policy can also audit, append and remediate, not only deny.</td></tr>
+      <tr><td>Resource group</td><td>No exact equivalent</td><td>Every resource must be in exactly one group. Deleting the group deletes everything. Many questions are built on this scope.</td></tr>
+      <tr><td>Network</td><td>A VPC spanning zones, and a subnet belongs to one availability zone</td><td>A regional virtual network, and <b>a subnet spans all availability zones</b>. You choose a zone for the VM, not for the subnet.</td></tr>
+      <tr><td>Firewall</td><td>Allow-only security groups on a NIC, and stateless NACLs on a subnet</td><td>One network security group with <b>allow and deny, by priority</b>, stateful, associated with a subnet or a NIC. When there are two, traffic must pass both.</td></tr>
+      <tr><td>Internet egress</td><td>Internet gateway and route table</td><td>There is no internet gateway. Egress goes through a public IP, a load balancer or a NAT gateway. Microsoft is gradually retiring default outbound access in new networks, so you must know how to set explicit egress.</td></tr>
+      <tr><td>Network connectivity</td><td>VPC peering or Transit Gateway</td><td>Peering, not transitive, exactly like yours. To pass through a hub you need a network appliance, route tables and forwarded traffic.</td></tr>
+      <tr><td>Object storage</td><td>A bucket with a unique name</td><td>A <b>storage account</b> with a unique name, containing containers. Redundancy, firewall and encryption are set at the account level.</td></tr>
+      <tr><td>Temporary link</td><td>Presigned URL</td><td>A SAS in three types, and a stored access policy for fast revocation.</td></tr>
+      <tr><td>Redundancy</td><td>Cross-region replication you configure</td><td>Built-in geo-redundancy to a <b>fixed paired region</b> that you do not choose.</td></tr>
+      <tr><td>Templates</td><td>Stack, stack deletion, change set</td><td>A deployment template to a resource group, with no stack. Complete mode deletes anything not in the template, and what-if shows changes before deploying.</td></tr>
+      <tr><td>Identity for a resource</td><td>Instance role</td><td>A managed identity, system or user assigned, then a role assignment to the identity.</td></tr>
+      <tr><td>VMs</td><td>Stop ends billing</td><td><b>Only stop with deallocation ends billing.</b> Shutting down from inside the OS keeps billing.</td></tr>
+      <tr><td>Monitoring</td><td>Metrics and logs, and tracking of API calls</td><td>One monitoring platform. Resource logs <b>are not collected</b> until you create diagnostic settings. The activity log is kept for 90 days.</td></tr>
+      <tr><td>Backup</td><td>Backup vault</td><td>Two different vaults, each for different resources. The backup vault is in the same region as the VM, and the Site Recovery vault is in the target region.</td></tr>
+      <tr><td>Tags</td><td>Not inherited</td><td>Not here either. You need a policy with the Modify effect and a remediation task.</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</section>

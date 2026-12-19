@@ -1,0 +1,251 @@
+{
+ "id": "saa-example",
+ "brand": {
+  "name": "Skyforge",
+  "logo": [
+   "SKY",
+   "FORGE"
+  ],
+  "tagline": "AWS Solutions Architect training, wired into an arcade.",
+  "title": "Skyforge — AWS Solutions Architect prep"
+ },
+ "exam": {
+  "code": "SAA-C03",
+  "name": "AWS Certified Solutions Architect – Associate",
+  "vendor": [
+   "Amazon",
+   "AWS"
+  ],
+  "questionsPerExam": 65,
+  "secondsPerQuestion": 135,
+  "passPercent": 72,
+  "scale": {
+   "min": 100,
+   "max": 1000,
+   "pass": 720
+  }
+ },
+ "words": {
+  "term": "service",
+  "terms": "AWS terms",
+  "question": "AWS question",
+  "namePlaceholder": "cloud_architect",
+  "pathSub": "Seven stages from IAM to exam prep. Each unlocks the next.",
+  "skillTop": "Architect",
+  "ranks": [
+   "Cloud Initiate",
+   "Console Cadet",
+   "Solutions Apprentice",
+   "Cloud Engineer",
+   "Systems Architect",
+   "Well-Architected",
+   "Grid Master",
+   "Neon Legend",
+   "Principal Architect",
+   "Distinguished Architect",
+   "Neon Ascendant"
+  ]
+ },
+ "domains": [
+  {
+   "name": "Design Secure Architectures",
+   "short": "Secure",
+   "weight": 30,
+   "color": "#9691cc",
+   "sections": [
+    0,
+    17,
+    18
+   ]
+  },
+  {
+   "name": "Design Resilient Architectures",
+   "short": "Resilient",
+   "weight": 26,
+   "color": "#85c49b",
+   "sections": [
+    4,
+    5,
+    6,
+    13,
+    20,
+    9
+   ]
+  },
+  {
+   "name": "Design High-Performing Architectures",
+   "short": "Performing",
+   "weight": 24,
+   "color": "#7ab6d6",
+   "sections": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    10,
+    11,
+    12,
+    14,
+    19,
+    15
+   ]
+  },
+  {
+   "name": "Design Cost-Optimized Architectures",
+   "short": "Cost",
+   "weight": 20,
+   "color": "#d4ae76",
+   "sections": [
+    21,
+    22,
+    16
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "name": "IAM & AWS CLI",
+   "short": "IAM & CLI",
+   "domain": 0,
+   "emoji": "🔑"
+  },
+  {
+   "name": "EC2 Fundamentals",
+   "short": "EC2 Fundamentals",
+   "domain": 2,
+   "emoji": "🖥️"
+  },
+  {
+   "name": "EC2 - Solutions Architect Associate Level",
+   "short": "EC2 (SA level)",
+   "domain": 2,
+   "emoji": "⚙️"
+  },
+  {
+   "name": "EC2 Instance Storage (EBS & EFS)",
+   "short": "EBS & EFS",
+   "domain": 2,
+   "emoji": "💾"
+  },
+  {
+   "name": "High Availability & Scalability: ELB & ASG",
+   "short": "ELB & ASG",
+   "domain": 1,
+   "emoji": "⚖️"
+  },
+  {
+   "name": "RDS + Aurora + ElastiCache",
+   "short": "RDS, Aurora, ElastiCache",
+   "domain": 1,
+   "emoji": "🗃️"
+  },
+  {
+   "name": "Route 53",
+   "short": "Route 53",
+   "domain": 1,
+   "emoji": "🧭"
+  },
+  {
+   "name": "Amazon S3",
+   "short": "Amazon S3",
+   "domain": 2,
+   "emoji": "🪣"
+  },
+  {
+   "name": "CloudFront & Global Accelerator",
+   "short": "CloudFront & GA",
+   "domain": 2,
+   "emoji": "🌍"
+  },
+  {
+   "name": "AWS Storage Extras (Snow, FSx, Storage Gateway, DataSync)",
+   "short": "Storage extras",
+   "domain": 1,
+   "emoji": "📦"
+  },
+  {
+   "name": "Decoupling: SQS, SNS, Kinesis, Amazon MQ",
+   "short": "SQS, SNS, Kinesis",
+   "domain": 2,
+   "emoji": "📨"
+  },
+  {
+   "name": "Containers: ECS, Fargate, ECR & EKS",
+   "short": "Containers",
+   "domain": 2,
+   "emoji": "🐳"
+  },
+  {
+   "name": "Serverless: Lambda, DynamoDB, API Gateway, Cognito",
+   "short": "Serverless",
+   "domain": 2,
+   "emoji": "⚡"
+  },
+  {
+   "name": "Databases in AWS",
+   "short": "Databases in AWS",
+   "domain": 1,
+   "emoji": "🧮"
+  },
+  {
+   "name": "Data & Analytics",
+   "short": "Data & Analytics",
+   "domain": 2,
+   "emoji": "📊"
+  },
+  {
+   "name": "Machine Learning",
+   "short": "Machine Learning",
+   "domain": 2,
+   "emoji": "🤖"
+  },
+  {
+   "name": "Monitoring & Audit: CloudWatch, CloudTrail, Config",
+   "short": "Monitoring & audit",
+   "domain": 3,
+   "emoji": "📈"
+  },
+  {
+   "name": "IAM Advanced: Organizations, Identity Center, STS",
+   "short": "IAM advanced",
+   "domain": 0,
+   "emoji": "🏛️"
+  },
+  {
+   "name": "Security & Encryption: KMS, Secrets Manager, WAF, Shield",
+   "short": "Security & encryption",
+   "domain": 0,
+   "emoji": "🔒"
+  },
+  {
+   "name": "Networking: VPC",
+   "short": "VPC & networking",
+   "domain": 2,
+   "emoji": "🕸️"
+  },
+  {
+   "name": "Disaster Recovery & Migrations",
+   "short": "DR & migrations",
+   "domain": 1,
+   "emoji": "🚚"
+  },
+  {
+   "name": "Other Services",
+   "short": "Other Services",
+   "domain": 3,
+   "emoji": "🧰"
+  },
+  {
+   "name": "Well-Architected Framework & Cost Management",
+   "short": "Well-Architected & cost",
+   "domain": 3,
+   "emoji": "💰"
+  }
+ ],
+ "cloud": {
+  "url": "",
+  "key": ""
+ },
+ "bankVersion": "5ade60bee8"
+}

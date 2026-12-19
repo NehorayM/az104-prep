@@ -1,0 +1,73 @@
+{
+ "id": "az104",
+ "brand": {
+  "name": "Azureforge",
+  "logo": ["AZURE", "FORGE"],
+  "tagline": "Azure Administrator training, wired into an arcade.",
+  "title": "Azureforge — AZ-104 Azure Administrator prep"
+ },
+ "exam": {
+  "code": "AZ-104",
+  "name": "Microsoft Azure Administrator",
+  "vendor": ["Microsoft", "Azure"],
+  "questionsPerExam": 50,
+  "secondsPerQuestion": 120,
+  "passPercent": 70,
+  "scale": {"min": 1, "max": 1000, "pass": 700}
+ },
+ "words": {
+  "term": "service",
+  "terms": "Azure terms",
+  "question": "AZ-104 question",
+  "namePlaceholder": "cloud_admin",
+  "pathSub": "Six stages from Entra ID to exam day. Each unlocks the next.",
+  "skillTop": "Administrator",
+  "ranks": [
+   "Cloud Initiate",
+   "Portal Cadet",
+   "Resource Apprentice",
+   "Tenant Operator",
+   "Subscription Keeper",
+   "Policy Warden",
+   "Grid Master",
+   "Neon Legend",
+   "Principal Administrator",
+   "Distinguished Administrator",
+   "Neon Ascendant"
+  ]
+ },
+ "domains": [
+  {"name": "Manage Azure identities and governance", "short": "Identity", "weight": 24, "color": "#9691cc"},
+  {"name": "Implement and manage storage", "short": "Storage", "weight": 19, "color": "#85c49b"},
+  {"name": "Deploy and manage Azure compute resources", "short": "Compute", "weight": 24, "color": "#7ab6d6"},
+  {"name": "Implement and manage virtual networking", "short": "Networking", "weight": 19, "color": "#e0a96d"},
+  {"name": "Monitor and maintain Azure resources", "short": "Monitor", "weight": 14, "color": "#d68a9e"}
+ ],
+ "sections": [
+  {"name": "Microsoft Entra users & groups", "short": "Entra ID", "domain": 0, "emoji": "🔑"},
+  {"name": "Azure RBAC & role assignments", "short": "RBAC", "domain": 0, "emoji": "🛡️"},
+  {"name": "Azure Policy, locks & tags", "short": "Policy & locks", "domain": 0, "emoji": "📜"},
+  {"name": "Subscriptions, management groups & cost", "short": "Subs & cost", "domain": 0, "emoji": "💳"},
+  {"name": "Storage accounts, redundancy & data tools", "short": "Storage accounts", "domain": 1, "emoji": "💾"},
+  {"name": "Storage security: firewalls, keys & SAS", "short": "Storage access", "domain": 1, "emoji": "🔐"},
+  {"name": "Blob Storage: tiers, lifecycle & data protection", "short": "Blob Storage", "domain": 1, "emoji": "🪣"},
+  {"name": "Azure Files", "short": "Azure Files", "domain": 1, "emoji": "📁"},
+  {"name": "ARM templates & Bicep", "short": "ARM & Bicep", "domain": 2, "emoji": "📐"},
+  {"name": "Virtual machines: create, size, disks & move", "short": "VMs", "domain": 2, "emoji": "🖥️"},
+  {"name": "VM availability & scale sets", "short": "Availability & VMSS", "domain": 2, "emoji": "🏗️"},
+  {"name": "Containers: ACR, ACI & Container Apps", "short": "Containers", "domain": 2, "emoji": "🐳"},
+  {"name": "Azure App Service", "short": "App Service", "domain": 2, "emoji": "🌐"},
+  {"name": "Virtual networks, subnets, peering & public IPs", "short": "VNets & peering", "domain": 3, "emoji": "🕸️"},
+  {"name": "Routing & connectivity troubleshooting", "short": "Routing (UDR)", "domain": 3, "emoji": "🧭"},
+  {"name": "NSGs, ASGs & Azure Bastion", "short": "NSG & Bastion", "domain": 3, "emoji": "🧱"},
+  {"name": "Service endpoints & private endpoints", "short": "Endpoints", "domain": 3, "emoji": "🔌"},
+  {"name": "Azure DNS", "short": "Azure DNS", "domain": 3, "emoji": "📛"},
+  {"name": "Azure Load Balancer", "short": "Load Balancer", "domain": 3, "emoji": "🔀"},
+  {"name": "Azure Monitor: metrics, logs & KQL", "short": "Metrics & logs", "domain": 4, "emoji": "📈"},
+  {"name": "Alerts, action groups & Insights", "short": "Alerts", "domain": 4, "emoji": "🔔"},
+  {"name": "Network Watcher & Connection monitor", "short": "Network Watcher", "domain": 4, "emoji": "🔭"},
+  {"name": "Azure Backup", "short": "Backup", "domain": 4, "emoji": "🗄️"},
+  {"name": "Azure Site Recovery", "short": "Site Recovery", "domain": 4, "emoji": "🔁"}
+ ],
+ "cloud": {"url": "", "key": ""}
+}

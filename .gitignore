@@ -1,0 +1,5 @@
+# local check builds and test output
+_check/
+__pycache__/
+*.pyc
+.DS_Store

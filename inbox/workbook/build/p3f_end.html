@@ -1,0 +1,174 @@
+
+<section id="labs">
+  <h2><span class="he">מעבדות צעד אחר צעד</span><span class="en">Step-by-step labs</span></h2>
+  <div class="note he"><b>לפני שמתחילים:</b> פתח חשבון חינמי של אז'ור עם קרדיט ל-30 יום. במעבדה הראשונה מגדירים Budget עם Alert. כל מעבדה נעשית ב-Resource group משלה, ובסוף מוחקים את הקבוצה. VMs שלא בשימוש עוצרים עם שחרור. מעבדות 17 עד 20 מתקדמות, ומניחות שעשית את המעבדות שהן מזכירות.</div>
+  <div class="note en"><b>Before you start:</b> open a free Azure account with 30 days of credit. In the first lab you set a budget with an alert. Each lab is done in its own resource group, and at the end you delete the group. Deallocate VMs you are not using. Labs 17 to 20 are advanced, and assume you did the labs they mention.</div>
+  <p class="count" id="labCount"></p>
+  <div id="labList"></div>
+  <h3 id="official"><span class="he">המעבדות הרשמיות של מיקרוסופט</span><span class="en">Microsoft's official labs</span></h3>
+  <div class="he">
+  <p>מיקרוסופט מפרסמת 14 מעבדות לקורס. במסלול הלמידה הרשמי יש גם סימולציות של חלק מהמעבדות, שרצות בדפדפן בלי Subscription. אם הזמן קצר, עשה את הרשמיות או את הסימולציות, וסמן כאן את המעבדה המקבילה. הזמנים משוערים, ויכולים להשתנות בין גרסאות של הקורס.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>רשמית</th><th>נושא</th><th>זמן משוער</th><th>המקבילה כאן</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>זהויות: משתמשים וקבוצות</td><td>30 דקות</td><td>2</td></tr>
+      <tr><td>02a</td><td>Subscriptions והרשאות</td><td>30 דקות</td><td>1, 3</td></tr>
+      <tr><td>02b</td><td>ממשל: Policy, Tags ו-Locks</td><td>30 דקות</td><td>4</td></tr>
+      <tr><td>03</td><td>Templates, ביספ, כלי שורת הפקודה ופאוורשל</td><td>50 דקות</td><td>7, 17</td></tr>
+      <tr><td>04</td><td>VNets</td><td>50 דקות</td><td>12, 13</td></tr>
+      <tr><td>05</td><td>חיבור בין רשתות</td><td>30 דקות</td><td>12</td></tr>
+      <tr><td>06</td><td>ניהול תעבורה: נתיבים ו-Load balancers</td><td>50 דקות</td><td>15</td></tr>
+      <tr><td>07</td><td>אחסון</td><td>50 דקות</td><td>5, 6, 18</td></tr>
+      <tr><td>08</td><td>VMs וקבוצות VMs</td><td>50 דקות</td><td>8, 9</td></tr>
+      <tr><td>09a</td><td>Web apps</td><td>20 דקות</td><td>11, 19</td></tr>
+      <tr><td>09b</td><td>Container Instances</td><td>15 דקות</td><td>10</td></tr>
+      <tr><td>09c</td><td>Container Apps</td><td>20 דקות</td><td>10</td></tr>
+      <tr><td>10</td><td>הגנה על נתונים: גיבוי ושחזור</td><td>50 דקות</td><td>16, 20</td></tr>
+      <tr><td>11</td><td>ניטור</td><td>30 דקות</td><td>16, 17</td></tr>
+    </tbody>
+  </table></div>
+  <p class="count">בסך הכול כ-8 שעות ו-25 דקות. המקבילה ל-Private endpoints ולהתחברות מאובטחת היא מעבדה 14 כאן. מעבדות 17 עד 20 מכסות דברים שהרשמיות נוגעות בהם רק בקצרה.</p>
+  </div>
+  <div class="en">
+  <p>Microsoft publishes 14 labs for the course. The official learning path also has simulations of some labs, which run in the browser with no subscription. If time is short, do the official labs or the simulations, and tick the matching lab here. Times are estimates and can change between course versions.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Official</th><th>Topic</th><th>Estimated time</th><th>Matching lab here</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Identities: users and groups</td><td>30 minutes</td><td>2</td></tr>
+      <tr><td>02a</td><td>Subscriptions and RBAC</td><td>30 minutes</td><td>1, 3</td></tr>
+      <tr><td>02b</td><td>Governance: policy, tags and locks</td><td>30 minutes</td><td>4</td></tr>
+      <tr><td>03</td><td>Templates, Bicep, Azure CLI and PowerShell</td><td>50 minutes</td><td>7, 17</td></tr>
+      <tr><td>04</td><td>Virtual networks</td><td>50 minutes</td><td>12, 13</td></tr>
+      <tr><td>05</td><td>Intersite connectivity</td><td>30 minutes</td><td>12</td></tr>
+      <tr><td>06</td><td>Network traffic management: routes and load balancers</td><td>50 minutes</td><td>15</td></tr>
+      <tr><td>07</td><td>Storage</td><td>50 minutes</td><td>5, 6, 18</td></tr>
+      <tr><td>08</td><td>VMs and scale sets</td><td>50 minutes</td><td>8, 9</td></tr>
+      <tr><td>09a</td><td>Web apps</td><td>20 minutes</td><td>11, 19</td></tr>
+      <tr><td>09b</td><td>Container instances</td><td>15 minutes</td><td>10</td></tr>
+      <tr><td>09c</td><td>Container apps</td><td>20 minutes</td><td>10</td></tr>
+      <tr><td>10</td><td>Data protection: backup and restore</td><td>50 minutes</td><td>16, 20</td></tr>
+      <tr><td>11</td><td>Monitoring</td><td>30 minutes</td><td>16, 17</td></tr>
+    </tbody>
+  </table></div>
+  <p class="count">About 8 hours and 25 minutes in total. The match for private endpoints and Bastion is lab 14 here. Labs 17 to 20 cover things the official labs only touch briefly.</p>
+  </div>
+</section>
+
+<section id="qs">
+  <h2><span class="he">מאגר שאלות</span><span class="en">Question bank</span></h2>
+  <p class="he">278 שאלות מקוריות בסגנון המבחן, בכל הסוגים. סדר התשובות מתערבב בכל טעינה, כדי שלא תזכור מיקום. בשאלות עם תיבות סימון בוחרים את כל התשובות הנכונות, והשאלה אומרת כמה. בשאלות סידור בוחרים מיקום לכל שלב, ובשאלות התאמה בוחרים תשובה לכל שורה, כמו בשאלות הגרירה של המבחן. בכל שאלה, ההסבר אומר למה התשובה נכונה ולמה האחרות לא. המבחן המדומה בוחר קודם שאלות שלא ראית, ואז שאלות שטעית בהן, ומראה בסוף את הציון על שאלות חדשות.</p>
+  <p class="en">278 original questions in exam style, of every type. The order of answers is shuffled on every load, so you do not memorize positions. In checkbox questions you choose all correct answers, and the question says how many. In ordering questions you choose a position for each step, and in matching questions you choose an answer for each row, like the exam's drag and drop questions. Every explanation says why the answer is right and why the others are not. The mock exam picks questions you have not seen first, then ones you got wrong, and at the end shows your score on new questions.</p>
+  <h3><span class="he">מבחנים מלאים: מבחן 1 עד מבחן 5</span><span class="en">Full exams: Exam 1 to Exam 5</span></h3>
+  <p class="he">כל 278 השאלות מחולקות ל-5 מבחנים קבועים, בלי חזרות בין המבחנים. בכל מבחן 55 או 56 שאלות, מאוזנות לפי משקלי התחומים, ו-100 דקות על השעון. בתחילת מבחן בוחרים מצב: סימולציה, עם שתי הפסקות של 6 דקות ובלי יציאה, או תרגול, שאפשר לעצור בו ולהמשיך מאותה שאלה. אחרי כל תשובה רואים מיד אם צדקת, את ההסבר ומה המבחן בודק. לפני כל שאלה יש תיבה עם המונחים שהשאלה נשענת עליהם. בתחתית המסך יש מפה של כל השאלות, ואפשר לקפוץ לכל שאלה ולסמן אותה. בסוף מקבלים ציון בסולם 1000 (הערכה, כשעובר הוא 700), פירוט לפי תחום מול המשקל במבחן האמיתי, את הניסיונות האחרונים, סקירה של המבחן, וקובץ CSV עם השאלות שטעית בהן או סימנת. התוצאות נשמרות בדפדפן.</p>
+  <p class="en">All 278 questions are split into 5 fixed exams, with no repeats between them. Each exam has 55 or 56 questions, balanced by the domain weights, and 100 minutes on the clock. At the start you choose a mode: simulation, with two 6-minute breaks and no leaving, or practice, where you can stop and continue from the same question. After each answer you see at once if you were right, the explanation, and what the exam checks. Before each question there is a box with the terms the question turns on. At the bottom of the screen there is a map of all questions, and you can jump to any question and flag it. At the end you get a score out of 1000 (an estimate, with 700 to pass), a breakdown by domain against its weight in the real exam, your recent attempts, a review of the exam, and a CSV file with the questions you got wrong or flagged. Results are saved in the browser.</p>
+  <div class="sims" id="simList"></div>
+  <h3><span class="he">תרגול חופשי ומבחן אקראי</span><span class="en">Free practice and random mock</span></h3>
+  <div class="tools">
+    <select id="qDomain" data-aria-he="תחום" data-aria-en="Domain" aria-label="תחום"><option value="" data-he="כל התחומים" data-en="All domains">כל התחומים</option></select>
+    <select id="qType" data-aria-he="סוג" data-aria-en="Type" aria-label="סוג"><option value="" data-he="כל הסוגים" data-en="All types">כל הסוגים</option><option value="single" data-he="בחירה אחת" data-en="Single answer">בחירה אחת</option><option value="multi" data-he="בחירה מרובה" data-en="Multiple answers">בחירה מרובה</option><option value="yn" data-he="כן או לא" data-en="Yes or no">כן או לא</option><option value="case" data-he="תרחישים" data-en="Case studies">תרחישים</option><option value="order" data-he="סידור" data-en="Ordering">סידור</option><option value="match" data-he="התאמה" data-en="Matching">התאמה</option></select>
+    <select id="qShow" data-aria-he="אילו שאלות" data-aria-en="Which questions" aria-label="אילו שאלות"><option value="" data-he="כל השאלות" data-en="All questions">כל השאלות</option><option value="new" data-he="רק שעוד לא עניתי" data-en="Not answered yet">רק שעוד לא עניתי</option><option value="wrong" data-he="רק שטעיתי בהן" data-en="Only ones I got wrong">רק שטעיתי בהן</option><option value="mark" data-he="רק שסימנתי לחזרה" data-en="Only marked to review">רק שסימנתי לחזרה</option></select>
+    <button type="button" id="qReset"><span class="he">איפוס התשובות</span><span class="en">Reset answers</span></button>
+    <button type="button" class="primary" id="mockStart"><span class="he">מבחן מדומה: 50 שאלות, 100 דקות</span><span class="en">Mock exam: 50 questions, 100 minutes</span></button>
+  </div>
+  <div class="card sticky-score" id="scoreCard"><span class="score" id="score"></span> <span class="timer" id="timer"></span> <span class="progress hide" id="examProg"><span class="pt"><i id="examBar"></i></span><span class="count" id="examTxt"></span></span> <button type="button" id="mockEnd" class="hide" style="font:inherit;padding:6px 12px;border-radius:8px;border:0;background:var(--bad);color:#fff;cursor:pointer"><span class="he">סיום המבחן</span><span class="en">End exam</span></button></div>
+  <div class="result" id="mockResult"></div>
+  <div class="pager" id="qPagerTop"></div>
+  <div id="questions"></div>
+  <div class="pager" id="qPagerBot"></div>
+</section>
+
+<section id="plan">
+  <h2><span class="he">תוכנית ל-6 שבועות, כ-75 שעות</span><span class="en">A 6-week plan, about 75 hours</span></h2>
+  <div class="he">
+  <p>מותאמת למי שיש לו הסמכת ארכיטקט של אמזון ועובד במשרה מלאה, כלומר 12 עד 14 שעות בשבוע. בלי ניסיון בענן, כדאי להכפיל את הזמן. בכל שבוע עושים את אותו סדר: פרק הלימוד של התחום, מילות מפתח עם כוכב, מסלול הלמידה הרשמי, מעבדות, ובסוף שאלות התחום.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>שבוע</th><th>נושא</th><th>מה עושים</th><th>שעות</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>זהויות וממשל</td><td>הסעיפים של המבחן, הגשר מאמזון, פרק לימוד 1 ומילות המפתח של התחום. מעבדות 1 עד 4. שאלות התחום, וחזרה על כל טעות</td><td>12</td></tr>
+      <tr><td>2</td><td>אחסון</td><td>פרק לימוד 2 ומילות מפתח. מעבדות 5, 6 ו-18. שאלות התחום</td><td>12</td></tr>
+      <tr><td>3</td><td>מחשוב</td><td>פרק לימוד 3, מילות מפתח והסעיף של ה-Templates. מעבדות 7 עד 11, והחלק של ה-Templates במעבדה 17. שאלות התחום</td><td>14</td></tr>
+      <tr><td>4</td><td>רשתות</td><td>פרק לימוד 4 ומילות מפתח. מעבדות 12 עד 15 ו-19. שאלות התחום ותרחיש 4</td><td>14</td></tr>
+      <tr><td>5</td><td>ניטור, גיבוי, פקודות ושאילתות</td><td>פרק לימוד 5, מילות מפתח והסעיפים של הפקודות והשאילתות. מעבדות 16 ו-20, והחלק של השאילתות במעבדה 17. שאלות התחום והתרחישים</td><td>12</td></tr>
+      <tr><td>6</td><td>חזרה ומבחנים</td><td>5 המבחנים המלאים כאן, מבחן התרגול הרשמי, התרחישים באנגלית בזמן, סביבת ההדגמה של המבחן, וחזרה על המספרים ועל השאלות שטעית בהן</td><td>11</td></tr>
+    </tbody>
+  </table></div>
+  <div class="good"><b>מתי לגשת:</b> כשכל הרשימה בסעיף המוכנות מסומנת. בעיקר: 85% ומעלה במבחן המדומה הראשון ו-90% ומעלה בשני, 80% ומעלה במבחן התרגול הרשמי בניסיון שרוב השאלות בו חדשות לך, ולפחות 70% בתחום החלש ביותר. אם תחום אחד נמוך מ-70%, תן לו עוד שבוע.</div>
+  </div>
+  <div class="en">
+  <p>Built for someone with the AWS architect certification who works full time, meaning 12 to 14 hours a week. Without cloud experience, double the time. Each week follows the same order: the study chapter for the domain, starred keywords, the official learning path, labs, and finally the domain's questions.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Week</th><th>Topic</th><th>What to do</th><th>Hours</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Identities and governance</td><td>The exam section, the AWS bridge, study chapter 1 and the domain's keywords. Labs 1 to 4. The domain's questions, and repeat every mistake</td><td>12</td></tr>
+      <tr><td>2</td><td>Storage</td><td>Study chapter 2 and keywords. Labs 5, 6 and 18. The domain's questions</td><td>12</td></tr>
+      <tr><td>3</td><td>Compute</td><td>Study chapter 3, keywords and the templates section. Labs 7 to 11, and the templates part of lab 17. The domain's questions</td><td>14</td></tr>
+      <tr><td>4</td><td>Networking</td><td>Study chapter 4 and keywords. Labs 12 to 15 and 19. The domain's questions and case 4</td><td>14</td></tr>
+      <tr><td>5</td><td>Monitoring, backup, commands and queries</td><td>Study chapter 5, keywords and the commands and queries sections. Labs 16 and 20, and the queries part of lab 17. The domain's questions and the case studies</td><td>12</td></tr>
+      <tr><td>6</td><td>Review and exams</td><td>The 5 full exams here, the official practice assessment, the case studies in English on time, the exam demo, and review of the numbers and the questions you got wrong</td><td>11</td></tr>
+    </tbody>
+  </table></div>
+  <div class="good"><b>When to sit the exam:</b> when the whole readiness checklist is ticked. Mainly: 85% or more on the first mock and 90% or more on the second, 80% or more on the official practice assessment in an attempt where most questions are new to you, and at least 70% in your weakest domain. If one domain is below 70%, give it another week.</div>
+  </div>
+
+  <h2 id="sprint"><span class="he">ספרינט של 3 ימים, לחזרה אחרונה בלבד</span><span class="en">A 3-day sprint, for final review only</span></h2>
+  <div class="he">
+  <p>שלושה ימים לא מחליפים שישה שבועות. הספרינט מתאים רק למי שכבר עבר את רוב החומר ועשה את רוב המעבדות, ורוצה חזרה מסודרת לפני מועד שכבר נקבע. כ-6 שעות ביום. ממיינים לפי מה שהכי שווה נקודות: תחומים כבדים קודם, וכוכבים לפני הכול.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>מתי</th><th>מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>יום 1</td><td>בבוקר: מבחן התרגול הרשמי, בלי הכנה, כדי לראות איפה אתה עומד. אחר כך: פרקי לימוד 1 ו-2, מילות המפתח עם כוכב בזהויות, בממשל ובאחסון, טבלת הגשר מאמזון, ושאלות שלושת התחומים. בערב: מעבדות 3 ו-4, או הסימולציות של 02a ו-02b.</td></tr>
+      <tr><td>יום 2</td><td>מחשוב ורשתות: פרקי לימוד 3 ו-4, מילות המפתח עם כוכב, סעיף ה-Templates וסעיף הפקודות, ושאלות שני התחומים, כולל תרחיש 4. מעבדות 8 ו-13, או הסימולציות של 04 ו-08. בסוף היום: מבחן מדומה כאן.</td></tr>
+      <tr><td>יום 3</td><td>ניטור וגיבוי: פרק לימוד 5, מילות המפתח, סעיף השאילתות ושאלות התחומים. אחר כך מבחן מלא, וחזרה על כל שאלה שטעית בה. בערב: טבלת המספרים בלבד, ושינה.</td></tr>
+      <tr><td>בוקר המבחן</td><td>רק טבלת המספרים והשאלות שטעית בהן. אם נבחנים מהבית, מתחברים חצי שעה לפני, עם חדר ריק ושולחן נקי.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>מתי לדחות:</b> אם בסוף יום 2 אתה מתחת ל-70% במבחן המדומה, על שאלות חדשות, דחה את המבחן. דחייה בחינם אפשרית עד 24 שעות לפני המועד. ניסיון שנכשל עולה כסף, ואחריו יש המתנה של 24 שעות לפחות.</div>
+  </div>
+  <div class="en">
+  <p>Three days do not replace six weeks. The sprint suits only someone who has already covered most of the material and done most of the labs, and wants a structured review before a date already booked. About 6 hours a day. Sort by what is worth the most points: heavy domains first, and stars before everything.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>When</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Day 1</td><td>Morning: the official practice assessment, with no preparation, to see where you stand. Then: study chapters 1 and 2, the starred keywords in identities, governance and storage, the AWS bridge table, and the questions of the three domains. Evening: labs 3 and 4, or the 02a and 02b simulations.</td></tr>
+      <tr><td>Day 2</td><td>Compute and networking: study chapters 3 and 4, the starred keywords, the templates and commands sections, and the questions of both domains, including case 4. Labs 8 and 13, or the 04 and 08 simulations. End of day: a mock exam here.</td></tr>
+      <tr><td>Day 3</td><td>Monitoring and backup: study chapter 5, the keywords, the queries section and the domain questions. Then a full exam, and review of every question you got wrong. Evening: the numbers table only, and sleep.</td></tr>
+      <tr><td>Exam morning</td><td>Only the numbers table and the questions you got wrong. If testing from home, sign in half an hour early, with an empty room and a clear desk.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>When to reschedule:</b> if at the end of day 2 you are below 70% on the mock exam, on new questions, reschedule. Free rescheduling is possible up to 24 hours before the appointment. A failed attempt costs money, and is followed by a wait of at least 24 hours.</div>
+  </div>
+</section>
+
+<section id="src" class="src">
+  <h2><span class="he">מקורות</span><span class="en">Sources</span></h2>
+  <ul class="he">
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">מדריך הלימוד הרשמי למבחן, רשימת הנושאים וטבלת השינויים</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/">דף ההסמכה הרשמי: משך, השגחה, ניסיון חוזר וחידוש</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/">מסלול הלמידה הרשמי, נקודת ההתחלה</a></li>
+    <li><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator">המעבדות הרשמיות של הקורס, במאגר הקוד הפתוח של מיקרוסופט</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/samples/browse/?expanded=azure&amp;products=azure-resource-manager">גלריית ה-Templates המהירות, למעבדה 17</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/app-service/manage-backup">גיבוי ושחזור של ה-App Service</a> · <a href="https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration">חיבור אפליקציה לרשת</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview">Object replication</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview">ה-Backup vault</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience">משך המבחן וחוויית המבחן, כולל גישה לתיעוד</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports">ניקוד המבחן ודוחות ציון</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/retake-policy">Policy ניסיון חוזר</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-security">אבטחת מבחנים והסכם הסודיות, כולל האיסור על מאגרי שאלות אמיתיות</a></li>
+    <li><a href="https://aka.ms/AZ104-PA">מבחן התרגול הרשמי</a> · <a href="https://aka.ms/examdemo">סביבת ההדגמה של המבחן</a> · <a href="https://azure.microsoft.com/free/">חשבון חינמי של אז'ור</a></li>
+  </ul>
+  <ul class="en">
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">The official study guide, skills outline and change log</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/">The official certification page: duration, proctoring, retakes and renewal</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/">The official learning path, starting point</a></li>
+    <li><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator">The official course labs, in Microsoft's open source repository</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/samples/browse/?expanded=azure&amp;products=azure-resource-manager">The quickstart template gallery, for lab 17</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/app-service/manage-backup">App Service backup and restore</a> · <a href="https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration">App Service VNet integration</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview">Object replication</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview">Backup vault</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience">Exam duration and experience, including documentation access</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports">Exam scoring and score reports</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/retake-policy">Retake policy</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-security">Exam security and the NDA, including the ban on real question dumps</a></li>
+    <li><a href="https://aka.ms/AZ104-PA">Official practice assessment</a> · <a href="https://aka.ms/examdemo">Exam demo</a> · <a href="https://azure.microsoft.com/free/">Azure free account</a></li>
+  </ul>
+</section>
+
+</div>

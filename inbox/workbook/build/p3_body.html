@@ -1,0 +1,392 @@
+.star{color:#d4a72c;font-size:15px;margin-inline-start:4px}
+.kw.starred .term{color:var(--ink)}
+.tools label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
+.tools select,.tools button{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button.primary{background:var(--accent);color:#fff;border:0;font-weight:500}
+.name{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:var(--accent-soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+@media (max-width:640px){table.card{display:block;overflow-x:auto}th,td{padding:8px 6px;font-size:14px}}
+.note{background:var(--warn-soft);border-inline-start:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin:10px 0}
+.good{background:var(--good-soft);border-inline-start:4px solid var(--good);padding:10px 14px;border-radius:8px;margin:10px 0}
+details.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.lab>summary{cursor:pointer;padding:14px 18px;font-weight:700;font-family:Rubik,sans-serif;list-style:none;display:flex;gap:10px;align-items:center}
+details.lab>summary::-webkit-details-marker{display:none}
+details.lab>summary input{width:18px;height:18px;accent-color:var(--good)}
+details.lab .body{padding:0 18px 14px}
+details.lab h4{margin:12px 0 4px;font-size:14px;color:var(--accent)}
+.case{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:24px 0 14px}
+.case h3{margin:0 0 8px}
+.case ul{margin:6px 0}
+.q .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);margin-inline-start:6px}
+.timer{font-family:Rubik,sans-serif;font-size:20px;font-weight:700;color:var(--accent)}
+.result{font-size:17px}
+.checklist label{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.checklist input{width:18px;height:18px;margin-top:4px;accent-color:var(--good)}
+.sticky-score{position:sticky;top:58px;z-index:4}
+.q .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.q .row span{flex:1 1 220px}
+.q .row select{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.q .row.right{border-color:var(--good);background:var(--good-soft)}
+.q .row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q .row .fix{flex-basis:100%;font-size:14px;color:var(--bad)}
+.q .qx{margin:0 0 10px;font-weight:500}
+.q .qx p{margin:0 0 8px}
+.q .tw{overflow-x:auto;margin:8px 0 10px}
+.q table.qt{border-collapse:collapse;font-size:14px;font-weight:400;min-width:100%}
+.q table.qt th,.q table.qt td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+.q table.qt th{background:var(--accent-soft)}
+@media print{nav,.tools,.q button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>חוברת הכנה למבחן מנהל אז'ור <span class="ltr">(AZ-104)</span></h1>
+    <p>גרסה 3, למי שמגיע עם הסמכת ארכיטקט של אמזון <span class="ltr">(SAA)</span>. מילות מפתח עם כוכב למה שחייבים לשלוט בו, גשר מאמזון, מעבדות צעד אחר צעד, קריאת תבניות, זיהוי פקודות, שאילתות לוגים, מאגר של 248 שאלות מקוריות בכל הפורמטים של המבחן, מבחן מדומה, וספרינט של 3 ימים למי שכבר קבע תאריך. מעודכן לפי רשימת הנושאים מ-17 באפריל 2026 ולפי העדכון שדווח ב-24 בנובמבר 2026. נבדק ב-16 בדצמבר 2026.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#exam">המבחן</a><a href="#ready">מוכנות</a><a href="#aws">מאמזון לאז'ור</a><a href="#kw">מילות מפתח</a><a href="#nums">מספרים</a><a href="#arm">תבניות</a><a href="#cmd">פקודות</a><a href="#kql">שאילתות</a><a href="#labs">מעבדות</a><a href="#qs">שאלות</a><a href="#sprint">3 ימים</a><a href="#plan">תוכנית</a><a href="#src">מקורות</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="exam">
+  <h2>איך המבחן עובד</h2>
+  <div class="facts">
+    <div class="fact"><b>100 דקות</b><span>בהשגחה, מהבית או במרכז בחינות</span></div>
+    <div class="fact"><b>40–60 שאלות</b><span>בערך, המספר משתנה</span></div>
+    <div class="fact"><b>700 / 1000</b><span>ציון עובר, משוקלל לפי קושי</span></div>
+    <div class="fact"><b>12 חודשים</b><span>תוקף, חידוש בחינם באינטרנט</span></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <ul>
+      <li>סוגי שאלות: בחירה אחת, בחירה מרובה, גרירה וסידור, ותרחישים עסקיים עם כמה שאלות על אותו מקרה (Case Study).</li>
+      <li>יש סדרות של בעיה ופתרון שבהן עונים כן או לא, ואי אפשר לחזור לשאלה אחרי שעונים עליה.</li>
+      <li>ייתכנו משימות מעשיות בתוך המבחן (Interactive Components).</li>
+      <li>700 הוא ציון משוקלל, לא 70% תשובות נכונות. שאלות שונות שוות משקל שונה, ואי אפשר לחשב מראש כמה טעויות מותר. לכן היעד בתרגול גבוה יותר: 85%.</li>
+      <li>אין קנס על ניחוש, לכן עונים על כל שאלה. חלק מהשאלות לא נספרות בציון ואי אפשר לדעת אילו.</li>
+      <li>אפשר לפתוח בתוך המבחן את התיעוד הרשמי של מיקרוסופט, אבל זה אוכל זמן ומתאים רק לבדיקת פרט אחד (Microsoft Learn).</li>
+      <li>המבחן לא קיים בעברית. אפשר לבקש מראש 30 דקות נוספות כי הוא לא בשפת האם שלך.</li>
+      <li>נכשלת? אחרי הכישלון הראשון אפשר לגשת שוב אחרי 24 שעות. אחרי כל כישלון נוסף ממתינים 14 יום, ויש עד 5 ניסיונות בשנה.</li>
+      <li>אבטחה לא מופיעה כתחום נפרד. היא פזורה בכל התחומים: הרשאות, הצפנה, חומות אש, נקודות קצה פרטיות וגיבוי.</li>
+    </ul>
+  </div>
+  <table class="card">
+    <thead><tr><th>תחום</th><th>משקל במבחן</th></tr></thead>
+    <tbody>
+      <tr><td>ניהול זהויות וממשל</td><td>20–25%</td></tr>
+      <tr><td>פריסה וניהול של משאבי מחשוב</td><td>20–25%</td></tr>
+      <tr><td>יישום וניהול אחסון</td><td>15–20%</td></tr>
+      <tr><td>יישום וניהול רשתות וירטואליות</td><td>15–20%</td></tr>
+      <tr><td>ניטור ותחזוקה של משאבים</td><td>10–15%</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>מחוץ להיקף:</b> האשכול המנוהל של קוברנטיס לא נבחן כאן, ושערי חיבור לאתר מקומי לא מופיעים ברשימת הנושאים הנוכחית <span class="ltr">(AKS, VPN Gateway)</span>. שאלות ישנות במאגרים ברשת עדיין שואלות עליהם. רשימת הנושאים משתנה, ושאלה סמוכה יכולה להופיע, לכן דע אותם ברמת מושג: מה כל אחד עושה, ושבחיבור ישיר בין רשתות אפשר לתת לרשת אחת להשתמש בשער של רשת אחרת (Gateway transit). מעבר לזה, אל תשקיע בהם.</div>
+</section>
+
+<section id="ready">
+  <h2>איך יודעים שאתה מוכן</h2>
+  <div class="card">
+    <p>גרסה 1 של החוברת נתנה את השפה של המבחן. גרסאות 2 ו-3 מוסיפות את מה שהיה חסר. כך כל פער נסגר:</p>
+    <table>
+      <thead><tr><th>הפער</th><th>איפה הוא נסגר</th></tr></thead>
+      <tbody>
+        <tr><td>30 שאלות זה מעט</td><td><a href="#qs">מאגר של 248 שאלות מקוריות</a> בכל הסוגים: בחירה אחת, בחירה מרובה, כן או לא, סידור, התאמה, תרחישים ארוכים, ומבחן מדומה עם שעון.</td></tr>
+        <tr><td>אין תרגול מעשי</td><td><a href="#labs">16 מעבדות צעד אחר צעד בפורטל</a>, כל אחת עם מה לבדוק בסוף ואיזו מלכודת היא מלמדת.</td></tr>
+        <tr><td>20 שעות זה אופטימי</td><td><a href="#plan">תוכנית ל-6 שבועות, כ-70 שעות</a>, מותאמת למי שיש לו הסמכת ארכיטקט של אמזון.</td></tr>
+        <tr><td>תבניות, פקודות ושאילתות</td><td>שלושה סעיפים חדשים: <a href="#arm">קריאת תבניות</a>, <a href="#cmd">זיהוי פקודות</a>, <a href="#kql">שאילתות לוגים</a>.</td></tr>
+        <tr><td>השאלות לא נראות כמו במבחן</td><td>שאלות עם טבלאות של הרשאות, נעילות ומדיניות, שבהן מחליטים על כל פעולה אם היא מצליחה. תבניות שמוצגות כטבלה, השלמת שם של פקודה, שאילתות בשלבים, חומות אש ונתיבים, ותרחיש של רשת מרכז וקצוות.</td></tr>
+        <tr><td>אין חיבור למעבדות הרשמיות</td><td><a href="#official">טבלה של 14 המעבדות הרשמיות</a>, עם זמן משוער ואיזו מעבדה כאן מקבילה לכל אחת.</td></tr>
+        <tr><td>אין תוכנית לתאריך קרוב</td><td><a href="#sprint">ספרינט של 3 ימים</a>, עם כלל ברור מתי לדחות את המבחן.</td></tr>
+        <tr><td>ההבדלים מאמזון</td><td><a href="#aws">טבלת גשר עם המלכודות</a> של מי שחושב כמו באמזון.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card checklist" id="checklist">
+    <p><b>רשימת מוכנות.</b> סמן כשסיימת. הסימון נשמר בדפדפן. כשהכול מסומן, קבע תאריך.</p>
+  </div>
+  <div class="note"><b>למה אין כאן שאלות אמיתיות מהמבחן.</b> מאגרים שמוכרים שאלות שהופיעו במבחן מפרים את הסכם הסודיות של מיקרוסופט. מיקרוסופט יכולה לבטל הסמכה ולחסום מועמד שמשתמש בהם. חוץ מזה, הרבה מהתשובות שם שגויות או ישנות. כל השאלות כאן מקוריות, בסגנון ובקושי של המבחן, ומבוססות על רשימת הנושאים הרשמית.</div>
+</section>
+
+<section id="aws">
+  <h2>מאמזון לאז'ור: מה הניסיון שלך נותן ואיפה הוא מטעה</h2>
+  <p>הסמכת הארכיטקט של אמזון נותנת לך את רוב המושגים. המבחן הזה הוא מבחן של מנהל מערכת, לא של ארכיטקט. הוא שואל איפה לוחצים, איזו הגדרה חסרה ומה הרשאת המינימום. אלה ההבדלים שמכשילים אנשים שמגיעים מאמזון:</p>
+  <table class="card">
+    <thead><tr><th>נושא</th><th>באמזון</th><th>באז'ור, ומה המלכודת</th></tr></thead>
+    <tbody>
+      <tr><td>הרשאות</td><td>מדיניות שמצמידים לזהות</td><td>הקצאת תפקיד שמחברת זהות, תפקיד והיקף. ההרשאה <b>עוברת בירושה כלפי מטה</b>: קבוצת ניהול, מנוי, קבוצת משאבים, משאב. אין מדיניות דחייה שכותבים ביד כמו באמזון. חסימות נוצרות בעיקר על ידי שירותים מנוהלים.</td></tr>
+      <tr><td>זהויות</td><td>משתמשי הרשאות בתוך חשבון</td><td>שירות זהויות אחד לכל הארגון (Entra ID) שכל המנויים סומכים עליו. תפקידי שירות הזהויות ותפקידי המשאבים הם <b>שתי מערכות נפרדות</b>.</td></tr>
+      <tr><td>חשבונות</td><td>חשבון, יחידה ארגונית ומדיניות שירות</td><td>מנוי, קבוצת ניהול ומדיניות. המדיניות יכולה גם לבקר, להוסיף ולתקן, ולא רק לחסום.</td></tr>
+      <tr><td>קבוצת משאבים</td><td>אין מקבילה מדויקת</td><td>כל משאב חייב להיות בקבוצה אחת. מחיקת הקבוצה מוחקת הכול. הרבה שאלות בנויות על ההיקף הזה.</td></tr>
+      <tr><td>רשת</td><td>רשת פרטית שמשתרעת על אזורים, ותת רשת שייכת לאזור זמינות אחד</td><td>רשת וירטואלית אזורית, ו<b>תת רשת משתרעת על כל אזורי הזמינות</b>. בוחרים אזור זמינות למכונה, לא לתת רשת.</td></tr>
+      <tr><td>חומת אש</td><td>קבוצת אבטחה עם התרה בלבד על כרטיס רשת, ורשימת גישה בלי מצב על תת רשת</td><td>קבוצת אבטחת רשת אחת עם <b>התרה וגם חסימה, לפי עדיפות</b>, שזוכרת חיבורים, ומשויכת לתת רשת או לכרטיס. כשיש שתיים, התעבורה צריכה לעבור את שתיהן.</td></tr>
+      <tr><td>יציאה לאינטרנט</td><td>שער אינטרנט וטבלת ניתוב</td><td>אין שער אינטרנט. היציאה עוברת בכתובת ציבורית, במאזן עומסים או בשער תרגום כתובות. מיקרוסופט מבטלת בהדרגה את היציאה האוטומטית ברשתות חדשות, אז צריך לדעת להגדיר יציאה מפורשת.</td></tr>
+      <tr><td>חיבור בין רשתות</td><td>חיבור ישיר או שער מעבר מרכזי</td><td>חיבור ישיר (Peering) ולא טרנזיטיבי, בדיוק כמו אצלך. למעבר דרך רשת מרכזית צריך מכשיר רשת, טבלאות ניתוב והעברת תעבורה.</td></tr>
+      <tr><td>אחסון אובייקטים</td><td>דלי עם שם ייחודי</td><td><b>חשבון אחסון</b> עם שם ייחודי, ובתוכו מיכלים. השרידות, חומת האש וההצפנה מוגדרות ברמת החשבון.</td></tr>
+      <tr><td>קישור זמני</td><td>כתובת חתומה מראש</td><td>קישור מוגבל (SAS) בשלושה סוגים, ומדיניות גישה שמורה לביטול מהיר.</td></tr>
+      <tr><td>שרידות</td><td>שכפול בין אזורים מוגדר ביד</td><td>שרידות גיאוגרפית מובנית לאזור <b>מזווג קבוע</b>, שאתה לא בוחר.</td></tr>
+      <tr><td>תבניות</td><td>מחסנית, מחיקה של המחסנית, ערכת שינויים</td><td>תבנית פריסה לקבוצת משאבים, בלי מחסנית. במצב מלא נמחק כל מה שלא בתבנית, ותצוגה מקדימה מראה את השינויים לפני הפריסה.</td></tr>
+      <tr><td>זהות למשאב</td><td>תפקיד למכונה</td><td>זהות מנוהלת, מערכתית או של משתמש, ואז הקצאת תפקיד לזהות.</td></tr>
+      <tr><td>מכונות</td><td>עצירה מפסיקה חיוב</td><td><b>רק עצירה עם שחרור מפסיקה חיוב.</b> כיבוי מתוך מערכת ההפעלה ממשיך לחייב.</td></tr>
+      <tr><td>ניטור</td><td>מדדים ולוגים, ומעקב אחרי קריאות ניהול</td><td>פלטפורמת ניטור אחת. לוגים של משאב <b>לא נאספים</b> עד שמגדירים הגדרות אבחון. יומן הפעילות נשמר 90 יום.</td></tr>
+      <tr><td>גיבוי</td><td>כספת גיבוי</td><td>שתי כספות שונות, כל אחת למשאבים אחרים. כספת הגיבוי באותו אזור כמו המכונה, וכספת השכפול לאסון באזור היעד.</td></tr>
+      <tr><td>תגיות</td><td>לא עוברות בירושה</td><td>גם כאן לא. צריך מדיניות עם אפקט שינוי ומשימת תיקון.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="kw">
+  <h2>מילות מפתח</h2>
+  <p>כל שורה היא מונח אחד: הסבר קצר, המקביל באמזון כשיש, ומלכודת מבחן כשצריך. <b>מונח עם ★ חשוב במיוחד למבחן ושווה לשנן אותו לעומק.</b> סמן וי על כל מונח שאתה יודע להסביר בעל פה. הסימון נשמר בדפדפן.</p>
+  <div class="tools">
+    <input type="search" id="search" placeholder="חיפוש מונח, למשל SAS או peering">
+    <label class="chk"><input type="checkbox" id="onlyStar"> רק ★</label>
+    <label class="chk"><input type="checkbox" id="onlyTodo"> רק מה שעוד לא סימנתי</label>
+    <span class="count" id="count"></span>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+  <div id="domains"></div>
+</section>
+
+<section id="nums">
+  <h2>מספרים שחייבים לזכור</h2>
+  <table class="card">
+    <thead><tr><th>מה</th><th>המספר</th></tr></thead>
+    <tbody>
+      <tr><td>כתובות שאז'ור שומר בכל תת רשת</td><td>5. בתת רשת בגודל 28 יש 16 כתובות, ומהן 11 שמישות</td></tr>
+      <tr><td>טווח עדיפות של כלל בחומת אש של רשת</td><td>100 עד 4096, נמוך נבדק קודם</td></tr>
+      <tr><td>עומק קבוצות ניהול מתחת לשורש</td><td>6 רמות. עד 10,000 קבוצות ניהול בדייר</td></tr>
+      <tr><td>קבוצות משאבים במנוי</td><td>עד 980</td></tr>
+      <tr><td>תחומי תקלה ועדכון בקבוצת זמינות</td><td>עד 3 תחומי תקלה ועד 20 תחומי עדכון</td></tr>
+      <tr><td>זמינות של מכונות בקבוצת זמינות</td><td>99.95%</td></tr>
+      <tr><td>זמינות של מכונות בשני אזורי זמינות או יותר</td><td>99.99%</td></tr>
+      <tr><td>תקופת חיוב מינימלית בשכבות קרירה, קרה וארכיון</td><td>30, 90, 180 ימים. מותר למחוק או להעביר מוקדם, ומשלמים על הימים שנשארו</td></tr>
+      <tr><td>זמן החזרה מארכיון</td><td>עד 15 שעות בעדיפות רגילה. בעדיפות גבוהה, לרוב פחות משעה לבלוב קטן מ-10 ג'יגה</td></tr>
+      <tr><td>שכבת ארכיון</td><td>זמינה רק בחשבונות עם שרידות מקומית או גיאוגרפית, לא עם אזורי זמינות (LRS, GRS, RA-GRS)</td></tr>
+      <tr><td>תקופת שחזור בלוב או מיכל שנמחק</td><td>1 עד 365 ימים</td></tr>
+      <tr><td>מדיניות גישה שמורה לכל מיכל</td><td>עד 5</td></tr>
+      <tr><td>תוקף מקסימלי לקישור מוגבל בזהות משתמש</td><td>7 ימים</td></tr>
+      <tr><td>עותקי מצב לשיתוף קבצים</td><td>עד 200</td></tr>
+      <tr><td>תגיות לכל משאב</td><td>עד 50</td></tr>
+      <tr><td>שחזור משתמש שנמחק</td><td>30 יום</td></tr>
+      <tr><td>שמירת יומן הפעילות</td><td>90 יום. לשמירה ארוכה יותר שולחים לסביבת לוגים</td></tr>
+      <tr><td>שמירה בסביבת לוגים</td><td>30 יום כברירת מחדל, עד שנתיים בשמירה אינטראקטיבית</td></tr>
+      <tr><td>החלת מדיניות חדשה וסריקת תאימות</td><td>כ-30 דקות עד שהקצאה חדשה נכנסת לתוקף. סריקה מלאה כל 24 שעות</td></tr>
+      <tr><td>גודל מינימלי לתת הרשת של התחברות מאובטחת</td><td>26 (כלומר 64 כתובות)</td></tr>
+      <tr><td>מופעים בתוכנית אירוח</td><td>בסיסית עד 3, סטנדרטית עד 10, פרימיום עד 30</td></tr>
+      <tr><td>סביבות החלפה בתוכנית אירוח</td><td>סטנדרטית 5, פרימיום 20. בבסיסית אין</td></tr>
+      <tr><td>שמירת גיבוי שנמחק במחיקה רכה</td><td>14 ימים כברירת מחדל, אפשר להאריך עד 180</td></tr>
+      <tr><td>שמירת עותקי מצב לשחזור מהיר של מכונה</td><td>1 עד 5 ימים במדיניות רגילה, עד 30 במדיניות משופרת</td></tr>
+      <tr><td>מספר מפתחות גישה לחשבון אחסון</td><td>2</td></tr>
+      <tr><td>שם של חשבון אחסון</td><td>3 עד 24 תווים, אותיות קטנות ומספרים בלבד, ייחודי בעולם</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="arm">
+  <h2>קריאת תבניות פריסה</h2>
+  <p>במבחן מוצגת תבנית, או חלק ממנה, ושואלים מה ייפרס, למה הפריסה נכשלה, או מה להשלים. לא צריך לכתוב תבנית. צריך לזהות את החלקים ולדעת מה כל אחד עושה. המקביל אצלך הוא תבנית של שירות התשתית כקוד של אמזון (CloudFormation).</p>
+  <table class="card">
+    <thead><tr><th>חלק בתבנית</th><th>מה יש בו</th><th>מה שואלים עליו</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">parameters</span></td><td>ערכים שמכניסים בזמן הפריסה, עם סוג, ערך ברירת מחדל, ורשימת ערכים מותרים <span class="name">allowedValues</span></td><td>ערך שלא ברשימה המותרת גורם לכשל עוד לפני שמשהו נפרס. פרמטר מסוג מחרוזת מאובטחת לא נשמר בהיסטוריית הפריסה <span class="name">secureString</span></td></tr>
+      <tr><td><span class="name">variables</span></td><td>ערכים שמחושבים בתוך התבנית, למשל שם שמורכב מכמה חלקים</td><td>משתנה לא משתנה בזמן הפריסה. אם רוצים לשנות ערך מבחוץ, צריך פרמטר</td></tr>
+      <tr><td><span class="name">resources</span></td><td>המשאבים עצמם: סוג, גרסת ממשק, שם, מיקום ומאפיינים</td><td>הסוג אומר מה נפרס, למשל <span class="name">Microsoft.Storage/storageAccounts</span>. משאב תלוי מחכה למשאב אחר דרך <span class="name">dependsOn</span></td></tr>
+      <tr><td><span class="name">outputs</span></td><td>ערכים שהפריסה מחזירה, למשל כתובת</td><td>שימושי כדי להעביר ערך לפריסה הבאה</td></tr>
+      <tr><td>קובץ פרמטרים</td><td>קובץ נפרד עם ערכים לסביבה אחת</td><td>סיסמה לא כותבים בקובץ. מפנים לסוד בכספת מפתחות, והכספת צריכה להתיר גישה לפריסת תבניות <span class="name">enabledForTemplateDeployment</span></td></tr>
+    </tbody>
+  </table>
+  <table class="card">
+    <thead><tr><th>מה תראה</th><th>מה זה עושה</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">resourceGroup().location</span></td><td>לוקח את המיקום של קבוצת המשאבים. ככה פורסים לאותו אזור בלי לכתוב אותו</td></tr>
+      <tr><td><span class="name">uniqueString()</span></td><td>מייצר מחרוזת קבועה וייחודית מתוך ערך, בדרך כלל מזהה הקבוצה. משתמשים בו לשם של חשבון אחסון שחייב להיות ייחודי בעולם</td></tr>
+      <tr><td><span class="name">concat()</span>, <span class="name">format()</span></td><td>מחברים מחרוזות לשם אחד</td></tr>
+      <tr><td><span class="name">resourceId()</span>, <span class="name">reference()</span></td><td>מזהה של משאב אחר, וקריאה של מאפיינים ממשאב קיים</td></tr>
+      <tr><td><span class="name">copy</span></td><td>לולאה: פורסת כמה עותקים של אותו משאב, למשל חמישה כרטיסי רשת. בביספ זו לולאת <span class="name">for</span></td></tr>
+      <tr><td><span class="name">condition</span></td><td>פורס את המשאב רק אם התנאי נכון. בביספ זה <span class="name">if</span></td></tr>
+      <tr><td><span class="name">dependsOn</span></td><td>קובע סדר: משאב לא נפרס עד שהמשאב שהוא תלוי בו מוכן. בביספ התלות נוצרת לבד כשמפנים למשאב</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <h3>ביספ במילים</h3>
+    <ul>
+      <li>אותו דבר בתחביר קצר יותר, ומתורגם לתבנית רגילה לפני הפריסה. כל תבנית רגילה אפשר להמיר לביספ (Decompile).</li>
+      <li>מילות המפתח: פרמטר <span class="name">param</span>, משתנה <span class="name">var</span>, משאב <span class="name">resource</span>, פלט <span class="name">output</span>, מודול לשימוש חוזר <span class="name">module</span>, ומשאב שכבר קיים <span class="name">existing</span>.</li>
+      <li>קישוטים לפני פרמטר: ערכים מותרים <span class="name">@allowed</span>, סוד <span class="name">@secure</span>, ואורך מינימלי ומקסימלי <span class="name">@minLength</span> <span class="name">@maxLength</span>.</li>
+      <li>היקף הפריסה <span class="name">targetScope</span>: כברירת מחדל קבוצת משאבים. כדי ליצור קבוצת משאבים בעצמה, פורסים ברמת המנוי.</li>
+    </ul>
+  </div>
+  <div class="note"><b>על קוד בחוברת:</b> לבקשתך, אין כאן קוד, רק טבלאות ומילים. במבחן תראה תבנית או ביספ אמיתיים. לכן במעבדה 7, ייצא את התבנית שהפורטל יוצר לקבוצת המשאבים (Export template), ומצא בה כל חלק מהטבלאות למעלה. זו הדרך לראות את הצורה בלי ללמוד לכתוב.</div>
+  <div class="good"><b>איך עונים על שאלת תבנית:</b> (1) מה הסוג של כל משאב. (2) מאיפה מגיע כל ערך: פרמטר, משתנה או פונקציה. (3) יש לולאה או תנאי? כמה עותקים ייווצרו? (4) מה מצב הפריסה, הוספה או מלא? (5) מה ההיקף: קבוצת משאבים, מנוי או קבוצת ניהול?</div>
+</section>
+
+<section id="cmd">
+  <h2>זיהוי פקודות</h2>
+  <p>שאלות מציגות פקודה עם חלק חסר ונותנות ארבע אפשרויות. לא צריך לזכור פרמטרים בעל פה. צריך לזהות את המבנה של השמות.</p>
+  <div class="card">
+    <h3>שני הכללים</h3>
+    <ul>
+      <li><b>שורת הפקודה (Azure CLI):</b> מתחילה ב-<span class="name">az</span>, אחר כך שם השירות, לפעמים תת שירות, ובסוף הפעולה. הפעולות הנפוצות: <span class="name">create</span>, <span class="name">delete</span>, <span class="name">show</span>, <span class="name">list</span>, <span class="name">update</span>, <span class="name">start</span>, <span class="name">stop</span>. פרמטרים כתובים באותיות קטנות עם שני מקפים, למשל <span class="name">--resource-group</span>.</li>
+      <li><b>פאוורשל (Az module):</b> פועל, מקף, ואז <span class="name">Az</span> ושם עצם. הפעלים הנפוצים: יצירה <span class="name">New</span>, קריאה <span class="name">Get</span>, שינוי <span class="name">Set</span> או <span class="name">Update</span>, מחיקה <span class="name">Remove</span>, הוספה לאובייקט בזיכרון <span class="name">Add</span>, הפעלה <span class="name">Start</span>, עצירה <span class="name">Stop</span>. פרמטרים מתחילים במקף אחד, למשל <span class="name">-ResourceGroupName</span>.</li>
+      <li><b>הדפוס שהכי נשאל בפאוורשל:</b> קוראים אובייקט, משנים אותו בזיכרון, ואז <b>שולחים אותו חזרה</b>. הוספת תת רשת לא נשמרת עד <span class="name">Set-AzVirtualNetwork</span>. שינוי גודל מכונה לא נשמר עד <span class="name">Update-AzVM</span>. כלל חדש בחומת אש לא נשמר עד <span class="name">Set-AzNetworkSecurityGroup</span>.</li>
+    </ul>
+  </div>
+  <table class="card">
+    <thead><tr><th>משימה</th><th>שורת פקודה</th><th>פאוורשל</th></tr></thead>
+    <tbody>
+      <tr><td>קבוצת משאבים</td><td><span class="name">az group create</span></td><td><span class="name">New-AzResourceGroup</span></td></tr>
+      <tr><td>פריסת תבנית לקבוצת משאבים</td><td><span class="name">az deployment group create</span></td><td><span class="name">New-AzResourceGroupDeployment</span></td></tr>
+      <tr><td>פריסה ברמת מנוי</td><td><span class="name">az deployment sub create</span></td><td><span class="name">New-AzSubscriptionDeployment</span></td></tr>
+      <tr><td>תצוגה מקדימה של פריסה</td><td><span class="name">az deployment group what-if</span></td><td>פרמטר <span class="name">-WhatIf</span> על פקודת הפריסה</td></tr>
+      <tr><td>המרת תבנית לביספ</td><td><span class="name">az bicep decompile</span></td><td>אין. משתמשים בשורת הפקודה</td></tr>
+      <tr><td>מכונה וירטואלית</td><td><span class="name">az vm create</span></td><td><span class="name">New-AzVM</span></td></tr>
+      <tr><td>עצירה עם שחרור, בלי חיוב</td><td><span class="name">az vm deallocate</span>. שימו לב: <span class="name">az vm stop</span> לא משחרר וממשיך לחייב</td><td><span class="name">Stop-AzVM</span> משחרר כברירת מחדל. עם <span class="name">-StayProvisioned</span> הוא לא משחרר</td></tr>
+      <tr><td>שינוי גודל מכונה</td><td><span class="name">az vm resize</span></td><td>משנים את הגודל באובייקט ואז <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>דיסק נתונים</td><td><span class="name">az vm disk attach</span></td><td><span class="name">Add-AzVMDataDisk</span> ואז <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>חשבון אחסון</td><td><span class="name">az storage account create</span></td><td><span class="name">New-AzStorageAccount</span></td></tr>
+      <tr><td>מיכל בלובים</td><td><span class="name">az storage container create</span></td><td><span class="name">New-AzStorageContainer</span>, עם הקשר מ-<span class="name">New-AzStorageContext</span></td></tr>
+      <tr><td>קישור מוגבל</td><td><span class="name">az storage container generate-sas</span>, <span class="name">az storage blob generate-sas</span></td><td><span class="name">New-AzStorageContainerSASToken</span>, <span class="name">New-AzStorageBlobSASToken</span></td></tr>
+      <tr><td>העתקת נתונים מהירה</td><td colspan="2"><span class="name">azcopy copy</span> להעתקה, <span class="name">azcopy sync</span> לסנכרון. זה כלי נפרד, לא חלק משתי השיטות</td></tr>
+      <tr><td>רשת וירטואלית</td><td><span class="name">az network vnet create</span></td><td><span class="name">New-AzVirtualNetwork</span></td></tr>
+      <tr><td>תת רשת</td><td><span class="name">az network vnet subnet create</span></td><td><span class="name">Add-AzVirtualNetworkSubnetConfig</span> ואז <span class="name">Set-AzVirtualNetwork</span></td></tr>
+      <tr><td>חיבור ישיר בין רשתות</td><td><span class="name">az network vnet peering create</span></td><td><span class="name">Add-AzVirtualNetworkPeering</span>, פעם לכל כיוון</td></tr>
+      <tr><td>כלל בחומת אש של רשת</td><td><span class="name">az network nsg rule create</span></td><td><span class="name">Add-AzNetworkSecurityRuleConfig</span> ואז <span class="name">Set-AzNetworkSecurityGroup</span></td></tr>
+      <tr><td>בדיקת זרימה וקפיצה הבאה</td><td><span class="name">az network watcher test-ip-flow</span>, <span class="name">az network watcher show-next-hop</span></td><td><span class="name">Test-AzNetworkWatcherIPFlow</span>, <span class="name">Get-AzNetworkWatcherNextHop</span></td></tr>
+      <tr><td>הקצאת תפקיד</td><td><span class="name">az role assignment create</span></td><td><span class="name">New-AzRoleAssignment</span></td></tr>
+      <tr><td>הקצאת מדיניות</td><td><span class="name">az policy assignment create</span></td><td><span class="name">New-AzPolicyAssignment</span></td></tr>
+      <tr><td>נעילה</td><td><span class="name">az lock create</span></td><td><span class="name">New-AzResourceLock</span></td></tr>
+      <tr><td>תגיות בלי למחוק קיימות</td><td><span class="name">az tag update</span> עם פעולת מיזוג <span class="name">Merge</span></td><td><span class="name">Update-AzTag</span> עם <span class="name">-Operation Merge</span></td></tr>
+      <tr><td>העברת משאבים</td><td><span class="name">az resource move</span></td><td><span class="name">Move-AzResource</span></td></tr>
+      <tr><td>אפליקציית ווב וסביבת החלפה</td><td><span class="name">az webapp create</span>, <span class="name">az webapp deployment slot create</span>, <span class="name">az webapp deployment slot swap</span></td><td><span class="name">New-AzWebApp</span>, <span class="name">New-AzWebAppSlot</span>, <span class="name">Switch-AzWebAppSlot</span></td></tr>
+      <tr><td>קונטיינרים</td><td><span class="name">az acr create</span>, <span class="name">az acr build</span>, <span class="name">az container create</span>, <span class="name">az containerapp create</span></td><td><span class="name">New-AzContainerRegistry</span>, <span class="name">New-AzContainerGroup</span></td></tr>
+      <tr><td>הפעלת גיבוי למכונה</td><td><span class="name">az backup protection enable-for-vm</span></td><td><span class="name">Enable-AzRecoveryServicesBackupProtection</span></td></tr>
+      <tr><td>משתמשים וקבוצות</td><td><span class="name">az ad user create</span>, <span class="name">az ad group create</span></td><td>המודול הישן של שירות הזהויות הוצא משימוש. היום משתמשים במודול של מיקרוסופט גרף, למשל <span class="name">New-MgUser</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="kql">
+  <h2>שאילתות לוגים</h2>
+  <p>במבחן תראה שאילתה קצרה ותצטרך להבין מה היא מחזירה, או לבחור את האופרטור החסר. שאילתה מתחילה בשם של טבלה, ואחריה שלבים שמופרדים בקו אנכי. כל שלב מקבל את התוצאה של השלב שלפניו, כמו צינור.</p>
+  <div class="note"><b>לראות שאילתות אמיתיות:</b> בסביבת הלוגים במעבדה 16, פתח את רשימת השאילתות המוכנות (Queries) וקרא חמש מהן לפי השלבים בטבלה. אל תכתוב, רק קרא ותגיד מה כל אחת מחזירה, ואז הרץ ובדוק.</div>
+  <table class="card">
+    <thead><tr><th>אופרטור</th><th>מה הוא עושה</th><th>המקביל במסד נתונים</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">where</span></td><td>מסנן שורות לפי תנאי</td><td>WHERE</td></tr>
+      <tr><td><span class="name">project</span></td><td>בוחר אילו עמודות להציג</td><td>SELECT</td></tr>
+      <tr><td><span class="name">extend</span></td><td>מוסיף עמודה מחושבת</td><td>עמודה מחושבת</td></tr>
+      <tr><td><span class="name">summarize</span> ... <span class="name">by</span></td><td>מקבץ ומחשב: ספירה, ממוצע, מקסימום. ספירה היא <span class="name">count()</span>, ממוצע הוא <span class="name">avg()</span></td><td>GROUP BY</td></tr>
+      <tr><td><span class="name">sort by</span>, <span class="name">order by</span></td><td>ממיין, יורד כברירת מחדל</td><td>ORDER BY</td></tr>
+      <tr><td><span class="name">top</span></td><td>מחזיר את המובילים לפי עמודה</td><td>TOP</td></tr>
+      <tr><td><span class="name">take</span>, <span class="name">limit</span></td><td>מחזיר מספר שורות כלשהן, בלי סדר</td><td>LIMIT</td></tr>
+      <tr><td><span class="name">ago()</span></td><td>זמן יחסי מעכשיו, למשל שעה או יום אחורה</td><td></td></tr>
+      <tr><td><span class="name">bin()</span></td><td>מחלק את הזמן לסלים, למשל של 5 דקות, בשביל גרף</td><td></td></tr>
+      <tr><td><span class="name">render</span></td><td>מציג את התוצאה כגרף, למשל גרף זמן</td><td></td></tr>
+      <tr><td><span class="name">join</span></td><td>מחבר שתי טבלאות לפי עמודה משותפת</td><td>JOIN</td></tr>
+    </tbody>
+  </table>
+  <table class="card">
+    <thead><tr><th>טבלה</th><th>מה יש בה</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">Heartbeat</span></td><td>דופק מכל מכונה עם סוכן. משמש כדי לגלות מכונה שהפסיקה לדווח</td></tr>
+      <tr><td><span class="name">Perf</span></td><td>מוני ביצועים כמו מעבד, זיכרון ודיסק</td></tr>
+      <tr><td><span class="name">Event</span></td><td>יומני אירועים של ווינדוס</td></tr>
+      <tr><td><span class="name">Syslog</span></td><td>יומני מערכת של לינוקס</td></tr>
+      <tr><td><span class="name">AzureActivity</span></td><td>יומן הפעילות: מי עשה מה ברמת הניהול</td></tr>
+      <tr><td><span class="name">AzureDiagnostics</span></td><td>לוגים של משאבים שנשלחו בהגדרות אבחון, בפורמט הישן</td></tr>
+      <tr><td><span class="name">SecurityEvent</span></td><td>אירועי אבטחה של ווינדוס, למשל התחברות שנכשלה</td></tr>
+    </tbody>
+  </table>
+  <div class="good"><b>איך קוראים שאילתה:</b> קרא אותה כמו משפט. למשל: מתוך הטבלה של מוני הביצועים, השאר רק שורות של המעבד מהשעה האחרונה, חשב ממוצע לכל מחשב, והחזר את חמשת המחשבים עם הממוצע הגבוה ביותר. השלבים הם <span class="name">Perf</span>, ואז <span class="name">where</span>, <span class="name">summarize</span> ו-<span class="name">top</span>.</div>
+</section>
+
+<section id="labs">
+  <h2>מעבדות צעד אחר צעד</h2>
+  <div class="note"><b>לפני שמתחילים:</b> פתח חשבון חינמי של אז'ור עם קרדיט ל-30 יום. במעבדה הראשונה מגדירים תקציב עם התראה. כל מעבדה נעשית בקבוצת משאבים משלה, ובסוף מוחקים את הקבוצה. מכונות שלא בשימוש עוצרים עם שחרור. המעבדות הרשמיות של מיקרוסופט, באתר הלמידה ובמאגר הקוד הפתוח שלהם, מכסות את אותם נושאים, אם אתה רוצה גרסה נוספת.</div>
+  <p class="count" id="labCount"></p>
+  <div id="labList"></div>
+  <h3 id="official">המעבדות הרשמיות של מיקרוסופט</h3>
+  <p>מיקרוסופט מפרסמת 14 מעבדות לקורס. במסלול הלמידה הרשמי יש גם סימולציות של חלק מהמעבדות, שרצות בדפדפן בלי מנוי. אם הזמן קצר, עשה את הרשמיות או את הסימולציות, וסמן כאן את המעבדה המקבילה. הזמנים משוערים, ויכולים להשתנות בין גרסאות של הקורס.</p>
+  <table class="card">
+    <thead><tr><th>רשמית</th><th>נושא</th><th>זמן משוער</th><th>המקבילה כאן</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>זהויות: משתמשים וקבוצות</td><td>30 דקות</td><td>2</td></tr>
+      <tr><td>02a</td><td>מנויים והרשאות</td><td>30 דקות</td><td>1, 3</td></tr>
+      <tr><td>02b</td><td>ממשל: מדיניות, תגיות ונעילות</td><td>30 דקות</td><td>4</td></tr>
+      <tr><td>03</td><td>תבניות, ביספ, כלי שורת הפקודה ופאוורשל</td><td>50 דקות</td><td>7</td></tr>
+      <tr><td>04</td><td>רשתות וירטואליות</td><td>50 דקות</td><td>12, 13</td></tr>
+      <tr><td>05</td><td>חיבור בין רשתות</td><td>30 דקות</td><td>12</td></tr>
+      <tr><td>06</td><td>ניהול תעבורה: נתיבים ומאזני עומסים</td><td>50 דקות</td><td>15</td></tr>
+      <tr><td>07</td><td>אחסון</td><td>50 דקות</td><td>5, 6</td></tr>
+      <tr><td>08</td><td>מכונות וקבוצות מכונות</td><td>50 דקות</td><td>8, 9</td></tr>
+      <tr><td>09a</td><td>אפליקציות ווב</td><td>20 דקות</td><td>11</td></tr>
+      <tr><td>09b</td><td>מופעי קונטיינר</td><td>15 דקות</td><td>10</td></tr>
+      <tr><td>09c</td><td>אפליקציות קונטיינר</td><td>20 דקות</td><td>10</td></tr>
+      <tr><td>10</td><td>הגנה על נתונים: גיבוי ושחזור</td><td>50 דקות</td><td>16</td></tr>
+      <tr><td>11</td><td>ניטור</td><td>30 דקות</td><td>16</td></tr>
+    </tbody>
+  </table>
+  <p class="count">בסך הכול כ-8 שעות ו-45 דקות. המקבילה לנקודות קצה פרטיות ולהתחברות מאובטחת היא מעבדה 14 כאן.</p>
+</section>
+
+<section id="qs">
+  <h2>מאגר שאלות</h2>
+  <p>248 שאלות מקוריות בסגנון המבחן, בכל הסוגים. סדר התשובות מתערבב בכל טעינה, כדי שלא תזכור מיקום. בשאלות עם תיבות סימון בוחרים את כל התשובות הנכונות. בשאלות סידור בוחרים מיקום לכל שלב, ובשאלות התאמה בוחרים תשובה לכל שורה, כמו בשאלות הגרירה של המבחן. במבחן המדומה הן נכנסות למאגר הכללי. בכל שאלה, ההסבר אומר למה התשובה נכונה ולמה האחרות לא.</p>
+  <div class="tools">
+    <select id="qDomain"><option value="">כל התחומים</option></select>
+    <select id="qType"><option value="">כל הסוגים</option><option value="single">בחירה אחת</option><option value="multi">בחירה מרובה</option><option value="yn">כן או לא</option><option value="case">תרחישים</option><option value="order">סידור</option><option value="match">התאמה</option></select>
+    <label class="chk"><input type="checkbox" id="qWrong"> רק שאלות שטעיתי בהן</label>
+    <button type="button" id="qReset">איפוס התשובות</button>
+    <button type="button" class="primary" id="mockStart">מבחן מדומה: 50 שאלות, 100 דקות</button>
+  </div>
+  <div class="card sticky-score" id="scoreCard"><span class="score" id="score"></span> <span class="timer" id="timer"></span> <button type="button" id="mockEnd" class="hide" style="font:inherit;padding:6px 12px;border-radius:8px;border:0;background:var(--bad);color:#fff;cursor:pointer">סיום המבחן</button><div class="result" id="mockResult"></div></div>
+  <div id="questions"></div>
+</section>
+
+<section id="plan">
+  <h2 id="sprint">ספרינט של 3 ימים, למי שכבר קבע תאריך</h2>
+  <p>שלושה ימים לא מחליפים שישה שבועות. הם מתאימים למי שכבר עבר את רוב החומר, או למי שרוצה לבדוק אם הוא מוכן. כ-6 שעות ביום. ממיינים לפי מה שהכי שווה נקודות: תחומים כבדים קודם, וכוכבים לפני הכול.</p>
+  <table class="card">
+    <thead><tr><th>מתי</th><th>מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>יום 1</td><td>בבוקר: מבחן התרגול הרשמי, בלי הכנה, כדי לראות איפה אתה עומד. אחר כך: מילות המפתח עם כוכב בזהויות, בממשל ובאחסון, טבלת הגשר מאמזון, ושאלות שלושת התחומים. בערב: מעבדות 3 ו-4, או הסימולציות של 02a ו-02b.</td></tr>
+      <tr><td>יום 2</td><td>מחשוב ורשתות: מילות המפתח עם כוכב, סעיף התבניות וסעיף הפקודות, ושאלות שני התחומים, כולל תרחיש 4. מעבדות 8 ו-13, או הסימולציות של 04 ו-08. בסוף היום: מבחן התרגול הרשמי שוב.</td></tr>
+      <tr><td>יום 3</td><td>ניטור וגיבוי: מילות המפתח, סעיף השאילתות ושאלות התחומים. אחר כך שני מבחנים מדומים כאן, וחזרה על כל שאלה שטעית בה. בערב: טבלת המספרים בלבד, ושינה.</td></tr>
+      <tr><td>בוקר המבחן</td><td>רק טבלת המספרים והשאלות שטעית בהן. אם נבחנים מהבית, מתחברים חצי שעה לפני, עם חדר ריק ושולחן נקי.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>מתי לדחות:</b> אם בסוף יום 2 אתה מתחת ל-70% במבחן התרגול הרשמי, דחה את המבחן. דחייה בחינם אפשרית עד 24 שעות לפני המועד. ניסיון שנכשל עולה כסף, ואחריו יש המתנה של 24 שעות לפחות.</div>
+
+  <h2>תוכנית ל-6 שבועות, כ-70 שעות</h2>
+  <p>מותאמת למי שיש לו הסמכת ארכיטקט של אמזון ועובד במשרה מלאה, כלומר 10 עד 12 שעות בשבוע. בלי ניסיון בענן, כדאי להכפיל את הזמן. בכל שבוע עושים את אותו סדר: מילות מפתח עם כוכב, אחר כך מסלול הלמידה הרשמי, אחר כך מעבדות, ובסוף שאלות התחום.</p>
+  <table class="card">
+    <thead><tr><th>שבוע</th><th>נושא</th><th>מה עושים</th><th>שעות</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>זהויות וממשל</td><td>הסעיפים של המבחן, הגשר מאמזון ומילות המפתח של התחום. מעבדות 1 עד 4. שאלות התחום, וחזרה על כל טעות</td><td>12</td></tr>
+      <tr><td>2</td><td>אחסון</td><td>מילות מפתח. מעבדות 5 ו-6. שאלות התחום</td><td>10</td></tr>
+      <tr><td>3</td><td>מחשוב</td><td>מילות מפתח והסעיף של התבניות. מעבדות 7 עד 10. שאלות התחום</td><td>13</td></tr>
+      <tr><td>4</td><td>רשתות</td><td>מילות מפתח. מעבדות 11 עד 14. שאלות התחום</td><td>13</td></tr>
+      <tr><td>5</td><td>ניטור, גיבוי, פקודות ושאילתות</td><td>מילות מפתח והסעיפים של הפקודות והשאילתות. מעבדות 15 ו-16. שאלות התחום והתרחישים</td><td>11</td></tr>
+      <tr><td>6</td><td>חזרה ומבחנים</td><td>שני מבחנים מדומים כאן, מבחן התרגול הרשמי לפחות פעמיים, סביבת ההדגמה של המבחן, וחזרה על המספרים ועל השאלות שטעית בהן</td><td>11</td></tr>
+    </tbody>
+  </table>
+  <div class="good"><b>מתי לגשת:</b> כשכל הרשימה בסעיף המוכנות מסומנת. בעיקר: 80% ומעלה במבחן התרגול הרשמי בניסיון שרוב השאלות בו חדשות לך, ו-85% ומעלה בניסיונות החוזרים. גם 85% במבחן מדומה כאן פעמיים ברציפות, אבל זכור שהשאלות כאן חוזרות. אם תחום אחד נמוך מ-70%, תן לו עוד שבוע.</div>
+</section>
+
+<section id="src" class="src">
+  <h2>מקורות</h2>
+  <ul>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104">מדריך הלימוד הרשמי למבחן, רשימת הנושאים וטבלת השינויים</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/">דף ההסמכה הרשמי: משך, השגחה, ניסיון חוזר וחידוש</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/">מסלול הלמידה הרשמי, נקודת ההתחלה</a></li>
+    <li><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator">המעבדות הרשמיות של הקורס, במאגר הקוד הפתוח של מיקרוסופט</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience">משך המבחן וחוויית המבחן, כולל גישה לתיעוד</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports">ניקוד המבחן ודוחות ציון</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/support/retake-policy">מדיניות ניסיון חוזר</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-security">אבטחת מבחנים והסכם הסודיות, כולל האיסור על מאגרי שאלות אמיתיות</a></li>
+    <li><a href="https://aka.ms/AZ104-PA">מבחן התרגול הרשמי</a> · <a href="https://aka.ms/examdemo">סביבת ההדגמה של המבחן</a> · <a href="https://azure.microsoft.com/free/">חשבון חינמי של אז'ור</a></li>
+  </ul>
+</section>
+
+</div>

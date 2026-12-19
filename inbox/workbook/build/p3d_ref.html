@@ -1,0 +1,163 @@
+
+<section id="kw">
+  <h2><span class="he">מילות מפתח</span><span class="en">Keywords</span></h2>
+  <p class="he">כל שורה היא מונח אחד: הגדרה קצרה, הסבר מורחב כמו בספר, המקביל באמזון כשיש, ומלכודת מבחן כשצריך. <b>מונח עם ★ חשוב במיוחד למבחן ושווה לשנן אותו לעומק.</b> המונחים עם כוכב ממוספרים ברצף, מ-1 עד 105 בכל החוברת, כדי שיהיה קל להעתיק אותם למחברת ולהתמצא בסיכום. בכותרת של כל תחום כתוב טווח המספרים שלו. מונח שיש לו מספרים שחייבים לזכור, כמו מגבלות, גדלים וימי שמירה, מציג אותם בפס ירוק בתוך המונח, גם כשההסבר המורחב כבוי. סמן וי על כל מונח שאתה יודע להסביר בעל פה. הסימון נשמר בדפדפן. לחזרה מהירה, כבה את ההסבר המורחב.</p>
+  <p class="en">Each row is one term: a short definition, a textbook-style explanation, the AWS equivalent when there is one, and an exam trap when needed. <b>A term with ★ is especially important for the exam and worth learning in depth.</b> Starred terms are numbered in sequence, 1 to 105 across the whole workbook, so they are easy to copy into a notebook and find in your summary. Each domain heading shows its range of numbers. A term with numbers you must remember, such as limits, sizes and retention days, shows them in a green bar inside the term, even when the full explanation is off. Tick every term you can explain from memory. Your ticks are saved in the browser. For a quick review, turn off the full explanation.</p>
+  <div class="tools">
+    <input type="search" id="search" data-ph-he="חיפוש מונח, למשל SAS או peering" data-ph-en="Search a term, for example SAS or peering" placeholder="חיפוש מונח, למשל SAS או peering">
+    <label class="chk"><input type="checkbox" id="onlyStar"> <span class="he">רק ★</span><span class="en">★ only</span></label>
+    <label class="chk"><input type="checkbox" id="onlyTodo"> <span class="he">רק מה שעוד לא סימנתי</span><span class="en">Only unticked</span></label>
+    <label class="chk"><input type="checkbox" id="showBook" checked> <span class="he">הסבר מורחב</span><span class="en">Full explanation</span></label>
+    <span class="count" id="count"></span>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+  <div id="domains"></div>
+</section>
+
+<section id="nums">
+  <h2><span class="he">מספרים שחייבים לזכור</span><span class="en">Numbers you must remember</span></h2>
+  <p class="he">אותם מספרים מופיעים גם בתוך מילות המפתח, בפס ירוק. הטבלה כאן היא לחזרה מהירה בבוקר המבחן.</p>
+  <p class="en">The same numbers also appear inside the keywords, in a green bar. This table is for a quick review on exam morning.</p>
+  <div class="tw he"><table class="card">
+    <thead><tr><th>מה</th><th>המספר</th></tr></thead>
+    <tbody>
+      <tr><td>כתובות שאז'ור שומר בכל Subnet</td><td>5. ב-Subnet בגודל 28 יש 16 כתובות, ומהן 11 שמישות</td></tr>
+      <tr><td>טווח עדיפות של כלל ב-NSG</td><td>100 עד 4096, נמוך נבדק קודם</td></tr>
+      <tr><td>עומק Management groups מתחת לשורש</td><td>6 רמות. עד 10,000 Management groups ב-Tenant</td></tr>
+      <tr><td>Resource groups ב-Subscription</td><td>עד 980</td></tr>
+      <tr><td>Fault domains ועדכון ב-Availability set</td><td>עד 3 Fault domains ועד 20 Update domains</td></tr>
+      <tr><td>זמינות של VMs ב-Availability set</td><td>99.95%</td></tr>
+      <tr><td>זמינות של VMs בשני Availability zones או יותר</td><td>99.99%</td></tr>
+      <tr><td>תקופת חיוב מינימלית בשכבות קרירה, קרה ו-Archive</td><td>30, 90, 180 ימים. מותר למחוק או להעביר מוקדם, ומשלמים על הימים שנשארו</td></tr>
+      <tr><td>זמן Rehydration</td><td>עד 15 שעות בעדיפות רגילה. בעדיפות גבוהה, לרוב פחות משעה ל-Blob קטן מ-10 ג'יגה</td></tr>
+      <tr><td>Archive tier</td><td>זמינה רק בחשבונות עם LRS או גיאוגרפית, לא עם Availability zones (LRS, GRS, RA-GRS)</td></tr>
+      <tr><td>תקופת שחזור Blob או Container שנמחק</td><td>1 עד 365 ימים</td></tr>
+      <tr><td>Stored access policy לכל Container</td><td>עד 5</td></tr>
+      <tr><td>תוקף מקסימלי לקישור מוגבל בזהות משתמש</td><td>7 ימים</td></tr>
+      <tr><td>Snapshots ל-File share</td><td>עד 200</td></tr>
+      <tr><td>Tags לכל משאב</td><td>עד 50</td></tr>
+      <tr><td>שחזור משתמש שנמחק</td><td>30 יום</td></tr>
+      <tr><td>שמירת ה-Activity log</td><td>90 יום. לשמירה ארוכה יותר שולחים ל-Log Analytics workspace</td></tr>
+      <tr><td>שמירה ב-Log Analytics workspace</td><td>30 יום כברירת מחדל, עד שנתיים בשמירה אינטראקטיבית</td></tr>
+      <tr><td>החלת Policy חדשה וסריקת Compliance</td><td>כ-30 דקות עד שהקצאה חדשה נכנסת לתוקף. סריקה מלאה כל 24 שעות</td></tr>
+      <tr><td>גודל מינימלי ל-Subnet של התחברות מאובטחת</td><td>26 (כלומר 64 כתובות)</td></tr>
+      <tr><td>גודל Subnet לחיבור של Web app לרשת</td><td>28 לפחות, מומלץ 26. מואצלת ל-App Service plans</td></tr>
+      <tr><td>מופעים ב-App Service plan</td><td>בסיסית עד 3, סטנדרטית עד 10, Premium עד 30</td></tr>
+      <tr><td>Deployment slots ב-App Service plan</td><td>סטנדרטית 5, Premium 20. בבסיסית אין</td></tr>
+      <tr><td>גיבוי אוטומטי של Web app</td><td>כל שעה, מה-Basic tier. בחינמית ובמשותפת אין גיבוי</td></tr>
+      <tr><td>שמירת גיבוי שנמחק ב-Soft delete</td><td>14 ימים כברירת מחדל, אפשר להאריך עד 180</td></tr>
+      <tr><td>שמירת Snapshots לשחזור מהיר של VM</td><td>1 עד 5 ימים ב-Standard policy, עד 30 ב-Enhanced policy</td></tr>
+      <tr><td>מספר Access keys ל-Storage account</td><td>2</td></tr>
+      <tr><td>שם של Storage account</td><td>3 עד 24 תווים, אותיות קטנות ומספרים בלבד, ייחודי בעולם</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw en"><table class="card">
+    <thead><tr><th>What</th><th>The number</th></tr></thead>
+    <tbody>
+      <tr><td>Addresses Azure reserves in every subnet</td><td>5. A /28 subnet has 16 addresses, of which 11 are usable</td></tr>
+      <tr><td>Priority range of an NSG rule</td><td>100 to 4096, lower is evaluated first</td></tr>
+      <tr><td>Management group depth below the root</td><td>6 levels. Up to 10,000 management groups per tenant</td></tr>
+      <tr><td>Resource groups per subscription</td><td>Up to 980</td></tr>
+      <tr><td>Fault and update domains in an availability set</td><td>Up to 3 fault domains and up to 20 update domains</td></tr>
+      <tr><td>SLA of VMs in an availability set</td><td>99.95%</td></tr>
+      <tr><td>SLA of VMs in two or more availability zones</td><td>99.99%</td></tr>
+      <tr><td>Minimum billing period for cool, cold and archive</td><td>30, 90, 180 days. You may delete or move early, and pay for the remaining days</td></tr>
+      <tr><td>Rehydration time from archive</td><td>Up to 15 hours with standard priority. With high priority, usually under an hour for a blob under 10 GB</td></tr>
+      <tr><td>Archive tier</td><td>Available only on accounts with local or geo redundancy, not with zones (LRS, GRS, RA-GRS)</td></tr>
+      <tr><td>Retention for a deleted blob or container</td><td>1 to 365 days</td></tr>
+      <tr><td>Stored access policies per container</td><td>Up to 5</td></tr>
+      <tr><td>Maximum validity of a user delegation SAS</td><td>7 days</td></tr>
+      <tr><td>Snapshots per file share</td><td>Up to 200</td></tr>
+      <tr><td>Tags per resource</td><td>Up to 50</td></tr>
+      <tr><td>Restoring a deleted user</td><td>30 days</td></tr>
+      <tr><td>Activity log retention</td><td>90 days. For longer retention, send it to a workspace</td></tr>
+      <tr><td>Workspace retention</td><td>30 days by default, up to two years of interactive retention</td></tr>
+      <tr><td>New policy and compliance scan</td><td>About 30 minutes until a new assignment takes effect. A full scan every 24 hours</td></tr>
+      <tr><td>Minimum size of the Bastion subnet</td><td>/26 (that is, 64 addresses)</td></tr>
+      <tr><td>Subnet size for web app VNet integration</td><td>At least /28, /26 recommended. Delegated to App Service plans</td></tr>
+      <tr><td>Instances in an App Service plan</td><td>Basic up to 3, Standard up to 10, Premium up to 30</td></tr>
+      <tr><td>Deployment slots in an App Service plan</td><td>Standard 5, Premium 20. Basic has none</td></tr>
+      <tr><td>Automatic backup of a web app</td><td>Every hour, from Basic. Free and Shared have no backup</td></tr>
+      <tr><td>Soft delete retention of a deleted backup</td><td>14 days by default, extendable to 180</td></tr>
+      <tr><td>Instant restore snapshot retention for a VM</td><td>1 to 5 days in a standard policy, up to 30 in an enhanced policy</td></tr>
+      <tr><td>Access keys per storage account</td><td>2</td></tr>
+      <tr><td>Storage account name</td><td>3 to 24 characters, lowercase letters and numbers only, globally unique</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="arm">
+  <h2><span class="he">קריאת Deployment templates</span><span class="en">Reading deployment templates</span></h2>
+  <div class="he">
+  <p>במבחן מוצגת Template, או חלק ממנה, ושואלים מה ייפרס, למה ה-Deployment נכשלה, או מה להשלים. לא צריך לכתוב Template. צריך לזהות את החלקים ולדעת מה כל אחד עושה. המקביל אצלך הוא Template של שירות התשתית כקוד של אמזון (CloudFormation).</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>חלק ב-Template</th><th>מה יש בו</th><th>מה שואלים עליו</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">parameters</span></td><td>ערכים שמכניסים בזמן ה-Deployment, עם סוג, ערך ברירת מחדל, ורשימת ערכים מותרים <span class="name">allowedValues</span></td><td>ערך שלא ברשימה המותרת גורם לכשל עוד לפני שמשהו נפרס. Parameter מסוג מחרוזת מאובטחת לא נשמר בהיסטוריית ה-Deployment <span class="name">secureString</span></td></tr>
+      <tr><td><span class="name">variables</span></td><td>ערכים שמחושבים בתוך ה-Template, למשל שם שמורכב מכמה חלקים</td><td>משתנה לא משתנה בזמן ה-Deployment. אם רוצים לשנות ערך מבחוץ, צריך Parameter</td></tr>
+      <tr><td><span class="name">resources</span></td><td>המשאבים עצמם: סוג, גרסת ממשק, שם, מיקום ומאפיינים</td><td>הסוג אומר מה נפרס, למשל <span class="name">Microsoft.Storage/storageAccounts</span>. משאב תלוי מחכה למשאב אחר דרך <span class="name">dependsOn</span></td></tr>
+      <tr><td><span class="name">outputs</span></td><td>ערכים שה-Deployment מחזירה, למשל כתובת</td><td>שימושי כדי להעביר ערך ל-Deployment הבאה</td></tr>
+      <tr><td>Parameter file</td><td>קובץ נפרד עם ערכים לסביבה אחת</td><td>סיסמה לא כותבים בקובץ. מפנים לסוד ב-Key Vault, וה-Vault צריכה להתיר גישה לפריסת Templates <span class="name">enabledForTemplateDeployment</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>מה תראה</th><th>מה זה עושה</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">resourceGroup().location</span></td><td>לוקח את המיקום של ה-Resource group. ככה פורסים לאותו אזור בלי לכתוב אותו</td></tr>
+      <tr><td><span class="name">uniqueString()</span></td><td>מייצר מחרוזת קבועה וייחודית מתוך ערך, בדרך כלל מזהה הקבוצה. משתמשים בו לשם של Storage account שחייב להיות ייחודי בעולם</td></tr>
+      <tr><td><span class="name">concat()</span>, <span class="name">format()</span></td><td>מחברים מחרוזות לשם אחד</td></tr>
+      <tr><td><span class="name">resourceId()</span>, <span class="name">reference()</span></td><td>מזהה של משאב אחר, וקריאה של מאפיינים ממשאב קיים</td></tr>
+      <tr><td><span class="name">copy</span></td><td>לולאה: פורסת כמה עותקים של אותו משאב, למשל חמישה NICs. בביספ זו לולאת <span class="name">for</span></td></tr>
+      <tr><td><span class="name">condition</span></td><td>פורס את המשאב רק אם התנאי נכון. בביספ זה <span class="name">if</span></td></tr>
+      <tr><td><span class="name">dependsOn</span></td><td>קובע סדר: משאב לא נפרס עד שהמשאב שהוא תלוי בו מוכן. בביספ התלות נוצרת לבד כשמפנים למשאב</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card">
+    <h3>ביספ במילים</h3>
+    <ul>
+      <li>אותו דבר בתחביר קצר יותר, ומתורגם ל-Template רגילה לפני ה-Deployment. כל Template רגילה אפשר להמיר לביספ (Decompile).</li>
+      <li>מילות המפתח: Parameter <span class="name">param</span>, משתנה <span class="name">var</span>, משאב <span class="name">resource</span>, פלט <span class="name">output</span>, מודול לשימוש חוזר <span class="name">module</span>, ומשאב שכבר קיים <span class="name">existing</span>.</li>
+      <li>קישוטים לפני Parameter: ערכים מותרים <span class="name">@allowed</span>, סוד <span class="name">@secure</span>, ואורך מינימלי ומקסימלי <span class="name">@minLength</span> <span class="name">@maxLength</span>.</li>
+      <li>Scope ה-Deployment <span class="name">targetScope</span>: כברירת מחדל Resource group. כדי ליצור Resource group בעצמה, פורסים ברמת ה-Subscription.</li>
+    </ul>
+  </div>
+  <div class="note"><b>על קוד בחוברת:</b> לבקשתך, אין כאן קוד, רק טבלאות ומילים. במבחן תראה Template או ביספ אמיתיים. לכן מעבדה 17 מבקשת לפתוח שלוש Templates מוכנות בגלריה הרשמית, בשתי הגרסאות, ולמלא עליהן טבלה. כך רואים את הצורה האמיתית בלי ללמוד לכתוב.</div>
+  <div class="good"><b>איך עונים על שאלת Template:</b> (1) מה הסוג של כל משאב. (2) מאיפה מגיע כל ערך: Parameter, משתנה או פונקציה. (3) יש לולאה או תנאי? כמה עותקים ייווצרו? (4) מה מצב ה-Deployment, הוספה או מלא? (5) מה ה-Scope: Resource group, Subscription או Management group?</div>
+  </div>
+  <div class="en">
+  <p>The exam shows a template, or part of one, and asks what will be deployed, why the deployment failed, or what to complete. You do not need to write a template. You need to recognize the parts and know what each one does. Your equivalent is a CloudFormation template.</p>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Template part</th><th>What it holds</th><th>What they ask about it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">parameters</span></td><td>Values supplied at deployment time, with a type, a default value, and a list of <span class="name">allowedValues</span></td><td>A value not in the allowed list fails before anything is deployed. A <span class="name">secureString</span> parameter is not saved in the deployment history</td></tr>
+      <tr><td><span class="name">variables</span></td><td>Values computed inside the template, for example a name built from several parts</td><td>A variable does not change at deployment time. To change a value from outside you need a parameter</td></tr>
+      <tr><td><span class="name">resources</span></td><td>The resources themselves: type, API version, name, location and properties</td><td>The type says what is deployed, for example <span class="name">Microsoft.Storage/storageAccounts</span>. A dependent resource waits for another through <span class="name">dependsOn</span></td></tr>
+      <tr><td><span class="name">outputs</span></td><td>Values the deployment returns, for example an address</td><td>Useful to pass a value to the next deployment</td></tr>
+      <tr><td>Parameter file</td><td>A separate file with values for one environment</td><td>Do not write a password in the file. Reference a Key Vault secret, and the vault must allow template deployment <span class="name">enabledForTemplateDeployment</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>What you will see</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">resourceGroup().location</span></td><td>Takes the location of the resource group. This deploys to the same region without writing it</td></tr>
+      <tr><td><span class="name">uniqueString()</span></td><td>Generates a stable, unique string from a value, usually the group ID. Used for a storage account name that must be globally unique</td></tr>
+      <tr><td><span class="name">concat()</span>, <span class="name">format()</span></td><td>Join strings into one name</td></tr>
+      <tr><td><span class="name">resourceId()</span>, <span class="name">reference()</span></td><td>The ID of another resource, and reading properties of an existing resource</td></tr>
+      <tr><td><span class="name">copy</span></td><td>A loop: deploys several copies of the same resource, for example five NICs. In Bicep it is a <span class="name">for</span> loop</td></tr>
+      <tr><td><span class="name">condition</span></td><td>Deploys the resource only if the condition is true. In Bicep it is <span class="name">if</span></td></tr>
+      <tr><td><span class="name">dependsOn</span></td><td>Sets order: a resource is not deployed until the one it depends on is ready. In Bicep the dependency is created automatically when you reference the resource</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card">
+    <h3>Bicep in words</h3>
+    <ul>
+      <li>The same thing in a shorter syntax, compiled to a regular template before deployment. Any regular template can be converted to Bicep (Decompile).</li>
+      <li>The keywords: parameter <span class="name">param</span>, variable <span class="name">var</span>, resource <span class="name">resource</span>, output <span class="name">output</span>, a reusable <span class="name">module</span>, and an <span class="name">existing</span> resource.</li>
+      <li>Decorators before a parameter: allowed values <span class="name">@allowed</span>, a secret <span class="name">@secure</span>, and minimum and maximum length <span class="name">@minLength</span> <span class="name">@maxLength</span>.</li>
+      <li>The deployment scope <span class="name">targetScope</span>: a resource group by default. To create a resource group itself, deploy at subscription scope.</li>
+    </ul>
+  </div>
+  <div class="note"><b>About code in this workbook:</b> at your request, there is no code here, only tables and words. On the exam you will see real templates or Bicep. So lab 17 asks you to open three ready-made templates in the official gallery, in both versions, and fill in a table about them. That way you see the real shape without learning to write it.</div>
+  <div class="good"><b>How to answer a template question:</b> (1) What is the type of each resource. (2) Where each value comes from: parameter, variable or function. (3) Is there a loop or condition? How many copies are created? (4) What is the deployment mode, incremental or complete? (5) What is the scope: resource group, subscription or management group?</div>
+  </div>
+</section>

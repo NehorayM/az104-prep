@@ -1,0 +1,605 @@
+{
+ "glossary": {
+  "ec2": "שרת וירטואלי שאתה שוכר לפי שנייה. אתה אחראי על מערכת ההפעלה, העדכונים והגיבוי — AWS רק על החומרה שמתחת.",
+  "lambda": "מריץ קוד בלי שום שרת. משלמים על אלפיות השנייה שרצו בפועל, ויש תקרה קשיחה של 15 דקות להרצה אחת.",
+  "fargate": "מריץ קונטיינרים בלי לנהל שרתים. אתה אומר כמה מעבד וזיכרון צריך, AWS מוצא איפה להריץ.",
+  "ecs": "מנהל הקונטיינרים של AWS. יכול לרוץ על שרתי EC2 שלך או על Fargate בלי שרתים בכלל.",
+  "eks": "Kubernetes מנוהל. בוחרים בו כשחייבים דווקא את ה-API של Kubernetes; אחרת ECS פשוט יותר וזול יותר.",
+  "ecr": "מחסן פרטי לאימג׳ים של Docker, עם הרשאות IAM וחיבור ישיר ל-ECS ול-EKS.",
+  "s3": "אחסון אובייקטים: מעלים קובץ ומקבלים כתובת. עמידות של אחת עשרה תשיעיות ובלי תקרת נפח — אבל זה לא דיסק ולא מערכת קבצים.",
+  "glacier": "מחלקת הארכיון של S3. הזולה ביותר, אבל שליפה לוקחת דקות עד שעות — לא למשהו שצריך עכשיו.",
+  "ebs": "דיסק וירטואלי שמתחבר לשרת EC2 אחד בלבד וחי באזור זמינות אחד. כדי להעביר אותו למקום אחר עושים snapshot.",
+  "efs": "מערכת קבצים משותפת ל-Linux שהרבה שרתים מחוברים אליה בו-זמנית. גדלה לבד ופרוסה על כמה אזורי זמינות.",
+  "fsx": "מערכות קבצים מוכרות כשירות מנוהל: FSx for Windows לשיתופי SMB ו-Active Directory, ו-Lustre לחישוב כבד מול נתונים ב-S3.",
+  "rds": "בסיס נתונים רלציוני מנוהל — MySQL,‏ PostgreSQL ואחרים. Multi-AZ נותן זמינות, read replica נותן ביצועי קריאה. שני דברים שונים.",
+  "aurora": "בסיס הנתונים של AWS, תואם MySQL ו-PostgreSQL. שומר שישה עותקים בשלושה אזורי זמינות, והאחסון גדל לבד עד 128 טרה.",
+  "dynamodb": "בסיס נתונים NoSQL בלי שרתים, עם זמן תגובה של אלפיות שנייה בכל עומס. פריט בודד מוגבל ל-400 קילובייט — מעבר לזה שומרים ב-S3.",
+  "elasticache": "זיכרון מטמון מנוהל, Redis או Memcached, שמוריד עומס מבסיס הנתונים. רק Redis שורד נפילה של שרת.",
+  "redshift": "מחסן נתונים לשאילתות אנליטיות כבדות על טרות של מידע. לא מיועד לעבודה השוטפת של אפליקציה.",
+  "athena": "שאילתות SQL ישירות על קבצים שיושבים ב-S3, בלי להקים שום שרת. משלמים לפי כמות המידע שנסרקה.",
+  "glue": "שירות ETL בלי שרתים, ובנוסף קטלוג מרכזי שיודע מה המבנה של כל טבלה וקובץ.",
+  "emr": "אשכולות Hadoop ו-Spark מנוהלים, לעיבוד כמויות מידע גדולות בקוד שלך.",
+  "kinesis": "זרם נתונים בזמן אמת. Data Streams כשצריך שליטה, כמה צרכנים או הרצה חוזרת; Firehose כשרק רוצים לשפוך לתוך S3 בלי לכתוב קוד.",
+  "sqs": "תור הודעות. הצרכן מושך הודעה, מעבד אותה ומוחק — וכך שני צדדים עובדים בקצב שלהם ולא נופלים ביחד.",
+  "sns": "הודעות בשיטת פרסום-מנוי: הודעה אחת נשלחת בו-זמנית לכל מי שנרשם אליה, וכל מנוי יכול לסנן מה מעניין אותו.",
+  "eventbridge": "אפיק אירועים שמנתב אירועים מ-AWS, משירותי SaaS או מהקוד שלך לפי כללים. הדרך הנקייה לנתק בין מערכות.",
+  "step functions": "מנצח על תהליך מרובה שלבים: מי רץ אחרי מי, מה קורה בכישלון, ואיפה ממתינים לאישור אנושי.",
+  "amazon mq": "ActiveMQ או RabbitMQ מנוהלים, לאפליקציות קיימות שכבר מדברות בפרוטוקולים כמו AMQP או MQTT.",
+  "api gateway": "שער כניסה מנוהל ל-API: אימות, הגבלת קצב, מטמון ותיעוד — בלי שרת משלך מאחור.",
+  "cloudfront": "רשת הפצת תוכן גלובלית. שומרת עותק קרוב למשתמש, ויודעת לנעול דלי S3 כך שרק היא רשאית לקרוא ממנו.",
+  "global accelerator": "שתי כתובות IP קבועות שמנתבות כל משתמש לנקודה הבריאה הקרובה אליו, דרך הרשת הפנימית של AWS ולא דרך האינטרנט.",
+  "route 53": "שירות ה-DNS של AWS, עם בדיקות תקינות ושבע מדיניות ניתוב — לפי זמן תגובה, מיקום גיאוגרפי, משקל או גיבוי.",
+  "elb": "מאזן עומסים מנוהל. ALB לתעבורת HTTP, NLB ל-TCP מהיר במיוחד, ו-GWLB כדי להעביר תעבורה דרך רכיבי אבטחה.",
+  "alb": "מאזן עומסים בשכבה 7. מנתב לפי נתיב, דומיין או כותרת, ויודע לשלוח גם לקונטיינרים וגם ל-Lambda.",
+  "nlb": "מאזן עומסים בשכבה 4. השהיה זעירה, מיליוני בקשות בשנייה, וכתובת IP קבועה בכל אזור זמינות — מה שחומת אש של לקוח יכולה לאשר.",
+  "auto scaling": "מוסיף ומוריד שרתים לפי הביקוש בפועל, ומחליף אוטומטית שרת שנפל בבדיקת התקינות.",
+  "vpc": "הרשת הפרטית שלך בענן: רשתות משנה, טבלאות ניתוב ושערים. שום דבר לא נכנס ולא יוצא בלי שהגדרת.",
+  "nat gateway": "מאפשר לשרתים ברשת פרטית לצאת לאינטרנט, בלי לאפשר לאינטרנט להיכנס אליהם. חי באזור זמינות אחד — לעמידות צריך אחד בכל אזור.",
+  "internet gateway": "השער שמחבר VPC לאינטרנט. בלעדיו רשת משנה ציבורית היא לא באמת ציבורית.",
+  "security group": "חומת אש ברמת השרת. יש בה כללי התרה בלבד, והיא זוכרת חיבור — תשובה חוזרת עוברת אוטומטית.",
+  "nacl": "חומת אש ברמת רשת המשנה. אפשר לחסום במפורש, אבל היא לא זוכרת חיבור — צריך לפתוח גם את כיוון החזרה.",
+  "vpc endpoint": "גישה פרטית לשירות AWS בלי לצאת לאינטרנט. Gateway endpoint חינמי אבל רק ל-S3 ו-DynamoDB; interface endpoint עולה כסף ועובד כמעט לכל השאר.",
+  "privatelink": "חושף שירות מ-VPC אחד לתוך VPC אחר דרך כרטיס רשת פרטי, בלי לחבר את הרשתות ובלי חפיפת כתובות.",
+  "transit gateway": "נתב מרכזי שמחבר עשרות רשתות VPC ורשתות מקומיות, במקום עשרות חיבורים אחד-לאחד.",
+  "direct connect": "סיב פיזי ייעודי מהמשרד אל AWS. השהיה יציבה ורוחב פס גבוה — אבל הוא לא מוצפן מעצמו.",
+  "site-to-site vpn": "מנהרה מוצפנת דרך האינטרנט בין הרשת בארגון ל-VPC. מהיר להקים, אבל תלוי באיכות האינטרנט.",
+  "iam": "מי אתה ומה מותר לך: משתמשים, קבוצות, תפקידים ומדיניות. תמיד ההרשאה המינימלית שמספיקה לעבודה.",
+  "iam role": "הרשאות זמניות שגורם כלשהו לובש לרגע. זו התשובה הנכונה לשרת שצריך גישה, ולגישה בין חשבונות — אף פעם לא מפתח גישה קבוע.",
+  "sts": "השירות שמנפיק את ההרשאות הזמניות. הפעולה AssumeRole היא הבסיס לכל גישה בין חשבונות.",
+  "organizations": "ניהול הרבה חשבונות AWS יחד: חשבונית אחת, הנחות כמות, ומדיניות שחלה על כל החשבונות.",
+  "scp": "תקרת הרשאות לחשבונות בארגון. היא אף פעם לא נותנת הרשאה, רק מגבילה — וזה חל גם על משתמש ה-root.",
+  "identity center": "כניסה אחת לכל חשבונות AWS בארגון, מול ספק הזהויות הקיים שלכם. שמו הקודם היה AWS SSO.",
+  "cognito": "הרשמה והתחברות של משתמשי האפליקציה: user pool מטפל באימות, identity pool מחלק הרשאות AWS זמניות.",
+  "kms": "ניהול מפתחות ההצפנה. אתה קובע מי רשאי להשתמש בכל מפתח, וכל שימוש נרשם ב-CloudTrail — זה מה שמבדיל אותו מהצפנה רגילה.",
+  "cloudhsm": "רכיב חומרה ייעודי שרק אתה נכנס אליו. שליטה מלאה במפתחות — ואם איבדת מפתח, גם AWS לא יכולה לשחזר אותו.",
+  "secrets manager": "שומר סיסמאות ומפתחות ומחליף אותם אוטומטית בלוח זמנים שהגדרת, כולל חיבור מובנה ל-RDS.",
+  "parameter store": "אחסון הגדרות וסודות בתוך Systems Manager. זול יותר מ-Secrets Manager, אבל בלי החלפה אוטומטית.",
+  "acm": "תעודות TLS ציבוריות בחינם שמתחדשות לבד, ל-ELB,‏ CloudFront ו-API Gateway. אי אפשר לייצא אותן החוצה.",
+  "waf": "חומת אש לאפליקציה: חוסמת SQL injection ו-XSS ומגבילה קצב בקשות. מתחברת ל-ALB,‏ CloudFront או API Gateway — אף פעם לא ל-NLB.",
+  "shield": "הגנה מהתקפות מניעת שירות. Standard חינם ופועל תמיד; Advanced מוסיף צוות תגובה זמין והחזר על עלויות שההתקפה גרמה.",
+  "guardduty": "מזהה פעילות חשודה מתוך יומני CloudTrail, תעבורת הרשת ושאילתות DNS — בלי שתתקין שום דבר על השרתים.",
+  "inspector": "סורק אוטומטית פרצות אבטחה ידועות בשרתי EC2, באימג׳ים של קונטיינרים ובפונקציות Lambda.",
+  "macie": "מאתר מידע רגיש — מספרי זהות, כרטיסי אשראי, פרטים אישיים — שיושב בטעות בדליי S3.",
+  "cloudwatch": "מדדים, יומנים, התראות ולוחות מחוונים. שימו לב: זיכרון ומקום בדיסק אינם נמדדים מעצמם, צריך להתקין את הסוכן.",
+  "cloudtrail": "מתעד כל קריאת API בחשבון. זו התשובה לשאלה ״מי מחק את זה, ומתי״.",
+  "config": "עוקב אחרי ההגדרות של כל משאב לאורך זמן, ומתריע כשהגדרה חורגת מהכלל שקבעת — למשל דיסק בלי הצפנה.",
+  "x-ray": "עוקב אחרי בקשה בודדת בדרכה בין כל השירותים, כדי לגלות איפה בדיוק היא נתקעת.",
+  "cloudformation": "תיאור התשתית כקוד. כותבים קובץ אחד, ו-AWS בונה, מעדכן או מוחק לפיו את כל המשאבים יחד.",
+  "systems manager": "ניהול צי השרתים: חיבור בלי SSH ובלי פורט פתוח, עדכוני אבטחה, הרצת פקודות ומלאי תוכנה.",
+  "snowball": "ארגז פיזי שמגיע אליך בדואר. ממלאים אותו בטרות של מידע ושולחים חזרה — כשהרשת פשוט לא תספיק בזמן.",
+  "storage gateway": "גשר שמאפשר למערכות בארגון להמשיך לעבוד מול שיתוף קבצים או כונן כרגיל, כשבפועל המידע כבר יושב ב-AWS.",
+  "datasync": "מעביר כמויות גדולות של קבצים מהארגון אל S3,‏ EFS או FSx — בלוח זמנים, עם אימות שהכול הגיע שלם.",
+  "dms": "מעביר בסיסי נתונים אל AWS עם מינימום השבתה, גם כשמנוע המקור ומנוע היעד שונים.",
+  "sagemaker": "בונים, מאמנים ומפעילים מודלים של למידת מכונה מקצה לקצה, בלי לנהל שרתי אימון.",
+  "rekognition": "ניתוח תמונות ווידאו מוכן לשימוש: זיהוי עצמים, פנים ותוכן בעייתי, בלי לאמן מודל.",
+  "comprehend": "ניתוח טקסט חופשי: סנטימנט, ישויות וביטויי מפתח, בקריאת API אחת.",
+  "transcribe": "ממיר דיבור מוקלט לטקסט כתוב.",
+  "polly": "ממיר טקסט לדיבור שנשמע טבעי.",
+  "translate": "תרגום אוטומטי בין שפות.",
+  "textract": "מוציא טקסט, שדות וטבלאות ממסמכים סרוקים. לא רק OCR — הוא מבין גם את המבנה של הטופס.",
+  "well-architected": "שש עדשות לבחון בהן כל ארכיטקטורה: מצוינות תפעולית, אבטחה, אמינות, ביצועים, עלות וקיימות.",
+  "cost explorer": "רואים ומנתחים את ההוצאה בפועל לפי שירות, תגית או חשבון, ומקבלים תחזית קדימה.",
+  "budgets": "מגדירים תקציב ומקבלים התראה כשההוצאה — או התחזית שלה — עוברת את הסף.",
+  "savings plans": "מתחייבים להוצאה שעתית קבועה לשנה או לשלוש ומקבלים הנחה עמוקה, בלי לנעול סוג מכונה מסוים.",
+  "spot": "קיבולת פנויה בהנחה של עד 90%, אבל AWS יכולה לקחת אותה בחזרה בהתראה של שתי דקות. לא למשהו עם מצב שאסור לאבד.",
+  "reserved instance": "התחייבות לשנה או לשלוש למשפחת מכונות מסוימת, תמורת ההנחה הגדולה ביותר על עומס יציב.",
+  "placement group": "קובע איפה פיזית יישבו השרתים: cluster לקרבה מרבית ומהירות, spread להפרדה מלאה, partition לאשכולות גדולים.",
+  "multi-az": "עותק בכוננות באזור זמינות אחר שמחליף את הראשי אוטומטית כשהוא נופל. זמינות — לא ביצועים, ואי אפשר לקרוא ממנו.",
+  "read replica": "עותק לקריאה בלבד שמתעדכן ברקע ומוריד עומס קריאה מהראשי. אפשר לקדם אותו לראשי בשעת חירום.",
+  "rto": "כמה זמן מותר למערכת להיות מושבתת. RTO של חמש דקות דורש ארכיטקטורה אחרת לגמרי מ-RTO של יום.",
+  "rpo": "כמה מידע מותר לאבד. RPO של דקה אומר גיבוי כמעט רציף; RPO של יום מסתפק בגיבוי לילי.",
+  "pilot light": "אסטרטגיית התאוששות: הליבה — בדרך כלל בסיס הנתונים — רצה תמיד באזור השני, וכל השאר עולה רק כשקורה אסון.",
+  "warm standby": "אסטרטגיית התאוששות: עותק מוקטן אבל עובד במלואו רץ תמיד, ובאסון פשוט מגדילים אותו."
+ },
+ "scenarios": [
+  [
+   "Store objects with 11 nines of durability",
+   "s3"
+  ],
+  [
+   "Run code with no servers to manage",
+   "lambda"
+  ],
+  [
+   "Shared POSIX filesystem across many EC2 instances",
+   "efs"
+  ],
+  [
+   "Single-digit millisecond NoSQL at any scale",
+   "dynamodb"
+  ],
+  [
+   "Cache database reads in memory",
+   "elasticache"
+  ],
+  [
+   "Decouple two services with a durable queue",
+   "sqs"
+  ],
+  [
+   "Fan one message out to many subscribers",
+   "sns"
+  ],
+  [
+   "Cache content at edge locations worldwide",
+   "cloudfront"
+  ],
+  [
+   "Route users by latency, geography or failover",
+   "route 53"
+  ],
+  [
+   "Record every API call for auditing",
+   "cloudtrail"
+  ],
+  [
+   "Collect metrics, logs and alarms",
+   "cloudwatch"
+  ],
+  [
+   "Dedicated private fibre from on-prem to AWS",
+   "direct connect"
+  ],
+  [
+   "Give private subnets outbound internet only",
+   "nat gateway"
+  ],
+  [
+   "Stateless subnet-level firewall with deny rules",
+   "nacl"
+  ],
+  [
+   "Stateful instance-level firewall",
+   "security group"
+  ],
+  [
+   "Rotate database credentials automatically",
+   "secrets manager"
+  ],
+  [
+   "Block SQL injection at layer 7",
+   "waf"
+  ],
+  [
+   "Detect threats from VPC flow and DNS logs",
+   "guardduty"
+  ],
+  [
+   "Find PII sitting in S3 buckets",
+   "macie"
+  ],
+  [
+   "Petabyte-scale analytics warehouse",
+   "redshift"
+  ],
+  [
+   "Run SQL straight over data in S3",
+   "athena"
+  ],
+  [
+   "Ingest real-time streaming data",
+   "kinesis"
+  ],
+  [
+   "Infrastructure as code with templates",
+   "cloudformation"
+  ],
+  [
+   "Migrate a database with minimal downtime",
+   "dms"
+  ],
+  [
+   "Ship petabytes when the network is too slow",
+   "snowball"
+  ],
+  [
+   "Automatic failover to a standby in another AZ",
+   "multi-az"
+  ],
+  [
+   "Scale read traffic off the primary database",
+   "read replica"
+  ],
+  [
+   "Spare capacity at up to 90% off",
+   "spot"
+  ],
+  [
+   "Managed Kubernetes control plane",
+   "eks"
+  ],
+  [
+   "Serverless containers with no EC2 hosts",
+   "fargate"
+  ]
+ ],
+ "sort": {
+  "bins": [
+   "compute",
+   "storage"
+  ],
+  "items": [
+   [
+    "EC2",
+    "compute"
+   ],
+   [
+    "Lambda",
+    "compute"
+   ],
+   [
+    "Fargate",
+    "compute"
+   ],
+   [
+    "ECS",
+    "compute"
+   ],
+   [
+    "EKS",
+    "compute"
+   ],
+   [
+    "Batch",
+    "compute"
+   ],
+   [
+    "Lightsail",
+    "compute"
+   ],
+   [
+    "S3",
+    "storage"
+   ],
+   [
+    "EBS",
+    "storage"
+   ],
+   [
+    "EFS",
+    "storage"
+   ],
+   [
+    "FSx",
+    "storage"
+   ],
+   [
+    "Glacier",
+    "storage"
+   ],
+   [
+    "Storage Gateway",
+    "storage"
+   ],
+   [
+    "Snowball",
+    "storage"
+   ]
+  ]
+ },
+ "hints": [
+  [
+   "most cost[- ]effective|lowest cost|cheapest|reduce cost",
+   "ניסוח של עלות ← מעדיפים serverless, ‏Spot, מדיניות מחזור חיים ושירות מנוהל, על פני שרת שרץ כל הזמן."
+  ],
+  [
+   "least operational overhead|minimal management|no servers to manage|fully managed",
+   "ניסוח של מינימום תחזוקה ← האפשרות המנוהלת או חסרת השרתים כמעט תמיד מנצחת."
+  ],
+  [
+   "highly available|high availability|fault toler|survive an? (az|availability zone)",
+   "ניסוח של זמינות גבוהה ← מחפשים Multi-AZ, כמה רשתות משנה, ומאזן עומסים עם בדיקת תקינות."
+  ],
+  [
+   "disaster recovery|rpo|rto|another region",
+   "ניסוח של התאוששות מאסון ← מתאימים את הדפוס ל-RTO: גיבוי ושחזור, אחר כך pilot light, אחר כך warm standby, ולבסוף פעיל-פעיל."
+  ],
+  [
+   "encrypt|at rest|in transit|kms|compliance",
+   "ניסוח של אבטחה ← KMS למפתחות, TLS לתעבורה, ותפקיד IAM במקום סיסמה שמורה בקוד."
+  ],
+  [
+   "decouple|asynchronous|spike|buffer|queue",
+   "ניסוח של ניתוק בין מערכות ← SQS אוגר עבודה, SNS מפזר לכולם, EventBridge מנתב לפי כלל."
+  ],
+  [
+   "latency|closest|global users|worldwide",
+   "ניסוח של זמן תגובה ← CloudFront לתוכן, Global Accelerator ל-TCP ול-UDP, וניתוב לפי זמן תגובה ב-Route 53."
+  ],
+  [
+   "scale|scaling|variable (load|traffic)|unpredictable",
+   "ניסוח של גדילה ← קבוצת Auto Scaling, מצב on-demand ב-DynamoDB, או שירות חסר שרתים שיורד עד אפס."
+  ],
+  [
+   "on-premises|hybrid|existing data ?cent(er|re)",
+   "ניסוח של סביבה היברידית ← Direct Connect או VPN אתר-לאתר, Storage Gateway, ו-DataSync להעברות גדולות."
+  ],
+  [
+   "audit|who (did|made)|track (api|changes)|governance",
+   "ניסוח של ביקורת ← CloudTrail מתעד קריאות API, ו-Config מתעד את מצב ההגדרות."
+  ],
+  [
+   "analytic|query|data ?warehouse|petabyte|report",
+   "ניסוח של אנליטיקה ← Athena מעל S3, ‏Redshift למחסן נתונים, ו-EMR למסגרות ביג דאטה."
+  ],
+  [
+   "cross[- ]account|another aws account|third[- ]party access",
+   "ניסוח של גישה בין חשבונות ← תפקיד IAM שמאמצים דרך STS, אף פעם לא מפתחות גישה משותפים."
+  ]
+ ],
+ "domainCues": [
+  "\\bsecur(e|ely|ity)\\b|encrypt|least[- ]privilege|unauthori[sz]ed|permissions?\\b|access control|complian(ce|t)|credentials?|\\bIAM\\b|\\bKMS\\b|protect|attack|DDoS|vulnerab|audit|\\bMFA\\b|sensitive|restrict(ed)? access|private(ly)? (connect|access)|in transit|at rest|intrusion|malicious",
+  "highly available|high availability|fault[- ]toleran|disaster recovery|\\bRPO\\b|\\bRTO\\b|fail ?over|resilien|durab|decoupl|loosely coupled|data loss|outage|redundan|multi-AZ|Availability Zone (failure|outage)|recover|single point of failure|retry|survive",
+  "performance|latency|throughput|\\bscal(e|es|able|ability|ing)\\b|\\bIOPS\\b|faster|real[- ]time|cach(e|ing)|high-performing|response time|concurrent|burst|milliseconds?|speed|bottleneck",
+  "cost[- ]effective|lowest cost|least (expensive|costly|cost)|minimi[sz]e (the )?costs?|reduce (the )?costs?|economical|cost[- ]optimi|cheapest|lower (the )?costs?|costs? (savings|less)|without (additional|incurring) costs?|\\bbudget|pay (only )?for|spend"
+ ],
+ "triggers": [
+  [
+   "\"most cost-effective\"",
+   "Optimise for spend: serverless, Spot, lifecycle tiers, right-sized commitments — even if it costs some operational simplicity."
+  ],
+  [
+   "\"least operational overhead\"",
+   "Optimise for managed: pick the option AWS runs for you, even when a hand-built one is cheaper."
+  ],
+  [
+   "\"highly available\"",
+   "Survive losing one AZ: Multi-AZ, several subnets, health-checked load balancing."
+  ],
+  [
+   "\"fault tolerant\"",
+   "Survive losing a component with no data loss — stronger than highly available."
+  ],
+  [
+   "\"real-time\"",
+   "Streaming with per-record delivery: Kinesis Data Streams, not a batching delivery service."
+  ],
+  [
+   "\"near real-time\"",
+   "Buffered delivery measured in seconds to minutes: Firehose and friends."
+  ],
+  [
+   "\"decouple\" / \"spike\" / \"buffer\"",
+   "Put a queue between producer and consumer so a rate mismatch stops being an outage."
+  ],
+  [
+   "\"no code changes\" / \"lift and shift\"",
+   "Rehost or a drop-in managed equivalent, not a re-architecture."
+  ],
+  [
+   "\"must not traverse the internet\"",
+   "VPC endpoints or PrivateLink, not a NAT gateway."
+  ],
+  [
+   "\"who did what\" / \"audit\"",
+   "CloudTrail for API calls, Config for configuration state — they are not interchangeable."
+  ],
+  [
+   "Absolute words: always, never, all",
+   "Usually a distractor. Read the stated constraint again before trusting one."
+  ]
+ ],
+ "pillars": [
+  [
+   "cost|cheap|expensive|spend|budget|price|pricing|billed",
+   "Cost Optimization"
+  ],
+  [
+   "operational overhead|managed|maintenance|patch|undifferentiated|manual|administer",
+   "Operational Excellence"
+  ],
+  [
+   "availab|fault|resilien|failover|durab|backup|recover|multi-az|disaster",
+   "Reliability"
+  ],
+  [
+   "encrypt|iam|least privilege|public|credential|secret|compliance|audit|secure",
+   "Security"
+  ],
+  [
+   "latenc|throughput|performance|scale|scaling|fast|slow|bottleneck",
+   "Performance Efficiency"
+  ]
+ ],
+ "path": [
+  {
+   "id": "found",
+   "nm": "Stage 1 · Foundations",
+   "em": "🧱",
+   "desc": "IAM, EC2 and S3 — the bedrock every other question builds on.",
+   "secs": [
+    0,
+    1,
+    7
+   ],
+   "need": 30
+  },
+  {
+   "id": "core",
+   "nm": "Stage 2 · Core Services",
+   "em": "⚙️",
+   "desc": "Storage, databases, load balancing and scaling.",
+   "secs": [
+    3,
+    4,
+    5,
+    13
+   ],
+   "need": 40
+  },
+  {
+   "id": "net",
+   "nm": "Stage 3 · Networking & Delivery",
+   "em": "🌐",
+   "desc": "VPC, Route 53, CloudFront and global delivery.",
+   "secs": [
+    19,
+    6,
+    8
+   ],
+   "need": 35
+  },
+  {
+   "id": "modern",
+   "nm": "Stage 4 · Serverless & Decoupling",
+   "em": "⚡",
+   "desc": "Lambda, DynamoDB, containers, SQS and SNS.",
+   "secs": [
+    12,
+    10,
+    11
+   ],
+   "need": 40
+  },
+  {
+   "id": "secure",
+   "nm": "Stage 5 · Security & Governance",
+   "em": "🔐",
+   "desc": "KMS, Organizations, monitoring and audit.",
+   "secs": [
+    18,
+    17,
+    16
+   ],
+   "need": 35
+  },
+  {
+   "id": "archi",
+   "nm": "Stage 6 · Architecture & Cost",
+   "em": "🏛",
+   "desc": "DR patterns, migrations, Well-Architected and cost control.",
+   "secs": [
+    20,
+    22,
+    9,
+    14
+   ],
+   "need": 35
+  },
+  {
+   "id": "final",
+   "nm": "Stage 7 · Exam Prep",
+   "em": "🎓",
+   "desc": "Mock exams until you clear 72% twice.",
+   "secs": [],
+   "need": 0,
+   "mocks": 2
+  }
+ ],
+ "motivation": {
+  "daily": [
+   "כל שאלה שאתה פותר היום היא אחוז שלא תצטרך לנחש בבחינה.",
+   "אתה לא צריך לדעת הכול. אתה צריך לדעת להחליט.",
+   "72% זה הרף. כל סשן מקרב אותך אליו.",
+   "מי שפותר 65 שאלות באימון, לא נבהל מ-65 במבחן.",
+   "ארכיטקט טוב לא זוכר הכול — הוא יודע מה לבחור.",
+   "התמדה קטנה כל יום מנצחת יום אחד של לחץ.",
+   "היום עוד נושא אחד. זה הכול.",
+   "הבחינה בודקת שיקול דעת, לא שינון.",
+   "מי שמתאמן על הקשה, מקבל את הקלה במתנה.",
+   "עוד סשן, עוד צעד. אתה בכיוון הנכון."
+  ],
+  "right": [
+   "יפה. עוד אחת בכיס.",
+   "בדיוק. ככה זה ייראה בבחינה.",
+   "מצוין — השיקול היה נכון.",
+   "זהו. תמשיך ככה.",
+   "תשובה של ארכיטקט.",
+   "נכון, ובביטחון."
+  ],
+  "wrong": [
+   "בסדר גמור. עכשיו זה נשאר לך בראש.",
+   "טעות כאן שווה נקודה במבחן.",
+   "תקרא את ההסבר — את זו כבר לא תפספס.",
+   "גם ארכיטקטים טועים. פשוט לא פעמיים.",
+   "זו בדיוק הסיבה שאתה מתאמן."
+  ],
+  "streak": [
+   "רצף יפה. אל תעצור עכשיו.",
+   "אתה בקצב. תשמור עליו.",
+   "ככה נראה ביטחון ביום הבחינה."
+  ],
+  "pass": [
+   "עברת. בדיוק ההרגשה שאתה רוצה ביום הבחינה.",
+   "מעל הרף. עכשיו תעשה את זה שוב, ושוב.",
+   "זה לא מזל. זו עבודה."
+  ],
+  "fail": [
+   "עוד לא — אבל עכשיו אתה יודע בדיוק מה חסר.",
+   "הציון הזה הוא מפה, לא גזר דין.",
+   "תחזור לדומיין האדום. שם מחכים לך האחוזים."
+  ],
+  "learn": [
+   "נושא שלם מאחוריך. זה כבר נשאר איתך.",
+   "עוד אבן בקיר. הקיר הזה הוא התעודה.",
+   "למדת, נבחנת, עברת. זה כל הסיפור."
+  ]
+ },
+ "cheer": [
+  "שאלה 1. הכי קל להיות אופטימי עכשיו.",
+  "שתיים. כבר יש לך רצף. טכנית.",
+  "שלוש שאלות. זה כבר הרגל.",
+  "ארבע. S3 עדיין עומד, וגם אתה.",
+  "חמש. אחוז אחד מהדרך. תרגיש בבית.",
+  "שש. הטיימר בקושי שם לב אליך.",
+  "שבע. מספר מזל — אבל התשובה לא הייתה מזל.",
+  "שמונה. עדיין נשאר לך יותר זמן ממה שיש ל-Lambda.",
+  "תשע. עוד אחת ואתה בספרות כפולות.",
+  "עשר! ספרות כפולות. מי אמר שלא תגיע.",
+  "אחת עשרה. בקצב הזה תסיים לפני ש-EBS מסיים snapshot.",
+  "שתים עשרה. תריסר שלם. אפשר לארוז אותך.",
+  "שלוש עשרה. מזל רע? לא במבחן הזה.",
+  "ארבע עשרה. שבועיים, במטבע של שאלות.",
+  "חמש עשרה. בדיוק כמה דקות ש-Lambda מוכנה לעבוד.",
+  "שש עשרה. רבע? כמעט. אל תבדוק במחשבון.",
+  "שבע עשרה. אתה כבר יודע יותר ממה שידעת הבוקר.",
+  "שמונה עשרה. גיל הבגרות — גם של הידע שלך.",
+  "תשע עשרה. כמספר המבחנים כאן. צירוף מקרים מוחלט.",
+  "עשרים. שליש. כן, בדקתי בשבילך.",
+  "עשרים ואחת. בלאק ג'ק. בקזינו היית מרוויח.",
+  "עשרים ושתיים. הזמן עף כשכיף. או כשלוחצים.",
+  "עשרים ושלוש. קצב יפה. אל תספר לטיימר.",
+  "עשרים וארבע. שעה שלמה, בשאלות.",
+  "עשרים וחמש. רבע מהמבחן. עכשיו זה רציני.",
+  "עשרים ושש. כמספר האותיות באנגלית. סיימת את כולן.",
+  "עשרים ושבע. עדיין מהיר יותר מ-Glacier.",
+  "עשרים ושמונה. פברואר שלם מאחוריך.",
+  "עשרים ותשע. שנה מעוברת. גם אתה מיוחד.",
+  "שלושים. המינימום של Standard-IA — אתה כבר לא זמני.",
+  "שלושים ואחת. חודש שלם של שאלות.",
+  "שלושים ושתיים. עוד אחת ואתה בחצי.",
+  "שלושים ושלוש. יותר מחצי! מכאן זה במורד.",
+  "שלושים וארבע. הצד השני של ההר.",
+  "שלושים וחמש. עוד יש לך יותר תשובות מ-AZ-ים באזור.",
+  "שלושים ושש. קצב של מישהו שעובר.",
+  "שלושים ושבע. אף אחד לא סופר חוץ ממך. וממני.",
+  "שלושים ושמונה. הריכוז שלך היום מרשים.",
+  "שלושים ותשע. עוד רגע ארבעים.",
+  "ארבעים. גיל החוכמה. או לפחות של הארכיטקטורה.",
+  "ארבעים ואחת. כמעט התשובה לכל השאלות.",
+  "ארבעים ושתיים. התשובה לחיים, ליקום ולכל השאר. ולשאלה הזאת.",
+  "ארבעים ושלוש. אחרי 42 הכול בונוס.",
+  "ארבעים וארבע. עוד 21 ואתה בבית.",
+  "ארבעים וחמש. כמעט שלושה רבעים. תנשום.",
+  "ארבעים ושש. השעון עדיין בצד שלך.",
+  "ארבעים ושבע. נשאר פחות ממה שכבר עשית.",
+  "ארבעים ושמונה. שעתיים, בדקות. גם אתה עמיד.",
+  "ארבעים ותשע. שבע בריבוע. אלגנטי.",
+  "חמישים! החלק הקשה מאחוריך.",
+  "חמישים ואחת. ארבע עשרה נשארו. אפשר לספור על האצבעות.",
+  "חמישים ושתיים. שבועות בשנה. סגרת שנה.",
+  "חמישים ושלוש. כמו Route 53. במקרה? לא נראה לי.",
+  "חמישים וארבע. הסוף כבר נראה מכאן.",
+  "חמישים וחמש. עשר נשארו. זה כלום.",
+  "חמישים ושש. רוב האנשים כבר קמו לקפה. אתה לא.",
+  "חמישים ושבע. שמונה. מתחילים לספור לאחור.",
+  "חמישים ושמונה. שבע. תחזיק.",
+  "חמישים ותשע. שש. ממש קרוב.",
+  "שישים. חמש נשארו. אתה כבר שם.",
+  "שישים ואחת. ארבע. אפשר להתחיל לחייך.",
+  "שישים ושתיים. שלוש. כמעט.",
+  "שישים ושלוש. שתיים. אל תתרשל עכשיו.",
+  "שישים וארבע. אחרונה אחת. תן הכול.",
+  "שישים וחמש. זהו. עברת את כל המבחן."
+ ]
+}

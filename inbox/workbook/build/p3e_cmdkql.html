@@ -1,0 +1,160 @@
+
+<section id="cmd">
+  <h2><span class="he">זיהוי פקודות</span><span class="en">Recognizing commands</span></h2>
+  <div class="he">
+  <p>שאלות מציגות פקודה עם חלק חסר ונותנות ארבע אפשרויות. לא צריך לזכור Parameters בעל פה. צריך לזהות את המבנה של השמות.</p>
+  <div class="card">
+    <h3>שני הכללים</h3>
+    <ul>
+      <li><b>שורת הפקודה (Azure CLI):</b> מתחילה ב-<span class="name">az</span>, אחר כך שם השירות, לפעמים תת שירות, ובסוף הפעולה. הפעולות הנפוצות: <span class="name">create</span>, <span class="name">delete</span>, <span class="name">show</span>, <span class="name">list</span>, <span class="name">update</span>, <span class="name">start</span>, <span class="name">stop</span>. Parameters כתובים באותיות קטנות עם שני מקפים, למשל <span class="name">--resource-group</span>.</li>
+      <li><b>פאוורשל (Az module):</b> פועל, מקף, ואז <span class="name">Az</span> ושם עצם. הפעלים הנפוצים: יצירה <span class="name">New</span>, קריאה <span class="name">Get</span>, שינוי <span class="name">Set</span> או <span class="name">Update</span>, מחיקה <span class="name">Remove</span>, הוספה לאובייקט בזיכרון <span class="name">Add</span>, הפעלה <span class="name">Start</span>, עצירה <span class="name">Stop</span>. Parameters מתחילים במקף אחד, למשל <span class="name">-ResourceGroupName</span>.</li>
+      <li><b>הדפוס שהכי נשאל בפאוורשל:</b> קוראים אובייקט, משנים אותו בזיכרון, ואז <b>שולחים אותו חזרה</b>. הוספת Subnet לא נשמרת עד <span class="name">Set-AzVirtualNetwork</span>. שינוי VM size לא נשמר עד <span class="name">Update-AzVM</span>. כלל חדש ב-Firewall לא נשמר עד <span class="name">Set-AzNetworkSecurityGroup</span>.</li>
+    </ul>
+  </div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>משימה</th><th>שורת פקודה</th><th>פאוורשל</th></tr></thead>
+    <tbody>
+      <tr><td>Resource group</td><td><span class="name">az group create</span></td><td><span class="name">New-AzResourceGroup</span></td></tr>
+      <tr><td>פריסת Template ל-Resource group</td><td><span class="name">az deployment group create</span></td><td><span class="name">New-AzResourceGroupDeployment</span></td></tr>
+      <tr><td>Deployment ברמת Subscription</td><td><span class="name">az deployment sub create</span></td><td><span class="name">New-AzSubscriptionDeployment</span></td></tr>
+      <tr><td>What-if preview של Deployment</td><td><span class="name">az deployment group what-if</span></td><td>Parameter <span class="name">-WhatIf</span> על פקודת ה-Deployment</td></tr>
+      <tr><td>המרת Template לביספ</td><td><span class="name">az bicep decompile</span></td><td>אין. משתמשים בשורת הפקודה</td></tr>
+      <tr><td>VM</td><td><span class="name">az vm create</span></td><td><span class="name">New-AzVM</span></td></tr>
+      <tr><td>עצירה עם שחרור, בלי חיוב</td><td><span class="name">az vm deallocate</span>. שימו לב: <span class="name">az vm stop</span> לא משחרר וממשיך לחייב</td><td><span class="name">Stop-AzVM</span> משחרר כברירת מחדל. עם <span class="name">-StayProvisioned</span> הוא לא משחרר</td></tr>
+      <tr><td>שינוי VM size</td><td><span class="name">az vm resize</span></td><td>משנים את הגודל באובייקט ואז <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>Data disk</td><td><span class="name">az vm disk attach</span></td><td><span class="name">Add-AzVMDataDisk</span> ואז <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>Storage account</td><td><span class="name">az storage account create</span></td><td><span class="name">New-AzStorageAccount</span></td></tr>
+      <tr><td>Container Blobs</td><td><span class="name">az storage container create</span></td><td><span class="name">New-AzStorageContainer</span>, עם הקשר מ-<span class="name">New-AzStorageContext</span></td></tr>
+      <tr><td>קישור מוגבל</td><td><span class="name">az storage container generate-sas</span>, <span class="name">az storage blob generate-sas</span></td><td><span class="name">New-AzStorageContainerSASToken</span>, <span class="name">New-AzStorageBlobSASToken</span></td></tr>
+      <tr><td>העתקת נתונים מהירה</td><td colspan="2"><span class="name">azcopy copy</span> להעתקה, <span class="name">azcopy sync</span> לסנכרון. זה כלי נפרד, לא חלק משתי השיטות</td></tr>
+      <tr><td>VNet</td><td><span class="name">az network vnet create</span></td><td><span class="name">New-AzVirtualNetwork</span></td></tr>
+      <tr><td>Subnet</td><td><span class="name">az network vnet subnet create</span></td><td><span class="name">Add-AzVirtualNetworkSubnetConfig</span> ואז <span class="name">Set-AzVirtualNetwork</span></td></tr>
+      <tr><td>Peering בין רשתות</td><td><span class="name">az network vnet peering create</span></td><td><span class="name">Add-AzVirtualNetworkPeering</span>, פעם לכל כיוון</td></tr>
+      <tr><td>כלל ב-NSG</td><td><span class="name">az network nsg rule create</span></td><td><span class="name">Add-AzNetworkSecurityRuleConfig</span> ואז <span class="name">Set-AzNetworkSecurityGroup</span></td></tr>
+      <tr><td>IP flow verify ו-Next hop</td><td><span class="name">az network watcher test-ip-flow</span>, <span class="name">az network watcher show-next-hop</span></td><td><span class="name">Test-AzNetworkWatcherIPFlow</span>, <span class="name">Get-AzNetworkWatcherNextHop</span></td></tr>
+      <tr><td>Role assignment</td><td><span class="name">az role assignment create</span></td><td><span class="name">New-AzRoleAssignment</span></td></tr>
+      <tr><td>Policy assignment</td><td><span class="name">az policy assignment create</span></td><td><span class="name">New-AzPolicyAssignment</span></td></tr>
+      <tr><td>Lock</td><td><span class="name">az lock create</span></td><td><span class="name">New-AzResourceLock</span></td></tr>
+      <tr><td>Tags בלי למחוק קיימות</td><td><span class="name">az tag update</span> עם פעולת מיזוג <span class="name">Merge</span></td><td><span class="name">Update-AzTag</span> עם <span class="name">-Operation Merge</span></td></tr>
+      <tr><td>העברת משאבים</td><td><span class="name">az resource move</span></td><td><span class="name">Move-AzResource</span></td></tr>
+      <tr><td>Web app ו-Deployment slot</td><td><span class="name">az webapp create</span>, <span class="name">az webapp deployment slot create</span>, <span class="name">az webapp deployment slot swap</span></td><td><span class="name">New-AzWebApp</span>, <span class="name">New-AzWebAppSlot</span>, <span class="name">Switch-AzWebAppSlot</span></td></tr>
+      <tr><td>Containers</td><td><span class="name">az acr create</span>, <span class="name">az acr build</span>, <span class="name">az container create</span>, <span class="name">az containerapp create</span></td><td><span class="name">New-AzContainerRegistry</span>, <span class="name">New-AzContainerGroup</span></td></tr>
+      <tr><td>הפעלת גיבוי ל-VM</td><td><span class="name">az backup protection enable-for-vm</span></td><td><span class="name">Enable-AzRecoveryServicesBackupProtection</span></td></tr>
+      <tr><td>משתמשים וקבוצות</td><td><span class="name">az ad user create</span>, <span class="name">az ad group create</span></td><td>המודול הישן של ה-Entra ID הוצא משימוש. היום משתמשים במודול של מיקרוסופט גרף, למשל <span class="name">New-MgUser</span></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <div class="en">
+  <p>Questions show a command with a missing part and give four options. You do not need to memorize parameters. You need to recognize the structure of the names.</p>
+  <div class="card">
+    <h3>The two rules</h3>
+    <ul>
+      <li><b>Azure CLI:</b> starts with <span class="name">az</span>, then the service name, sometimes a sub-service, and finally the action. The common actions: <span class="name">create</span>, <span class="name">delete</span>, <span class="name">show</span>, <span class="name">list</span>, <span class="name">update</span>, <span class="name">start</span>, <span class="name">stop</span>. Parameters are lowercase with two dashes, for example <span class="name">--resource-group</span>.</li>
+      <li><b>PowerShell (Az module):</b> a verb, a dash, then <span class="name">Az</span> and a noun. The common verbs: create <span class="name">New</span>, read <span class="name">Get</span>, change <span class="name">Set</span> or <span class="name">Update</span>, delete <span class="name">Remove</span>, add to an object in memory <span class="name">Add</span>, start <span class="name">Start</span>, stop <span class="name">Stop</span>. Parameters start with one dash, for example <span class="name">-ResourceGroupName</span>.</li>
+      <li><b>The most asked PowerShell pattern:</b> read an object, change it in memory, then <b>send it back</b>. Adding a subnet is not saved until <span class="name">Set-AzVirtualNetwork</span>. Resizing a VM is not saved until <span class="name">Update-AzVM</span>. A new NSG rule is not saved until <span class="name">Set-AzNetworkSecurityGroup</span>.</li>
+    </ul>
+  </div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Task</th><th>Azure CLI</th><th>PowerShell</th></tr></thead>
+    <tbody>
+      <tr><td>Resource group</td><td><span class="name">az group create</span></td><td><span class="name">New-AzResourceGroup</span></td></tr>
+      <tr><td>Deploy a template to a resource group</td><td><span class="name">az deployment group create</span></td><td><span class="name">New-AzResourceGroupDeployment</span></td></tr>
+      <tr><td>Subscription-level deployment</td><td><span class="name">az deployment sub create</span></td><td><span class="name">New-AzSubscriptionDeployment</span></td></tr>
+      <tr><td>Deployment preview</td><td><span class="name">az deployment group what-if</span></td><td>The <span class="name">-WhatIf</span> parameter on the deployment command</td></tr>
+      <tr><td>Convert a template to Bicep</td><td><span class="name">az bicep decompile</span></td><td>None. Use the CLI</td></tr>
+      <tr><td>Virtual machine</td><td><span class="name">az vm create</span></td><td><span class="name">New-AzVM</span></td></tr>
+      <tr><td>Stop with deallocation, no billing</td><td><span class="name">az vm deallocate</span>. Note: <span class="name">az vm stop</span> does not deallocate and keeps billing</td><td><span class="name">Stop-AzVM</span> deallocates by default. With <span class="name">-StayProvisioned</span> it does not</td></tr>
+      <tr><td>Resize a VM</td><td><span class="name">az vm resize</span></td><td>Change the size in the object, then <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>Data disk</td><td><span class="name">az vm disk attach</span></td><td><span class="name">Add-AzVMDataDisk</span> then <span class="name">Update-AzVM</span></td></tr>
+      <tr><td>Storage account</td><td><span class="name">az storage account create</span></td><td><span class="name">New-AzStorageAccount</span></td></tr>
+      <tr><td>Blob container</td><td><span class="name">az storage container create</span></td><td><span class="name">New-AzStorageContainer</span>, with a context from <span class="name">New-AzStorageContext</span></td></tr>
+      <tr><td>SAS</td><td><span class="name">az storage container generate-sas</span>, <span class="name">az storage blob generate-sas</span></td><td><span class="name">New-AzStorageContainerSASToken</span>, <span class="name">New-AzStorageBlobSASToken</span></td></tr>
+      <tr><td>Fast data copy</td><td colspan="2"><span class="name">azcopy copy</span> to copy, <span class="name">azcopy sync</span> to sync. A separate tool, not part of either one</td></tr>
+      <tr><td>Virtual network</td><td><span class="name">az network vnet create</span></td><td><span class="name">New-AzVirtualNetwork</span></td></tr>
+      <tr><td>Subnet</td><td><span class="name">az network vnet subnet create</span></td><td><span class="name">Add-AzVirtualNetworkSubnetConfig</span> then <span class="name">Set-AzVirtualNetwork</span></td></tr>
+      <tr><td>Peering</td><td><span class="name">az network vnet peering create</span></td><td><span class="name">Add-AzVirtualNetworkPeering</span>, once for each direction</td></tr>
+      <tr><td>NSG rule</td><td><span class="name">az network nsg rule create</span></td><td><span class="name">Add-AzNetworkSecurityRuleConfig</span> then <span class="name">Set-AzNetworkSecurityGroup</span></td></tr>
+      <tr><td>IP flow verify and next hop</td><td><span class="name">az network watcher test-ip-flow</span>, <span class="name">az network watcher show-next-hop</span></td><td><span class="name">Test-AzNetworkWatcherIPFlow</span>, <span class="name">Get-AzNetworkWatcherNextHop</span></td></tr>
+      <tr><td>Role assignment</td><td><span class="name">az role assignment create</span></td><td><span class="name">New-AzRoleAssignment</span></td></tr>
+      <tr><td>Policy assignment</td><td><span class="name">az policy assignment create</span></td><td><span class="name">New-AzPolicyAssignment</span></td></tr>
+      <tr><td>Lock</td><td><span class="name">az lock create</span></td><td><span class="name">New-AzResourceLock</span></td></tr>
+      <tr><td>Tags without deleting existing ones</td><td><span class="name">az tag update</span> with the <span class="name">Merge</span> operation</td><td><span class="name">Update-AzTag</span> with <span class="name">-Operation Merge</span></td></tr>
+      <tr><td>Move resources</td><td><span class="name">az resource move</span></td><td><span class="name">Move-AzResource</span></td></tr>
+      <tr><td>Web app and slot</td><td><span class="name">az webapp create</span>, <span class="name">az webapp deployment slot create</span>, <span class="name">az webapp deployment slot swap</span></td><td><span class="name">New-AzWebApp</span>, <span class="name">New-AzWebAppSlot</span>, <span class="name">Switch-AzWebAppSlot</span></td></tr>
+      <tr><td>Containers</td><td><span class="name">az acr create</span>, <span class="name">az acr build</span>, <span class="name">az container create</span>, <span class="name">az containerapp create</span></td><td><span class="name">New-AzContainerRegistry</span>, <span class="name">New-AzContainerGroup</span></td></tr>
+      <tr><td>Enable VM backup</td><td><span class="name">az backup protection enable-for-vm</span></td><td><span class="name">Enable-AzRecoveryServicesBackupProtection</span></td></tr>
+      <tr><td>Users and groups</td><td><span class="name">az ad user create</span>, <span class="name">az ad group create</span></td><td>The old AzureAD module is retired. Today you use the Microsoft Graph module, for example <span class="name">New-MgUser</span></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</section>
+
+<section id="kql">
+  <h2><span class="he">שאילתות לוגים</span><span class="en">Log queries</span></h2>
+  <div class="he">
+  <p>במבחן תראה שאילתה קצרה ותצטרך להבין מה היא מחזירה, או לבחור את האופרטור החסר. שאילתה מתחילה בשם של טבלה, ואחריה שלבים שמופרדים בקו אנכי. כל שלב מקבל את התוצאה של השלב שלפניו, כמו צינור.</p>
+  <div class="note"><b>לראות שאילתות אמיתיות:</b> במעבדה 17 פותחים עשר שאילתות מוכנות ב-Log Analytics workspace, קוראים כל אחת לפי השלבים בטבלה, ומשנים בה דבר אחד. אל תכתוב מאפס. קרא, תגיד מה היא מחזירה, שנה, והרץ.</div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>אופרטור</th><th>מה הוא עושה</th><th>המקביל במסד נתונים</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">where</span></td><td>מסנן שורות לפי תנאי</td><td>WHERE</td></tr>
+      <tr><td><span class="name">project</span></td><td>בוחר אילו עמודות להציג</td><td>SELECT</td></tr>
+      <tr><td><span class="name">extend</span></td><td>מוסיף עמודה מחושבת</td><td>עמודה מחושבת</td></tr>
+      <tr><td><span class="name">summarize</span> ... <span class="name">by</span></td><td>מקבץ ומחשב: ספירה, ממוצע, מקסימום. ספירה היא <span class="name">count()</span>, ממוצע הוא <span class="name">avg()</span></td><td>GROUP BY</td></tr>
+      <tr><td><span class="name">sort by</span>, <span class="name">order by</span></td><td>ממיין, יורד כברירת מחדל</td><td>ORDER BY</td></tr>
+      <tr><td><span class="name">top</span></td><td>מחזיר את המובילים לפי עמודה</td><td>TOP</td></tr>
+      <tr><td><span class="name">take</span>, <span class="name">limit</span></td><td>מחזיר מספר שורות כלשהן, בלי סדר</td><td>LIMIT</td></tr>
+      <tr><td><span class="name">ago()</span></td><td>זמן יחסי מעכשיו, למשל שעה או יום אחורה</td><td></td></tr>
+      <tr><td><span class="name">bin()</span></td><td>מחלק את הזמן לסלים, למשל של 5 דקות, בשביל גרף</td><td></td></tr>
+      <tr><td><span class="name">render</span></td><td>מציג את התוצאה כגרף, למשל גרף זמן</td><td></td></tr>
+      <tr><td><span class="name">join</span></td><td>מחבר שתי טבלאות לפי עמודה משותפת</td><td>JOIN</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>טבלה</th><th>מה יש בה</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">Heartbeat</span></td><td>דופק מכל VM עם Agent. משמש כדי לגלות VM שהפסיקה לדווח</td></tr>
+      <tr><td><span class="name">Perf</span></td><td>מוני ביצועים כמו מעבד, זיכרון ודיסק</td></tr>
+      <tr><td><span class="name">Event</span></td><td>יומני אירועים של ווינדוס</td></tr>
+      <tr><td><span class="name">Syslog</span></td><td>יומני מערכת של לינוקס</td></tr>
+      <tr><td><span class="name">AzureActivity</span></td><td>ה-Activity log: מי עשה מה ברמת הניהול</td></tr>
+      <tr><td><span class="name">AzureDiagnostics</span></td><td>Resource logs שנשלחו ב-Diagnostic settings, בפורמט הישן</td></tr>
+      <tr><td><span class="name">SecurityEvent</span></td><td>אירועי אבטחה של ווינדוס, למשל התחברות שנכשלה</td></tr>
+    </tbody>
+  </table></div>
+  <div class="good"><b>איך קוראים שאילתה:</b> קרא אותה כמו משפט. למשל: מתוך הטבלה של מוני הביצועים, השאר רק שורות של המעבד מהשעה האחרונה, חשב ממוצע לכל מחשב, והחזר את חמשת המחשבים עם הממוצע הגבוה ביותר. השלבים הם <span class="name">Perf</span>, ואז <span class="name">where</span>, <span class="name">summarize</span> ו-<span class="name">top</span>.</div>
+  </div>
+  <div class="en">
+  <p>On the exam you will see a short query and need to understand what it returns, or choose the missing operator. A query starts with a table name, followed by stages separated by a pipe. Each stage takes the result of the stage before it, like a pipeline.</p>
+  <div class="note"><b>To see real queries:</b> in lab 17 you open ten ready-made queries in the workspace, read each one by the stages in the table, and change one thing in it. Do not write from scratch. Read, say what it returns, change it, and run it.</div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Operator</th><th>What it does</th><th>SQL equivalent</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">where</span></td><td>Filters rows by a condition</td><td>WHERE</td></tr>
+      <tr><td><span class="name">project</span></td><td>Chooses which columns to show</td><td>SELECT</td></tr>
+      <tr><td><span class="name">extend</span></td><td>Adds a calculated column</td><td>Calculated column</td></tr>
+      <tr><td><span class="name">summarize</span> ... <span class="name">by</span></td><td>Groups and calculates: count, average, maximum. Count is <span class="name">count()</span>, average is <span class="name">avg()</span></td><td>GROUP BY</td></tr>
+      <tr><td><span class="name">sort by</span>, <span class="name">order by</span></td><td>Sorts, descending by default</td><td>ORDER BY</td></tr>
+      <tr><td><span class="name">top</span></td><td>Returns the leaders by a column</td><td>TOP</td></tr>
+      <tr><td><span class="name">take</span>, <span class="name">limit</span></td><td>Returns some number of rows, in no order</td><td>LIMIT</td></tr>
+      <tr><td><span class="name">ago()</span></td><td>A time relative to now, for example an hour or a day back</td><td></td></tr>
+      <tr><td><span class="name">bin()</span></td><td>Divides time into buckets, for example 5 minutes, for a chart</td><td></td></tr>
+      <tr><td><span class="name">render</span></td><td>Shows the result as a chart, for example a time chart</td><td></td></tr>
+      <tr><td><span class="name">join</span></td><td>Combines two tables by a shared column</td><td>JOIN</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table class="card">
+    <thead><tr><th>Table</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><span class="name">Heartbeat</span></td><td>A heartbeat from every machine with an agent. Used to find a machine that stopped reporting</td></tr>
+      <tr><td><span class="name">Perf</span></td><td>Performance counters such as CPU, memory and disk</td></tr>
+      <tr><td><span class="name">Event</span></td><td>Windows event logs</td></tr>
+      <tr><td><span class="name">Syslog</span></td><td>Linux system logs</td></tr>
+      <tr><td><span class="name">AzureActivity</span></td><td>The activity log: who did what on the management plane</td></tr>
+      <tr><td><span class="name">AzureDiagnostics</span></td><td>Resource logs sent by diagnostic settings, in the legacy format</td></tr>
+      <tr><td><span class="name">SecurityEvent</span></td><td>Windows security events, for example a failed sign-in</td></tr>
+    </tbody>
+  </table></div>
+  <div class="good"><b>How to read a query:</b> read it like a sentence. For example: from the performance counters table, keep only CPU rows from the last hour, calculate an average per computer, and return the five computers with the highest average. The stages are <span class="name">Perf</span>, then <span class="name">where</span>, <span class="name">summarize</span> and <span class="name">top</span>.</div>
+  </div>
+</section>
