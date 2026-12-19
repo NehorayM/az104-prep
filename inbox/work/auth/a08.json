@@ -1,0 +1,500 @@
+[
+ {
+  "aid": 801,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.3",
+  "lvl": 2,
+  "q": "You try to move a VM and its disks and network interface from subscription Sub1 to Sub2 in the same tenant. Validation fails with a message that Sub2 is not registered to use the Microsoft.Compute namespace. What should you do?",
+  "o": [
+   "Register the Microsoft.Compute resource provider in Sub2, then retry the move",
+   "Assign yourself Owner on Sub1, then retry the move",
+   "Move Sub2 into the same management group as Sub1",
+   "Stop the VM, then retry the move"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The target subscription must have the resource provider registered for every resource type being moved, so registering Microsoft.Compute in Sub2 fixes the error (#0). Permissions on Sub1 (#1) do not register providers in Sub2. Management groups (#2) have nothing to do with provider registration. Stopping the VM (#3) does not change the provider registration.",
+  "x": "Cross-subscription move: same tenant, target has the resource providers registered.",
+  "review": ""
+ },
+ {
+  "aid": 802,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.4",
+  "lvl": 2,
+  "q": "An in-memory analytics application on a VM needs a high memory-to-vCPU ratio. Which VM series fits best?",
+  "o": [
+   "E-series (memory optimized)",
+   "F-series (compute optimized)",
+   "B-series (burstable)",
+   "D-series (general purpose)"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Memory-optimized E-series VMs (#0) have a high memory-to-vCPU ratio for in-memory workloads. F-series (#1) has a high vCPU-to-memory ratio, the opposite. B-series (#2) is burstable for mostly idle workloads. D-series (#3) is balanced, not memory-optimized.",
+  "x": "E/M = memory; F = compute; B = burstable; D = general purpose.",
+  "review": ""
+ },
+ {
+  "aid": 803,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.4",
+  "lvl": 3,
+  "q": "VM1 is one of three VMs in availability set AS1. The size you need for VM1 is not listed, because it is not available on the hardware cluster that hosts AS1. What should you do?",
+  "o": [
+   "Deallocate all VMs in AS1, then resize VM1",
+   "Deallocate only VM1, then resize it",
+   "Move VM1 to another resource group, then resize it",
+   "Restart VM1, then resize it"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "VMs in an availability set share a hardware cluster, so to get a size from another cluster you must deallocate every VM in the set before resizing (#0). Deallocating only VM1 (#1) is enough for a standalone VM, not for one in an availability set. Changing resource group (#2) does not change the hardware cluster. A restart (#3) keeps the VM on the same cluster.",
+  "x": "Size missing in an availability set → deallocate all VMs in the set.",
+  "review": ""
+ },
+ {
+  "aid": 804,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 2,
+  "q": "A data disk on VM1 is 128 GiB and must become 512 GiB. Which steps are needed?",
+  "o": [
+   "Increase the disk size in Azure, then extend the partition or volume inside the operating system",
+   "Increase the disk size in Azure only; the OS uses the new space automatically",
+   "Create a new 512 GiB disk and copy the data, because disks cannot grow",
+   "Shrink the OS disk to make room for the data disk"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Expanding a managed disk in Azure adds unallocated space, which you then extend into the partition inside the OS (#0). The OS does not grow the volume on its own (#1). Managed disks can be expanded (#2), so a copy is not required. Managed disks cannot be shrunk (#3), and the OS disk is unrelated.",
+  "x": "Expand the disk in Azure + extend the volume in the guest; disks never shrink.",
+  "review": ""
+ },
+ {
+  "aid": 805,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 3,
+  "q": "A database VM needs a data disk whose IOPS and throughput you can set independently of its size and change without downtime. The solution must cost less than Ultra Disk where possible. Which disk type should you use?",
+  "o": [
+   "Premium SSD v2",
+   "Premium SSD",
+   "Standard SSD",
+   "Standard HDD"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Premium SSD v2 (#0) lets you set capacity, IOPS and throughput separately, and it is generally cheaper than Ultra Disk for the same performance. Premium SSD (#1) ties performance to the size tier you pick. Standard SSD (#2) also ties performance to size and offers less of it. Standard HDD (#3) is for backups and infrequent access.",
+  "x": "Tune IOPS/throughput separately from size → Premium SSD v2 or Ultra (data disks only).",
+  "review": ""
+ },
+ {
+  "aid": 806,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 3,
+  "q": "A SQL Server VM has a separate data disk that holds only the transaction log, which is almost entirely written, not read. Which host caching setting does Microsoft recommend for that disk?",
+  "o": [
+   "None",
+   "ReadOnly",
+   "ReadWrite",
+   "Write-through with ReadWrite"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Host caching gives little benefit for a write-heavy sequential log, so Microsoft recommends None (#0) for log disks. ReadOnly (#1) helps disks that are mostly read, such as data files. ReadWrite (#2) suits the OS disk and is risky for database files that need write consistency. Write-through with ReadWrite (#3) is not a disk caching option.",
+  "x": "Disk caching: data (reads) → ReadOnly; log (writes) → None; OS disk → ReadWrite.",
+  "review": ""
+ },
+ {
+  "aid": 807,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 1,
+  "q": "Before patching VM1, you need a quick point-in-time copy of its OS disk that you can use to create a new disk if the patch fails. What should you create?",
+  "o": [
+   "A snapshot of the OS disk",
+   "A new availability set",
+   "An image in an Azure Compute Gallery",
+   "A lifecycle management rule"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A snapshot (#0) is a fast, full point-in-time copy of a managed disk that a new disk can be created from. An availability set (#1) protects against hardware failures, not bad patches. A gallery image (#2) is for creating many VMs from a generalized image, which is more than needed. Lifecycle rules (#3) apply to blobs in storage accounts.",
+  "x": "Point-in-time disk copy → snapshot.",
+  "review": ""
+ },
+ {
+  "aid": 808,
+  "type": "yn",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 2,
+  "q": "Series: VM availability. An application runs on two identical VMs in one Azure region. It must keep running if one datacenter (availability zone) in the region fails, and the VMs must have a 99.99% uptime SLA. Solution: You deploy the two VMs in one availability set with two fault domains. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "No (#1): an availability set spreads VMs across racks inside a datacenter, so a zone failure can take both down, and its SLA is 99.95%. Yes (#0) confuses fault domains, which are racks, with availability zones, which are separate datacenters.",
+  "x": "Availability set = racks in one datacenter (99.95%); zones = datacenters (99.99%).",
+  "review": "",
+  "series": "d2-avail"
+ },
+ {
+  "aid": 809,
+  "type": "yn",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 2,
+  "q": "Series: VM availability. An application runs on two identical VMs in one Azure region. It must keep running if one datacenter (availability zone) in the region fails, and the VMs must have a 99.99% uptime SLA. Solution: You deploy the two VMs in two different availability zones behind a zone-redundant Standard load balancer. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Yes (#0): VMs in two or more zones survive the loss of one zone and carry the 99.99% SLA, and the Standard load balancer spans zones. No (#1) would apply only if both VMs were in the same zone.",
+  "x": "Two+ VMs across zones → 99.99% and zone resilience.",
+  "review": "",
+  "series": "d2-avail"
+ },
+ {
+  "aid": 810,
+  "type": "yn",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 1,
+  "q": "Series: VM availability. An application runs on two identical VMs in one Azure region. It must keep running if one datacenter (availability zone) in the region fails, and the VMs must have a 99.99% uptime SLA. Solution: You run the application on a single VM with Premium SSD disks. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "No (#1): one VM has no protection against a zone failure, and even with Premium SSD its SLA is 99.9%, not 99.99%. Yes (#0) mixes up disk performance with availability.",
+  "x": "Single VM with Premium SSD = 99.9%; it does not survive a zone outage.",
+  "review": "",
+  "series": "d2-avail"
+ },
+ {
+  "aid": 811,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 1,
+  "q": "When you create an availability set, what is the maximum number of update domains you can configure?",
+  "o": [
+   "20",
+   "3",
+   "5",
+   "10"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An availability set can have up to 20 update domains (#0), and 5 is the default. Three (#1) is the usual maximum for fault domains, not update domains. Five (#2) is the default, not the maximum. Ten (#3) is not the limit.",
+  "x": "Availability set: up to 3 fault domains, up to 20 update domains (default 5).",
+  "review": ""
+ },
+ {
+  "aid": 812,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 2,
+  "q": "A Virtual Machine Scale Set must apply a new image to its instances in batches, so that some instances keep serving traffic during the update, without you upgrading each one manually. Which upgrade policy should you set?",
+  "o": [
+   "Rolling",
+   "Automatic",
+   "Manual",
+   "Scale-in policy NewestVM"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Rolling upgrade policy (#0) updates instances in batches, with a pause between them, so the application stays available. Automatic (#1) can upgrade all instances at the same time. Manual (#2) waits for you to upgrade each instance. A scale-in policy (#3) chooses which instances are removed when scaling in, not how they are upgraded.",
+  "x": "Scale set upgrade policies: Automatic, Rolling (batches), Manual.",
+  "review": ""
+ },
+ {
+  "aid": 813,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 2,
+  "q": "One instance of a Virtual Machine Scale Set is running a long job. If autoscale scales in, that instance must not be removed until the job finishes. What should you configure?",
+  "o": [
+   "Instance protection from scale-in on that instance",
+   "A NewestVM scale-in policy",
+   "A higher minimum instance count",
+   "A ReadOnly lock on the scale set"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Protecting an instance from scale-in (#0) stops autoscale from choosing it while other instances can still be removed. NewestVM (#1) changes which instance is removed first but could still pick this one. A higher minimum (#2) keeps more instances but does not protect a specific one. A ReadOnly lock (#3) blocks all scale operations and other changes.",
+  "x": "Keep a specific scale set instance → instance protection.",
+  "review": ""
+ },
+ {
+  "aid": 814,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.1",
+  "lvl": 1,
+  "q": "An Azure Container Registry name must be globally unique. Which name is valid?",
+  "o": [
+   "contosoregistry01",
+   "contoso-registry",
+   "cr",
+   "Contoso_Reg"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Registry names use 5 to 50 alphanumeric characters, so contosoregistry01 (#0) is valid. Hyphens (#1) are not allowed. Two characters (#2) is too short. Underscores (#3) are not allowed.",
+  "x": "ACR names: 5–50 alphanumeric characters; login server is the name followed by .azurecr.io.",
+  "review": ""
+ },
+ {
+  "aid": 815,
+  "type": "multi",
+  "s": 11,
+  "obj": "3.3.1",
+  "lvl": 2,
+  "q": "A build pipeline must push images to registry contosoacr, and an AKS cluster must pull them. Both use Microsoft Entra identities, and you must follow the principle of least privilege. Which two role assignments should you make on the registry? (Select TWO.)",
+  "o": [
+   "AcrPush for the pipeline's identity",
+   "AcrPull for the cluster's kubelet identity",
+   "Owner for the pipeline's identity",
+   "Contributor for the cluster's kubelet identity"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "AcrPush (#0) lets the pipeline push and pull images, and AcrPull (#1) lets the cluster only pull. Owner (#2) also manages the registry and its access, far more than needed. Contributor (#3) manages the registry resource, which a cluster that only pulls does not need.",
+  "x": "Registry access: AcrPull (pull), AcrPush (push + pull).",
+  "review": ""
+ },
+ {
+  "aid": 816,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.1",
+  "lvl": 2,
+  "q": "Developers sign in to an Azure Container Registry with its admin user account. Security asks you to stop using it. Why is this recommended?",
+  "o": [
+   "The admin user is one shared account with full push and pull rights, so actions cannot be traced to a person",
+   "The admin user can only pull images, so developers cannot push",
+   "The admin user works only from the Azure portal",
+   "The admin user expires every 24 hours"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The admin user is a single account with full push and pull access whose password is shared, so individual Microsoft Entra identities with AcrPull or AcrPush are recommended instead (#0). It can push as well as pull (#1). It works with the command line and other clients, not only the portal (#2). Its passwords do not expire every 24 hours (#3).",
+  "x": "Disable the registry admin user; use Entra identities with Acr* roles.",
+  "review": ""
+ },
+ {
+  "aid": 817,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.1",
+  "lvl": 2,
+  "q": "You must build container images in Azure every time code is committed to a Git repository, without maintaining a build machine with Docker. What should you use?",
+  "o": [
+   "ACR Tasks with a source code commit trigger",
+   "Azure Container Instances with a restart policy of Always",
+   "Geo-replication on the registry",
+   "A webhook on the registry"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "ACR Tasks (#0) builds images in Azure and can be triggered by commits to a Git repository. Container Instances (#1) runs containers; it is not a build service with commit triggers. Geo-replication (#2) copies images to other regions. A registry webhook (#3) fires after images are pushed; it does not build them.",
+  "x": "Build images in Azure on commit/base image update → ACR Tasks.",
+  "review": ""
+ },
+ {
+  "aid": 818,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.2",
+  "lvl": 2,
+  "q": "A container in Azure Container Instances must reach a database that has only a private IP address in virtual network VNet1. What should you do?",
+  "o": [
+   "Deploy the container group into a subnet of VNet1",
+   "Give the container group a public IP address",
+   "Create a service endpoint for Container Instances",
+   "Store the database password in a secure environment variable"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Deploying the container group into a subnet of VNet1 (#0), delegated to Container Instances, gives it a private IP that can reach private resources. A public IP (#1) does not give access to private addresses. There is no service endpoint (#2) that connects a container to private IPs. A secure environment variable (#3) hides a secret but does not provide network access.",
+  "x": "ACI → private resources: deploy the container group into a VNet subnet.",
+  "review": ""
+ },
+ {
+  "aid": 819,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.2",
+  "lvl": 2,
+  "q": "A container in Azure Container Instances needs a database password at startup. The value must not be shown in the container's properties in the portal or the API. What should you use?",
+  "o": [
+   "A secure environment variable",
+   "A standard environment variable",
+   "A command-line argument in the container definition",
+   "A tag on the container group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Secure environment variables (#0) are passed to the container but are not shown in its properties. A standard environment variable (#1) is visible in the container group's properties. A command-line argument (#2) is stored in plain text in the definition. Tags (#3) are plain metadata that anyone with read access can see.",
+  "x": "ACI secrets → secure environment variables (or a secret volume).",
+  "review": ""
+ },
+ {
+  "aid": 820,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.3",
+  "lvl": 2,
+  "q": "Two container apps, an API and a background worker, must call each other over an internal network and send logs to the same Log Analytics workspace. What should you do?",
+  "o": [
+   "Deploy both apps in the same Container Apps environment",
+   "Deploy each app in its own Container Apps environment",
+   "Deploy the worker in Azure Container Instances and the API in Container Apps",
+   "Put both images in one container group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Apps in the same Container Apps environment (#0) share its virtual network and its logging configuration, so they can call each other internally. Separate environments (#1) are separate network and logging boundaries. Mixing Container Instances and Container Apps (#2) loses the shared environment. Container groups (#3) belong to Container Instances, not Container Apps.",
+  "x": "Container Apps environment = shared network + logging boundary for apps.",
+  "review": ""
+ },
+ {
+  "aid": 821,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.3",
+  "lvl": 1,
+  "q": "A container app must be reachable from the internet over HTTPS. What should you configure on the app?",
+  "o": [
+   "Ingress, with external traffic enabled",
+   "Ingress, limited to the Container Apps environment",
+   "A container group with a public IP",
+   "A scale rule based on CPU"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "External ingress (#0) gives the app a public HTTPS endpoint. Ingress limited to the environment (#1) is reachable only from inside it. Container groups (#2) belong to Azure Container Instances. A CPU scale rule (#3) changes the replica count, not reachability.",
+  "x": "Container Apps ingress: external (public) or internal (environment only).",
+  "review": ""
+ },
+ {
+  "aid": 822,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.3",
+  "lvl": 2,
+  "q": "A containerized data export must run every night at 02:00, finish, and stop until the next night. You want to use Azure Container Apps. What should you create?",
+  "o": [
+   "A Container Apps job with a schedule trigger",
+   "A container app with a minimum of one replica",
+   "A container app with an HTTP scale rule",
+   "A Container Apps environment with a workload profile only"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Container Apps jobs (#0) run containers to completion, and a schedule trigger starts them on a cron schedule. A container app with a minimum replica (#1) runs continuously. An HTTP scale rule (#2) reacts to requests, not to a time of day. A workload profile (#3) chooses compute for the environment and does not schedule anything.",
+  "x": "Run-to-completion containers on a schedule → Container Apps job.",
+  "review": ""
+ },
+ {
+  "aid": 823,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.4",
+  "lvl": 2,
+  "q": "A container app scales to zero when idle, and the first request after a quiet period is slow. The first request must be fast at all times. What should you change?",
+  "o": [
+   "Set the minimum number of replicas to 1",
+   "Set the maximum number of replicas to 1",
+   "Add more CPU to each replica",
+   "Switch to a single revision mode"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "With a minimum of one replica (#0), the app never scales to zero, so there is no cold start. A maximum of one (#1) limits scale-out but still allows zero. More CPU (#2) does not remove the start-up delay from zero. Revision mode (#3) controls how many revisions are active, not idle scaling.",
+  "x": "Avoid cold starts in Container Apps → min replicas ≥ 1.",
+  "review": ""
+ },
+ {
+  "aid": 824,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.4",
+  "lvl": 2,
+  "q": "A container app must add a replica for every 50 concurrent HTTP requests, and never run more than 10 replicas. What should you configure?",
+  "o": [
+   "An HTTP scale rule with a concurrency of 50 and a maximum of 10 replicas",
+   "A CPU scale rule at 50 percent and a maximum of 10 replicas",
+   "A Container Instances group with 10 containers",
+   "A minimum of 10 replicas"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An HTTP scale rule (#0) scales on concurrent requests per replica, and the maximum replica count caps it at 10. A CPU rule (#1) reacts to CPU use, not request counts. Container Instances (#2) has no autoscaling. A minimum of 10 replicas (#3) runs 10 all the time, whatever the load.",
+  "x": "Container Apps scale rules: HTTP concurrency, CPU/memory, queues and other KEDA events.",
+  "review": ""
+ },
+ {
+  "aid": 825,
+  "type": "single",
+  "s": 11,
+  "obj": "3.3.4",
+  "lvl": 2,
+  "q": "A container running in Azure Container Instances runs out of memory. You must give it more memory. What should you do?",
+  "o": [
+   "Redeploy the container group with a higher memory request for the container",
+   "Add an autoscale rule to the container group",
+   "Increase the memory from the container group's Scale blade without redeploying",
+   "Change the restart policy to Always"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Container Instances sets CPU and memory per container in the group definition, so you redeploy the group with the larger request (#0). Container Instances has no autoscale (#1). There is no Scale blade (#2) that resizes a running group in place. A restart policy (#3) only decides when the container restarts, and it would keep running out of memory.",
+  "x": "ACI sizing: set CPU/memory in the definition and redeploy; no autoscale.",
+  "review": ""
+ }
+]
