@@ -48,6 +48,11 @@ paper | Identit | Storage | Compute | Network | Monitor | multi | yn | lvl1/2/3 
 - [ ] Phase 5 — GitHub, Pages, Supabase
 
 **Next: Phase 5** — GitHub repo az104-prep (public, Pages from main /), Supabase project, keys in exam.json.
+Phase 5 state (2026-12-19): gh not installed; git has a stored HTTPS credential for GitHub user
+NehorayM (push will use it). Built-in browser: GitHub and Supabase both need the user to sign in
+(tabs open). Supabase DB password generated in /home/nehoray/az104-prep-supabase-db-password.txt
+(outside the repo; the user pastes it; never print it). Pages URL will be
+https://nehoraym.github.io/az104-prep/
 
 **Work without agents or workflows** — the user asked for this on 2026-12-19.
 
