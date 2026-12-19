@@ -83,3 +83,28 @@ together, at the end of its paper; its stem starts "Case study N, question k of 
 condition so the Select marker is never used as the situation. The template asks for Skyforge's
 regression suite after engine changes; I did not run it, because it needs files from your
 Skyforge checkout, which you asked me not to touch. The smoke test (286 checks) passes.
+
+## QA research pass (2026-12-20)
+What I checked, against Microsoft Learn and recent (2026) study guides:
+- **Outline coverage.** Every objective in inbox/objectives.md has at least 3 questions and is taught
+  in a chapter. Microsoft's April 17, 2026 outline is still current.
+- **Topics guides still report outside the outline** — VPN Gateway (site-to-site, point-to-site,
+  GatewaySubnet, local network gateway), ExpressRoute, Azure Firewall/NVA/WAF. Added as study
+  topics in chapters 11 and 12. The bank has only one VPN question (wb-272), on purpose, because the
+  outline dropped it; tell me if you want more.
+- **Hands-on.** Guides stress hands-on practice, and some candidates still report interactive
+  tasks. Added chapter 16 "Hands-on labs: what to click", generated from your workbook's 20 lab
+  guides (portal path and the value of every field).
+- **Exam formats.** Drag-and-drop and hot-area items cannot be shown in this app; they are
+  converted to four full candidate answers (as with your matching/ordering questions).
+Facts corrected or made more precise after checking Microsoft's pages:
+- Default outbound access: retired March 31, 2026 for new networks (portal and newer API versions
+  create private subnets); chapter 11 updated.
+- App Service backups: supported on Basic and up (Basic: production slot only); linked-database
+  backup ends March 31, 2028 (chapter 10 and au-914 note).
+- Enhanced backup policy: every 4/6/8/12/24 hours, required for Trusted Launch, no way back to
+  Standard; retention changes apply to existing points for VM policies (chapter 15).
+- NSG flow logs: none can be created since June 30, 2025; retirement September 30, 2027 (chapter 14).
+Confirmed unchanged: Bastion SKUs (shareable links Standard/Premium; Developer has no peering),
+managed certificates (Basic+, no wildcard, not exportable), encryption at host (subscription feature
++ deallocated VM), Backup center → Azure Business Continuity Center.

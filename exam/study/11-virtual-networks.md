@@ -67,7 +67,7 @@ A **public IP prefix** reserves a contiguous block of public addresses, useful w
 
 ## Outbound connectivity
 
-Azure is retiring **default outbound access** (the implicit internet address VMs used to get). Subnets can be created as **private subnets**, where VMs without an explicit method have no internet access. Explicit methods:
+Azure retired **default outbound access** (the implicit internet address VMs used to get) on March 31, 2026 for new networks: virtual networks created with newer API versions, and subnets created in the portal, are **private subnets** by default, where VMs without an explicit method have no internet access. Existing networks keep their old behaviour. Explicit methods:
 
 | Method | Scope | Notes |
 |---|---|---|
@@ -123,6 +123,29 @@ Azure-provided DNS resolves VM names only within one VNet. Across VNets, use a p
 > **Must know:** NSG and routing checks come first; if both pass, look inside the VM.
 
 > **Exam trap:** Connection monitor is for continuous monitoring over time; one-off checks use connection troubleshoot.
+
+## Hybrid connectivity: VPN Gateway and ExpressRoute
+
+The April 2026 outline no longer lists VPN Gateway, but study guides still report questions on it, and it appears in peering and routing scenarios (gateway transit, BGP routes). Know the pieces by name.
+
+| Component | What it is |
+|---|---|
+| Virtual network gateway (VPN type) | The Azure end of the tunnel; lives in a subnet that must be named GatewaySubnet (/27 or larger recommended) |
+| Local network gateway | Represents the on-premises side: its public IP and its address prefixes |
+| Connection | Joins the two, with a shared key (site-to-site) |
+| Site-to-site (S2S) | IPsec tunnel between an on-premises VPN device and Azure |
+| Point-to-site (P2S) | Individual computers connect to the VNet (certificate, Entra ID or RADIUS authentication) |
+| VNet-to-VNet | A VPN connection between two VNets (peering is usually simpler and faster) |
+| ExpressRoute | A private circuit through a connectivity provider, not over the internet |
+
+? Branch office to Azure over the internet, encrypted → site-to-site VPN
+? A few laptops to the VNet → point-to-site VPN
+? Private, predictable connection that avoids the internet → ExpressRoute
+? Spokes use the hub's VPN gateway → gateway transit on the hub, use remote gateways on the spokes
+
+> **Must know:** a VPN gateway needs the subnet named GatewaySubnet, plus a local network gateway describing the on-premises network.
+
+> **Exam trap:** peering is Azure-to-Azure only; on-premises always needs a VPN gateway or ExpressRoute.
 
 ## Check yourself
 

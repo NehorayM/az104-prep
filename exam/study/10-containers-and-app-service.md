@@ -120,7 +120,7 @@ The **custom domain verification ID** is on the app's Custom domains page. The T
 
 ## Backups, networking and deployment slots
 
-**Backups:** custom backups go to a storage account you choose, can include databases linked through connection strings, and can be restored to the same app, another app or a slot. Test a backup by restoring it to a new app or a staging slot.
+**Backups:** App Service has automatic backups (no setup) and custom backups (on demand or scheduled) on Basic, Standard, Premium and Isolated; on Basic only the production slot can be backed up. Custom backups go to a storage account you choose, can include databases linked through connection strings (Microsoft has announced this stops on March 31, 2028), and can be restored to the same app, another app or a slot. Test a backup by restoring it to a new app or a staging slot.
 
 **Networking:**
 

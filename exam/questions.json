@@ -8223,7 +8223,7 @@
     "B"
    ],
    "w": "The custom backup can include databases linked through the app's connection strings (B), if you select them. Backups do not include databases automatically (C). App Service backups go to a storage account (D), not a Recovery Services vault. Soft delete (A) protects backup files from deletion but does not add the database.",
-   "x": "App Service custom backup: storage account + optionally linked databases.",
+   "x": "Custom backups can include linked databases; Microsoft ends that on March 31, 2028.",
    "id": "au-914",
    "src": "authored",
    "obj": "3.4.6",

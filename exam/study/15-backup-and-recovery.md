@@ -34,9 +34,9 @@ A **backup policy** sets the schedule and the retention. One VM policy can hold 
 | Policy | Schedule | Notes |
 |---|---|---|
 | Standard (VMs) | Once a day | Instant restore snapshots kept for a short period |
-| Enhanced (VMs) | Several times a day, down to every 4 hours | Needed for hourly backups and for Trusted Launch VMs |
+| Enhanced (VMs) | Every 4, 6, 8, 12 or 24 hours | Required for Trusted Launch VMs; a VM on Enhanced cannot go back to Standard |
 
-Changing a policy's retention applies to existing recovery points too, so shortening it deletes older points.
+For VM backup policies, changing the retention applies to existing recovery points too, so shortening it deletes older points (other workloads, such as blob backup, can differ).
 
 > **Must know:** backups more often than daily need the Enhanced policy.
 

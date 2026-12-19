@@ -122,6 +122,23 @@ DNS is the part that breaks. The resource name must resolve to the private IP, w
 
 > **Exam trap:** a private endpoint without the matching private DNS zone link still resolves to the public address.
 
+## Azure Firewall, NVAs and the web application firewall
+
+NSGs filter by address, port and protocol at each subnet or NIC. Central inspection and filtering by name need a firewall that traffic is routed through.
+
+| Service | Layer | Use it for |
+|---|---|---|
+| NSG | 3–4 | Allow/deny by IP, port, protocol, service tag, ASG; free |
+| Azure Firewall | 3–7 | Managed, stateful central firewall: network rules, application rules by FQDN, DNAT, threat intelligence |
+| Network virtual appliance (NVA) | Any | A third-party firewall VM; needs UDRs, IP forwarding, and an internal load balancer with HA ports for high availability |
+| Web application firewall (WAF) | 7 | Protects HTTP apps from attacks such as SQL injection; runs on Application Gateway or Front Door |
+
+Azure Firewall lives in a subnet named **AzureFirewallSubnet**. Spoke route tables send 0.0.0.0/0 and the other spokes' prefixes to the firewall's private IP (next hop virtual appliance).
+
+> **Must know:** allow outbound traffic only to specific domain names (FQDNs) → Azure Firewall application rules, not NSGs.
+
+> **Exam trap:** an NSG cannot inspect HTTP or block SQL injection; that is a WAF.
+
 ## Check yourself
 
 1. The subnet NSG allows inbound TCP 3389 from the internet, and the NIC NSG has only default rules. What happens to an RDP attempt from home?

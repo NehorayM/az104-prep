@@ -137,7 +137,7 @@ Insights are ready-made monitoring experiences built on metrics and logs.
 | Connection troubleshoot | Can a VM connect to an address and port right now, with hop-by-hop latency? |
 | Connection monitor | Continuous reachability and latency tests over time, with alerts |
 | Packet capture | Record the packets on a VM for deep analysis |
-| VNet flow logs | Record every flow continuously (NSG flow logs can no longer be created) |
+| VNet flow logs | Record every flow continuously (NSG flow logs cannot be created since June 30, 2025 and retire on September 30, 2027) |
 | Traffic analytics | Visualize flow logs in a Log Analytics workspace |
 | Topology | Diagram of resources in a VNet |
 | VPN troubleshoot | Diagnose a VPN gateway or connection |
