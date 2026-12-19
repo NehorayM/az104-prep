@@ -37,7 +37,7 @@
   "correct": [
    0
   ],
-  "w": "A KQL query flows left to right: start from the table, filter with where, count per computer with summarize, sort from high to low and take the first five, and the last two stages together are what top does (#0). Sequence (#1) summarizes before filtering, so the error level and time columns no longer exist when where runs. Sequence (#2) takes five arbitrary rows before sorting, so they are not the top five. Sequence (#3) sorts before summarize, and summarize does not keep that order, so take would again return arbitrary rows.",
+  "w": "The KQL query flows left to right: start from the table, filter with where, count per computer with summarize, sort from high to low and take the first five, and the last two stages together are what top does (#0). Sequence (#1) summarizes before filtering, so the error level and time columns no longer exist when where runs. Sequence (#2) takes five arbitrary rows before sorting, so they are not the top five. Sequence (#3) sorts before summarize, and summarize does not keep that order, so take would again return arbitrary rows.",
   "x": "Filter early (where), aggregate (summarize), then sort + take, or top.",
   "src_ok": true,
   "review": "",
@@ -235,7 +235,7 @@
   "correct": [
    1
   ],
-  "w": "Redundancy is part of the SKU name, so changing sku.name from Standard_LRS to Standard_ZRS (#1) makes the account zone-redundant. Changing kind to BlobStorage (#0) picks a legacy account type and does not change redundancy. Changing the location (#2) only puts the account in another region, still with LRS. A dependsOn on the network (#3) affects deployment order, not durability.",
+  "w": "Redundancy is part of the SKU name, so changing sku.name from Standard_LRS to Standard_ZRS (#1) makes the account zone-redundant. Changing kind to BlobStorage (#0) picks a legacy account type and does not change redundancy. Changing the location (#2) only puts the account in another region, still with LRS. The dependsOn on the network (#3) affects deployment order, not durability.",
   "x": "In a template, storage redundancy lives in sku.name (Standard_LRS, Standard_ZRS…).",
   "src_ok": true,
   "review": "",
@@ -257,7 +257,7 @@
   "correct": [
    1
   ],
-  "w": "resourceGroup().location returns the region of the resource group the deployment targets, so the account is created in North Europe (#1). The computer that runs the deployment (#0) has no effect on resource locations. A subscription has no default region (#2). Nothing in Resource Manager picks the nearest region (#3); the location comes from the template.",
+  "w": "resourceGroup().location returns the region of the resource group the deployment targets, so the account is created in North Europe (#1). The computer that runs the deployment (#0) has no effect on resource locations. The subscription has no default region (#2). Nothing in Resource Manager picks the nearest region (#3); the location comes from the template.",
   "x": "resourceGroup().location = the resource group's region.",
   "src_ok": true,
   "review": "",
@@ -301,7 +301,7 @@
   "correct": [
    2
   ],
-  "w": "The parameter takes its default, false, so the Bastion resource is skipped and the network and VM are deployed (#2). A false condition (#0) is not a failure; the resource is simply not deployed. No prompt appears (#1) because the parameter has a default value. Bastion is not deployed (#3) because its condition evaluates to false.",
+  "w": "The parameter takes its default, false, so the Bastion resource is skipped and the network and VM are deployed (#2). The false condition (#0) is not a failure; the resource is simply not deployed. No prompt appears (#1) because the parameter has a default value. Bastion is not deployed (#3) because its condition evaluates to false.",
   "x": "A false condition skips the resource; it does not fail the deployment.",
   "src_ok": true,
   "review": "",
@@ -323,7 +323,7 @@
   "correct": [
    2
   ],
-  "w": "A secureString parameter (#2) is not logged or shown in the deployment history; in Bicep the same is done with the @secure() decorator, and a Key Vault reference is better still. A variable (#0) is part of the template and would expose the password in plain text. Allowed values (#1) restrict input but do not hide it. Outputs (#3) are saved in the deployment history, so putting the password there exposes it.",
+  "w": "The secureString parameter (#2) is not logged or shown in the deployment history; in Bicep the same is done with the @secure() decorator, and a Key Vault reference is better still. The variable (#0) is part of the template and would expose the password in plain text. Allowed values (#1) restrict input but do not hide it. Outputs (#3) are saved in the deployment history, so putting the password there exposes it.",
   "x": "Secrets in templates → secureString / @secure(), ideally a Key Vault reference.",
   "src_ok": true,
   "review": "",

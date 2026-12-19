@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Windows event logs live inside the guest OS, so you install the Azure Monitor Agent and create a data collection rule (#0) that names the event logs and sends them to the workspace; one rule can be associated with all 50 VMs. A diagnostic setting on each VM (#1) exports only the VM resource's platform metrics, not guest OS events, and the old Azure Diagnostics extension was retired on March 31, 2026. The activity log (#2) records control-plane operations on Azure resources, such as starting or deleting a VM, not events from inside Windows. Flow logs (#3) record IP traffic through the virtual network and contain no Windows event log entries.",
+  "w": "Windows event logs live inside the guest OS, so you install the Azure Monitor Agent and create a data collection rule (#0) that names the event logs and sends them to the workspace; one rule can be associated with all 50 VMs. The diagnostic setting on each VM (#1) exports only the VM resource's platform metrics, not guest OS events, and the old Azure Diagnostics extension was retired on March 31, 2026. The activity log (#2) records control-plane operations on Azure resources, such as starting or deleting a VM, not events from inside Windows. Flow logs (#3) record IP traffic through the virtual network and contain no Windows event log entries.",
   "x": "Guest OS data (event logs, syslog, performance counters) = Azure Monitor Agent + a data collection rule.",
   "src_ok": true,
   "review": "",
@@ -37,7 +37,7 @@
   "correct": [
    0
   ],
-  "w": "A log search alert (#0) runs a KQL query against the workspace on a schedule and fires when the results meet the condition, so it can match a specific error in application logs. A metric alert (#1) evaluates numeric metric values, not the text of log records. An activity log alert (#2) fires on control-plane events in the activity log, such as resource deletions, not on application log content. A service health alert (#3) reports Azure platform incidents and planned maintenance, not errors from your own application.",
+  "w": "The log search alert (#0) runs a KQL query against the workspace on a schedule and fires when the results meet the condition, so it can match a specific error in application logs. The metric alert (#1) evaluates numeric metric values, not the text of log records. An activity log alert (#2) fires on control-plane events in the activity log, such as resource deletions, not on application log content. The service health alert (#3) reports Azure platform incidents and planned maintenance, not errors from your own application.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -58,7 +58,7 @@
   "correct": [
    0
   ],
-  "w": "Deleting a VM is a control-plane operation recorded in the activity log, so an activity log alert on the Delete Virtual Machine operation with an action group that sends email (#0) fires every time it happens. A metric alert (#1) watches numeric time series, while a deletion is a single management event that the activity log already records with who did it and when. A budget (#2) alerts when cost reaches a set threshold, not when cost drops, and cost data arrives hours later. Azure Policy (#3) evaluates create and update requests, the Audit effect only marks resources noncompliant, and policy has no email action.",
+  "w": "Deleting a VM is a control-plane operation recorded in the activity log, so an activity log alert on the Delete Virtual Machine operation with an action group that sends email (#0) fires every time it happens. The metric alert (#1) watches numeric time series, while a deletion is a single management event that the activity log already records with who did it and when. The budget (#2) alerts when cost reaches a set threshold, not when cost drops, and cost data arrives hours later. Azure Policy (#3) evaluates create and update requests, the Audit effect only marks resources noncompliant, and policy has no email action.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -273,7 +273,7 @@
   "correct": [
    0
   ],
-  "w": "A Recovery Services vault's storage replication type (LRS, ZRS or GRS) can be changed only before any backup is configured; after that the option is disabled, so the documented workarounds are a new vault, or stopping protection and deleting the existing backup data (#0). The setting cannot be changed at any time (#1), and existing backups are not copied to a secondary region. Cross Region Restore (#2) is available only on a vault that already uses GRS, and enabling it does not change the redundancy. There is no feature that replicates a Recovery Services vault to another region and moves its protected items (#3), and a VM is backed up to a vault in its own region.",
+  "w": "The Recovery Services vault's storage replication type (LRS, ZRS or GRS) can be changed only before any backup is configured; after that the option is disabled, so the documented workarounds are a new vault, or stopping protection and deleting the existing backup data (#0). The setting cannot be changed at any time (#1), and existing backups are not copied to a secondary region. Cross Region Restore (#2) is available only on a vault that already uses GRS, and enabling it does not change the redundancy. There is no feature that replicates a Recovery Services vault to another region and moves its protected items (#3), and a VM is backed up to a vault in its own region.",
   "x": "Set vault redundancy (LRS/ZRS/GRS) before protecting the first item; after that it is locked.",
   "src_ok": true,
   "review": "",
@@ -317,7 +317,7 @@
   "correct": [
    0
   ],
-  "w": "A Recovery Services vault cannot be deleted while it contains protected items, backup data, soft-deleted backup data, registered servers or storage accounts, or private endpoints (#0); soft-deleted items stay for 14 days by default unless you remove them. Tags (#1) never block the deletion of a resource. A resource can be in a different region from its resource group (#2), and that never blocks deletion. Reader (#3) is a read-only role that cannot delete anything, so it is not the permission that vault deletion depends on.",
+  "w": "The Recovery Services vault cannot be deleted while it contains protected items, backup data, soft-deleted backup data, registered servers or storage accounts, or private endpoints (#0); soft-deleted items stay for 14 days by default unless you remove them. Tags (#1) never block the deletion of a resource. The resource can be in a different region from its resource group (#2), and that never blocks deletion. Reader (#3) is a read-only role that cannot delete anything, so it is not the permission that vault deletion depends on.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -380,7 +380,7 @@
   "correct": [
    0
   ],
-  "w": "For Azure-to-Azure Site Recovery, you create the Recovery Services vault in any region except the source region, and the target region (#0) is a common choice so that the vault survives an outage in the source. Placing the vault in the VMs' region (#1) is the rule for Azure Backup, but Site Recovery does not allow the source region. Any region (#2) is wrong because the source region is excluded, and the replicated VMs can even be in another subscription of the same Microsoft Entra tenant. A Recovery Services vault is required (#3), because replication is enabled and managed from the vault.",
+  "w": "For Azure-to-Azure Site Recovery, you create the Recovery Services vault in any region except the source region, and the target region (#0) is a common choice so that the vault survives an outage in the source. Placing the vault in the VMs' region (#1) is the rule for Azure Backup, but Site Recovery does not allow the source region. Any region (#2) is wrong because the source region is excluded, and the replicated VMs can even be in another subscription of the same Microsoft Entra tenant. The Recovery Services vault is required (#3), because replication is enabled and managed from the vault.",
   "x": "Azure Backup: vault in the VM's region. Site Recovery: vault in any region except the source.",
   "src_ok": true,
   "review": "",
@@ -424,7 +424,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Files backup, in both the snapshot tier and the vaulted tier, is configured in a Recovery Services vault (#0), the same vault type used for Azure VMs and SQL Server in Azure VMs. A Backup vault (#1) protects other workloads, such as Azure Blobs, Azure Disks, Azure Database for PostgreSQL and AKS, not Azure Files. Azure Key Vault (#2) stores keys, secrets and certificates and does not hold backups. Azure Files backup is fully supported (#3), with scheduled backups, retention policies and file-level restore.",
+  "w": "Azure Files backup, in both the snapshot tier and the vaulted tier, is configured in a Recovery Services vault (#0), the same vault type used for Azure VMs and SQL Server in Azure VMs. The Backup vault (#1) protects other workloads, such as Azure Blobs, Azure Disks, Azure Database for PostgreSQL and AKS, not Azure Files. Azure Key Vault (#2) stores keys, secrets and certificates and does not hold backups. Azure Files backup is fully supported (#3), with scheduled backups, retention policies and file-level restore.",
   "x": "Recovery Services vault: VMs, SQL/SAP HANA in VMs, Azure Files, MARS. Backup vault: Blobs, Disks, PostgreSQL, AKS.",
   "src_ok": true,
   "review": "Doc wording conflict, key stands: the Azure Backup What's new entries for Azure Files vaulted backup GA say data is stored in 'the Backup vault', but the Azure Files backup overview (https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview) and the October 2026 cross-tenant restore entry list Azure Files as a Recovery Services vault workload.",

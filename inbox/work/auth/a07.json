@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "A parameter (#0) is the input the deployer supplies; allowedValues restricts the choice and defaultValue applies when none is given. A variable (#1) is fixed inside the template and cannot be chosen at deployment. Outputs (#2) return values after deployment and take no input. dependsOn (#3) orders resources and has nothing to do with SKUs.",
+  "w": "The parameter (#0) is the input the deployer supplies; allowedValues restricts the choice and defaultValue applies when none is given. The variable (#1) is fixed inside the template and cannot be chosen at deployment. Outputs (#2) return values after deployment and take no input. dependsOn (#3) orders resources and has nothing to do with SKUs.",
   "x": "Let deployers choose from a list → parameter with allowedValues + defaultValue.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "Bicep detects that the VM references the network interface's symbolic name and creates an implicit dependency (#0). An explicit dependsOn (#1) is needed only when no such reference exists. A module (#2) is for reusing a set of resources from another file and is not required for ordering. The existing keyword (#3) would treat the network interface as already deployed, so it would not be created at all.",
+  "w": "Bicep detects that the VM references the network interface's symbolic name and creates an implicit dependency (#0). An explicit dependsOn (#1) is needed only when no such reference exists. The module (#2) is for reusing a set of resources from another file and is not required for ordering. The existing keyword (#3) would treat the network interface as already deployed, so it would not be created at all.",
   "x": "Bicep: referencing a symbolic name creates an implicit dependency.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "@secure() (#0) marks a string or object parameter as secure, so its value is not logged or returned. @allowed() (#1) restricts the values that can be supplied. @description() (#2) only documents the parameter. A default value (#3) for a password would put the secret in the file itself.",
+  "w": "@secure() (#0) marks a string or object parameter as secure, so its value is not logged or returned. @allowed() (#1) restricts the values that can be supplied. @description() (#2) only documents the parameter. The default value (#3) for a password would put the secret in the file itself.",
   "x": "Bicep secrets → @secure(); ARM JSON → securestring.",
   "review": ""
  },
@@ -95,7 +95,7 @@
   "correct": [
    0
   ],
-  "w": "The existing keyword (#0) references a deployed resource without redeploying it, so the container can use it as its parent. Redeclaring it as a new resource (#1) makes the deployment manage the account's properties and can change them. A parameter (#2) passes values in; it does not give a resource reference to use as a parent. A module (#3) deploys another Bicep file; it does not reference an existing resource.",
+  "w": "The existing keyword (#0) references a deployed resource without redeploying it, so the container can use it as its parent. Redeclaring it as a new resource (#1) makes the deployment manage the account's properties and can change them. The parameter (#2) passes values in; it does not give a resource reference to use as a parent. The module (#3) deploys another Bicep file; it does not reference an existing resource.",
   "x": "Reference something already deployed → resource … existing.",
   "review": ""
  },
@@ -135,7 +135,7 @@
   "correct": [
    0
   ],
-  "w": "A module (#0) is a separate Bicep file that other files call with their own parameter values, so the definition lives in one place. A variable (#1) holds a value inside one file. An output (#2) returns values after deployment. The existing keyword (#3) references a deployed resource rather than defining one.",
+  "w": "The module (#0) is a separate Bicep file that other files call with their own parameter values, so the definition lives in one place. The variable (#1) holds a value inside one file. An output (#2) returns values after deployment. The existing keyword (#3) references a deployed resource rather than defining one.",
   "x": "Reuse a set of resources across files → Bicep module.",
   "review": ""
  },
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "Spot VMs (#0) use spare capacity at a deep discount and can be evicted, which suits interruptible jobs. A three-year reservation (#1) lowers the price only for steady, long-running use. A dedicated host (#2) costs more because you rent the whole server. Premium SSD v2 (#3) is a disk type, not a way to cut compute cost.",
+  "w": "Spot VMs (#0) use spare capacity at a deep discount and can be evicted, which suits interruptible jobs. The three-year reservation (#1) lowers the price only for steady, long-running use. The dedicated host (#2) costs more because you rent the whole server. Premium SSD v2 (#3) is a disk type, not a way to cut compute cost.",
   "x": "Interruptible workload, lowest cost → Spot VMs.",
   "review": ""
  },
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Hybrid Benefit (#0) applies existing Windows Server licenses with Software Assurance, so you pay only the base compute rate. Spot VMs (#1) can be evicted, which suits interruptible jobs, not general servers. A larger size (#2) does not use the licenses you already own. Storage reserved capacity (#3) discounts storage, not Windows licensing.",
+  "w": "Azure Hybrid Benefit (#0) applies existing Windows Server licenses with Software Assurance, so you pay only the base compute rate. Spot VMs (#1) can be evicted, which suits interruptible jobs, not general servers. The larger size (#2) does not use the licenses you already own. Storage reserved capacity (#3) discounts storage, not Windows licensing.",
   "x": "Own Windows Server/SQL licenses with SA → Azure Hybrid Benefit.",
   "review": ""
  },
@@ -275,7 +275,7 @@
   "correct": [
    0
   ],
-  "w": "An Azure Compute Gallery (#0) stores image definitions and versions, replicates them to regions, and can be shared across subscriptions. A snapshot (#1) is a disk copy, not a versioned image source for many teams. Copying VHDs around (#2) works but you would manage every copy and version by hand. The Marketplace (#3) publishes images publicly and is not for internal images.",
+  "w": "An Azure Compute Gallery (#0) stores image definitions and versions, replicates them to regions, and can be shared across subscriptions. The snapshot (#1) is a disk copy, not a versioned image source for many teams. Copying VHDs around (#2) works but you would manage every copy and version by hand. The Marketplace (#3) publishes images publicly and is not for internal images.",
   "x": "Share and version custom images across subscriptions/regions → Azure Compute Gallery.",
   "review": ""
  },

@@ -59,7 +59,7 @@
   "correct": [
    0
   ],
-  "w": "VNet integration (#0) carries the app's outbound traffic into the virtual network, so it can reach the database VM on its private IP. A private endpoint for the app (#1) gives the app a private inbound address and does nothing for the app's outbound calls. A public IP on the database (#2) breaks the requirement of a private address. Access restrictions (#3) filter inbound traffic to the app and do not connect it to the network.",
+  "w": "VNet integration (#0) carries the app's outbound traffic into the virtual network, so it can reach the database VM on its private IP. The private endpoint for the app (#1) gives the app a private inbound address and does nothing for the app's outbound calls. The public IP on the database (#2) breaks the requirement of a private address. Access restrictions (#3) filter inbound traffic to the app and do not connect it to the network.",
   "x": "App Service: VNet integration = outbound; private endpoint = inbound.",
   "src_ok": true,
   "review": "",
@@ -103,7 +103,7 @@
   "correct": [
    0
   ],
-  "w": "A lifecycle rule can use days since last access only after last access time tracking is enabled on the account (#0), and the requirement is about images not read for 180 days. A rule on creation date (#1) would move images that are still read often. Azure Policy with Modify (#2) changes resource properties, not the access tier of individual blobs. Object replication (#3) copies blobs to another account and does not move or tier them by last read.",
+  "w": "The lifecycle rule can use days since last access only after last access time tracking is enabled on the account (#0), and the requirement is about images not read for 180 days. The rule on creation date (#1) would move images that are still read often. Azure Policy with Modify (#2) changes resource properties, not the access tier of individual blobs. Object replication (#3) copies blobs to another account and does not move or tier them by last read.",
   "x": "\"Not read for N days\" → enable last access tracking + lifecycle rule.",
   "src_ok": true,
   "review": "",
@@ -125,7 +125,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Bastion (#0) gives RDP or SSH to the VM over TLS from the portal, reaching the VM on its private IP; the Basic and higher SKUs need a subnet named AzureBastionSubnet of at least /26. A public IP on the VM (#1) breaks the requirement even with a restrictive NSG. An inbound NAT rule on a public load balancer (#2) publishes the VM's management port to the internet. A service endpoint (#3) connects a subnet to Azure PaaS services and gives no admin access to a VM.",
+  "w": "Azure Bastion (#0) gives RDP or SSH to the VM over TLS from the portal, reaching the VM on its private IP; the Basic and higher SKUs need a subnet named AzureBastionSubnet of at least /26. The public IP on the VM (#1) breaks the requirement even with a restrictive NSG. An inbound NAT rule on a public load balancer (#2) publishes the VM's management port to the internet. The service endpoint (#3) connects a subnet to Azure PaaS services and gives no admin access to a VM.",
   "x": "Admin access with no public IP on the VM → Azure Bastion.",
   "src_ok": true,
   "review": "",
@@ -147,7 +147,7 @@
   "correct": [
    0
   ],
-  "w": "App Service emits an HTTP server errors (Http5xx) platform metric, so a metric alert with a threshold above 50 over a five-minute window, plus an action group that notifies the on-call engineer, meets the requirement (#0). The activity log (#1) records control-plane operations such as restarts and configuration changes, not HTTP errors. A diagnostic setting alone (#2) only sends data to a workspace and never notifies anyone. A budget (#3) alerts on spending, not on application errors.",
+  "w": "App Service emits an HTTP server errors (Http5xx) platform metric, so a metric alert with a threshold above 50 over a five-minute window, plus an action group that notifies the on-call engineer, meets the requirement (#0). The activity log (#1) records control-plane operations such as restarts and configuration changes, not HTTP errors. The diagnostic setting alone (#2) only sends data to a workspace and never notifies anyone. The budget (#3) alerts on spending, not on application errors.",
   "x": "Threshold on a platform metric in a time window → metric alert + action group.",
   "src_ok": true,
   "review": "",
@@ -169,7 +169,7 @@
   "correct": [
    0
   ],
-  "w": "Azure File Sync with a Windows Server at each branch (#0) caches the frequently used files locally and tiers the rest to the Azure file share, which keeps branch access fast. Connecting every employee straight to the cloud share (#1) sends all traffic over the WAN, and SAS tokens do not apply to SMB access. A premium share (#2) lowers latency inside Azure, not across the branch network link. A nightly AzCopy download (#3) creates stale copies and no two-way sync.",
+  "w": "Azure File Sync with a Windows Server at each branch (#0) caches the frequently used files locally and tiers the rest to the Azure file share, which keeps branch access fast. Connecting every employee straight to the cloud share (#1) sends all traffic over the WAN, and SAS tokens do not apply to SMB access. The premium share (#2) lowers latency inside Azure, not across the branch network link. The nightly AzCopy download (#3) creates stale copies and no two-way sync.",
   "x": "Local cache of a cloud file share at branches → Azure File Sync with cloud tiering.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not named in the April 17, 2026 outline; filed under 2.3.1.",
@@ -191,7 +191,7 @@
   "correct": [
    0
   ],
-  "w": "Identity-based access with existing AD identities takes three steps: enable on-premises AD DS authentication on the storage account, grant a share-level RBAC role, and keep the directory and file (NTFS) permissions, which move with the files (#0). Handing out the account key (#1) gives every holder full superuser access and ignores identities. A SAS per department (#2) is not supported for SMB access and does not use the employees' identities. Inviting employees as guests (#3) is wrong because they are already synced members, and guests cannot use AD DS Kerberos access to the share.",
+  "w": "Identity-based access with existing AD identities takes three steps: enable on-premises AD DS authentication on the storage account, grant a share-level RBAC role, and keep the directory and file (NTFS) permissions, which move with the files (#0). Handing out the account key (#1) gives every holder full superuser access and ignores identities. The SAS per department (#2) is not supported for SMB access and does not use the employees' identities. Inviting employees as guests (#3) is wrong because they are already synced members, and guests cannot use AD DS Kerberos access to the share.",
   "x": "Azure Files identity access = identity source + share-level role + NTFS permissions.",
   "src_ok": true,
   "review": "",
@@ -213,7 +213,7 @@
   "correct": [
    0
   ],
-  "w": "A VM is backed up to a Recovery Services vault in its own region, West Europe; with GRS and Cross Region Restore enabled you can restore in the paired region, North Europe, at any time, and a daily policy with 30-day retention meets the schedule (#0). A vault in North Europe (#1) cannot protect a VM in West Europe, and LRS gives no copy in another region. A Backup vault (#2) does not protect Azure VMs, which need a Recovery Services vault. Disk snapshots copied by hand (#3) are not an Azure Backup policy and add the work of managing copies.",
+  "w": "The VM is backed up to a Recovery Services vault in its own region, West Europe; with GRS and Cross Region Restore enabled you can restore in the paired region, North Europe, at any time, and a daily policy with 30-day retention meets the schedule (#0). The vault in North Europe (#1) cannot protect a VM in West Europe, and LRS gives no copy in another region. The Backup vault (#2) does not protect Azure VMs, which need a Recovery Services vault. Disk snapshots copied by hand (#3) are not an Azure Backup policy and add the work of managing copies.",
   "x": "VM backup vault = same region as the VM; restore in the paired region → GRS + Cross Region Restore.",
   "src_ok": true,
   "review": "",
@@ -257,7 +257,7 @@
   "correct": [
    0
   ],
-  "w": "A test failover (#0) creates the VM from a recovery point in an isolated network while replication keeps running, and the cleanup removes it, so production is not affected. A planned failover (#1) moves production to the other region, which is the opposite of not affecting it. An unplanned failover (#2) also brings up the VM as the active copy and stops replication from the source, even before you commit. Restoring from backup in place of the VM (#3) overwrites the production VM.",
+  "w": "The test failover (#0) creates the VM from a recovery point in an isolated network while replication keeps running, and the cleanup removes it, so production is not affected. The planned failover (#1) moves production to the other region, which is the opposite of not affecting it. An unplanned failover (#2) also brings up the VM as the active copy and stops replication from the source, even before you commit. Restoring from backup in place of the VM (#3) overwrites the production VM.",
   "x": "DR drill without impact → test failover to an isolated network, then clean up.",
   "src_ok": true,
   "review": "",
@@ -345,7 +345,7 @@
   "correct": [
    2
   ],
-  "w": "AssignableScopes sets where the role can be assigned: at that scope and at every scope below it, so with Sub1 the role can be assigned to Sub1 and to its resource groups and resources (#2). It is not limited to the subscription itself (#0), because scopes below an assignable scope are included. A custom role is stored in the tenant but is assignable only where AssignableScopes allows (#1). A management group above Sub1 (#3) is outside the assignable scope, so the role cannot be assigned there.",
+  "w": "AssignableScopes sets where the role can be assigned: at that scope and at every scope below it, so with Sub1 the role can be assigned to Sub1 and to its resource groups and resources (#2). It is not limited to the subscription itself (#0), because scopes below an assignable scope are included. The custom role is stored in the tenant but is assignable only where AssignableScopes allows (#1). The management group above Sub1 (#3) is outside the assignable scope, so the role cannot be assigned there.",
   "x": "AssignableScopes = that scope and everything under it.",
   "src_ok": true,
   "review": "out-of-outline: custom roles are not named in the outline; filed under 1.2.2.",
@@ -367,7 +367,7 @@
   "correct": [
    0
   ],
-  "w": "A policy assigned to a management group applies to every subscription and resource group under it, so East US is denied in RG-Prod, West Europe is allowed, the untagged resource group is denied by the tag policy, and RG-Lab's exemption lets the East US storage account through (#0). Option (#1) lets the untagged resource group through, but the tag policy targets resource groups and denies one without Env, whatever its location. Option (#2) ignores the exemption, which removes RG-Lab from the locations assignment. Option (#3) lets East US through in RG-Prod, but the MG1 assignment is inherited by Sub1 and RG-Prod.",
+  "w": "The policy assigned to a management group applies to every subscription and resource group under it, so East US is denied in RG-Prod, West Europe is allowed, the untagged resource group is denied by the tag policy, and RG-Lab's exemption lets the East US storage account through (#0). Option (#1) lets the untagged resource group through, but the tag policy targets resource groups and denies one without Env, whatever its location. Option (#2) ignores the exemption, which removes RG-Lab from the locations assignment. Option (#3) lets East US through in RG-Prod, but the MG1 assignment is inherited by Sub1 and RG-Prod.",
   "x": "Policy assignments inherit down; an exemption removes one scope from one assignment.",
   "src_ok": true,
   "review": "",
@@ -389,7 +389,7 @@
   "correct": [
    0
   ],
-  "w": "A lock applies only to management-plane operations, so data operations with a SAS or a data role still work, while listing keys (a POST that counts as a write) and changing redundancy are blocked (#0). Option (#1) lets the portal show the keys, but listKeys is a write-type action that a ReadOnly lock blocks. Option (#2) blocks the upload, but a data-plane write with Storage Blob Data Contributor is not governed by the lock. Option (#3) blocks every action, but reading through a SAS is a data operation that the lock does not touch.",
+  "w": "The lock applies only to management-plane operations, so data operations with a SAS or a data role still work, while listing keys (a POST that counts as a write) and changing redundancy are blocked (#0). Option (#1) lets the portal show the keys, but listKeys is a write-type action that a ReadOnly lock blocks. Option (#2) blocks the upload, but a data-plane write with Storage Blob Data Contributor is not governed by the lock. Option (#3) blocks every action, but reading through a SAS is a data operation that the lock does not touch.",
   "x": "Locks protect the management plane only; data reads and writes still work.",
   "src_ok": true,
   "review": "",

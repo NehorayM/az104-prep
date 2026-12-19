@@ -147,7 +147,7 @@
   "correct": [
    0
   ],
-  "w": "When a parameter file references a Key Vault secret, the vault must allow access for template deployment (#0), meaning enabledForTemplateDeployment is set, and the deploying identity needs the Microsoft.KeyVault/vaults/deploy/action permission on the vault. A private endpoint (#1) is not required, because the vault only needs network rules that let Resource Manager reach it. Purge protection (#2) stops deleted secrets from being permanently removed and plays no part in reading a secret during deployment. The Premium tier (#3) adds HSM-protected keys, and a Standard vault serves secrets to template deployments just as well.",
+  "w": "When a parameter file references a Key Vault secret, the vault must allow access for template deployment (#0), meaning enabledForTemplateDeployment is set, and the deploying identity needs the Microsoft.KeyVault/vaults/deploy/action permission on the vault. The private endpoint (#1) is not required, because the vault only needs network rules that let Resource Manager reach it. Purge protection (#2) stops deleted secrets from being permanently removed and plays no part in reading a secret during deployment. The Premium tier (#3) adds HSM-protected keys, and a Standard vault serves secrets to template deployments just as well.",
   "x": "Key Vault secret in a parameter file: enable the vault for template deployment and grant the deployer vaults/deploy/action.",
   "src_ok": true,
   "review": "",
@@ -191,7 +191,7 @@
   "correct": [
    0
   ],
-  "w": "A what-if operation (#0) compares the template with the current state of the resources and lists what would be created, changed or deleted, without changing anything. Deploying in Incremental mode (#1) actually makes the changes in production, so you only see the result after the fact. Exporting a template and comparing it by hand (#2) is slow and error-prone, and an export does not predict what the new deployment will do. Deployment history (#3) shows what earlier deployments did, not what this new template will change.",
+  "w": "The what-if operation (#0) compares the template with the current state of the resources and lists what would be created, changed or deleted, without changing anything. Deploying in Incremental mode (#1) actually makes the changes in production, so you only see the result after the fact. Exporting a template and comparing it by hand (#2) is slow and error-prone, and an export does not predict what the new deployment will do. Deployment history (#3) shows what earlier deployments did, not what this new template will change.",
   "x": "Preview a deployment's effect without changing anything: run what-if.",
   "src_ok": true,
   "review": "",
@@ -213,7 +213,7 @@
   "correct": [
    0
   ],
-  "w": "A resource group is a subscription-level resource, so the template is deployed at subscription scope (#0), and a module or nested deployment that targets the new group deploys the resources inside it. A resource group scope deployment (#1) needs the target group to exist before the deployment starts, so it cannot create that group. Resource scope (#2) is not a deployment scope, because deployments target a resource group, a subscription, a management group or the tenant. Templates can create resource groups (#3) with the Microsoft.Resources/resourceGroups resource type in a subscription-scope deployment.",
+  "w": "The resource group is a subscription-level resource, so the template is deployed at subscription scope (#0), and a module or nested deployment that targets the new group deploys the resources inside it. The resource group scope deployment (#1) needs the target group to exist before the deployment starts, so it cannot create that group. Resource scope (#2) is not a deployment scope, because deployments target a resource group, a subscription, a management group or the tenant. Templates can create resource groups (#3) with the Microsoft.Resources/resourceGroups resource type in a subscription-scope deployment.",
   "x": "Template must create the resource group? Deploy at subscription scope and use a module for the resources inside.",
   "src_ok": true,
   "review": "",
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "A VM can join an availability set only when it is created, so you delete the VM while keeping its disks and re-create it inside the availability set from the existing disk (#0). There is no availability setting you can change on an existing VM (#1), even while it is deallocated. Moving the VM to the availability set's resource group (#2) changes only its resource group and does not add it to the set. Resizing the VM (#3) does not change its availability set, because membership is fixed at creation.",
+  "w": "The VM can join an availability set only when it is created, so you delete the VM while keeping its disks and re-create it inside the availability set from the existing disk (#0). There is no availability setting you can change on an existing VM (#1), even while it is deallocated. Moving the VM to the availability set's resource group (#2) changes only its resource group and does not add it to the set. Resizing the VM (#3) does not change its availability set, because membership is fixed at creation.",
   "x": "Availability set membership is fixed at creation; to change it, delete the VM and re-create it from its disks.",
   "src_ok": true,
   "review": "",
@@ -301,7 +301,7 @@
   "correct": [
    0
   ],
-  "w": "The temporary drive (#0), usually drive D on Windows, is local storage on the host server, so its data can be lost when the VM is deallocated, redeployed or moved to another host during maintenance. Encryption (#1) protects data but has nothing to do with whether the temporary drive survives a move to another host. Azure Backup does not back up the temporary drive, so a daily backup (#2) would not have restored those files. Standard managed disks (#3) are durable and survive maintenance; the lost files were on the non-persistent temporary drive, not on a managed disk.",
+  "w": "The temporary drive (#0), shown in Windows as the Temporary Storage drive, is local storage on the host server, so its data can be lost when the VM is deallocated, redeployed or moved to another host during maintenance. Encryption (#1) protects data but has nothing to do with whether the temporary drive survives a move to another host. Azure Backup does not back up the temporary drive, so a daily backup (#2) would not have restored those files. Standard managed disks (#3) are durable and survive maintenance; the lost files were on the non-persistent temporary drive, not on a managed disk.",
   "x": "Never keep data on the VM temporary disk (drive D on Windows): it can vanish on deallocation, redeploy or a host move.",
   "src_ok": true,
   "review": "Minor wording: option (#0) says the drive is wiped on maintenance; the docs say data might be lost during a maintenance event (memory-preserving maintenance keeps the VM on its host). https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
@@ -323,7 +323,7 @@
   "correct": [
    0
   ],
-  "w": "Changing a managed disk's type requires the VM to be stopped and deallocated first (#0), and for Premium SSD the VM size must also support Premium storage. Deleting the VM (#1) is unnecessary, because the type is changed on the existing disk. A snapshot and a region change (#2) are not needed to change the disk type within the same region. The change cannot be made while the VM is running (#3); the documented process deallocates the VM, changes the disk SKU and then starts the VM again.",
+  "w": "Changing a managed disk's type requires the VM to be stopped and deallocated first (#0), and for Premium SSD the VM size must also support Premium storage. Deleting the VM (#1) is unnecessary, because the type is changed on the existing disk. The snapshot and a region change (#2) are not needed to change the disk type within the same region. The change cannot be made while the VM is running (#3); the documented process deallocates the VM, changes the disk SKU and then starts the VM again.",
   "x": "Disk type change: deallocate the VM, check its size supports Premium storage, change the SKU. Allowed twice per day.",
   "src_ok": true,
   "review": "",

@@ -37,7 +37,7 @@
   "correct": [
    0
   ],
-  "w": "A storage account can't be changed to a different type after it is created, so moving to premium performance means creating a new premium account and copying the data (#0), for example with AzCopy. The performance setting (#1) is fixed at creation and can't be edited on the existing account. Changing redundancy to ZRS (#2) does not unlock a performance change, because standard and premium are different account types. Infrastructure encryption (#3) adds a second layer of encryption at rest and has nothing to do with the performance tier.",
+  "w": "The storage account can't be changed to a different type after it is created, so moving to premium performance means creating a new premium account and copying the data (#0), for example with AzCopy. The performance setting (#1) is fixed at creation and can't be edited on the existing account. Changing redundancy to ZRS (#2) does not unlock a performance change, because standard and premium are different account types. Infrastructure encryption (#3) adds a second layer of encryption at rest and has nothing to do with the performance tier.",
   "x": "Standard to premium is never an in-place change: create a new premium account and copy the data.",
   "src_ok": true,
   "review": "",
@@ -125,7 +125,7 @@
   "correct": [
    0
   ],
-  "w": "A legal hold (#0) keeps blobs in a WORM state, so they can be created and read but not modified or deleted, until the hold is explicitly cleared, which suits a lawsuit with no known end date. A 7-year time-based retention policy (#1) has a fixed interval, so protection could end before the lawsuit does, and a locked policy can't be shortened if the case ends sooner. Soft delete (#2) only lets you recover deleted data for a limited period, at most 365 days, and does not block modification or deletion. A ReadOnly lock (#3) protects the storage account resource from management changes, not the blob data inside it.",
+  "w": "The legal hold (#0) keeps blobs in a WORM state, so they can be created and read but not modified or deleted, until the hold is explicitly cleared, which suits a lawsuit with no known end date. The 7-year time-based retention policy (#1) has a fixed interval, so protection could end before the lawsuit does, and a locked policy can't be shortened if the case ends sooner. Soft delete (#2) only lets you recover deleted data for a limited period, at most 365 days, and does not block modification or deletion. The ReadOnly lock (#3) protects the storage account resource from management changes, not the blob data inside it.",
   "x": "Unknown end date: legal hold. Known retention period: time-based retention policy.",
   "src_ok": true,
   "review": "out-of-outline: blob immutability (legal hold and time-based retention) is not named in the April 17, 2026 outline; filed under 2.3.2 (configure a container in Blob Storage) because the hold is set on the container.",
@@ -171,7 +171,7 @@
   "correct": [
    0
   ],
-  "w": "A Storage service endpoint on the subnet plus a virtual network rule on the account firewall (#0) lets only that subnet reach the account, while the traffic still goes to the service's public endpoint. A private endpoint with a private DNS zone (#1) gives the account a private IP address inside the virtual network, which is not the public-endpoint access the requirement asks for. A SAS for each VM (#2) only authorizes requests that carry the token; it is not a network control, so the account would still accept traffic from other networks. An NSG outbound rule to the Storage tag (#3) only controls traffic leaving the subnet and does nothing to stop other networks from reaching the account.",
+  "w": "The Storage service endpoint on the subnet plus a virtual network rule on the account firewall (#0) lets only that subnet reach the account, while the traffic still goes to the service's public endpoint. The private endpoint with a private DNS zone (#1) gives the account a private IP address inside the virtual network, which is not the public-endpoint access the requirement asks for. The SAS for each VM (#2) only authorizes requests that carry the token; it is not a network control, so the account would still accept traffic from other networks. An NSG outbound rule to the Storage tag (#3) only controls traffic leaving the subnet and does nothing to stop other networks from reaching the account.",
   "x": "Service endpoint: the subnet reaches the public endpoint and the firewall trusts it. Private endpoint: a private IP in your VNet.",
   "src_ok": true,
   "review": "",
@@ -193,7 +193,7 @@
   "correct": [
    0
   ],
-  "w": "A SAS signed with an account key stays valid until it expires or until that key is regenerated, so regenerating the signing key (#0) is the way to revoke a leaked account SAS; an account SAS can't be tied to a stored access policy at all. Deleting and re-creating the container (#1) does not help, because an account SAS is scoped to the whole account and would also work on the new container. Changing the redundancy to LRS (#2) has no effect on SAS tokens. A SAS is not a stored object (#3), just a signed URI, so there is nothing to soft delete or delete.",
+  "w": "The SAS signed with an account key stays valid until it expires or until that key is regenerated, so regenerating the signing key (#0) is the way to revoke a leaked account SAS; an account SAS can't be tied to a stored access policy at all. Deleting and re-creating the container (#1) does not help, because an account SAS is scoped to the whole account and would also work on the new container. Changing the redundancy to LRS (#2) has no effect on SAS tokens. The SAS is not a stored object (#3), just a signed URI, so there is nothing to soft delete or delete.",
   "x": "Leaked key-signed SAS with no stored access policy: regenerate the key that signed it. Account SAS can never use a policy.",
   "src_ok": true,
   "review": "",
@@ -215,7 +215,7 @@
   "correct": [
    0
   ],
-  "w": "A user delegation SAS is signed with a user delegation key obtained with Microsoft Entra credentials, and that key can be valid for at most 7 days (#0), so the SAS can't be valid longer. 1 day (#1) is shorter than the real maximum. 30 days (#2) exceeds the 7-day limit of the user delegation key. 365 days (#3) is far beyond the 7-day limit.",
+  "w": "The user delegation SAS is signed with a user delegation key obtained with Microsoft Entra credentials, and that key can be valid for at most 7 days (#0), so the SAS can't be valid longer. 1 day (#1) is shorter than the real maximum. 30 days (#2) exceeds the 7-day limit of the user delegation key. 365 days (#3) is far beyond the 7-day limit.",
   "x": "User delegation SAS: secured with Microsoft Entra credentials, valid for up to 7 days.",
   "src_ok": true,
   "review": "",
@@ -237,7 +237,7 @@
   "correct": [
    0
   ],
-  "w": "Azure File Sync (#0) caches the share on a Windows Server at the branch, so employees get fast local SMB access, while the server syncs with Azure Files over HTTPS on port 443 instead of SMB on port 445. Moving the share to the premium tier (#1) improves performance but still needs SMB over port 445, which the ISP blocks. A service endpoint (#2) is configured on an Azure virtual network subnet, not on an on-premises branch network, and it does not change the port that SMB uses. A SAS for each employee (#3) only authorizes REST requests; it does not let staff mount the share over SMB and gives no local cache for fast access.",
+  "w": "Azure File Sync (#0) caches the share on a Windows Server at the branch, so employees get fast local SMB access, while the server syncs with Azure Files over HTTPS on port 443 instead of SMB on port 445. Moving the share to the premium tier (#1) improves performance but still needs SMB over port 445, which the ISP blocks. The service endpoint (#2) is configured on an Azure virtual network subnet, not on an on-premises branch network, and it does not change the port that SMB uses. The SAS for each employee (#3) only authorizes REST requests; it does not let staff mount the share over SMB and gives no local cache for fast access.",
   "x": "Port 445 blocked? Azure File Sync syncs over HTTPS 443 and serves users from a local Windows Server cache.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not listed in the April 17, 2026 skills outline; filed under 2.3.1 (Azure Files share) as the nearest objective.",
@@ -259,7 +259,7 @@
   "correct": [
    0
   ],
-  "w": "The Storage Sync Service (#0) is the top-level Azure resource that servers register with and that contains the sync groups, so it is created first. A server endpoint (#1) is the last step, because it needs both a registered server and an existing sync group. A sync group with its cloud endpoint (#2) is created inside a Storage Sync Service, so the service has to exist before it. Registering the on-premises server (#3) creates a trust with a specific Storage Sync Service, which therefore has to be deployed beforehand.",
+  "w": "The Storage Sync Service (#0) is the top-level Azure resource that servers register with and that contains the sync groups, so it is created first. The server endpoint (#1) is the last step, because it needs both a registered server and an existing sync group. The sync group with its cloud endpoint (#2) is created inside a Storage Sync Service, so the service has to exist before it. Registering the on-premises server (#3) creates a trust with a specific Storage Sync Service, which therefore has to be deployed beforehand.",
   "x": "File Sync order: Storage Sync Service, agent and server registration, sync group with cloud endpoint, then server endpoint.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not listed in the April 17, 2026 skills outline; filed under 2.3.1 (Azure Files share) as the nearest objective.",
@@ -281,7 +281,7 @@
   "correct": [
    0
   ],
-  "w": "A sync group contains exactly one cloud endpoint (#0), which represents one Azure file share, plus one or more server endpoints. Two cloud endpoints (#1) are not allowed, and a file share already used as a cloud endpoint can't be added to another sync group either. Up to 50 (#2) is not a real limit here, because the cloud endpoint count is always one; only the server endpoint side can have several members. No limit (#3) is wrong for the same reason: each sync group has exactly one cloud endpoint.",
+  "w": "The sync group contains exactly one cloud endpoint (#0), which represents one Azure file share, plus one or more server endpoints. Two cloud endpoints (#1) are not allowed, and a file share already used as a cloud endpoint can't be added to another sync group either. Up to 50 (#2) is not a real limit here, because the cloud endpoint count is always one; only the server endpoint side can have several members. No limit (#3) is wrong for the same reason: each sync group has exactly one cloud endpoint.",
   "x": "One sync group = one cloud endpoint (one Azure file share) + one or more server endpoints.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not listed in the April 17, 2026 skills outline; filed under 2.3.1 (Azure Files share) as the nearest objective.",
@@ -348,7 +348,7 @@
    0,
    1
   ],
-  "w": "Azure Storage customer-managed keys require the key vault to have soft delete (#0) and purge protection (#1) enabled, so a deleted key can be recovered and can't be purged before the retention period ends. A private endpoint (#2) is optional; it limits network access to the vault but is not a requirement for customer-managed keys. The Premium tier (#3) is needed only for HSM-protected keys, and a Standard vault with an RSA key of 2048, 3072 or 4096 bits works.",
+  "w": "Azure Storage customer-managed keys require the key vault to have soft delete (#0) and purge protection (#1) enabled, so a deleted key can be recovered and can't be purged before the retention period ends. The private endpoint (#2) is optional; it limits network access to the vault but is not a requirement for customer-managed keys. The Premium tier (#3) is needed only for HSM-protected keys, and a Standard vault with an RSA key of 2048, 3072 or 4096 bits works.",
   "x": "Storage customer-managed keys need Key Vault soft delete and purge protection; purge protection is off by default.",
   "src_ok": true,
   "review": "Note: soft delete is on by default for new key vaults and can't be disabled, so in practice only purge protection must be turned on; the key is still correct. https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview",

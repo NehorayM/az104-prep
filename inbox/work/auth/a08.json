@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "VMs in an availability set share a hardware cluster, so to get a size from another cluster you must deallocate every VM in the set before resizing (#0). Deallocating only VM1 (#1) is enough for a standalone VM, not for one in an availability set. Changing resource group (#2) does not change the hardware cluster. A restart (#3) keeps the VM on the same cluster.",
+  "w": "VMs in an availability set share a hardware cluster, so to get a size from another cluster you must deallocate every VM in the set before resizing (#0). Deallocating only VM1 (#1) is enough for a standalone VM, not for one in an availability set. Changing resource group (#2) does not change the hardware cluster. The restart (#3) keeps the VM on the same cluster.",
   "x": "Size missing in an availability set → deallocate all VMs in the set.",
   "review": ""
  },
@@ -135,7 +135,7 @@
   "correct": [
    0
   ],
-  "w": "A snapshot (#0) is a fast, full point-in-time copy of a managed disk that a new disk can be created from. An availability set (#1) protects against hardware failures, not bad patches. A gallery image (#2) is for creating many VMs from a generalized image, which is more than needed. Lifecycle rules (#3) apply to blobs in storage accounts.",
+  "w": "The snapshot (#0) is a fast, full point-in-time copy of a managed disk that a new disk can be created from. An availability set (#1) protects against hardware failures, not bad patches. The gallery image (#2) is for creating many VMs from a generalized image, which is more than needed. Lifecycle rules (#3) apply to blobs in storage accounts.",
   "x": "Point-in-time disk copy → snapshot.",
   "review": ""
  },
@@ -232,7 +232,7 @@
   "correct": [
    0
   ],
-  "w": "The Rolling upgrade policy (#0) updates instances in batches, with a pause between them, so the application stays available. Automatic (#1) can upgrade all instances at the same time. Manual (#2) waits for you to upgrade each instance. A scale-in policy (#3) chooses which instances are removed when scaling in, not how they are upgraded.",
+  "w": "The Rolling upgrade policy (#0) updates instances in batches, with a pause between them, so the application stays available. Automatic (#1) can upgrade all instances at the same time. Manual (#2) waits for you to upgrade each instance. The scale-in policy (#3) chooses which instances are removed when scaling in, not how they are upgraded.",
   "x": "Scale set upgrade policies: Automatic, Rolling (batches), Manual.",
   "review": ""
  },
@@ -252,7 +252,7 @@
   "correct": [
    0
   ],
-  "w": "Protecting an instance from scale-in (#0) stops autoscale from choosing it while other instances can still be removed. NewestVM (#1) changes which instance is removed first but could still pick this one. A higher minimum (#2) keeps more instances but does not protect a specific one. A ReadOnly lock (#3) blocks all scale operations and other changes.",
+  "w": "Protecting an instance from scale-in (#0) stops autoscale from choosing it while other instances can still be removed. NewestVM (#1) changes which instance is removed first but could still pick this one. The higher minimum (#2) keeps more instances but does not protect a specific one. The ReadOnly lock (#3) blocks all scale operations and other changes.",
   "x": "Keep a specific scale set instance → instance protection.",
   "review": ""
  },
@@ -333,7 +333,7 @@
   "correct": [
    0
   ],
-  "w": "ACR Tasks (#0) builds images in Azure and can be triggered by commits to a Git repository. Container Instances (#1) runs containers; it is not a build service with commit triggers. Geo-replication (#2) copies images to other regions. A registry webhook (#3) fires after images are pushed; it does not build them.",
+  "w": "ACR Tasks (#0) builds images in Azure and can be triggered by commits to a Git repository. Container Instances (#1) runs containers; it is not a build service with commit triggers. Geo-replication (#2) copies images to other regions. The registry webhook (#3) fires after images are pushed; it does not build them.",
   "x": "Build images in Azure on commit/base image update → ACR Tasks.",
   "review": ""
  },
@@ -353,7 +353,7 @@
   "correct": [
    0
   ],
-  "w": "Deploying the container group into a subnet of VNet1 (#0), delegated to Container Instances, gives it a private IP that can reach private resources. A public IP (#1) does not give access to private addresses. There is no service endpoint (#2) that connects a container to private IPs. A secure environment variable (#3) hides a secret but does not provide network access.",
+  "w": "Deploying the container group into a subnet of VNet1 (#0), delegated to Container Instances, gives it a private IP that can reach private resources. The public IP (#1) does not give access to private addresses. There is no service endpoint (#2) that connects a container to private IPs. The secure environment variable (#3) hides a secret but does not provide network access.",
   "x": "ACI → private resources: deploy the container group into a VNet subnet.",
   "review": ""
  },
@@ -373,7 +373,7 @@
   "correct": [
    0
   ],
-  "w": "Secure environment variables (#0) are passed to the container but are not shown in its properties. A standard environment variable (#1) is visible in the container group's properties. A command-line argument (#2) is stored in plain text in the definition. Tags (#3) are plain metadata that anyone with read access can see.",
+  "w": "Secure environment variables (#0) are passed to the container but are not shown in its properties. The standard environment variable (#1) is visible in the container group's properties. The command-line argument (#2) is stored in plain text in the definition. Tags (#3) are plain metadata that anyone with read access can see.",
   "x": "ACI secrets → secure environment variables (or a secret volume).",
   "review": ""
  },
@@ -413,7 +413,7 @@
   "correct": [
    0
   ],
-  "w": "External ingress (#0) gives the app a public HTTPS endpoint. Ingress limited to the environment (#1) is reachable only from inside it. Container groups (#2) belong to Azure Container Instances. A CPU scale rule (#3) changes the replica count, not reachability.",
+  "w": "External ingress (#0) gives the app a public HTTPS endpoint. Ingress limited to the environment (#1) is reachable only from inside it. Container groups (#2) belong to Azure Container Instances. The CPU scale rule (#3) changes the replica count, not reachability.",
   "x": "Container Apps ingress: external (public) or internal (environment only).",
   "review": ""
  },
@@ -433,7 +433,7 @@
   "correct": [
    0
   ],
-  "w": "Container Apps jobs (#0) run containers to completion, and a schedule trigger starts them on a cron schedule. A container app with a minimum replica (#1) runs continuously. An HTTP scale rule (#2) reacts to requests, not to a time of day. A workload profile (#3) chooses compute for the environment and does not schedule anything.",
+  "w": "Container Apps jobs (#0) run containers to completion, and a schedule trigger starts them on a cron schedule. The container app with a minimum replica (#1) runs continuously. An HTTP scale rule (#2) reacts to requests, not to a time of day. The workload profile (#3) chooses compute for the environment and does not schedule anything.",
   "x": "Run-to-completion containers on a schedule → Container Apps job.",
   "review": ""
  },
@@ -453,7 +453,7 @@
   "correct": [
    0
   ],
-  "w": "With a minimum of one replica (#0), the app never scales to zero, so there is no cold start. A maximum of one (#1) limits scale-out but still allows zero. More CPU (#2) does not remove the start-up delay from zero. Revision mode (#3) controls how many revisions are active, not idle scaling.",
+  "w": "With a minimum of one replica (#0), the app never scales to zero, so there is no cold start. The maximum of one (#1) limits scale-out but still allows zero. More CPU (#2) does not remove the start-up delay from zero. Revision mode (#3) controls how many revisions are active, not idle scaling.",
   "x": "Avoid cold starts in Container Apps → min replicas ≥ 1.",
   "review": ""
  },
@@ -473,7 +473,7 @@
   "correct": [
    0
   ],
-  "w": "An HTTP scale rule (#0) scales on concurrent requests per replica, and the maximum replica count caps it at 10. A CPU rule (#1) reacts to CPU use, not request counts. Container Instances (#2) has no autoscaling. A minimum of 10 replicas (#3) runs 10 all the time, whatever the load.",
+  "w": "An HTTP scale rule (#0) scales on concurrent requests per replica, and the maximum replica count caps it at 10. The CPU rule (#1) reacts to CPU use, not request counts. Container Instances (#2) has no autoscaling. The minimum of 10 replicas (#3) runs 10 all the time, whatever the load.",
   "x": "Container Apps scale rules: HTTP concurrency, CPU/memory, queues and other KEDA events.",
   "review": ""
  },
@@ -493,7 +493,7 @@
   "correct": [
    0
   ],
-  "w": "Container Instances sets CPU and memory per container in the group definition, so you redeploy the group with the larger request (#0). Container Instances has no autoscale (#1). There is no Scale blade (#2) that resizes a running group in place. A restart policy (#3) only decides when the container restarts, and it would keep running out of memory.",
+  "w": "Container Instances sets CPU and memory per container in the group definition, so you redeploy the group with the larger request (#0). Container Instances has no autoscale (#1). There is no Scale blade (#2) that resizes a running group in place. The restart policy (#3) only decides when the container restarts, and it would keep running out of memory.",
   "x": "ACI sizing: set CPU/memory in the definition and redeploy; no autoscale.",
   "review": ""
  }

@@ -15,7 +15,7 @@
   "correct": [
    1
   ],
-  "w": "A Site Recovery recovery plan (#1) puts the VMs into groups that fail over and start in order, so the database group comes up first, then the application servers and the web servers last, with optional scripts or manual actions between groups. A replication policy (#0) only sets recovery point retention and app-consistent snapshot frequency, and it has no start order. An availability set (#2) spreads VMs across fault and update domains in one datacenter, and it does not control failover or boot order. A backup policy (#3) schedules Azure Backup jobs and retention, and it plays no part in a Site Recovery failover.",
+  "w": "The Site Recovery recovery plan (#1) puts the VMs into groups that fail over and start in order, so the database group comes up first, then the application servers and the web servers last, with optional scripts or manual actions between groups. The replication policy (#0) only sets recovery point retention and app-consistent snapshot frequency, and it has no start order. An availability set (#2) spreads VMs across fault and update domains in one datacenter, and it does not control failover or boot order. The backup policy (#3) schedules Azure Backup jobs and retention, and it plays no part in a Site Recovery failover.",
   "x": "Start order across tiers during failover = Site Recovery recovery plan groups, with scripts or manual actions between them.",
   "src_ok": true,
   "review": "",
@@ -58,7 +58,7 @@
   "correct": [
    0
   ],
-  "w": "A data collection rule collects only from machines associated with it that run the Azure Monitor Agent, and VM3 was created after the rule, so it needs the agent and an association to the rule (#0); Azure Policy can do this automatically for new VMs. Workspace retention (#1) controls how long data is kept, not whether VM3 sends any. A diagnostic setting on the VM (#2) sends only platform metrics of the VM resource, not guest operating system logs such as Windows events or Syslog. Restarting VM3 (#3) does not install the agent or create the missing association.",
+  "w": "The data collection rule collects only from machines associated with it that run the Azure Monitor Agent, and VM3 was created after the rule, so it needs the agent and an association to the rule (#0); Azure Policy can do this automatically for new VMs. Workspace retention (#1) controls how long data is kept, not whether VM3 sends any. The diagnostic setting on the VM (#2) sends only platform metrics of the VM resource, not guest operating system logs such as Windows events or Syslog. Restarting VM3 (#3) does not install the agent or create the missing association.",
   "x": "A DCR collects only from associated machines running the Azure Monitor Agent; use Azure Policy to cover new VMs.",
   "src_ok": true,
   "review": "",
@@ -124,7 +124,7 @@
   "correct": [
    3
   ],
-  "w": "A private DNS zone answers only for virtual networks that are linked to it, and links are not inherited through peering, so you link the same privatelink zone to Spoke1 and Spoke2 as well (#3). A separate private DNS zone in each spoke (#0) duplicates the zone and its A records, which adds work against the requirement to minimize administrative effort. A hosts file entry on each VM (#1) is manual, does not scale, and breaks if the private endpoint IP changes. Waiting (#2) does not help, because a zone link never passes to peered networks by itself.",
+  "w": "The private DNS zone answers only for virtual networks that are linked to it, and links are not inherited through peering, so you link the same privatelink zone to Spoke1 and Spoke2 as well (#3). The separate private DNS zone in each spoke (#0) duplicates the zone and its address records, which adds work against the requirement to minimize administrative effort. The hosts file entry on each VM (#1) is manual, does not scale, and breaks if the private endpoint IP changes. Waiting (#2) does not help, because a zone link never passes to peered networks by itself.",
   "x": "Private DNS zone links are not inherited through peering: link every VNet that must resolve the zone.",
   "src_ok": true,
   "review": "",
@@ -146,7 +146,7 @@
   "correct": [
    2
   ],
-  "w": "A user-defined route 0.0.0.0/0 with next hop type Virtual appliance and address 10.0.1.4 (#2), in the route table of the spoke subnets, overrides the default system route to the internet and sends that traffic to the firewall. Next hop Internet (#0) is what the system route already does, so traffic would still bypass the firewall. Next hop Virtual network gateway (#1) sends traffic to a VPN or ExpressRoute gateway, and there is no gateway in this design. Peering (#3) only adds routes for the peered address spaces, so internet traffic still leaves directly from each spoke.",
+  "w": "The user-defined route 0.0.0.0/0 with next hop type Virtual appliance and address 10.0.1.4 (#2), in the route table of the spoke subnets, overrides the default system route to the internet and sends that traffic to the firewall. Next hop Internet (#0) is what the system route already does, so traffic would still bypass the firewall. Next hop Virtual network gateway (#1) sends traffic to a VPN or ExpressRoute gateway, and there is no gateway in this design. Peering (#3) only adds routes for the peered address spaces, so internet traffic still leaves directly from each spoke.",
   "src_ok": true,
   "review": "",
   "changes": "Added the case-study prefix with the case text; converted the network table to prose; added \"Question: \" before the source question."
@@ -167,7 +167,7 @@
   "correct": [
    0
   ],
-  "w": "A Standard internal load balancer with an HA ports rule (#0) balances all TCP and UDP flows on all ports to the healthy appliances, and the user-defined routes then point to its frontend private IP. A Basic load balancer (#1) does not support HA ports, a public one cannot be a next hop for internal routes, and the Basic SKU was retired on 30 September 2025. Traffic Manager (#2) is DNS-based and never sits in the data path, so routes cannot send packets to it. Application Gateway (#3) is a layer-7 load balancer for HTTP and HTTPS only, not for all ports and protocols.",
+  "w": "The Standard internal load balancer with an HA ports rule (#0) balances all TCP and UDP flows on all ports to the healthy appliances, and the user-defined routes then point to its frontend private IP. The Basic load balancer (#1) does not support HA ports, a public one cannot be a next hop for internal routes, and the Basic SKU was retired on 30 September 2025. Traffic Manager (#2) is DNS-based and never sits in the data path, so routes cannot send packets to it. Application Gateway (#3) is a layer-7 load balancer for HTTP and HTTPS only, not for all ports and protocols.",
   "x": "HA for third-party NVAs: a Standard internal load balancer with an HA ports rule (all ports, all protocols).",
   "src_ok": true,
   "review": "Gateway Load Balancer is another Microsoft option for third-party NVAs, but it is not offered, so the key stands. The distractor \"Basic public load balancer\" names a SKU retired on 30 Sep 2025 (https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-ha-ports-overview).",
@@ -234,7 +234,7 @@
    0,
    1
   ],
-  "w": "Each subscription has exactly one parent management group (#0), and a management group tree supports up to six levels of depth (#1), not counting the root level or the subscription level. Management groups contain only other management groups and subscriptions, and resource groups always live inside a subscription (#2). A subscription cannot have several parents at once (#3), because each management group and subscription supports only one parent.",
+  "w": "Each subscription has exactly one parent management group (#0), and a management group tree supports up to six levels of depth (#1), not counting the root level or the subscription level. Management groups contain only other management groups and subscriptions, and resource groups always live inside a subscription (#2). The subscription cannot have several parents at once (#3), because each management group and subscription supports only one parent.",
   "x": "Management groups: one parent each, up to six levels below the root (root and subscriptions not counted).",
   "src_ok": true,
   "review": "",
@@ -257,7 +257,7 @@
    0,
    1
   ],
-  "w": "A budget sends alert notifications when actual or forecasted spending reaches a threshold (#0), and for subscription and resource group scopes it can also call an action group (#1). A budget never stops resources by itself (#2); any shutdown needs automation, such as a runbook or function called by the action group. Budgets are not limited to management groups (#3), because you can also create them on subscriptions, resource groups and billing scopes.",
+  "w": "The budget sends alert notifications when actual or forecasted spending reaches a threshold (#0), and for subscription and resource group scopes it can also call an action group (#1). The budget never stops resources by itself (#2); any shutdown needs automation, such as a runbook or function called by the action group. Budgets are not limited to management groups (#3), because you can also create them on subscriptions, resource groups and billing scopes.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -302,7 +302,7 @@
    0,
    1
   ],
-  "w": "Cloud-only users can reset their own passwords once SSPR is enabled for their group (#0) and they register the authentication methods the policy requires (#1). Password writeback (#2) is needed only for hybrid users synchronized from on-premises AD DS. A Premium P2 license (#3) is not needed, because cloud-only password reset is included in Microsoft Entra ID P1 and in Microsoft 365 Business Standard or higher.",
+  "w": "Cloud-only users can reset their own passwords once SSPR is enabled for their group (#0) and they register the authentication methods the policy requires (#1). Password writeback (#2) is needed only for hybrid users synchronized from on-premises AD DS. The Premium P2 license (#3) is not needed, because cloud-only password reset is included in Microsoft Entra ID P1 and in Microsoft 365 Business Standard or higher.",
   "src_ok": true,
   "review": "Ambiguity: a license is in fact required for cloud-only password reset (Microsoft Entra ID P1/P2 or Microsoft 365 Business Standard or higher; Entra ID Free covers only password change), so the stem implicitly assumes licensing is in place. The P2 option is still wrong because P1 is enough. https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-licensing",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -349,7 +349,7 @@
    0,
    1
   ],
-  "w": "Identity-based access starts by enabling on-premises AD DS authentication on the storage account (#0), and then you grant share-level access with an RBAC role such as Storage File Data SMB Share Contributor (#1), while NTFS permissions still control folders and files. A SAS (#2) is a signed token, not a user identity, and it cannot be used to mount an SMB share. Anonymous public access (#3) applies only to blob data, and Azure Files does not support anonymous access.",
+  "w": "Identity-based access starts by enabling on-premises AD DS authentication on the storage account (#0), and then you grant share-level access with an RBAC role such as Storage File Data SMB Share Contributor (#1), while NTFS permissions still control folders and files. The SAS (#2) is a signed token, not a user identity, and it cannot be used to mount an SMB share. Anonymous public access (#3) applies only to blob data, and Azure Files does not support anonymous access.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -371,7 +371,7 @@
    0,
    1
   ],
-  "w": "A lifecycle management rule can move blobs to the cool, cold or archive tier (#0) and delete base blobs, previous versions and snapshots (#1), based on creation, last modified or last access time. Lifecycle management works inside one account and does not copy blobs to another account (#2); object replication or AzCopy does that. Account redundancy (#3) is an account setting that you change separately, and a lifecycle rule cannot change it.",
+  "w": "The lifecycle management rule can move blobs to the cool, cold or archive tier (#0) and delete base blobs, previous versions and snapshots (#1), based on creation, last modified or last access time. Lifecycle management works inside one account and does not copy blobs to another account (#2); object replication or AzCopy does that. Account redundancy (#3) is an account setting that you change separately, and a lifecycle rule cannot change it.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -393,7 +393,7 @@
    0,
    1
   ],
-  "w": "A SAS can limit the allowed client IP range (#0) and must have an expiry time (#1), along with permissions, an optional start time and the allowed protocol. A SAS has no virtual network field (#2); restricting access to a virtual network is done with a virtual network rule in the storage account firewall. A SAS is a bearer token, so it cannot require MFA (#3); MFA is enforced through Microsoft Entra Conditional Access at sign-in.",
+  "w": "The SAS can limit the allowed client IP range (#0) and must have an expiry time (#1), along with permissions, an optional start time and the allowed protocol. The SAS has no virtual network field (#2); restricting access to a virtual network is done with a virtual network rule in the storage account firewall. The SAS is a bearer token, so it cannot require MFA (#3); MFA is enforced through Microsoft Entra Conditional Access at sign-in.",
   "x": "A SAS can limit permissions, start and expiry, IP range and protocol; virtual network limits belong to the storage firewall.",
   "src_ok": true,
   "review": "",
@@ -416,7 +416,7 @@
    0,
    1
   ],
-  "w": "AzCopy can authorize blob operations with a Microsoft Entra ID identity after azcopy login (#0), which also needs a data role such as Storage Blob Data Contributor, or with a SAS token appended to the URL (#1). AzCopy does not use FTP at all (#2), and Azure Storage offers no anonymous FTP login. A storage account does not accept uploaded certificates for authorization (#3); a certificate can only sign in a service principal to Microsoft Entra ID during azcopy login.",
+  "w": "AzCopy can authorize blob operations with a Microsoft Entra ID identity after azcopy login (#0), which also needs a data role such as Storage Blob Data Contributor, or with a SAS token appended to the URL (#1). AzCopy does not use FTP at all (#2), and Azure Storage offers no anonymous FTP login. The storage account does not accept uploaded certificates for authorization (#3); a certificate can only sign in a service principal to Microsoft Entra ID during azcopy login.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -438,7 +438,7 @@
    0,
    1
   ],
-  "w": "With selected networks, a VM in a subnet added as a virtual network rule with the Microsoft.Storage service endpoint (#0) and a client whose public IP is in the firewall IP rules (#1) can still reach the account. A VM in another network with no service endpoint and no private endpoint (#2) is blocked, because subnets are denied until a virtual network rule allows them. Not every Azure service passes (#3): only services on the trusted services list pass through the trusted services exception, and other instances need a resource instance rule.",
+  "w": "With selected networks, a VM in a subnet added as a virtual network rule with the Microsoft.Storage service endpoint (#0) and a client whose public IP is in the firewall IP rules (#1) can still reach the account. The VM in another network with no service endpoint and no private endpoint (#2) is blocked, because subnets are denied until a virtual network rule allows them. Not every Azure service passes (#3): only services on the trusted services list pass through the trusted services exception, and other instances need a resource instance rule.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."

@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Apps in the same App Service plan share its instances, so one plan for all three (#0) means you pay for one set of compute. A plan per app (#1) triples the cost. VMs (#2) add operating system management and cost. Premium plans (#3) cost more and are not needed for light traffic.",
+  "w": "Apps in the same App Service plan share its instances, so one plan for all three (#0) means you pay for one set of compute. The plan per app (#1) triples the cost. VMs (#2) add operating system management and cost. Premium plans (#3) cost more and are not needed for light traffic.",
   "x": "You pay per App Service plan instance; apps in the plan share it.",
   "review": ""
  },
@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Windows and Linux apps need separate App Service plans, so you create a Linux plan for the container app (#0). A Windows plan (#1) cannot host a Linux container app. A plan's operating system cannot be changed after creation (#2). Deployment slots (#3) run on the same plan, with the same operating system.",
+  "w": "Windows and Linux apps need separate App Service plans, so you create a Linux plan for the container app (#0). The Windows plan (#1) cannot host a Linux container app. The plan's operating system cannot be changed after creation (#2). Deployment slots (#3) run on the same plan, with the same operating system.",
   "x": "An App Service plan is Windows or Linux, fixed at creation.",
   "review": ""
  },
@@ -132,7 +132,7 @@
   "correct": [
    0
   ],
-  "w": "A Key Vault reference (#0) lets an app setting resolve the secret from Key Vault at runtime through the app's managed identity, and the app keeps reading the same setting. A connection string (#1) still stores the value in App Service. A slot setting (#2) only controls whether the value moves on swap. A file in the app content (#3) is worse than an app setting and keeps the secret outside Key Vault.",
+  "w": "The Key Vault reference (#0) lets an app setting resolve the secret from Key Vault at runtime through the app's managed identity, and the app keeps reading the same setting. The connection string (#1) still stores the value in App Service. The slot setting (#2) only controls whether the value moves on swap. The file in the app content (#3) is worse than an app setting and keeps the secret outside Key Vault.",
   "x": "App setting → @Microsoft.KeyVault(...) reference + managed identity.",
   "review": ""
  },
@@ -213,7 +213,7 @@
   "correct": [
    0
   ],
-  "w": "A root domain cannot have a CNAME, so you use an A record for the app's IP address plus an asuid TXT record that proves ownership (#0). A CNAME at the root (#1) is not allowed by DNS. MX records (#2) route mail. NS records (#3) delegate a zone to name servers and cannot point to an app.",
+  "w": "The root domain cannot have a CNAME, so you use an A-type record for the app's IP address plus an asuid TXT record that proves ownership (#0). The CNAME at the root (#1) is not allowed by DNS. MX records (#2) route mail. NS records (#3) delegate a zone to name servers and cannot point to an app.",
   "x": "Root domain → A record + TXT asuid; subdomain → CNAME + TXT asuid.subdomain.",
   "review": ""
  },
@@ -273,7 +273,7 @@
   "correct": [
    0
   ],
-  "w": "A custom backup can include databases linked through the app's connection strings, if you select them (#0). Backups do not include databases automatically (#1). App Service backups go to a storage account, not a Recovery Services vault (#2). Soft delete (#3) protects backup files from deletion but does not add the database.",
+  "w": "The custom backup can include databases linked through the app's connection strings, if you select them (#0). Backups do not include databases automatically (#1). App Service backups go to a storage account, not a Recovery Services vault (#2). Soft delete (#3) protects backup files from deletion but does not add the database.",
   "x": "App Service custom backup: storage account + optionally linked databases.",
   "review": ""
  },
@@ -313,7 +313,7 @@
   "correct": [
    0
   ],
-  "w": "Swap with preview (#0) first applies the production settings to the staging slot and pauses, so you can validate and then complete or cancel. Auto swap (#1) swaps automatically after each deployment with no pause. A normal swap (#2) completes without a validation step. Cloning to a new plan (#3) creates a separate app and does not swap anything.",
+  "w": "Swap with preview (#0) first applies the production settings to the staging slot and pauses, so you can validate and then complete or cancel. Auto swap (#1) swaps automatically after each deployment with no pause. The normal swap (#2) completes without a validation step. Cloning to a new plan (#3) creates a separate app and does not swap anything.",
   "x": "Validate with production settings before swapping → swap with preview.",
   "review": ""
  }

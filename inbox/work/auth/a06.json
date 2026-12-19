@@ -155,7 +155,7 @@
   "correct": [
    0
   ],
-  "w": "Copying an archived blob to a new blob in an online tier rehydrates the copy and leaves the source in Archive (#0). Changing the tier (#1) rehydrates the original, so no archived copy remains. A snapshot (#2) does not make archived data readable; the data stays offline until it is rehydrated. Archived blobs cannot be read directly (#3), with or without a SAS.",
+  "w": "Copying an archived blob to a new blob in an online tier rehydrates the copy and leaves the source in Archive (#0). Changing the tier (#1) rehydrates the original, so no archived copy remains. The snapshot (#2) does not make archived data readable; the data stays offline until it is rehydrated. Archived blobs cannot be read directly (#3), with or without a SAS.",
   "x": "Keep the archive copy and get an online one → Copy Blob to a new blob in Hot/Cool.",
   "review": ""
  },
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "Soft delete protects data inside the account, not the account resource, so a CanNotDelete lock (#0) is what prevents deleting the account. Versioning (#1) protects blob content, not the account. A longer retention (#2) still protects only containers. Object replication (#3) copies data but would not stop the deletion, and it has its own requirements.",
+  "w": "Soft delete protects data inside the account, not the account resource, so a CanNotDelete lock (#0) is what prevents deleting the account. Versioning (#1) protects blob content, not the account. The longer retention (#2) still protects only containers. Object replication (#3) copies data but would not stop the deletion, and it has its own requirements.",
   "x": "Protect the account resource → lock; protect data → soft delete/versioning.",
   "review": ""
  },
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "File share soft delete keeps a deleted share for its retention period, seven days by default, and you undelete it from the list of deleted shares (#0). Share snapshots (#1) are deleted with the share unless soft delete keeps it. A new share with the same name (#2) is empty. The default retention is seven days (#3), not one.",
+  "w": "File share soft delete keeps a deleted share for its retention period, seven days by default, and you undelete it from the list of deleted shares (#0). Share snapshots (#1) are deleted with the share unless soft delete keeps it. The new share with the same name (#2) is empty. The default retention is seven days (#3), not one.",
   "x": "File share soft delete: default 7 days, configurable 1–365.",
   "review": ""
  },
@@ -336,7 +336,7 @@
   "correct": [
    0
   ],
-  "w": "Lifecycle rules can act on previous versions separately, so a delete action on versions 90 days after they became previous (#0) meets the requirement. Deleting base blobs (#1) removes current data, which must stay. Soft delete (#2) keeps deleted data longer; it does not remove old versions. A stored access policy (#3) controls SAS tokens.",
+  "w": "Lifecycle rules can act on previous versions separately, so a delete action on versions 90 days after they became previous (#0) meets the requirement. Deleting base blobs (#1) removes current data, which must stay. Soft delete (#2) keeps deleted data longer; it does not remove old versions. The stored access policy (#3) controls SAS tokens.",
   "x": "Lifecycle rules can target base blobs, snapshots and previous versions separately.",
   "review": ""
  },

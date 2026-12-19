@@ -92,7 +92,7 @@
   "correct": [
    0
   ],
-  "w": "A user delegation SAS (#0) is signed with a key obtained through Microsoft Entra credentials, so it keeps working when shared key access is disabled. An account SAS (#1) is signed with an account key, which stops working without shared key access. A service SAS with a stored access policy (#2) is still signed with an account key. An ad hoc service SAS (#3) is also signed with an account key.",
+  "w": "The user delegation SAS (#0) is signed with a key obtained through Microsoft Entra credentials, so it keeps working when shared key access is disabled. An account SAS (#1) is signed with an account key, which stops working without shared key access. The service SAS with a stored access policy (#2) is still signed with an account key. An ad hoc service SAS (#3) is also signed with an account key.",
   "x": "No shared keys allowed → user delegation SAS (Entra-signed, blobs only).",
   "review": ""
  },
@@ -112,7 +112,7 @@
   "correct": [
    0
   ],
-  "w": "A service SAS scoped to the container with only Create (#0) lets the partner add new blobs but not read, list or overwrite existing ones. An account SAS with Read, Write and List (#1) covers the whole account and allows reading and overwriting. Read and List (#2) are exactly the permissions the partner must not have. Public access (#3) only allows anonymous reads, never uploads.",
+  "w": "The service SAS scoped to the container with only Create (#0) lets the partner add new blobs but not read, list or overwrite existing ones. An account SAS with Read, Write and List (#1) covers the whole account and allows reading and overwriting. Read and List (#2) are exactly the permissions the partner must not have. Public access (#3) only allows anonymous reads, never uploads.",
   "x": "SAS permissions are granular: Create = new blobs only; Write also overwrites.",
   "review": ""
  },
@@ -132,7 +132,7 @@
   "correct": [
    0
   ],
-  "w": "An account SAS (#0) can grant access to one or more storage services in a single token. A service SAS (#1) is limited to one service. A user delegation SAS (#2) works only for Blob Storage. A stored access policy (#3) is not a token; it constrains service SAS tokens.",
+  "w": "An account SAS (#0) can grant access to one or more storage services in a single token. The service SAS (#1) is limited to one service. The user delegation SAS (#2) works only for Blob Storage. The stored access policy (#3) is not a token; it constrains service SAS tokens.",
   "x": "Several services in one token → account SAS.",
   "review": ""
  },
@@ -152,7 +152,7 @@
   "correct": [
    0
   ],
-  "w": "If the start time is set to now, small clock differences can make the token not yet valid, so Microsoft recommends leaving the start time out or setting it about 15 minutes earlier (#0). A later expiry (#1) does not change when the token becomes valid. An account SAS (#2) has the same start-time rule. HTTPS only (#3) is good practice but unrelated to clock skew.",
+  "w": "If the start time is set to now, small clock differences can make the token not yet valid, so Microsoft recommends leaving the start time out or setting it about 15 minutes earlier (#0). The later expiry (#1) does not change when the token becomes valid. An account SAS (#2) has the same start-time rule. HTTPS only (#3) is good practice but unrelated to clock skew.",
   "x": "SAS start time = now can fail on clock skew; omit it or back-date ~15 minutes.",
   "review": ""
  },
@@ -172,7 +172,7 @@
   "correct": [
    0
   ],
-  "w": "A container, file share, queue or table can have up to five stored access policies (#0). One (#1) is too few; several policies can coexist. Ten (#2) is more than allowed. The number is limited (#3).",
+  "w": "The container, file share, queue or table can have up to five stored access policies (#0). One (#1) is too few; several policies can coexist. Ten (#2) is more than allowed. The number is limited (#3).",
   "x": "Up to five stored access policies per container, share, queue or table.",
   "review": ""
  },
@@ -192,7 +192,7 @@
   "correct": [
    0
   ],
-  "w": "A SAS tied to a stored access policy takes its expiry from the policy, so changing the policy (#0) extends every token at once. Regenerating the key (#1) revokes all the tokens instead. A new policy (#2) affects only tokens issued against it. Editing a SAS URL (#3) breaks its signature.",
+  "w": "The SAS tied to a stored access policy takes its expiry from the policy, so changing the policy (#0) extends every token at once. Regenerating the key (#1) revokes all the tokens instead. The new policy (#2) affects only tokens issued against it. Editing a SAS URL (#3) breaks its signature.",
   "x": "Stored access policy = change or revoke many service SAS tokens at once.",
   "review": ""
  },
@@ -212,7 +212,7 @@
   "correct": [
    0
   ],
-  "w": "Stored access policies apply only to service SAS tokens (#0). An account SAS (#1) cannot reference a stored access policy. A user delegation SAS (#2) cannot either; you revoke it by revoking the user delegation key. Neither of those two types (#3) supports stored access policies.",
+  "w": "Stored access policies apply only to service SAS tokens (#0). An account SAS (#1) cannot reference a stored access policy. The user delegation SAS (#2) cannot either; you revoke it by revoking the user delegation key. Neither of those two types (#3) supports stored access policies.",
   "x": "Only service SAS can use a stored access policy.",
   "review": ""
  },
@@ -252,7 +252,7 @@
   "correct": [
    0
   ],
-  "w": "A key expiration policy, set in the portal as a rotation reminder, records the interval and lets Azure flag keys that are past it, which Azure Policy can also report (#0). Lifecycle management (#1) tiers and deletes blobs, not keys. Soft delete (#2) protects deleted data and has nothing to do with keys. Locks (#3) have no expiry and do not track keys.",
+  "w": "The key expiration policy, set in the portal as a rotation reminder, records the interval and lets Azure flag keys that are past it, which Azure Policy can also report (#0). Lifecycle management (#1) tiers and deletes blobs, not keys. Soft delete (#2) protects deleted data and has nothing to do with keys. Locks (#3) have no expiry and do not track keys.",
   "x": "Key expiration policy = rotation reminder; it flags old keys but does not rotate them.",
   "review": ""
  },
@@ -312,7 +312,7 @@
   "correct": [
    0
   ],
-  "w": "The default share-level permission (#0) applies one SMB role, here Reader, to every authenticated identity on all shares of the account. Assigning a role per share (#1) works but means 30 assignments, which is what the requirement rules out. A SAS (#2) is not used for identity-based SMB access. Anonymous access (#3) applies to blob containers, not file shares, and is not identity-based.",
+  "w": "The default share-level permission (#0) applies one SMB role, here Reader, to every authenticated identity on all shares of the account. Assigning a role per share (#1) works but means 30 assignments, which is what the requirement rules out. The SAS (#2) is not used for identity-based SMB access. Anonymous access (#3) applies to blob containers, not file shares, and is not identity-based.",
   "x": "One share-level role for all authenticated users → default share-level permission.",
   "review": ""
  },

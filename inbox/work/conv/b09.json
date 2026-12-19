@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Backup reports are an Azure Monitor workbook that queries a Log Analytics workspace, so you first configure diagnostic settings on each vault to send its data to that workspace (#0). Cross Region Restore (#1) lets you restore backup data in the paired secondary region and has nothing to do with reporting. An enhanced policy (#2) is an Azure VM backup policy type for features such as backups every 4 hours, not a reporting setting. A workbook connected directly to the vaults (#3) does not work, because the Backup reports workbook reads vault data only from Log Analytics.",
+  "w": "Backup reports are an Azure Monitor workbook that queries a Log Analytics workspace, so you first configure diagnostic settings on each vault to send its data to that workspace (#0). Cross Region Restore (#1) lets you restore backup data in the paired secondary region and has nothing to do with reporting. An enhanced policy (#2) is an Azure VM backup policy type for features such as backups every 4 hours, not a reporting setting. The workbook connected directly to the vaults (#3) does not work, because the Backup reports workbook reads vault data only from Log Analytics.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -36,7 +36,7 @@
   "correct": [
    0
   ],
-  "w": "The enhanced policy (#0) supports hourly schedules with a backup every 4, 6, 8, 12 or 24 hours, so it can back up a VM every 4 hours. The standard policy (#1) backs up an Azure VM only once a day, on a daily or weekly schedule. A files-and-folders backup agent (#2) is the MARS agent, which protects files and folders rather than the whole VM and allows at most three backups a day. A Backup vault (#3) does not protect Azure VMs at all, because Azure VM backup uses a Recovery Services vault.",
+  "w": "The enhanced policy (#0) supports hourly schedules with a backup every 4, 6, 8, 12 or 24 hours, so it can back up a VM every 4 hours. The standard policy (#1) backs up an Azure VM only once a day, on a daily or weekly schedule. The files-and-folders backup agent (#2) is the MARS agent, which protects files and folders rather than the whole VM and allows at most three backups a day. The Backup vault (#3) does not protect Azure VMs at all, because Azure VM backup uses a Recovery Services vault.",
   "x": "VM backup more than once a day needs the Enhanced policy: every 4, 6, 8, 12 or 24 hours. Standard = once a day.",
   "src_ok": true,
   "review": "",
@@ -336,7 +336,7 @@
   "correct": [
    0
   ],
-  "w": "A Modify policy that inherits the tag from the resource group (#0) adds it to new and updated resources, and a remediation task adds it to existing ones, which meets both parts of the requirement. A Deny policy (#1) only blocks new resources without the tag, never adds the tag, and does nothing to existing resources. An Audit policy (#2) only reports non-compliance and changes nothing, so resources stay untagged. Tagging the management group (#3) is not possible, since tags apply only to subscriptions, resource groups and resources, and tags are never inherited anyway.",
+  "w": "The Modify policy that inherits the tag from the resource group (#0) adds it to new and updated resources, and a remediation task adds it to existing ones, which meets both parts of the requirement. The Deny policy (#1) only blocks new resources without the tag, never adds the tag, and does nothing to existing resources. An Audit policy (#2) only reports non-compliance and changes nothing, so resources stay untagged. Tagging the management group (#3) is not possible, since tags apply only to subscriptions, resource groups and resources, and tags are never inherited anyway.",
   "src_ok": true,
   "review": "",
   "changes": "Built stem as 'Case study — ' + case_text + ' Question: ' + source question (case_text kept word for word)."
@@ -400,7 +400,7 @@
   "correct": [
    0
   ],
-  "w": "A CanNotDelete lock (#0) blocks deleting the resource group and its resources while still allowing reads and changes, which matches the requirement. A ReadOnly lock (#1) would also block changes, which the requirement says must stay allowed. A policy with the Deny effect (#2) evaluates create and update requests, not deletes, so it cannot stop the group from being deleted. Removing the Owner roles (#3) does not help, because users with Contributor can still delete the group.",
+  "w": "The CanNotDelete lock (#0) blocks deleting the resource group and its resources while still allowing reads and changes, which matches the requirement. The ReadOnly lock (#1) would also block changes, which the requirement says must stay allowed. The policy with the Deny effect (#2) evaluates create and update requests, not deletes, so it cannot stop the group from being deleted. Removing the Owner roles (#3) does not help, because users with Contributor can still delete the group.",
   "x": "CanNotDelete = change but no delete; ReadOnly = no change and no delete. Locks apply to everyone, even Owners.",
   "src_ok": true,
   "review": "",

@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "A resource group's location is where its metadata is stored, and its resources can be in any region (#0). There is no rule that resources must match the group's region (#1). A resource group's location cannot be changed after creation (#2). Regional resources such as a storage account (#3) can sit in a group in another region, not only global ones.",
+  "w": "The resource group's location is where its metadata is stored, and its resources can be in any region (#0). There is no rule that resources must match the group's region (#1). The resource group's location cannot be changed after creation (#2). Regional resources such as a storage account (#3) can sit in a group in another region, not only global ones.",
   "x": "Resource group region = metadata location only; resources can be anywhere.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "A resource group's location cannot be changed, so you create a new group in West Europe and move the resources into it (#0). The location property (#1) is read-only after creation. A policy (#2) affects new requests and cannot relocate a group. A tag (#3) is only metadata and changes nothing about where the group's metadata lives.",
+  "w": "The resource group's location cannot be changed, so you create a new group in West Europe and move the resources into it (#0). The location property (#1) is read-only after creation. The policy (#2) affects new requests and cannot relocate a group. The tag (#3) is only metadata and changes nothing about where the group's metadata lives.",
   "x": "You cannot change a resource group's region; create a new one and move resources.",
   "review": ""
  },
@@ -96,7 +96,7 @@
    0,
    1
   ],
-  "w": "Every resource is in exactly one resource group (#0), and resource groups form a flat level with no nesting (#1). The group's region (#2) only stores metadata and does not limit its resources. A resource group lives in a single subscription (#3).",
+  "w": "Every resource is in exactly one resource group (#0), and resource groups form a flat level with no nesting (#1). The group's region (#2) only stores metadata and does not limit its resources. The resource group lives in a single subscription (#3).",
   "x": "One resource → one resource group; groups are flat and live in one subscription.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "A subscription is the unit of billing and quotas, and a new one in the same tenant keeps the existing identities (#0). A resource group (#1) shares its subscription's bill and quotas. A new tenant (#2) would need new accounts or guest invitations for every user. A management group (#3) organizes subscriptions for policy and access but has no invoice or quotas of its own.",
+  "w": "The subscription is the unit of billing and quotas, and a new one in the same tenant keeps the existing identities (#0). The resource group (#1) shares its subscription's bill and quotas. The new tenant (#2) would need new accounts or guest invitations for every user. The management group (#3) organizes subscriptions for policy and access but has no invoice or quotas of its own.",
   "x": "Separate billing and quotas → separate subscription (same tenant).",
   "review": ""
  },
@@ -156,7 +156,7 @@
   "correct": [
    0
   ],
-  "w": "Each subscription trusts one Microsoft Entra tenant for identity, while one tenant can be trusted by many subscriptions (#0). A subscription cannot trust two tenants at once (#1). A tenant is not limited to one subscription (#2). The relationship is the other way round (#3): tenants hold identities, and subscriptions trust a tenant.",
+  "w": "Each subscription trusts one Microsoft Entra tenant for identity, while one tenant can be trusted by many subscriptions (#0). The subscription cannot trust two tenants at once (#1). The tenant is not limited to one subscription (#2). The relationship is the other way round (#3): tenants hold identities, and subscriptions trust a tenant.",
   "x": "Tenant 1 → many subscriptions; subscription → exactly 1 tenant.",
   "review": ""
  },
@@ -176,7 +176,7 @@
   "correct": [
    0
   ],
-  "w": "vCPU quotas are set per subscription, per region and per VM family, and you raise them with a quota request (#0). A new resource group (#1) shares the subscription's quota. Management groups (#2) do not affect quotas. Permissions (#3) are not the problem; the quota is.",
+  "w": "vCPU quotas are set per subscription, per region and per VM family, and you raise them with a quota request (#0). The new resource group (#1) shares the subscription's quota. Management groups (#2) do not affect quotas. Permissions (#3) are not the problem; the quota is.",
   "x": "vCPU quotas: per subscription, per region, per VM family → request an increase.",
   "review": ""
  },
@@ -217,7 +217,7 @@
   "correct": [
    0
   ],
-  "w": "A subscription supports up to 980 resource groups (#0), so 1,200 cannot fit. The limit is not 500 (#1). The resource group limit is per subscription (#2), not per region. Contributor can also create resource groups (#3), and permissions would not let some creations succeed first.",
+  "w": "The subscription supports up to 980 resource groups (#0), so 1,200 cannot fit. The limit is not 500 (#1). The resource group limit is per subscription (#2), not per region. Contributor can also create resource groups (#3), and permissions would not let some creations succeed first.",
   "x": "Up to 980 resource groups per subscription.",
   "review": ""
  },
@@ -314,7 +314,7 @@
   "correct": [
    0
   ],
-  "w": "Hierarchy settings let you choose the default management group where new subscriptions land, instead of the root (#0). A policy (#1) cannot move subscriptions between management groups. A role assignment (#2) grants access and does not place subscriptions. A tag (#3) is metadata and has no effect on the hierarchy.",
+  "w": "Hierarchy settings let you choose the default management group where new subscriptions land, instead of the root (#0). The policy (#1) cannot move subscriptions between management groups. The role assignment (#2) grants access and does not place subscriptions. The tag (#3) is metadata and has no effect on the hierarchy.",
   "x": "New subscriptions land in the root group unless you set a default management group.",
   "review": ""
  },

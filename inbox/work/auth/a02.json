@@ -96,7 +96,7 @@
    0,
    1
   ],
-  "w": "Azure roles can be assigned at four levels: management group (#0), subscription, resource group and individual resource (#1). An administrative unit (#2) is a scope for Microsoft Entra roles, not Azure resource roles. A tag value (#3) is metadata and is not an assignment scope.",
+  "w": "Azure roles can be assigned at four levels: management group (#0), subscription, resource group and individual resource (#1). An administrative unit (#2) is a scope for Microsoft Entra roles, not Azure resource roles. The tag value (#3) is metadata and is not an assignment scope.",
   "x": "Azure RBAC scopes: management group → subscription → resource group → resource.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "Azure checks deny assignments before role assignments, so the deny wins even over Owner (#0). Owner (#1) does not override a deny assignment; only the principals excluded from the deny can act. No confirmation prompt (#2) bypasses a deny assignment. A lock (#3) is a separate mechanism, and the deny assignment blocks the delete on its own.",
+  "w": "Azure checks deny assignments before role assignments, so the deny wins even over Owner (#0). Owner (#1) does not override a deny assignment; only the principals excluded from the deny can act. No confirmation prompt (#2) bypasses a deny assignment. The lock (#3) is a separate mechanism, and the deny assignment blocks the delete on its own.",
   "x": "Deny assignments (created by Azure, e.g. deployment stacks, managed apps) beat role assignments.",
   "review": ""
  },
@@ -217,7 +217,7 @@
   "correct": [
    0
   ],
-  "w": "Azure RBAC is additive, so in RG1 User5 has Contributor rights on top of the inherited Reader (#0). A higher scope does not override a lower one (#1); both apply. There is no 'most restrictive wins' rule for role assignments (#2); only deny assignments subtract access. Overlapping assignments are normal and cause no conflict (#3).",
+  "w": "Azure RBAC is additive, so in RG1 User5 has Contributor rights on top of the inherited Reader (#0). The higher scope does not override a lower one (#1); both apply. There is no 'most restrictive wins' rule for role assignments (#2); only deny assignments subtract access. Overlapping assignments are normal and cause no conflict (#3).",
   "x": "RBAC is additive: the union of every role at every scope.",
   "review": ""
  },
@@ -237,7 +237,7 @@
   "correct": [
    0
   ],
-  "w": "An assignment with enforcement mode Disabled (DoNotEnforce) evaluates and reports compliance but never blocks a request, so you can review the results and later switch enforcement on (#0). Exempting every resource group (#1) hides them from evaluation, so you see nothing. A ReadOnly lock (#2) blocks every change in the subscription, which is not a preview. Adding the policy twice to an initiative (#3) changes nothing about enforcement.",
+  "w": "An assignment with enforcement mode Disabled (DoNotEnforce) evaluates and reports compliance but never blocks a request, so you can review the results and later switch enforcement on (#0). Exempting every resource group (#1) hides them from evaluation, so you see nothing. The ReadOnly lock (#2) blocks every change in the subscription, which is not a preview. Adding the policy twice to an initiative (#3) changes nothing about enforcement.",
   "x": "Preview a Deny policy → enforcement mode Disabled (DoNotEnforce), then enable.",
   "review": ""
  },
@@ -257,7 +257,7 @@
   "correct": [
    0
   ],
-  "w": "Remediation runs as the assignment's managed identity, so that identity needs the roles listed in the definition (for example Monitoring Contributor) at the scope (#0). Your own permissions (#1) are not used when the task deploys resources. Append (#2) only adds fields during create or update and cannot deploy a related resource. A lock (#3) does not grant permissions and could even block remediation.",
+  "w": "Remediation runs as the assignment's managed identity, so that identity needs the roles listed in the definition (for example Monitoring Contributor) at the scope (#0). Your own permissions (#1) are not used when the task deploys resources. Append (#2) only adds fields during create or update and cannot deploy a related resource. The lock (#3) does not grant permissions and could even block remediation.",
   "x": "Remediation runs as the assignment's managed identity; give that identity the needed role.",
   "review": ""
  },
@@ -334,7 +334,7 @@
   "correct": [
    0
   ],
-  "w": "The built-in policy that requires a tag on resource groups uses Deny (#0), so a create request without the Owner tag is rejected. Inheriting a tag with Modify (#1) adds a value instead of failing the request. Audit (#2) only reports non-compliance and lets the request succeed. A tag on the subscription (#3) is not inherited by resource groups and enforces nothing.",
+  "w": "The built-in policy that requires a tag on resource groups uses Deny (#0), so a create request without the Owner tag is rejected. Inheriting a tag with Modify (#1) adds a value instead of failing the request. Audit (#2) only reports non-compliance and lets the request succeed. The tag on the subscription (#3) is not inherited by resource groups and enforces nothing.",
   "x": "Fail requests without a tag → Deny policy (require a tag).",
   "review": ""
  },

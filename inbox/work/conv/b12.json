@@ -103,7 +103,7 @@
   "correct": [
    1
   ],
-  "w": "The summarize stage gives each computer its latest heartbeat time, and the where stage keeps only computers whose latest heartbeat is older than 15 minutes, so the result is computers that stopped reporting more than 15 minutes ago (#1). Computers that sent a heartbeat in the last 15 minutes (#0) are exactly the ones the where stage removes. A number of heartbeats per computer (#2) would need a count aggregation, but this summarize takes the latest time. Nothing in the query detects restarts (#3), and a computer that restarted and reports again has a recent heartbeat, so it is filtered out.",
+  "w": "The summarize stage gives each computer its latest heartbeat time, and the where stage keeps only computers whose latest heartbeat is older than 15 minutes, so the result is computers that stopped reporting more than 15 minutes ago (#1). Computers that sent a heartbeat in the last 15 minutes (#0) are exactly the ones the where stage removes. The number of heartbeats per computer (#2) would need a count aggregation, but this summarize takes the latest time. Nothing in the query detects restarts (#3), and a computer that restarted and reports again has a recent heartbeat, so it is filtered out.",
   "x": "Latest heartbeat per computer, then keep only old ones: the standard query for agents that stopped reporting.",
   "src_ok": true,
   "review": "",
@@ -125,7 +125,7 @@
   "correct": [
    0
   ],
-  "w": "The AzureActivity table records management operations with the caller, so filtering on successful VM deletes and projecting the time, caller and resource name shows who deleted VMs, and when (#0). A daily count of deletions (#1) would need a summarize by day, but this query has no summarize, so it returns one row per deletion. Delete attempts blocked by a lock (#2) failed, and the where stage keeps only operations that succeeded. Actions inside the guest operating system (#3) are not Azure management operations, so the activity log does not record them.",
+  "w": "The AzureActivity table records management operations with the caller, so filtering on successful VM deletes and projecting the time, caller and resource name shows who deleted VMs, and when (#0). The daily count of deletions (#1) would need a summarize by day, but this query has no summarize, so it returns one row per deletion. Delete attempts blocked by a lock (#2) failed, and the where stage keeps only operations that succeeded. Actions inside the guest operating system (#3) are not Azure management operations, so the activity log does not record them.",
   "x": "Who did what to an Azure resource, and when: query the activity log (AzureActivity) and read the Caller column.",
   "src_ok": true,
   "review": "",
@@ -169,7 +169,7 @@
   "correct": [
    3
   ],
-  "w": "Summarizing the average CPU by computer and by 5-minute bin creates one time series per computer, and render timechart draws each series as a line, so you get a line per computer with a point every 5 minutes (#3). One overall average (#0) would need a summarize with no grouping, but this query groups by computer and by time. A table of the five busiest computers (#1) would need a top operator, and render turns the result into a chart, not a table. A pie chart (#2) comes from render piechart, not from render timechart.",
+  "w": "Summarizing the average CPU by computer and by 5-minute bin creates one time series per computer, and render timechart draws each series as a line, so you get a line per computer with a point every 5 minutes (#3). One overall average (#0) would need a summarize with no grouping, but this query groups by computer and by time. The table of the five busiest computers (#1) would need a top operator, and render turns the result into a chart, not a table. The pie chart (#2) comes from render piechart, not from render timechart.",
   "src_ok": true,
   "review": "",
   "changes": "Table converted to prose; added parentheses around the operator names bin and timechart."
@@ -233,7 +233,7 @@
   "correct": [
    3
   ],
-  "w": "When two routes have the same prefix, Azure prefers a user-defined route over a BGP route and a BGP route over a system route, so traffic to 10.20.5.5 goes to the firewall appliance (#3). A BGP route learned from on-premises (#0) wins only over system routes, not over a UDR with the same prefix. Azure does not split traffic between a UDR and a BGP route (#1), because it picks one route by prefix length and then by route source. Equal prefixes from different sources do not cause dropped traffic (#2), because the route source priority breaks the tie.",
+  "w": "When two routes have the same prefix, Azure prefers a user-defined route over a BGP route and a BGP route over a system route, so traffic to 10.20.5.5 goes to the firewall appliance (#3). The BGP route learned from on-premises (#0) wins only over system routes, not over a UDR with the same prefix. Azure does not split traffic between a UDR and a BGP route (#1), because it picks one route by prefix length and then by route source. Equal prefixes from different sources do not cause dropped traffic (#2), because the route source priority breaks the tie.",
   "x": "Longest prefix wins first. On equal prefixes: UDR beats BGP, and BGP beats system routes.",
   "src_ok": true,
   "review": "",
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "Azure picks the route with the longest matching prefix first, and the system route for the VNet address space 10.0.0.0/16 is more specific than 0.0.0.0/0, so traffic between subnets follows the system route (#0). User-defined routes do apply inside a VNet (#1), and a UDR for the prefix of subnet B with the firewall as next hop would redirect that traffic. IP forwarding (#2) is needed on the firewall appliance's NIC, not on the sending VM, and it does not change which route the sender selects. Associating the route table with the firewall's subnet (#3) would affect traffic leaving the firewall, not traffic leaving subnet A.",
+  "w": "Azure picks the route with the longest matching prefix first, and the system route for the VNet address space 10.0.0.0/16 is more specific than 0.0.0.0/0, so traffic between subnets follows the system route (#0). User-defined routes do apply inside a VNet (#1), and a UDR for the destination subnet's prefix with the firewall as next hop would redirect that traffic. IP forwarding (#2) is needed on the firewall appliance's NIC, not on the sending VM, and it does not change which route the sender selects. Associating the route table with the firewall's subnet (#3) would affect traffic leaving the firewall, not traffic leaving the source subnet.",
   "x": "A 0.0.0.0/0 UDR does not catch traffic inside the VNet; add a UDR for the destination subnet prefix to force it through an NVA.",
   "src_ok": true,
   "review": "",
@@ -299,7 +299,7 @@
   "correct": [
    1
   ],
-  "w": "A /26 (#1) has 64 addresses, and after Azure reserves 5 in every subnet, 59 remain, which fits 50 VMs at the smallest size. A /27 (#0) has 32 addresses, which leaves only 27 usable. A /25 (#2) has 128 addresses (123 usable), which works but is larger than needed. A /28 (#3) has 16 addresses, which leaves only 11 usable.",
+  "w": "The /26 (#1) has 64 addresses, and after Azure reserves 5 in every subnet, 59 remain, which fits 50 VMs at the smallest size. The /27 (#0) has 32 addresses, which leaves only 27 usable. The /25 (#2) has 128 addresses (123 usable), which works but is larger than needed. The /28 (#3) has 16 addresses, which leaves only 11 usable.",
   "x": "Usable IPs per subnet = addresses minus 5: Azure reserves the first four and the last address.",
   "src_ok": true,
   "review": "",
@@ -343,7 +343,7 @@
   "correct": [
    0
   ],
-  "w": "Native client connections require the Standard or Premium SKU, so you upgrade Bastion to Standard (#0) and then enable Native Client Support on its Configuration page. A public IP on each VM (#1) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. A larger AzureBastionSubnet (#2) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (#3) does not add native client support to Bastion and exposes RDP.",
+  "w": "Native client connections require the Standard or Premium SKU, so you upgrade Bastion to Standard (#0) and then enable Native Client Support on its Configuration page. The public IP on each VM (#1) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. The larger AzureBastionSubnet (#2) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (#3) does not add native client support to Bastion and exposes RDP.",
   "x": "Bastion Basic is browser-only; native client, shareable links, custom ports and host scaling need Standard or higher.",
   "src_ok": true,
   "review": "",
@@ -387,7 +387,7 @@
   "correct": [
    0
   ],
-  "w": "An alert processing rule at subscription scope (#0) acts on every alert fired in that scope, so it can add the on-call action group to all 40 rules without editing them. A new action group (#1) does nothing until a rule or processing rule references it, and existing rules never pick it up automatically. Diagnostic settings (#2) route platform logs and metrics to destinations and do not add notifications to alerts. A policy that targets new rules (#3) leaves the 40 existing rules unchanged, so it does not meet the requirement.",
+  "w": "An alert processing rule at subscription scope (#0) acts on every alert fired in that scope, so it can add the on-call action group to all 40 rules without editing them. The new action group (#1) does nothing until a rule or processing rule references it, and existing rules never pick it up automatically. Diagnostic settings (#2) route platform logs and metrics to destinations and do not add notifications to alerts. The policy that targets new rules (#3) leaves the 40 existing rules unchanged, so it does not meet the requirement.",
   "x": "To add or suppress actions across many alert rules at once, use an alert processing rule instead of editing each rule.",
   "src_ok": true,
   "review": "",
@@ -409,7 +409,7 @@
   "correct": [
    2
   ],
-  "w": "Event Hubs (#2) is the diagnostic settings destination for streaming logs in near real time to external systems such as a third-party SIEM. A storage account (#0) suits low-cost archiving and auditing, not real-time streaming. A Log Analytics workspace (#1) is for queries and alerts inside Azure Monitor, not for feeding an external tool. A storage queue (#3) is not a diagnostic settings destination at all.",
+  "w": "Event Hubs (#2) is the diagnostic settings destination for streaming logs in near real time to external systems such as a third-party SIEM. The storage account (#0) suits low-cost archiving and auditing, not real-time streaming. The Log Analytics workspace (#1) is for queries and alerts inside Azure Monitor, not for feeding an external tool. The storage queue (#3) is not a diagnostic settings destination at all.",
   "x": "Diagnostic settings: Log Analytics to query, storage account to archive, Event Hubs to stream to external tools.",
   "src_ok": true,
   "review": "",

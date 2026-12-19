@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "A Microsoft 365 group (#0) comes with a shared mailbox, calendar and SharePoint site, and its owner can manage it. A security group (#1) is used to grant access to resources and has no mailbox or team site. Dynamic device membership (#2) adds devices, not people, and is available only for security groups. An administrative unit (#3) scopes administrator permissions and is not a group that provides collaboration resources.",
+  "w": "The Microsoft 365 group (#0) comes with a shared mailbox, calendar and SharePoint site, and its owner can manage it. The security group (#1) is used to grant access to resources and has no mailbox or team site. Dynamic device membership (#2) adds devices, not people, and is available only for security groups. An administrative unit (#3) scopes administrator permissions and is not a group that provides collaboration resources.",
   "x": "Collaboration (mailbox, site, calendar) → Microsoft 365 group; resource access → security group.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "The group's Import members bulk operation (#0) uploads a CSV template of existing users and adds them as members. Bulk create (#1) creates new user accounts, and these users already exist. Bulk invite (#2) sends B2B invitations to external users. A dynamic rule (#3) selects users by attributes such as department, not by a hand-typed list of 300 names, and it would remove any member the rule does not match.",
+  "w": "The group's Import members bulk operation (#0) uploads a CSV template of existing users and adds them as members. Bulk create (#1) creates new user accounts, and these users already exist. Bulk invite (#2) sends B2B invitations to external users. The dynamic rule (#3) selects users by attributes such as department, not by a hand-typed list of 300 names, and it would remove any member the rule does not match.",
   "x": "Many existing users → group: Bulk operations → Import members (CSV).",
   "review": ""
  },
@@ -95,7 +95,7 @@
   "correct": [
    0
   ],
-  "w": "Blocking sign-in (the account enabled property) stops new sign-ins, and revoking sessions ends existing ones, while the account keeps all its properties and access (#0). A deleted user (#1) stays restorable for only 30 days, far less than six months. Removing licenses (#2) breaks their mailbox and apps and does not stop them from signing in. Removing group memberships (#3) loses the access you must keep and still lets the account sign in.",
+  "w": "Blocking sign-in (the account enabled property) stops new sign-ins, and revoking sessions ends existing ones, while the account keeps all its properties and access (#0). The deleted user (#1) stays restorable for only 30 days, far less than six months. Removing licenses (#2) breaks their mailbox and apps and does not stop them from signing in. Removing group memberships (#3) loses the access you must keep and still lets the account sign in.",
   "x": "Keep the account but stop access → Block sign in + Revoke sessions.",
   "review": ""
  },
@@ -115,7 +115,7 @@
   "correct": [
    0
   ],
-  "w": "A group owner (#0) can manage that group's membership without holding any directory role, which is the least privilege. Groups Administrator (#1) is a directory role that can manage every group in the tenant. User Administrator (#2) is a directory role with even broader rights over users and groups. A member (#3) belongs to the group but cannot change its membership.",
+  "w": "The group owner (#0) can manage that group's membership without holding any directory role, which is the least privilege. Groups Administrator (#1) is a directory role that can manage every group in the tenant. User Administrator (#2) is a directory role with even broader rights over users and groups. The member (#3) belongs to the group but cannot change its membership.",
   "x": "Manage one group without an admin role → make the user a group owner.",
   "review": ""
  },
@@ -135,7 +135,7 @@
   "correct": [
    0
   ],
-  "w": "Deleted Microsoft 365 groups are kept for 30 days, and restoring one from Deleted groups (#0) brings back its mailbox, files and members. A new group with the same name (#1) is a different object with an empty mailbox and site. Microsoft Entra ID has no tenant restore from backup (#2). Deletion is not permanent within the 30-day window (#3).",
+  "w": "Deleted Microsoft 365 groups are kept for 30 days, and restoring one from Deleted groups (#0) brings back its mailbox, files and members. The new group with the same name (#1) is a different object with an empty mailbox and site. Microsoft Entra ID has no tenant restore from backup (#2). Deletion is not permanent within the 30-day window (#3).",
   "x": "Deleted Microsoft 365 groups can be restored for 30 days.",
   "review": ""
  },
@@ -155,7 +155,7 @@
   "correct": [
    0
   ],
-  "w": "When an assigned group becomes dynamic, its existing members are removed and the membership rule is processed to add the users who match (#0). The hand-added members do not stay (#1), so anyone who does not match the rule loses the group's access. You can change the membership type of an existing group (#2) in its properties. A dynamic group has no static exceptions (#3); the rule alone decides membership.",
+  "w": "When an assigned group becomes dynamic, its existing members are removed and the membership rule is processed to add the users who match (#0). The hand-added members do not stay (#1), so anyone who does not match the rule loses the group's access. You can change the membership type of an existing group (#2) in its properties. The dynamic group has no static exceptions (#3); the rule alone decides membership.",
   "x": "Assigned → dynamic: current members are dropped and the rule repopulates the group.",
   "review": ""
  },
@@ -195,7 +195,7 @@
   "correct": [
    0
   ],
-  "w": "A group license assignment lets you choose which service plans are on, so turning off Exchange Online in that assignment (#0) applies to every member at once. Direct assignment per user (#1) works but is exactly the manual effort group-based licensing avoids. An inherited license (#2) cannot be edited on the user; it can be changed only on the group. A dynamic group (#3) decides who is a member and has no effect on which service plans are enabled.",
+  "w": "The group license assignment lets you choose which service plans are on, so turning off Exchange Online in that assignment (#0) applies to every member at once. Direct assignment per user (#1) works but is exactly the manual effort group-based licensing avoids. An inherited license (#2) cannot be edited on the user; it can be changed only on the group. The dynamic group (#3) decides who is a member and has no effect on which service plans are enabled.",
   "x": "Disable service plans in the group's license assignment, not per user.",
   "review": ""
  },
@@ -275,7 +275,7 @@
   "correct": [
    0
   ],
-  "w": "With email one-time passcode (#0), a guest who has no Microsoft Entra or Microsoft account receives a code by email each time they sign in, with nothing for you to set up. A member account (#1) makes the consultant an internal user that you must manage, which the guest model avoids. SAML federation (#2) works but requires configuring an identity provider, which is far more effort. Microsoft Entra Connect (#3) synchronizes your own on-premises directory, not another company's users.",
+  "w": "With email one-time passcode (#0), a guest who has no Microsoft Entra or Microsoft account receives a code by email each time they sign in, with nothing for you to set up. The member account (#1) makes the consultant an internal user that you must manage, which the guest model avoids. SAML federation (#2) works but requires configuring an identity provider, which is far more effort. Microsoft Entra Connect (#3) synchronizes your own on-premises directory, not another company's users.",
   "x": "Guest with no Microsoft/Entra account → email one-time passcode.",
   "review": ""
  },
@@ -295,7 +295,7 @@
   "correct": [
    0
   ],
-  "w": "The user type property can be changed from Guest to Member (#0), so the same object keeps its memberships and access while gaining member defaults. A new account (#1) loses every assignment the guest account had. A new invitation (#2) creates or reuses a guest object and does not convert it. Adding the account to groups (#3) gives access but leaves it treated as a guest.",
+  "w": "The user type property can be changed from Guest to Member (#0), so the same object keeps its memberships and access while gaining member defaults. The new account (#1) loses every assignment the guest account had. The new invitation (#2) creates or reuses a guest object and does not convert it. Adding the account to groups (#3) gives access but leaves it treated as a guest.",
   "x": "Guest → employee: change User type to Member on the same account.",
   "review": ""
  },
@@ -335,7 +335,7 @@
   "correct": [
    0
   ],
-  "w": "Administrators always get a stricter two-method policy, and security questions (#0) are not allowed for them. Authenticator notifications (#1) are allowed for administrators. A text message to a mobile phone (#2) is allowed for administrators. An email to an alternate address (#3) is also allowed for administrators.",
+  "w": "Administrators always get a stricter two-method policy, and security questions (#0) are not allowed for them. Authenticator notifications (#1) are allowed for administrators. The text message to a mobile phone (#2) is allowed for administrators. An email to an alternate address (#3) is also allowed for administrators.",
   "x": "Admins: always two methods, never security questions.",
   "review": ""
  },

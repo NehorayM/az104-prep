@@ -15,7 +15,7 @@
   "correct": [
    1
   ],
-  "w": "Virtual network peering is not transitive, so the simple fix is a direct peering between A and C (#1), set up in both directions. Enabling forwarded traffic on B (#0) only lets peerings accept traffic forwarded by a network virtual appliance, and without an appliance in B and user-defined routes it creates no path from A to C. A public IP on the VM in C (#2) exposes it to the internet and creates no private connectivity between the networks. Adding a subnet to B (#3) changes nothing, because peering joins whole virtual networks and B still does not route traffic between its peers.",
+  "w": "Virtual network peering is not transitive, so the simple fix is a direct peering between the first and the third network (#1), set up in both directions. Enabling forwarded traffic on the middle network (#0) only lets peerings accept traffic forwarded by a network virtual appliance, and without an appliance there and user-defined routes it creates no path between the outer networks. The public IP on the VM in the third network (#2) exposes it to the internet and creates no private connectivity between the networks. Adding a subnet to the middle network (#3) changes nothing, because peering joins whole virtual networks and the middle network still does not route traffic between its peers.",
   "x": "Peering is not transitive: A-B plus B-C does not give A-C. Peer A and C, or use a hub with an NVA or firewall and UDRs.",
   "src_ok": true,
   "review": "",
@@ -37,7 +37,7 @@
   "correct": [
    1
   ],
-  "w": "NSG rules are processed in priority order, lowest number first, and processing stops at the first matching rule, so the deny-all rule at priority 100 (#1) blocks RDP before the allow rule at 200 is ever evaluated. Specificity plays no part in NSG evaluation, so the allow rule is not preferred for being more specific (#0). A deny-all rule matches every source, including traffic from inside the virtual network, so RDP from inside the VNet is denied as well (#2). The default rules sit at priorities 65000 to 65500 and are reached only when no custom rule matches, so they do not change the result here (#3).",
+  "w": "NSG rules are processed in priority order, lowest number first, and processing stops at the first matching rule, so the deny-all rule at priority 100 (#1) blocks RDP before the allow rule at 200 is ever evaluated. Specificity plays no part in NSG evaluation, so the allow rule is not preferred for being more specific (#0). The deny-all rule matches every source, including traffic from inside the virtual network, so RDP from inside the VNet is denied as well (#2). The default rules sit at priorities 65000 to 65500 and are reached only when no custom rule matches, so they do not change the result here (#3).",
   "x": "NSG: the lowest priority number wins and evaluation stops at the first match. Specificity is ignored.",
   "src_ok": true,
   "review": "",
@@ -59,7 +59,7 @@
   "correct": [
    1
   ],
-  "w": "A private endpoint (#1) gives the storage account a private IP address in the virtual network, and on-premises servers connected over VPN or ExpressRoute can reach that address, as long as DNS resolves the account name to it. A service endpoint (#0) keeps the account on its public endpoint and only optimizes traffic from subnets inside the virtual network, so it does not extend to on-premises clients. A static public IP (#2) is a public address, which breaks the private-address-only requirement. The account firewall alone (#3) can limit which networks and IP ranges reach the public endpoint, but the traffic still goes to a public address.",
+  "w": "The private endpoint (#1) gives the storage account a private IP address in the virtual network, and on-premises servers connected over VPN or ExpressRoute can reach that address, as long as DNS resolves the account name to it. The service endpoint (#0) keeps the account on its public endpoint and only optimizes traffic from subnets inside the virtual network, so it does not extend to on-premises clients. The static public IP (#2) is a public address, which breaks the private-address-only requirement. The account firewall alone (#3) can limit which networks and IP ranges reach the public endpoint, but the traffic still goes to a public address.",
   "x": "Private access from on-premises over VPN or ExpressRoute needs a private endpoint plus DNS. Service endpoints work only from VNet subnets.",
   "src_ok": true,
   "review": "",
@@ -81,7 +81,7 @@
   "correct": [
    1
   ],
-  "w": "Azure Bastion (#1) gives RDP and SSH access to VMs over TLS through their private IPs, and the Basic, Standard and Premium SKUs need a dedicated subnet named AzureBastionSubnet of /26 or larger. A public load balancer with inbound NAT rules (#0) publishes RDP or SSH ports to the internet, which the requirement forbids. A public IP on each VM (#2) breaks the no-public-IP requirement, even when an NSG limits the source addresses. A service endpoint (#3) secures traffic from a subnet to Azure PaaS services and provides no remote access to VMs.",
+  "w": "Azure Bastion (#1) gives RDP and SSH access to VMs over TLS through their private IPs, and the Basic, Standard and Premium SKUs need a dedicated subnet named AzureBastionSubnet of /26 or larger. The public load balancer with inbound NAT rules (#0) publishes RDP or SSH ports to the internet, which the requirement forbids. The public IP on each VM (#2) breaks the no-public-IP requirement, even when an NSG limits the source addresses. The service endpoint (#3) secures traffic from a subnet to Azure PaaS services and provides no remote access to VMs.",
   "x": "Bastion Basic, Standard and Premium: dedicated subnet named AzureBastionSubnet, /26 or larger.",
   "src_ok": true,
   "review": "",
@@ -103,7 +103,7 @@
   "correct": [
    1
   ],
-  "w": "A virtual network link with auto-registration enabled (#1) makes Azure create A records in the private zone for the VMs in that network, keep them current and remove them when a VM is deleted. A manual CNAME record per VM (#0) is not automatic, and a CNAME points to another name instead of holding the VM's IP. A public zone (#2) answers queries on the internet and does not register VMs automatically. A DNS server VM that forwards to Azure (#3) only resolves names and creates no records for new VMs.",
+  "w": "The virtual network link with auto-registration enabled (#1) makes Azure create address (A-type) records in the private zone for the VMs in that network, keep them current and remove them when a VM is deleted. The manual CNAME record per VM (#0) is not automatic, and a CNAME points to another name instead of holding the VM's IP. The public zone (#2) answers queries on the internet and does not register VMs automatically. The DNS server VM that forwards to Azure (#3) only resolves names and creates no records for new VMs.",
   "x": "Private DNS auto-registration is a setting on the virtual network link. A VNet can auto-register into only one private zone.",
   "src_ok": true,
   "review": "",
@@ -147,7 +147,7 @@
   "correct": [
    0
   ],
-  "w": "A metric alert rule on the VM's Percentage CPU metric with a threshold of 80 (#0) defines when to fire, and its action group defines who is notified and how, such as email, SMS or push notification. A diagnostic setting (#1) only sends the metric to a Log Analytics workspace and notifies nobody by itself. A workbook (#2) visualizes CPU data but cannot send a notification. Azure Policy with the Audit effect (#3) checks resource configuration for compliance, not runtime metrics such as CPU.",
+  "w": "The metric alert rule on the VM's Percentage CPU metric with a threshold of 80 (#0) defines when to fire, and its action group defines who is notified and how, such as email, SMS or push notification. The diagnostic setting (#1) only sends the metric to a Log Analytics workspace and notifies nobody by itself. The workbook (#2) visualizes CPU data but cannot send a notification. Azure Policy with the Audit effect (#3) checks resource configuration for compliance, not runtime metrics such as CPU.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -168,7 +168,7 @@
   "correct": [
    1
   ],
-  "w": "An alert processing rule (#1) can suppress the action groups for alerts in a chosen scope on a recurring schedule, such as every Saturday night, while the alert rules stay in place and keep evaluating. Deleting the action group (#0) breaks notifications for every rule that uses it, and you would have to rebuild it after each window. Turning off the agent (#2) stops data collection, so you lose monitoring data instead of only silencing alerts. A ReadOnly lock (#3) blocks management changes to resources and has no effect on whether alerts fire or notify.",
+  "w": "An alert processing rule (#1) can suppress the action groups for alerts in a chosen scope on a recurring schedule, such as every Saturday night, while the alert rules stay in place and keep evaluating. Deleting the action group (#0) breaks notifications for every rule that uses it, and you would have to rebuild it after each window. Turning off the agent (#2) stops data collection, so you lose monitoring data instead of only silencing alerts. The ReadOnly lock (#3) blocks management changes to resources and has no effect on whether alerts fire or notify.",
   "x": "Silence alerts during a maintenance window with an alert processing rule that suppresses notifications on a schedule.",
   "src_ok": true,
   "review": "",
@@ -212,7 +212,7 @@
   "correct": [
    1
   ],
-  "w": "A test failover (#1) brings up the replicated VMs in an isolated virtual network that you choose, while production and replication keep running, and you clean it up when the drill ends. A planned failover (#0) actually moves the workload to the secondary region, so it affects production. A restore from backup (#2) tests Azure Backup, not the Site Recovery failover process. Disabling and re-enabling replication (#3) removes the replication and forces a new initial replication, without testing failover at all.",
+  "w": "The test failover (#1) brings up the replicated VMs in an isolated virtual network that you choose, while production and replication keep running, and you clean it up when the drill ends. The planned failover (#0) actually moves the workload to the secondary region, so it affects production. The restore from backup (#2) tests Azure Backup, not the Site Recovery failover process. Disabling and re-enabling replication (#3) removes the replication and forces a new initial replication, without testing failover at all.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -233,7 +233,7 @@
   "correct": [
    0
   ],
-  "w": "External collaboration settings (#0) include collaboration restrictions where you allow invitations only to specified domains, so guests can come only from the partner's domain. A Conditional Access policy (#1) controls the conditions for signing in, not which domains may be invited. An administrative unit (#2) scopes admin roles over a set of objects and does not restrict invitations. The Guest Inviter role (#3) controls who may send invitations, not which domains the guests come from.",
+  "w": "External collaboration settings (#0) include collaboration restrictions where you allow invitations only to specified domains, so guests can come only from the partner's domain. The Conditional Access policy (#1) controls the conditions for signing in, not which domains may be invited. An administrative unit (#2) scopes admin roles over a set of objects and does not restrict invitations. The Guest Inviter role (#3) controls who may send invitations, not which domains the guests come from.",
   "x": "Limit guest invitations by domain in External collaboration settings, with an allow list or a deny list.",
   "src_ok": true,
   "review": "",
@@ -299,7 +299,7 @@
   "correct": [
    0
   ],
-  "w": "Bulk create (#0) in the Microsoft Entra admin center lets you download a CSV template, fill in the users and upload it, with no script. Bulk invite (#1) sends invitations to external guests and does not create member accounts. A dynamic group (#2) only groups users that already exist and creates no accounts. Sync from on-premises Active Directory (#3) needs an on-premises directory and Microsoft Entra Connect or Cloud Sync, and it does not create users from an HR file in the portal.",
+  "w": "Bulk create (#0) in the Microsoft Entra admin center lets you download a CSV template, fill in the users and upload it, with no script. Bulk invite (#1) sends invitations to external guests and does not create member accounts. The dynamic group (#2) only groups users that already exist and creates no accounts. Sync from on-premises Active Directory (#3) needs an on-premises directory and Microsoft Entra Connect or Cloud Sync, and it does not create users from an HR file in the portal.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -320,7 +320,7 @@
   "correct": [
    0
   ],
-  "w": "A dynamic membership rule targets either users or devices and cannot contain both, so you create one group for Sales users and another for Sales devices (#0). One rule with a user condition and a device condition (#1) is not allowed, and device rules can reference only device attributes, not the owner's department. A dynamic Microsoft 365 group (#2) can contain only users, never devices. No license adds combined user and device groups (#3), since dynamic groups need Microsoft Entra ID P1 and P2 does not lift this limit.",
+  "w": "The dynamic membership rule targets either users or devices and cannot contain both, so you create one group for Sales users and another for Sales devices (#0). One rule with a user condition and a device condition (#1) is not allowed, and device rules can reference only device attributes, not the owner's department. The dynamic Microsoft 365 group (#2) can contain only users, never devices. No license adds combined user and device groups (#3), since dynamic groups need Microsoft Entra ID P1 and P2 does not lift this limit.",
   "x": "One dynamic group holds users only or devices only. Microsoft 365 groups hold users only.",
   "src_ok": true,
   "review": "",
@@ -342,7 +342,7 @@
   "correct": [
    0
   ],
-  "w": "A deleted user stays in Deleted users for 30 days and is restored from there (#0) with all its properties and the same object ID, so the memberships and access tied to that ID come back. Creating the user again (#1) makes a new object with a new object ID, so the old memberships and role assignments do not apply to it. Restoring the whole tenant from a backup (#2) is not how you recover one user and is far broader than needed. Deletion is not final until the 30-day window ends or someone deletes the user permanently (#3), and 12 days is well within the window.",
+  "w": "The deleted user stays in Deleted users for 30 days and is restored from there (#0) with all its properties and the same object ID, so the memberships and access tied to that ID come back. Creating the user again (#1) makes a new object with a new object ID, so the old memberships and role assignments do not apply to it. Restoring the whole tenant from a backup (#2) is not how you recover one user and is far broader than needed. Deletion is not final until the 30-day window ends or someone deletes the user permanently (#3), and 12 days is well within the window.",
   "x": "Deleted users can be restored for 30 days with the same object ID. A re-created user is a new object.",
   "src_ok": true,
   "review": "",
@@ -364,7 +364,7 @@
   "correct": [
    0
   ],
-  "w": "Accounts with Microsoft Entra admin roles (#0) are enabled for SSPR by default under a separate administrator policy, usually a stronger two-gate policy, so the Selected group scope does not apply to them. Guests from other organizations (#1) reset their password in their home tenant, not through this tenant's SSPR. A P2 license (#2) does not put a user in SSPR scope, because the scope setting decides that. The scope does not apply to everyone (#3), because the portal setting covers regular users only and admins follow their own policy.",
+  "w": "Accounts with Microsoft Entra admin roles (#0) are enabled for SSPR by default under a separate administrator policy, usually a stronger two-gate policy, so the Selected group scope does not apply to them. Guests from other organizations (#1) reset their password in their home tenant, not through this tenant's SSPR. The P2 license (#2) does not put a user in SSPR scope, because the scope setting decides that. The scope does not apply to everyone (#3), because the portal setting covers regular users only and admins follow their own policy.",
   "x": "Admin SSPR is on by default with a two-gate policy, whatever the SSPR scope set for users.",
   "src_ok": true,
   "review": "",

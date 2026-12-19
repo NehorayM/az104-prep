@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "A virtual network's address space can hold several ranges, so adding 10.1.0.0/24 (#0) gives room for new subnets with no disruption. A new network (#1) means re-creating the VMs' network configuration, which the requirement rules out. A subnet that contains resources (#2) cannot be resized, and the address space is full anyway. Subnets in a network cannot overlap (#3).",
+  "w": "The virtual network's address space can hold several ranges, so adding 10.1.0.0/24 (#0) gives room for new subnets with no disruption. The new network (#1) means re-creating the VMs' network configuration, which the requirement rules out. The subnet that contains resources (#2) cannot be resized, and the address space is full anyway. Subnets in a network cannot overlap (#3).",
   "x": "Out of space → add another address range to the VNet's address space.",
   "review": ""
  },
@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Delegating a subnet (#0) dedicates it to one service, which can then create its resources there. A service endpoint (#1) gives the subnet a direct route to a PaaS service's public endpoint, not a place for the service's resources. A route table (#2) controls traffic paths. A NAT gateway (#3) provides outbound internet access.",
+  "w": "Delegating a subnet (#0) dedicates it to one service, which can then create its resources there. The service endpoint (#1) gives the subnet a direct route to a PaaS service's public endpoint, not a place for the service's resources. The route table (#2) controls traffic paths. The NAT gateway (#3) provides outbound internet access.",
   "x": "A service injects resources into your subnet → subnet delegation.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "A Disconnected peering cannot be repaired from one side, so you delete the remaining link and create the peering again in both directions (#0). Sync (#1) updates a connected peering after an address space change. Gateway transit (#2) shares a VPN gateway and does not reconnect a peering. Restarting VMs (#3) has no effect on peering state.",
+  "w": "The Disconnected peering cannot be repaired from one side, so you delete the remaining link and create the peering again in both directions (#0). Sync (#1) updates a connected peering after an address space change. Gateway transit (#2) shares a VPN gateway and does not reconnect a peering. Restarting VMs (#3) has no effect on peering state.",
   "x": "Peering Disconnected → delete both links and re-create; Connected but address changed → sync.",
   "review": ""
  },
@@ -96,7 +96,7 @@
   "correct": [
    0
   ],
-  "w": "A public IP prefix (#0) reserves a contiguous block of static public addresses, and the public IPs you create from it all fall inside that known range. Separate public IPs (#1) can come from anywhere in Azure's address pool. A single NAT gateway IP (#2) covers only outbound traffic from its subnets. A private endpoint (#3) uses a private address and is not reachable by the partner.",
+  "w": "The public IP prefix (#0) reserves a contiguous block of static public addresses, and the public IPs you create from it all fall inside that known range. Separate public IPs (#1) can come from anywhere in Azure's address pool. The single NAT gateway IP (#2) covers only outbound traffic from its subnets. The private endpoint (#3) uses a private address and is not reachable by the partner.",
   "x": "Contiguous, predictable public addresses → public IP prefix.",
   "review": ""
  },
@@ -116,7 +116,7 @@
   "correct": [
    0
   ],
-  "w": "A zone-redundant Standard public IP (#0) is served from all zones, so it survives the loss of one. A zonal IP pinned to zone 1 (#1) fails with that zone. The Basic SKU (#2) has no zone support and is retired. A DNS name label (#3) adds a host name and does nothing for zone resilience.",
+  "w": "The zone-redundant Standard public IP (#0) is served from all zones, so it survives the loss of one. The zonal IP pinned to zone 1 (#1) fails with that zone. The Basic SKU (#2) has no zone support and is retired. The DNS name label (#3) adds a host name and does nothing for zone resilience.",
   "x": "Survive a zone outage → zone-redundant Standard public IP.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "A public IP is a separate resource, so you can dissociate it from VM1's IP configuration and associate it with VM2's, keeping the address (#0). Deleting it (#1) releases the address, and you cannot ask for it back. A new public IP (#2) means the partner must change its list, which the requirement avoids. Changing resource group (#3) does not attach the IP to VM2.",
+  "w": "The public IP is a separate resource, so you can dissociate it from VM1's IP configuration and associate it with VM2's, keeping the address (#0). Deleting it (#1) releases the address, and you cannot ask for it back. The new public IP (#2) means the partner must change its list, which the requirement avoids. Changing resource group (#3) does not attach the IP to VM2.",
   "x": "A public IP is its own resource: dissociate and re-associate to keep the address.",
   "review": ""
  },
@@ -156,7 +156,7 @@
   "correct": [
    0
   ],
-  "w": "A DNS name label (#0) gives the public IP a name in the form label.region.cloudapp.azure.com with no zone to manage. A private DNS zone (#1) is not resolvable from the internet. A reverse DNS zone (#2) maps addresses to names, not names to addresses, and needs a zone. A hosts file entry (#3) works only on that one computer.",
+  "w": "The DNS name label (#0) gives the public IP a name in the form label.region.cloudapp.azure.com with no zone to manage. The private DNS zone (#1) is not resolvable from the internet. The reverse DNS zone (#2) maps addresses to names, not names to addresses, and needs a zone. The hosts file entry (#3) works only on that one computer.",
   "x": "Quick public host name → DNS name label on the public IP.",
   "review": ""
  },
@@ -216,7 +216,7 @@
   "correct": [
    0
   ],
-  "w": "With the default route also applied to the appliance's subnet, the appliance's internet-bound traffic is routed back to the appliance, so nothing leaves (#0); its subnet should not use that table. A 0.0.0.0/0 user-defined route (#1) is the normal way to force traffic through an appliance. No gateway subnet (#2) is involved. IP forwarding must be enabled (#3), not disabled, for the appliance to forward traffic.",
+  "w": "With the default route also applied to the appliance's subnet, the appliance's internet-bound traffic is routed back to the appliance, so nothing leaves (#0); its subnet should not use that table. The 0.0.0.0/0 user-defined route (#1) is the normal way to force traffic through an appliance. No gateway subnet (#2) is involved. IP forwarding must be enabled (#3), not disabled, for the appliance to forward traffic.",
   "x": "Do not apply the 'everything to the NVA' route to the NVA's own subnet.",
   "review": ""
  },
@@ -236,7 +236,7 @@
   "correct": [
    0
   ],
-  "w": "When the NSGs and routes are fine, the problem is usually inside VM2: the guest OS firewall or an application that is not listening on 8080 (#0). Resource locks (#1) block management operations, not network traffic. A storage firewall (#2) protects storage accounts, not VM ports. The public IP SKU (#3) does not matter for traffic between VMs on private addresses.",
+  "w": "When the NSGs and routes are fine, the problem is usually inside VM2: the guest OS firewall or an application that is not listening on 8080 (#0). Resource locks (#1) block management operations, not network traffic. The storage firewall (#2) protects storage accounts, not VM ports. The public IP SKU (#3) does not matter for traffic between VMs on private addresses.",
   "x": "NSG and routes OK but no connection → guest OS firewall or the service itself.",
   "review": ""
  },
@@ -256,7 +256,7 @@
   "correct": [
    0
   ],
-  "w": "Azure-provided name resolution works only within one virtual network, so a private DNS zone linked to both networks (#0) lets each VM register and resolve names across them. Forwarded traffic (#1) is about routing traffic from an appliance, not name resolution. A route to the Azure DNS address (#2) does not extend name resolution across networks. A public zone (#3) would publish private names to the internet.",
+  "w": "Azure-provided name resolution works only within one virtual network, so a private DNS zone linked to both networks (#0) lets each VM register and resolve names across them. Forwarded traffic (#1) is about routing traffic from an appliance, not name resolution. The route to the Azure DNS address (#2) does not extend name resolution across networks. The public zone (#3) would publish private names to the internet.",
   "x": "Azure-provided DNS = one VNet only; across VNets → private DNS zone linked to each.",
   "review": ""
  },
@@ -276,7 +276,7 @@
   "correct": [
    0
   ],
-  "w": "A NAT gateway (#0) provides explicit outbound internet access for every VM in the subnet, using its fixed public IP. A service endpoint (#1) reaches only Azure PaaS services, not general internet sites. Private endpoints (#2) work only for services that support Private Link, not arbitrary update servers. An inbound rule (#3) does not create an outbound path.",
+  "w": "The NAT gateway (#0) provides explicit outbound internet access for every VM in the subnet, using its fixed public IP. The service endpoint (#1) reaches only Azure PaaS services, not general internet sites. Private endpoints (#2) work only for services that support Private Link, not arbitrary update servers. An inbound rule (#3) does not create an outbound path.",
   "x": "Private subnet (no default outbound) → NAT gateway, public IP or load balancer outbound rules.",
   "review": ""
  }

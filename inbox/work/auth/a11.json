@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Application security groups (#0) group NICs by role, so rules such as 'web ASG to database ASG on 1433' keep working as VMs join or leave. Per-VM NSGs with IP addresses (#1) are exactly the upkeep to avoid. Service tags (#2) represent Azure services or address ranges, not your own VM roles. A route table (#3) changes paths but does not filter traffic.",
+  "w": "Application security groups (#0) group NICs by role, so rules such as 'web ASG to database ASG on 1433' keep working as VMs join or leave. Per-VM NSGs with IP addresses (#1) are exactly the upkeep to avoid. Service tags (#2) represent Azure services or address ranges, not your own VM roles. The route table (#3) changes paths but does not filter traffic.",
   "x": "Rules by workload role instead of IPs → application security groups.",
   "review": ""
  },
@@ -156,7 +156,7 @@
   "correct": [
    0
   ],
-  "w": "Bastion can reach VMs in virtual networks that are peered with its own, so the hub deployment serves all three spokes (#0). A Bastion in each spoke (#1) triples the cost for no benefit. Public IPs on the VMs (#2) expose them to the internet, which Bastion exists to avoid. NAT rules on a public load balancer (#3) also publish management ports to the internet.",
+  "w": "Bastion can reach VMs in virtual networks that are peered with its own, so the hub deployment serves all three spokes (#0). The Bastion in each spoke (#1) triples the cost for no benefit. Public IPs on the VMs (#2) expose them to the internet, which Bastion exists to avoid. NAT rules on a public load balancer (#3) also publish management ports to the internet.",
   "x": "One Bastion in the hub reaches VMs in peered VNets.",
   "review": ""
  },
@@ -176,7 +176,7 @@
   "correct": [
    0
   ],
-  "w": "Shareable links (#0) let a user connect to a VM through Bastion in a browser without signing in to the Azure portal, and they require the Standard or Premium SKU. Native client support (#1) is for users who sign in with Azure CLI from their own computer. A public IP (#2) bypasses Bastion and exposes the VM. The Developer SKU (#3) does not offer shareable links, and adding a guest still means portal access.",
+  "w": "Shareable links (#0) let a user connect to a VM through Bastion in a browser without signing in to the Azure portal, and they require the Standard or Premium SKU. Native client support (#1) is for users who sign in with Azure CLI from their own computer. The public IP (#2) bypasses Bastion and exposes the VM. The Developer SKU (#3) does not offer shareable links, and adding a guest still means portal access.",
   "x": "Browser access without a portal account → Bastion shareable link (Standard/Premium).",
   "review": ""
  },
@@ -253,7 +253,7 @@
   "correct": [
    0
   ],
-  "w": "Service endpoints are enabled per subnet and per service (#0), and then the PaaS resource can allow that subnet in its firewall. The storage account (#1) adds the virtual network rule, but the endpoint itself is a subnet setting. A gateway (#2) is not involved. Network interfaces (#3) do not have service endpoint settings.",
+  "w": "Service endpoints are enabled per subnet and per service (#0), and then the PaaS resource can allow that subnet in its firewall. The storage account (#1) adds the virtual network rule, but the endpoint itself is a subnet setting. The gateway (#2) is not involved. Network interfaces (#3) do not have service endpoint settings.",
   "x": "Service endpoint = subnet setting per service; then a VNet rule on the resource.",
   "review": ""
  },
@@ -293,7 +293,7 @@
   "correct": [
    0
   ],
-  "w": "A service endpoint policy (#0) limits which storage accounts can be reached through the subnet's service endpoint, which helps prevent data exfiltration. A private DNS zone (#1) affects name resolution, not which accounts are allowed. The Storage service tag (#2) covers every storage account in the region, not three. Lifecycle rules (#3) manage blob tiers and deletion.",
+  "w": "The service endpoint policy (#0) limits which storage accounts can be reached through the subnet's service endpoint, which helps prevent data exfiltration. The private DNS zone (#1) affects name resolution, not which accounts are allowed. The Storage service tag (#2) covers every storage account in the region, not three. Lifecycle rules (#3) manage blob tiers and deletion.",
   "x": "Restrict a service endpoint to specific storage accounts → service endpoint policy.",
   "review": ""
  },
@@ -334,7 +334,7 @@
   "correct": [
    0
   ],
-  "w": "A service endpoint with a virtual network rule (#0) limits the server to Subnet2 at no extra charge, and the public endpoint is allowed. A private endpoint (#1) works but is billed per hour and per GB, which the requirement rules out. Azure Firewall (#2) adds significant cost. A public IP prefix (#3) is for your own public IPs and does not restrict database access.",
+  "w": "The service endpoint with a virtual network rule (#0) limits the server to Subnet2 at no extra charge, and the public endpoint is allowed. The private endpoint (#1) works but is billed per hour and per GB, which the requirement rules out. Azure Firewall (#2) adds significant cost. The public IP prefix (#3) is for your own public IPs and does not restrict database access.",
   "x": "Service endpoints are free; private endpoints are billed but give a private IP.",
   "review": ""
  },
@@ -354,7 +354,7 @@
   "correct": [
    0
   ],
-  "w": "Each private endpoint targets one sub-resource, so blob and file need one each (#0). One endpoint (#1) covers only the sub-resource you pick. Management operations (#2) go through Azure Resource Manager and need no private endpoint for this. A private DNS zone (#3) only resolves names; without an endpoint there is no private IP to resolve to.",
+  "w": "Each private endpoint targets one sub-resource, so blob and file need one each (#0). One endpoint (#1) covers only the sub-resource you pick. Management operations (#2) go through Azure Resource Manager and need no private endpoint for this. The private DNS zone (#3) only resolves names; without an endpoint there is no private IP to resolve to.",
   "x": "One private endpoint per sub-resource (blob, file, queue, table, dfs, web).",
   "review": ""
  }

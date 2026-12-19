@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Premium file shares (#0) run on SSDs and are the account type built for high-performance Azure Files. A standard general-purpose v2 account (#1) offers file shares on HDD-based storage, with lower and less consistent performance. Premium block blobs (#2) serve blob workloads, not SMB shares. Premium page blobs (#3) back VM disks and do not host file shares.",
+  "w": "Premium file shares (#0) run on SSDs and are the account type built for high-performance Azure Files. The standard general-purpose v2 account (#1) offers file shares on HDD-based storage, with lower and less consistent performance. Premium block blobs (#2) serve blob workloads, not SMB shares. Premium page blobs (#3) back VM disks and do not host file shares.",
   "x": "High-performance Azure Files → Premium file shares account (FileStorage).",
   "review": ""
  },
@@ -76,7 +76,7 @@
   "correct": [
    0
   ],
-  "w": "The account's default access tier (#0) is applied to blobs uploaded without a tier, so setting it to Cool puts new blobs there directly. A lifecycle rule (#1) moves blobs only when the policy runs, so they start in Hot first. Containers (#2) do not have an access tier; tiers are set per account default or per blob. Redundancy (#3) controls copies, not tiers.",
+  "w": "The account's default access tier (#0) is applied to blobs uploaded without a tier, so setting it to Cool puts new blobs there directly. The lifecycle rule (#1) moves blobs only when the policy runs, so they start in Hot first. Containers (#2) do not have an access tier; tiers are set per account default or per blob. Redundancy (#3) controls copies, not tiers.",
   "x": "Default access tier (Hot or Cool) is set on the account and inherited by new blobs.",
   "review": ""
  },
@@ -96,7 +96,7 @@
   "correct": [
    0
   ],
-  "w": "A customer-initiated conversion (#0) changes an LRS account to ZRS in place, while the account stays available. A new account with AzCopy (#1) works but needs a cutover and more effort. Lifecycle rules (#2) change blob tiers, not redundancy. Redundancy can change after creation (#3); between LRS and ZRS through a conversion, and to or from geo-redundancy in the settings.",
+  "w": "The customer-initiated conversion (#0) changes an LRS account to ZRS in place, while the account stays available. The new account with AzCopy (#1) works but needs a cutover and more effort. Lifecycle rules (#2) change blob tiers, not redundancy. Redundancy can change after creation (#3); between LRS and ZRS through a conversion, and to or from geo-redundancy in the settings.",
   "x": "LRS ↔ ZRS: request a conversion; LRS → GRS: change the setting.",
   "review": ""
  },
@@ -116,7 +116,7 @@
   "correct": [
    0
   ],
-  "w": "RA-GRS gives read access to the copy in the secondary region through a separate endpoint (the account name with a -secondary suffix), so reads can continue at once (#0). A failover (#1) makes the secondary writable, but it takes time and is not needed for reads. RA-GRS has no ZRS copy (#2); its primary copies are LRS. Snapshots in the primary region (#3) are unreachable during the outage.",
+  "w": "RA-GRS gives read access to the copy in the secondary region through a separate endpoint (the account name with a -secondary suffix), so reads can continue at once (#0). The failover (#1) makes the secondary writable, but it takes time and is not needed for reads. RA-GRS has no ZRS copy (#2); its primary copies are LRS. Snapshots in the primary region (#3) are unreachable during the outage.",
   "x": "RA-GRS and RA-GZRS: read from the -secondary endpoint at any time.",
   "review": ""
  },
@@ -176,7 +176,7 @@
   "correct": [
    0
   ],
-  "w": "A replication rule can filter by blob name prefix and can copy only new objects or also existing ones, so app1/ with only new objects (#0) meets both needs. Lifecycle rules (#1) tier or delete blobs and do not replicate them. A stored access policy (#2) controls SAS tokens. An encryption scope (#3) selects encryption keys.",
+  "w": "The replication rule can filter by blob name prefix and can copy only new objects or also existing ones, so app1/ with only new objects (#0) meets both needs. Lifecycle rules (#1) tier or delete blobs and do not replicate them. The stored access policy (#2) controls SAS tokens. An encryption scope (#3) selects encryption keys.",
   "x": "Object replication rules: per container pair, optional prefix filters, copy new vs existing.",
   "review": ""
  },
@@ -216,7 +216,7 @@
   "correct": [
    0
   ],
-  "w": "When the customer-managed key is configured without a version, Azure Storage checks the vault and moves to the newest key version automatically (#0). Pinning a version (#1) means someone must update the account after each rotation; soft delete does not change that. A managed HSM (#2) with a pinned version still needs a manual update. An encryption scope pinned to a version (#3) has the same problem.",
+  "w": "When the customer-managed key is configured without a version, Azure Storage checks the vault and moves to the newest key version automatically (#0). Pinning a version (#1) means someone must update the account after each rotation; soft delete does not change that. The managed HSM (#2) with a pinned version still needs a manual update. An encryption scope pinned to a version (#3) has the same problem.",
   "x": "CMK auto-rotation: reference the key without a version.",
   "review": ""
  },
@@ -236,7 +236,7 @@
   "correct": [
    0
   ],
-  "w": "Encryption scopes (#0) let you encrypt containers or blobs with different keys inside one account. Account keys (#1) authorize access and are not per container; there are only two per account. Infrastructure encryption (#2) adds a second layer for the whole account, with one key. A stored access policy (#3) controls SAS tokens, not encryption.",
+  "w": "Encryption scopes (#0) let you encrypt containers or blobs with different keys inside one account. Account keys (#1) authorize access and are not per container; there are only two per account. Infrastructure encryption (#2) adds a second layer for the whole account, with one key. The stored access policy (#3) controls SAS tokens, not encryption.",
   "x": "Different keys inside one account → encryption scopes.",
   "review": ""
  },

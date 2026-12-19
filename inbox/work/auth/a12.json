@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Each virtual network can be a registration network for only one private DNS zone; links to other zones must be resolution-only (#0). A zone can be linked to many virtual networks (#1). Auto-registration is a feature of private zones, not public ones (#2). Private DNS zones are global resources (#3), so region is not the issue.",
+  "w": "Each virtual network can be a registration network for only one private DNS zone; links to other zones must be resolution-only (#0). The zone can be linked to many virtual networks (#1). Auto-registration is a feature of private zones, not public ones (#2). Private DNS zones are global resources (#3), so region is not the issue.",
   "x": "One auto-registration zone per VNet; any number of resolution links.",
   "review": ""
  },
@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Delegating a subdomain means creating the child zone and adding NS records for it in the parent zone (#0). A CNAME (#1) aliases one name to another and does not delegate a zone. A private zone (#2) is not resolvable from the internet. Giving the team Contributor on the parent (#3) lets them change every record, and they would not have their own zone.",
+  "w": "Delegating a subdomain means creating the child zone and adding NS records for it in the parent zone (#0). The CNAME (#1) aliases one name to another and does not delegate a zone. The private zone (#2) is not resolvable from the internet. Giving the team Contributor on the parent (#3) lets them change every record, and they would not have their own zone.",
   "x": "Delegate a subdomain → child zone + NS records in the parent.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "An internal load balancer's frontend is a private IP address from a subnet (#0), reachable only from the network and connected networks. A public IP (#1) makes it a public load balancer. A public IP prefix (#2) is a block of public addresses. The frontend has its own address (#3), separate from the backend VMs' addresses.",
+  "w": "An internal load balancer's frontend is a private IP address from a subnet (#0), reachable only from the network and connected networks. The public IP (#1) makes it a public load balancer. The public IP prefix (#2) is a block of public addresses. The frontend has its own address (#3), separate from the backend VMs' addresses.",
   "x": "Internal LB = private frontend IP; public LB = public frontend IP.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "Session persistence by client IP (#0) sends requests from the same client address to the same backend VM. Floating IP (#1) changes how the frontend IP is mapped, which some SQL Always On setups need, not session stickiness. Inbound NAT rules (#2) map a port to one VM for direct access, not load-balanced traffic. A health probe (#3) checks backend health and does not control stickiness.",
+  "w": "Session persistence by client IP (#0) sends requests from the same client address to the same backend VM. Floating IP (#1) changes how the frontend IP is mapped, which some SQL Always On setups need, not session stickiness. Inbound NAT rules (#2) map a port to one VM for direct access, not load-balanced traffic. The health probe (#3) checks backend health and does not control stickiness.",
   "x": "Sticky sessions on Load Balancer → session persistence (Client IP or Client IP and protocol).",
   "review": ""
  },
@@ -118,7 +118,7 @@
    1,
    2
   ],
-  "w": "A load-balancing rule maps traffic arriving at a frontend IP configuration (#0) to a backend pool (#1), and uses a health probe (#2) to decide which instances get traffic. Route tables (#3) control subnet routing and are not part of a rule. Application security groups (#4) are used in NSG rules, not load balancer rules.",
+  "w": "The load-balancing rule maps traffic arriving at a frontend IP configuration (#0) to a backend pool (#1), and uses a health probe (#2) to decide which instances get traffic. Route tables (#3) control subnet routing and are not part of a rule. Application security groups (#4) are used in NSG rules, not load balancer rules.",
   "x": "Rule = frontend + backend pool + probe + protocol/ports.",
   "review": ""
  },
@@ -218,7 +218,7 @@
   "correct": [
    0
   ],
-  "w": "The probe must test a port the application answers on, so pointing it at 8080 (#0) lets healthy VMs pass. A NAT rule (#1) does not make anything listen on port 80. Session persistence (#2) does not affect probes. Changing the backend port to 80 (#3) sends client traffic to a port with no listener.",
+  "w": "The probe must test a port the application answers on, so pointing it at 8080 (#0) lets healthy VMs pass. The NAT rule (#1) does not make anything listen on port 80. Session persistence (#2) does not affect probes. Changing the backend port to 80 (#3) sends client traffic to a port with no listener.",
   "x": "All backends unhealthy → check probe port/path first.",
   "review": ""
  },
@@ -259,7 +259,7 @@
    0,
    1
   ],
-  "w": "Splitting by a dimension (#0) draws one line per value, here per instance, and the Max aggregation (#1) shows the peak in each interval. A KQL query (#2) is used in Log Analytics, not in Metrics explorer. A diagnostic setting (#3) exports data but draws no chart.",
+  "w": "Splitting by a dimension (#0) draws one line per value, here per instance, and the Max aggregation (#1) shows the peak in each interval. The KQL query (#2) is used in Log Analytics, not in Metrics explorer. The diagnostic setting (#3) exports data but draws no chart.",
   "x": "Metrics explorer: aggregation (Avg/Min/Max/Sum/Count), filtering and splitting by dimensions.",
   "review": ""
  },
@@ -399,7 +399,7 @@
   "correct": [
    0
   ],
-  "w": "Packet capture runs through the Network Watcher agent extension on the VM (#0). Bastion (#1) provides remote access and is not used by packet capture. A public IP (#2) is not needed to capture packets. Packet capture writes to a storage account or a local file (#3), not a Log Analytics workspace.",
+  "w": "Packet capture runs through the Network Watcher agent extension on the VM (#0). Bastion (#1) provides remote access and is not used by packet capture. The public IP (#2) is not needed to capture packets. Packet capture writes to a storage account or a local file (#3), not a Log Analytics workspace.",
   "x": "Packet capture and connection troubleshoot from a VM need the Network Watcher agent extension.",
   "review": ""
  },
@@ -419,7 +419,7 @@
   "correct": [
    0
   ],
-  "w": "One VM backup policy can hold daily, weekly, monthly and yearly retention ranges together (#0). A VM can be protected by only one policy at a time (#1). Separate vaults (#2) are unnecessary and a VM can be protected in only one vault. Keeping every daily point for 7 years (#3) stores far more recovery points and costs much more.",
+  "w": "One VM backup policy can hold daily, weekly, monthly and yearly retention ranges together (#0). The VM can be protected by only one policy at a time (#1). Separate vaults (#2) are unnecessary and a VM can be protected in only one vault. Keeping every daily point for 7 years (#3) stores far more recovery points and costs much more.",
   "x": "One policy, several retention ranges (daily/weekly/monthly/yearly).",
   "review": ""
  },
@@ -459,7 +459,7 @@
   "correct": [
    0
   ],
-  "w": "Built-in backup alerts are raised without notifications, and an alert processing rule (#0) routes them to an action group, here across the whole subscription. A diagnostic setting (#1) sends data for reports but notifies no one. A new vault (#2) does not affect alerts in existing vaults. A budget alert (#3) is about spending.",
+  "w": "Built-in backup alerts are raised without notifications, and an alert processing rule (#0) routes them to an action group, here across the whole subscription. The diagnostic setting (#1) sends data for reports but notifies no one. The new vault (#2) does not affect alerts in existing vaults. The budget alert (#3) is about spending.",
   "x": "Built-in Backup alerts → route with an alert processing rule + action group.",
   "review": ""
  },

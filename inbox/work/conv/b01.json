@@ -15,7 +15,7 @@
   "correct": [
    1
   ],
-  "w": "Self-service password reset with the Selected scope (#1) turns SSPR on only for the members of the chosen group, so only the support staff can reset their own passwords. A Conditional Access policy (#0) controls conditions at sign-in, such as requiring MFA, and does not enable password reset. Privileged Identity Management (#2) gives just-in-time activation of privileged roles and has nothing to do with users resetting their own passwords. An administrative unit (#3) limits what delegated administrators can manage and does not enable SSPR for its members.",
+  "w": "Self-service password reset with the Selected scope (#1) turns SSPR on only for the members of the chosen group, so only the support staff can reset their own passwords. The Conditional Access policy (#0) controls conditions at sign-in, such as requiring MFA, and does not enable password reset. Privileged Identity Management (#2) gives just-in-time activation of privileged roles and has nothing to do with users resetting their own passwords. An administrative unit (#3) limits what delegated administrators can manage and does not enable SSPR for its members.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -79,7 +79,7 @@
   "correct": [
    1
   ],
-  "w": "The delete fails until the lock is removed (#1), because a CanNotDelete lock on a resource group is inherited by every resource in it and applies to all users, including Owners. Being Owner (#0) does not bypass a lock: an Owner can remove the lock first, but the delete is blocked while the lock exists. The lock blocks the whole delete request, so the VM is not deleted with its disks kept (#2). A lock never turns a delete into a stop operation (#3); the request is simply rejected.",
+  "w": "The delete fails until the lock is removed (#1), because a CanNotDelete lock on a resource group is inherited by every resource in it and applies to all users, including Owners. Being Owner (#0) does not bypass a lock: an Owner can remove the lock first, but the delete is blocked while the lock exists. The lock blocks the whole delete request, so the VM is not deleted with its disks kept (#2). The lock never turns a delete into a stop operation (#3); the request is simply rejected.",
   "x": "Locks override RBAC: even an Owner must remove a CanNotDelete lock before deleting.",
   "src_ok": true,
   "review": "",
@@ -122,7 +122,7 @@
   "correct": [
    1
   ],
-  "w": "A remediation task (#1) applies the policy's Modify operations, through the assignment's managed identity, to non-compliant resources that already exist. Deleting and reassigning the policy (#0) still affects only resources created or updated afterwards, so the existing ones stay non-compliant. A resource lock (#2) blocks changes and does nothing to make resources compliant. The regular evaluation cycle (#3) runs about every 24 hours but only updates the compliance state and does not change the resources.",
+  "w": "The remediation task (#1) applies the policy's Modify operations, through the assignment's managed identity, to non-compliant resources that already exist. Deleting and reassigning the policy (#0) still affects only resources created or updated afterwards, so the existing ones stay non-compliant. The resource lock (#2) blocks changes and does nothing to make resources compliant. The regular evaluation cycle (#3) runs about every 24 hours but only updates the compliance state and does not change the resources.",
   "x": "Modify and DeployIfNotExists fix existing resources only through a remediation task.",
   "src_ok": true,
   "review": "",
@@ -187,7 +187,7 @@
   "correct": [
    1
   ],
-  "w": "A service SAS tied to a stored access policy (#1) can be revoked at once by deleting or changing the policy on the container, with no key rotation. An account SAS (#0) cannot use a stored access policy, so the only way to revoke it early is to rotate the key that signed it. Handing over an access key (#2) gives full control of the whole storage account, and revoking it means rotating the key, which the requirement rules out. Public read access on the container (#3) lets anyone read the data, not only the external app.",
+  "w": "The service SAS tied to a stored access policy (#1) can be revoked at once by deleting or changing the policy on the container, with no key rotation. An account SAS (#0) cannot use a stored access policy, so the only way to revoke it early is to rotate the key that signed it. Handing over an access key (#2) gives full control of the whole storage account, and revoking it means rotating the key, which the requirement rules out. Public read access on the container (#3) lets anyone read the data, not only the external app.",
   "x": "Revoke a SAS without rotating keys: service SAS + stored access policy (up to 5 per container).",
   "src_ok": true,
   "review": "",
@@ -231,7 +231,7 @@
   "correct": [
    0
   ],
-  "w": "Object replication requires blob versioning on both the source and destination accounts and change feed on the source account (#0). Soft delete and lifecycle management (#1) are separate data protection and tiering features that object replication does not need. Geo-redundancy and a firewall (#2) are not prerequisites, because object replication is configured separately from the account's redundancy setting. A lock and a private endpoint (#3) have nothing to do with replication rules and are not required.",
+  "w": "Object replication requires blob versioning on both the source and destination accounts and change feed on the source account (#0). Soft delete and lifecycle management (#1) are separate data protection and tiering features that object replication does not need. Geo-redundancy and a firewall (#2) are not prerequisites, because object replication is configured separately from the account's redundancy setting. The lock and a private endpoint (#3) have nothing to do with replication rules and are not required.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -273,7 +273,7 @@
   "correct": [
    1
   ],
-  "w": "Identity-based access with on-premises AD DS (#1) needs three parts: AD DS authentication enabled on the storage account, a share-level Azure RBAC role such as Storage File Data SMB Share Contributor, and Windows (NTFS) permissions on folders and files. Distributing the storage account key (#0) gives every user full superuser access to the share, with no per-user identity or folder permissions. A SAS per employee (#2) works only over the REST API, not over SMB mounts, and cannot apply folder permissions. A service endpoint (#3) only controls network access from an Azure subnet, does not authenticate users, and on-premises computers are not in an Azure subnet.",
+  "w": "Identity-based access with on-premises AD DS (#1) needs three parts: AD DS authentication enabled on the storage account, a share-level Azure RBAC role such as Storage File Data SMB Share Contributor, and Windows (NTFS) permissions on folders and files. Distributing the storage account key (#0) gives every user full superuser access to the share, with no per-user identity or folder permissions. The SAS per employee (#2) works only over the REST API, not over SMB mounts, and cannot apply folder permissions. The service endpoint (#3) only controls network access from an Azure subnet, does not authenticate users, and on-premises computers are not in an Azure subnet.",
   "x": "Azure Files identity access = identity source + share-level RBAC role + NTFS permissions.",
   "src_ok": true,
   "review": "",
@@ -317,7 +317,7 @@
   "correct": [
    2
   ],
-  "w": "Two or more VMs spread across at least two availability zones (#2) qualify for the 99.99% VM SLA. A single VM (#0) reaches at most 99.9%, even when all its disks are Premium SSD, and an extra data disk does not change that. Two or more VMs in one availability set (#1) get 99.95%, because an availability set spreads VMs across racks in one datacenter, not across zones. Backup with cross-region restore (#3) protects the data, but a restore takes time, so it does not raise the uptime SLA of a single VM.",
+  "w": "Two or more VMs spread across at least two availability zones (#2) qualify for the 99.99% VM SLA. The single VM (#0) reaches at most 99.9%, even when all its disks are Premium SSD, and an extra data disk does not change that. Two or more VMs in one availability set (#1) get 99.95%, because an availability set spreads VMs across racks in one datacenter, not across zones. Backup with cross-region restore (#3) protects the data, but a restore takes time, so it does not raise the uptime SLA of a single VM.",
   "x": "VM SLA: single VM with Premium SSD 99.9%, availability set 99.95%, two or more zones 99.99%.",
   "src_ok": true,
   "review": "",
@@ -339,7 +339,7 @@
   "correct": [
    1
   ],
-  "w": "Shutting down from inside the OS leaves the VM stopped but not deallocated (#1), so the hardware stays reserved and compute is still billed; only Stopped (deallocated), done from the portal, CLI or PowerShell, ends compute charges. Disks (#0) are billed in every state, but that is a storage charge, not a compute charge. A reservation (#2) is a prepaid billing discount, not a reason why an OS shutdown keeps the VM allocated. A public IP address (#3) is a networking charge, not a compute charge.",
+  "w": "Shutting down from inside the OS leaves the VM stopped but not deallocated (#1), so the hardware stays reserved and compute is still billed; only Stopped (deallocated), done from the portal, CLI or PowerShell, ends compute charges. Disks (#0) are billed in every state, but that is a storage charge, not a compute charge. The reservation (#2) is a prepaid billing discount, not a reason why an OS shutdown keeps the VM allocated. The public IP address (#3) is a networking charge, not a compute charge.",
   "x": "Only Stopped (deallocated) ends compute billing; an OS shutdown leaves the VM allocated.",
   "src_ok": true,
   "review": "out-of-outline: VM power states and billing are not named in the 3.2 objectives; filed under the nearest, 3.2.1.",
@@ -361,7 +361,7 @@
   "correct": [
    1
   ],
-  "w": "Deallocating the VM (#1) releases it from its current hardware cluster, so the size list then shows sizes from other clusters in the region if capacity exists, and in an availability set you may need to deallocate every VM in the set. Re-creating the VM (#0) is unnecessary, because a resize keeps the disks and configuration. A support ticket (#2) is not the first step, because the size usually appears once the VM is deallocated. Moving the VM to another resource group (#3) changes only its management container, not the hardware it runs on, so the size list stays the same.",
+  "w": "Deallocating the VM (#1) releases it from its current hardware cluster, so the size list then shows sizes from other clusters in the region if capacity exists, and in an availability set you may need to deallocate every VM in the set. Re-creating the VM (#0) is unnecessary, because a resize keeps the disks and configuration. The support ticket (#2) is not the first step, because the size usually appears once the VM is deallocated. Moving the VM to another resource group (#3) changes only its management container, not the hardware it runs on, so the size list stays the same.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -403,7 +403,7 @@
   "correct": [
    1
   ],
-  "w": "For a subdomain mapped with a CNAME (#1), you add the CNAME that points to the app's default hostname and a TXT record named asuid plus the subdomain, such as asuid.www, that holds the domain verification ID. MX and NS records (#0) handle mail routing and zone delegation, not mapping a hostname to the app. An A record (#2) points to the app's IP address and also needs the asuid TXT record for verification, so the claim of no verification is wrong. NS and A records (#3) mix zone delegation with IP-based mapping and include no verification record.",
+  "w": "For a subdomain mapped with a CNAME (#1), you add the CNAME that points to the app's default hostname and a TXT record named asuid plus the subdomain, such as asuid.www, that holds the domain verification ID. MX and NS records (#0) handle mail routing and zone delegation, not mapping a hostname to the app. An A-type record (#2) points to the app's IP address and also needs the asuid TXT record for verification, so the claim of no verification is wrong. NS and A-type records (#3) mix zone delegation with IP-based mapping and include no verification record.",
   "x": "App Service custom domain: CNAME (subdomain) or A (root) plus a TXT asuid record with the verification ID.",
   "src_ok": true,
   "review": "Docs say the TXT asuid record is not strictly required for CNAME mapping but is highly recommended (it prevents subdomain takeover), and the portal lists both records; the key stands. https://learn.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-custom-domain",
@@ -425,7 +425,7 @@
   "correct": [
    1
   ],
-  "w": "Azure Container Apps (#1) is serverless, scales on HTTP traffic or events through scale rules, and can scale to zero replicas when there are no requests, with no cluster to manage. A single container instance (#0) runs a fixed container group with no built-in autoscaling and does not scale to zero. A scale set with autoscale (#2) means managing VMs and the container runtime yourself, which the requirement rules out. A Basic App Service plan (#3) supports only manual scaling, up to three instances, and never drops to zero.",
+  "w": "Azure Container Apps (#1) is serverless, scales on HTTP traffic or events through scale rules, and can scale to zero replicas when there are no requests, with no cluster to manage. The single container instance (#0) runs a fixed container group with no built-in autoscaling and does not scale to zero. The scale set with autoscale (#2) means managing VMs and the container runtime yourself, which the requirement rules out. The Basic App Service plan (#3) supports only manual scaling, up to three instances, and never drops to zero.",
   "src_ok": true,
   "review": "",
   "changes": ""

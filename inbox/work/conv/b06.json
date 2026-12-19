@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "The Custom Script Extension (#0) downloads and runs a script on each VM after deployment, so it can install the web server on all 20 VMs without anyone signing in to them. A managed identity (#1) only gives a VM an identity in Microsoft Entra ID for calling Azure services and installs nothing. A policy with the Audit effect (#2) only marks resources as noncompliant and never changes what runs inside a VM. A lock on the resource group (#3) only blocks deletion or changes of the resources and has no effect on software inside the operating system.",
+  "w": "The Custom Script Extension (#0) downloads and runs a script on each VM after deployment, so it can install the web server on all 20 VMs without anyone signing in to them. The managed identity (#1) only gives a VM an identity in Microsoft Entra ID for calling Azure services and installs nothing. The policy with the Audit effect (#2) only marks resources as noncompliant and never changes what runs inside a VM. The lock on the resource group (#3) only blocks deletion or changes of the resources and has no effect on software inside the operating system.",
   "x": "Run a script inside VMs after deployment (install software, configure the OS): Custom Script Extension.",
   "src_ok": true,
   "review": "out-of-outline: VM extensions (Custom Script Extension) are not named in the April 2026 outline; filed under 3.2.1 Create a virtual machine.",
@@ -80,7 +80,7 @@
   "correct": [
    0
   ],
-  "w": "A container group with two containers (#0) places both containers on the same host, where they share one IP address, local network, storage volumes and lifecycle, which is the sidecar pattern (multi-container groups support only Linux containers). Two separate container instances (#1) are two container groups, so they can run on different hosts with different IP addresses and independent lifecycles. A scale set (#2) is a set of VMs, not an Azure Container Instances feature, and adds VM management that the requirement does not ask for. Two container apps (#3) are separate apps that scale and restart independently, so they do not share one IP address and one lifecycle.",
+  "w": "The container group with two containers (#0) places both containers on the same host, where they share one IP address, local network, storage volumes and lifecycle, which is the sidecar pattern (multi-container groups support only Linux containers). Two separate container instances (#1) are two container groups, so they can run on different hosts with different IP addresses and independent lifecycles. The scale set (#2) is a set of VMs, not an Azure Container Instances feature, and adds VM management that the requirement does not ask for. Two container apps (#3) are separate apps that scale and restart independently, so they do not share one IP address and one lifecycle.",
   "x": "ACI sidecar on the same host, IP and lifecycle: a multi-container group (Linux containers only).",
   "src_ok": true,
   "review": "",
@@ -102,7 +102,7 @@
   "correct": [
    0
   ],
-  "w": "In multiple revision mode (#0) several revisions of a container app stay active, and you set traffic weights such as 80% to the current revision and 20% to the new one. Two separate environments with a load balancer (#1) add infrastructure that is not needed, because Container Apps splits traffic between revisions natively. A scale rule (#2) decides how many replicas run, not how requests are divided between versions. A container group (#3) is an Azure Container Instances concept that runs containers side by side and has no traffic weights.",
+  "w": "In multiple revision mode (#0) several revisions of a container app stay active, and you set traffic weights such as 80% to the current revision and 20% to the new one. Two separate environments with a load balancer (#1) add infrastructure that is not needed, because Container Apps splits traffic between revisions natively. The scale rule (#2) decides how many replicas run, not how requests are divided between versions. The container group (#3) is an Azure Container Instances concept that runs containers side by side and has no traffic weights.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -123,7 +123,7 @@
   "correct": [
    0
   ],
-  "w": "A custom scale rule (#0) uses a KEDA scaler, such as azure-queue for Azure Queue Storage or azure-servicebus, to add replicas as messages wait in the queue. An HTTP scale rule (#1) scales on concurrent HTTP requests, which does not reflect how many messages are waiting. More CPU and memory (#2) only makes each replica larger and does not add replicas when the queue grows. An OnFailure restart policy (#3) is an Azure Container Instances setting for restarting exited containers and does not scale anything.",
+  "w": "The custom scale rule (#0) uses a KEDA scaler, such as azure-queue for Azure Queue Storage or azure-servicebus, to add replicas as messages wait in the queue. An HTTP scale rule (#1) scales on concurrent HTTP requests, which does not reflect how many messages are waiting. More CPU and memory (#2) only makes each replica larger and does not add replicas when the queue grows. An OnFailure restart policy (#3) is an Azure Container Instances setting for restarting exited containers and does not scale anything.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -166,7 +166,7 @@
   "correct": [
    0
   ],
-  "w": "Marking the connection string as a deployment slot setting (#0) makes it sticky, so it stays with the staging slot during a swap and production keeps its own connection string. Backup and restore (#1) could only repair the damage afterward and does not stop the setting from moving with the swap. Scaling the plan to Premium (#2) changes capacity and the number of slots but not which settings are swapped. A separate domain and certificate for each slot (#3) affects host names and TLS bindings, which are not swapped anyway, and does nothing for connection strings.",
+  "w": "Marking the connection string as a deployment slot setting (#0) makes it sticky, so it stays with the staging slot during a swap and production keeps its own connection string. Backup and restore (#1) could only repair the damage afterward and does not stop the setting from moving with the swap. Scaling the plan to Premium (#2) changes capacity and the number of slots but not which settings are swapped. The separate domain and certificate for each slot (#3) affects host names and TLS bindings, which are not swapped anyway, and does nothing for connection strings.",
   "x": "App settings and connection strings swap by default. Mark them as a deployment slot setting to keep them with the slot.",
   "src_ok": true,
   "review": "",
@@ -188,7 +188,7 @@
   "correct": [
    0
   ],
-  "w": "The region of an App Service plan cannot be changed, and an app can move only to another plan in the same resource group, region and OS type, so you create or clone the app in the target region (#0). Change plan in the app settings (#1) lists only plans in the same resource group and region, so it cannot move the app to another region. Moving the app to another resource group (#2) changes only its logical container, not the region where its plan runs. A deployment slot (#3) always runs in the same App Service plan as its app, so it cannot be placed in another region.",
+  "w": "The region of an App Service plan cannot be changed, and an app can move only to another plan in the same resource group, region and OS type, so you create or clone the app in the target region (#0). Change plan in the app settings (#1) lists only plans in the same resource group and region, so it cannot move the app to another region. Moving the app to another resource group (#2) changes only its logical container, not the region where its plan runs. The deployment slot (#3) always runs in the same App Service plan as its app, so it cannot be placed in another region.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -209,7 +209,7 @@
   "correct": [
    0
   ],
-  "w": "A private endpoint (#0) gives the app a private IP address in the virtual network for inbound traffic, on-premises clients reach that address over VPN or ExpressRoute, and public network access can be turned off. VNet integration (#1) handles only outbound traffic from the app into the network and gives the app no private inbound address. HTTPS Only (#2) redirects HTTP to HTTPS but leaves the app on its public endpoint. A managed certificate (#3) only secures a custom domain with TLS and does not change who can reach the app.",
+  "w": "The private endpoint (#0) gives the app a private IP address in the virtual network for inbound traffic, on-premises clients reach that address over VPN or ExpressRoute, and public network access can be turned off. VNet integration (#1) handles only outbound traffic from the app into the network and gives the app no private inbound address. HTTPS Only (#2) redirects HTTP to HTTPS but leaves the app on its public endpoint. The managed certificate (#3) only secures a custom domain with TLS and does not change who can reach the app.",
   "x": "App Service networking: private endpoint = private inbound access; VNet integration = outbound into the VNet.",
   "src_ok": true,
   "review": "",
@@ -231,7 +231,7 @@
   "correct": [
    0
   ],
-  "w": "VNet integration (#0) lets the app send outbound traffic into the virtual network, so it can reach the database VM on its private address. A private endpoint (#1) is for inbound traffic to the app and gives the app no path out to the VM. Access restrictions (#2) filter inbound requests to the app and create no outbound connectivity. A CNAME record in a private DNS zone (#3) only resolves a name and cannot route traffic from the app into the network.",
+  "w": "VNet integration (#0) lets the app send outbound traffic into the virtual network, so it can reach the database VM on its private address. The private endpoint (#1) is for inbound traffic to the app and gives the app no path out to the VM. Access restrictions (#2) filter inbound requests to the app and create no outbound connectivity. The CNAME record in a private DNS zone (#3) only resolves a name and cannot route traffic from the app into the network.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -252,7 +252,7 @@
   "correct": [
    0
   ],
-  "w": "An App Service managed certificate (#0) is free, is issued for a custom domain already mapped to the app, and renews automatically; it needs the Basic tier or higher and does not support wildcard domains. A self-signed certificate (#1) is not signed by a trusted certificate authority, so browsers reject it and App Service does not accept it for a custom-domain TLS binding. A Key Vault certificate renewed by hand (#2) usually costs money from a certificate authority and fails the requirement to renew itself. There is no free option (#3) is wrong because the managed certificate is free.",
+  "w": "An App Service managed certificate (#0) is free, is issued for a custom domain already mapped to the app, and renews automatically; it needs the Basic tier or higher and does not support wildcard domains. The self-signed certificate (#1) is not signed by a trusted certificate authority, so browsers reject it and App Service does not accept it for a custom-domain TLS binding. The Key Vault certificate renewed by hand (#2) usually costs money from a certificate authority and fails the requirement to renew itself. There is no free option (#3) is wrong because the managed certificate is free.",
   "x": "Free App Service managed certificate: Basic tier or higher, auto-renews, no wildcard, not exportable.",
   "src_ok": true,
   "review": "",
@@ -318,7 +318,7 @@
   "correct": [
    0
   ],
-  "w": "A /28 subnet has 16 addresses, and Azure reserves 5 in every subnet (the first four and the last), so 11 (#0) are left for VMs. 16 (#1) is the total size of the range before the reserved addresses are removed. 14 (#2) is the usable count in traditional networking, which reserves only the network and broadcast addresses. 8 (#3) is the size of a /29, the smallest subnet Azure supports, which leaves only 3 usable addresses.",
+  "w": "The /28 subnet has 16 addresses, and Azure reserves 5 in every subnet (the first four and the last), so 11 (#0) are left for VMs. 16 (#1) is the total size of the range before the reserved addresses are removed. 14 (#2) is the usable count in traditional networking, which reserves only the network and broadcast addresses. 8 (#3) is the size of a /29, the smallest subnet Azure supports, which leaves only 3 usable addresses.",
   "x": "Usable addresses in an Azure subnet = total minus 5. A /28 gives 11, a /29 (the smallest) gives 3.",
   "src_ok": true,
   "review": "",
@@ -383,7 +383,7 @@
   "correct": [
    0
   ],
-  "w": "Azure drops packets whose destination is not the NIC's own IP address unless IP forwarding (#0) is enabled on the NIC, so a firewall VM needs it on its network interface, and forwarding must also be on inside the guest OS. A static public IP (#1) only fixes the VM's internet-facing address and does not let the NIC forward traffic between spokes. A service endpoint (#2) gives a subnet an optimized route to Azure PaaS services and has nothing to do with forwarding. An application security group (#3) only groups NICs for use in NSG rules and does not enable forwarding.",
+  "w": "Azure drops packets whose destination is not the NIC's own IP address unless IP forwarding (#0) is enabled on the NIC, so a firewall VM needs it on its network interface, and forwarding must also be on inside the guest OS. The static public IP (#1) only fixes the VM's internet-facing address and does not let the NIC forward traffic between spokes. The service endpoint (#2) gives a subnet an optimized route to Azure PaaS services and has nothing to do with forwarding. An application security group (#3) only groups NICs for use in NSG rules and does not enable forwarding.",
   "x": "A VM used as an NVA needs IP forwarding on its Azure NIC and inside the guest OS.",
   "src_ok": true,
   "review": "",
@@ -405,7 +405,7 @@
   "correct": [
    0
   ],
-  "w": "A user-defined route for 0.0.0.0/0 with next hop type Virtual appliance and next hop address 10.0.0.4 (#0) overrides the default system route, so all internet-bound traffic goes to the firewall VM. Next hop type Internet (#1) sends traffic straight to the internet, and a next hop address is allowed only with the Virtual appliance type. A route for 10.0.0.4/32 to Virtual network (#2) covers only traffic to the firewall's own address and does not catch internet-bound traffic. Next hop type None (#3) drops all matching traffic, and it does not take a next hop address either.",
+  "w": "The user-defined route for 0.0.0.0/0 with next hop type Virtual appliance and next hop address 10.0.0.4 (#0) overrides the default system route, so all internet-bound traffic goes to the firewall VM. Next hop type Internet (#1) sends traffic straight to the internet, and a next hop address is allowed only with the Virtual appliance type. The route for 10.0.0.4/32 to Virtual network (#2) covers only traffic to the firewall's own address and does not catch internet-bound traffic. Next hop type None (#3) drops all matching traffic, and it does not take a next hop address either.",
   "x": "Force traffic through an NVA: UDR 0.0.0.0/0, next hop type Virtual appliance, next hop address = the NVA's private IP.",
   "src_ok": true,
   "review": "",
@@ -427,7 +427,7 @@
   "correct": [
    0
   ],
-  "w": "A route with next hop type None (#0) drops all traffic to the address prefix, so it blocks the range without a firewall. Internet (#1) sends the traffic out to the internet instead of dropping it. Virtual appliance (#2) forwards the traffic to a VM such as a firewall, which the requirement rules out. Virtual network (#3) routes the traffic inside the virtual network instead of dropping it.",
+  "w": "The route with next hop type None (#0) drops all traffic to the address prefix, so it blocks the range without a firewall. Internet (#1) sends the traffic out to the internet instead of dropping it. Virtual appliance (#2) forwards the traffic to a VM such as a firewall, which the requirement rules out. Virtual network (#3) routes the traffic inside the virtual network instead of dropping it.",
   "x": "UDR next hop type None is a black hole: traffic to that prefix is dropped.",
   "src_ok": true,
   "review": "",
