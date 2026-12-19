@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "The external collaboration settings in Microsoft Entra ID hold the collaboration restrictions, where an allow list limits B2B invitations to the partner's domain only (#0). Creating internal member accounts for contractors (#1) ignores the requirement that they join as guests and adds accounts you must manage yourself. Conditional Access (#2) controls how users sign in, not which domains can be invited. An administrative unit (#3) only scopes which objects an admin manages and does not restrict invitation domains.",
+  "w": "The external collaboration settings in Microsoft Entra ID hold the collaboration restrictions (#0), where an allow list limits B2B invitations to the partner's domain only. Creating internal member accounts for contractors (#1) ignores the requirement that they join as guests and adds accounts you must manage yourself. Conditional Access (#2) controls how users sign in, not which domains can be invited. An administrative unit (#3) only scopes which objects an admin manages and does not restrict invitation domains.",
   "x": "Limit which domains can be invited → collaboration restrictions in External collaboration settings.",
   "src_ok": true,
   "review": "",
@@ -125,7 +125,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Bastion (#0) gives RDP or SSH to the VM over TLS from the portal, reaching the VM on its private IP; the Basic and higher SKUs need a subnet named AzureBastionSubnet of at least /26. The public IP on the VM (#1) breaks the requirement even with a restrictive NSG. An inbound NAT rule on a public load balancer (#2) publishes the VM's management port to the internet. The service endpoint (#3) connects a subnet to Azure PaaS services and gives no admin access to a VM.",
+  "w": "Azure Bastion (#0) gives RDP or SSH to the VM over TLS from the portal, reaching the VM on its private IP. The Basic and higher SKUs need a subnet named AzureBastionSubnet of at least /26. The public IP on the VM (#1) breaks the requirement even with a restrictive NSG. An inbound NAT rule on a public load balancer (#2) publishes the VM's management port to the internet. The service endpoint (#3) connects a subnet to Azure PaaS services and gives no admin access to a VM.",
   "x": "Admin access with no public IP on the VM → Azure Bastion.",
   "src_ok": true,
   "review": "",
@@ -147,7 +147,7 @@
   "correct": [
    0
   ],
-  "w": "App Service emits an HTTP server errors (Http5xx) platform metric, so a metric alert with a threshold above 50 over a five-minute window, plus an action group that notifies the on-call engineer, meets the requirement (#0). The activity log (#1) records control-plane operations such as restarts and configuration changes, not HTTP errors. The diagnostic setting alone (#2) only sends data to a workspace and never notifies anyone. The budget (#3) alerts on spending, not on application errors.",
+  "w": "App Service emits an HTTP server errors (Http5xx) platform metric (#0), so a metric alert with a threshold above 50 over a five-minute window, plus an action group that notifies the on-call engineer, meets the requirement. The activity log (#1) records control-plane operations such as restarts and configuration changes, not HTTP errors. The diagnostic setting alone (#2) only sends data to a workspace and never notifies anyone. The budget (#3) alerts on spending, not on application errors.",
   "x": "Threshold on a platform metric in a time window → metric alert + action group.",
   "src_ok": true,
   "review": "",
@@ -191,7 +191,7 @@
   "correct": [
    0
   ],
-  "w": "Identity-based access with existing AD identities takes three steps: enable on-premises AD DS authentication on the storage account, grant a share-level RBAC role, and keep the directory and file (NTFS) permissions, which move with the files (#0). Handing out the account key (#1) gives every holder full superuser access and ignores identities. The SAS per department (#2) is not supported for SMB access and does not use the employees' identities. Inviting employees as guests (#3) is wrong because they are already synced members, and guests cannot use AD DS Kerberos access to the share.",
+  "w": "Identity-based access with existing AD identities takes three steps: enable on-premises AD DS authentication on the storage account (#0), grant a share-level RBAC role, and keep the directory and file (NTFS) permissions, which move with the files. Handing out the account key (#1) gives every holder full superuser access and ignores identities. The SAS per department (#2) is not supported for SMB access and does not use the employees' identities. Inviting employees as guests (#3) is wrong because they are already synced members, and guests cannot use AD DS Kerberos access to the share.",
   "x": "Azure Files identity access = identity source + share-level role + NTFS permissions.",
   "src_ok": true,
   "review": "",
@@ -213,7 +213,7 @@
   "correct": [
    0
   ],
-  "w": "The VM is backed up to a Recovery Services vault in its own region, West Europe; with GRS and Cross Region Restore enabled you can restore in the paired region, North Europe, at any time, and a daily policy with 30-day retention meets the schedule (#0). The vault in North Europe (#1) cannot protect a VM in West Europe, and LRS gives no copy in another region. The Backup vault (#2) does not protect Azure VMs, which need a Recovery Services vault. Disk snapshots copied by hand (#3) are not an Azure Backup policy and add the work of managing copies.",
+  "w": "The VM is backed up to a Recovery Services vault in its own region, West Europe. With GRS and Cross Region Restore enabled you can restore in the paired region (#0), North Europe, at any time, and a daily policy with 30-day retention meets the schedule. The vault in North Europe (#1) cannot protect a VM in West Europe, and LRS gives no copy in another region. The Backup vault (#2) does not protect Azure VMs, which need a Recovery Services vault. Disk snapshots copied by hand (#3) are not an Azure Backup policy and add the work of managing copies.",
   "x": "VM backup vault = same region as the VM; restore in the paired region → GRS + Cross Region Restore.",
   "src_ok": true,
   "review": "",
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "Site Recovery replicates the VM continuously, so data loss is measured in minutes, and for Azure-to-Azure replication the Recovery Services vault is created in the target region, North Europe (#0). Daily backup with Cross Region Restore (#1) can lose up to a day of data. Site Recovery with the vault in West Europe (#2) is wrong because the vault must not be in the source region; if West Europe fails, the vault fails with it. An availability set (#3) works inside one datacenter and cannot span two regions.",
+  "w": "Site Recovery replicates the VM continuously (#0), so data loss is measured in minutes, and for Azure-to-Azure replication the Recovery Services vault is created in the target region, North Europe. Daily backup with Cross Region Restore (#1) can lose up to a day of data. Site Recovery with the vault in West Europe (#2) is wrong because the vault must not be in the source region. If West Europe fails, the vault fails with it. An availability set (#3) works inside one datacenter and cannot span two regions.",
   "x": "ASR for Azure VMs: the vault lives in the target (DR) region.",
   "src_ok": true,
   "review": "",
@@ -301,7 +301,7 @@
   "correct": [
    0
   ],
-  "w": "The user's own roles and their groups' roles add up: Storage Blob Data Reader lets User2 read blob data with Entra ID, Contributor on RG2 lets them create a VM there, and Reader on Sub1 lets them view every resource, while creating a container and listing keys both fail (#0). Option (#1) lets User2 create a container, but Storage Blob Data Reader is read-only and Reader is a read-only management role. Option (#2) lets User2 show the keys, but listing keys is the listKeys action on the management plane, which Reader does not include. Option (#3) blocks reading blobs, but a data role such as Storage Blob Data Reader grants exactly that, with no key needed.",
+  "w": "The user's own roles and their groups' roles add up: Storage Blob Data Reader lets User2 read blob data with Entra ID (#0), Contributor on RG2 lets them create a VM there, and Reader on Sub1 lets them view every resource, while creating a container and listing keys both fail. Option (#1) lets User2 create a container, but Storage Blob Data Reader is read-only and Reader is a read-only management role. Option (#2) lets User2 show the keys, but listing keys is the listKeys action on the management plane, which Reader does not include. Option (#3) blocks reading blobs, but a data role such as Storage Blob Data Reader grants exactly that, with no key needed.",
   "x": "Reader (management plane) ≠ data access; Storage Blob Data roles grant data access with Entra ID.",
   "src_ok": true,
   "review": "",
@@ -323,7 +323,7 @@
   "correct": [
    1
   ],
-  "w": "Deallocate (#1) stops the VM and releases its compute resources, which is what stops compute billing. powerOff (#0) only shuts down the operating system; the VM stays allocated and compute is still billed. extensions/write (#2) lets the user install and change VM extensions, which is unrelated and more than needed. Microsoft.Compute/*/read (#3) only grants read access and cannot stop anything.",
+  "w": "Deallocate (#1) stops the VM and releases its compute resources, which is what stops compute billing. powerOff (#0) only shuts down the operating system. The VM stays allocated and compute is still billed. extensions/write (#2) lets the user install and change VM extensions, which is unrelated and more than needed. Microsoft.Compute/*/read (#3) only grants read access and cannot stop anything.",
   "x": "Stopped (allocated) is still billed; Stopped (deallocated) is not.",
   "src_ok": true,
   "review": "out-of-outline: custom roles are not named in the outline; filed under 1.2.2.",
@@ -345,7 +345,7 @@
   "correct": [
    2
   ],
-  "w": "AssignableScopes sets where the role can be assigned: at that scope and at every scope below it, so with Sub1 the role can be assigned to Sub1 and to its resource groups and resources (#2). It is not limited to the subscription itself (#0), because scopes below an assignable scope are included. The custom role is stored in the tenant but is assignable only where AssignableScopes allows (#1). The management group above Sub1 (#3) is outside the assignable scope, so the role cannot be assigned there.",
+  "w": "AssignableScopes sets where the role can be assigned: at that scope and at every scope below it (#2), so with Sub1 the role can be assigned to Sub1 and to its resource groups and resources. It is not limited to the subscription itself (#0), because scopes below an assignable scope are included. The custom role is stored in the tenant but is assignable only where AssignableScopes allows (#1). The management group above Sub1 (#3) is outside the assignable scope, so the role cannot be assigned there.",
   "x": "AssignableScopes = that scope and everything under it.",
   "src_ok": true,
   "review": "out-of-outline: custom roles are not named in the outline; filed under 1.2.2.",
@@ -367,7 +367,7 @@
   "correct": [
    0
   ],
-  "w": "The policy assigned to a management group applies to every subscription and resource group under it, so East US is denied in RG-Prod, West Europe is allowed, the untagged resource group is denied by the tag policy, and RG-Lab's exemption lets the East US storage account through (#0). Option (#1) lets the untagged resource group through, but the tag policy targets resource groups and denies one without Env, whatever its location. Option (#2) ignores the exemption, which removes RG-Lab from the locations assignment. Option (#3) lets East US through in RG-Prod, but the MG1 assignment is inherited by Sub1 and RG-Prod.",
+  "w": "The policy assigned to a management group applies to every subscription and resource group under it (#0), so East US is denied in RG-Prod, West Europe is allowed, the untagged resource group is denied by the tag policy, and RG-Lab's exemption lets the East US storage account through. Option (#1) lets the untagged resource group through, but the tag policy targets resource groups and denies one without Env, whatever its location. Option (#2) ignores the exemption, which removes RG-Lab from the locations assignment. Option (#3) lets East US through in RG-Prod, but the MG1 assignment is inherited by Sub1 and RG-Prod.",
   "x": "Policy assignments inherit down; an exemption removes one scope from one assignment.",
   "src_ok": true,
   "review": "",
@@ -389,7 +389,7 @@
   "correct": [
    0
   ],
-  "w": "The lock applies only to management-plane operations, so data operations with a SAS or a data role still work, while listing keys (a POST that counts as a write) and changing redundancy are blocked (#0). Option (#1) lets the portal show the keys, but listKeys is a write-type action that a ReadOnly lock blocks. Option (#2) blocks the upload, but a data-plane write with Storage Blob Data Contributor is not governed by the lock. Option (#3) blocks every action, but reading through a SAS is a data operation that the lock does not touch.",
+  "w": "The lock applies only to management-plane operations (#0), so data operations with a SAS or a data role still work, while listing keys (a POST that counts as a write) and changing redundancy are blocked. Option (#1) lets the portal show the keys, but listKeys is a write-type action that a ReadOnly lock blocks. Option (#2) blocks the upload, but a data-plane write with Storage Blob Data Contributor is not governed by the lock. Option (#3) blocks every action, but reading through a SAS is a data operation that the lock does not touch.",
   "x": "Locks protect the management plane only; data reads and writes still work.",
   "src_ok": true,
   "review": "",
@@ -411,7 +411,7 @@
   "correct": [
    0
   ],
-  "w": "In Sub2 UserB has only the inherited Reader role, in Sub1 UserB is a Contributor, UserA's Owner role on MG1 is inherited by both subscriptions, and moving a subscription needs role-assignment write permission on it (for example Owner) plus write permission on the management groups, which Contributor lacks (#0). Option (#1) lets UserB create a VM in Sub2, but the Contributor assignment is on Sub1 only. Option (#2) blocks UserA, but an Owner assignment on a management group flows down to every subscription in it. Option (#3) lets UserB move Sub1, but Contributor cannot write role assignments, which the move requires.",
+  "w": "In Sub2 UserB has only the inherited Reader role (#0), in Sub1 UserB is a Contributor, UserA's Owner role on MG1 is inherited by both subscriptions, and moving a subscription needs role-assignment write permission on it (for example Owner) plus write permission on the management groups, which Contributor lacks. Option (#1) lets UserB create a VM in Sub2, but the Contributor assignment is on Sub1 only. Option (#2) blocks UserA, but an Owner assignment on a management group flows down to every subscription in it. Option (#3) lets UserB move Sub1, but Contributor cannot write role assignments, which the move requires.",
   "x": "Roles inherit from management groups; moving a subscription needs Owner-level rights.",
   "src_ok": true,
   "review": "",
@@ -433,7 +433,7 @@
   "correct": [
    0
   ],
-  "w": "Basic has no deployment slots, so you scale up to Standard first, then create the staging slot, deploy and test there, swap, and swap back if needed, because the previous version stays in the staging slot after the swap (#0). Sequence (#1) creates the slot before scaling up, which the Basic tier does not allow. Sequence (#2) swaps before the new version is deployed and tested, so the swap would move nothing new into production. Sequence (#3) deploys straight to production, which causes the downtime the slot was meant to avoid.",
+  "w": "Basic has no deployment slots (#0), so you scale up to Standard first, then create the staging slot, deploy and test there, swap, and swap back if needed, because the previous version stays in the staging slot after the swap. Sequence (#1) creates the slot before scaling up, which the Basic tier does not allow. Sequence (#2) swaps before the new version is deployed and tested, so the swap would move nothing new into production. Sequence (#3) deploys straight to production, which causes the downtime the slot was meant to avoid.",
   "x": "Slots need Standard or higher; after a swap the old version waits in the other slot.",
   "src_ok": true,
   "review": "",

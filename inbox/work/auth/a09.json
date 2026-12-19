@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Apps in the same App Service plan share its instances, so one plan for all three (#0) means you pay for one set of compute. The plan per app (#1) triples the cost. VMs (#2) add operating system management and cost. Premium plans (#3) cost more and are not needed for light traffic.",
+  "w": "Apps in the same App Service plan share its instances (#0), so one plan for all three means you pay for one set of compute. The plan per app (#1) triples the cost. VMs (#2) add operating system management and cost. Premium plans (#3) cost more and are not needed for light traffic.",
   "x": "You pay per App Service plan instance; apps in the plan share it.",
   "review": ""
  },
@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Windows and Linux apps need separate App Service plans, so you create a Linux plan for the container app (#0). The Windows plan (#1) cannot host a Linux container app. The plan's operating system cannot be changed after creation (#2). Deployment slots (#3) run on the same plan, with the same operating system.",
+  "w": "Windows and Linux apps need separate App Service plans (#0), so you create a Linux plan for the container app. The Windows plan (#1) cannot host a Linux container app. The plan's operating system cannot be changed after creation (#2). Deployment slots (#3) run on the same plan, with the same operating system.",
   "x": "An App Service plan is Windows or Linux, fixed at creation.",
   "review": ""
  },
@@ -173,7 +173,7 @@
   "correct": [
    0
   ],
-  "w": "The free App Service managed certificate is issued for a single host name and does not support wildcard certificates, so you import one or use an App Service certificate (#0). It is available on Basic and higher tiers, not only Isolated (#1). It renews automatically (#2). Binding to custom domains (#3) is exactly what it is for.",
+  "w": "The free App Service managed certificate is issued for a single host name and does not support wildcard certificates (#0), so you import one or use an App Service certificate. It is available on Basic and higher tiers (#1), not only Isolated. It renews automatically (#2). Binding to custom domains (#3) is exactly what it is for.",
   "x": "Managed certificate: free, auto-renewed, single host name, not exportable, no wildcard.",
   "review": ""
  },
@@ -213,7 +213,7 @@
   "correct": [
    0
   ],
-  "w": "The root domain cannot have a CNAME, so you use an A-type record for the app's IP address plus an asuid TXT record that proves ownership (#0). The CNAME at the root (#1) is not allowed by DNS. MX records (#2) route mail. NS records (#3) delegate a zone to name servers and cannot point to an app.",
+  "w": "The root domain cannot have a CNAME (#0), so you use an A-type record for the app's IP address plus an asuid TXT record that proves ownership. The CNAME at the root (#1) is not allowed by DNS. MX records (#2) route mail. NS records (#3) delegate a zone to name servers and cannot point to an app.",
   "x": "Root domain → A record + TXT asuid; subdomain → CNAME + TXT asuid.subdomain.",
   "review": ""
  },
@@ -253,7 +253,7 @@
   "correct": [
    0
   ],
-  "w": "The Free tier does not support custom domains, so you scale up to a tier that does, such as Basic (#0). An asuid record (#1) verifies ownership but does not unlock the feature on Free. HTTPS Only (#2) is unrelated to custom domains. Deployment slots (#3) need Standard or higher and do not add custom domain support.",
+  "w": "The Free tier does not support custom domains (#0), so you scale up to a tier that does, such as Basic. An asuid record (#1) verifies ownership but does not unlock the feature on Free. HTTPS Only (#2) is unrelated to custom domains. Deployment slots (#3) need Standard or higher and do not add custom domain support.",
   "x": "Custom domains: not on Free; Basic and up (and Shared on Windows).",
   "review": ""
  },
@@ -273,7 +273,7 @@
   "correct": [
    0
   ],
-  "w": "The custom backup can include databases linked through the app's connection strings, if you select them (#0). Backups do not include databases automatically (#1). App Service backups go to a storage account, not a Recovery Services vault (#2). Soft delete (#3) protects backup files from deletion but does not add the database.",
+  "w": "The custom backup can include databases linked through the app's connection strings (#0), if you select them. Backups do not include databases automatically (#1). App Service backups go to a storage account (#2), not a Recovery Services vault. Soft delete (#3) protects backup files from deletion but does not add the database.",
   "x": "App Service custom backup: storage account + optionally linked databases.",
   "review": ""
  },

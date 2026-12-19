@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "All network interfaces assigned to an application security group must be in the same virtual network as the first NIC added to it (#0), so NICs from two networks cannot share one group. The documented constraint is the virtual network, not the resource group (#1). An NSG on each NIC is not a prerequisite for ASG membership (#2), because ASGs are only referenced inside NSG rules. Public IP addresses play no role in ASG membership (#3).",
+  "w": "All network interfaces assigned to an application security group must be in the same virtual network as the first NIC added to it (#0), so NICs from two networks cannot share one group. The documented constraint is the virtual network (#1), not the resource group. An NSG on each NIC is not a prerequisite for ASG membership (#2), because ASGs are only referenced inside NSG rules. Public IP addresses play no role in ASG membership (#3).",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -36,7 +36,7 @@
   "correct": [
    0
   ],
-  "w": "Inbound traffic is checked by the subnet NSG and then by the NIC NSG, and both must allow it, so the NIC NSG's default DenyAllInBound rule (priority 65500) drops the internet traffic on port 80 (#0). The subnet NSG is only the first check (#1); an allow there does not bypass the NIC NSG. The default inbound rules allow only VirtualNetwork and AzureLoadBalancer traffic, not traffic from the internet (#2). Priority orders rules inside one NSG only (#3), and no rule in the NIC NSG allows port 80 at any priority.",
+  "w": "Inbound traffic is checked by the subnet NSG and then by the NIC NSG (#0), and both must allow it, so the NIC NSG's default DenyAllInBound rule (priority 65500) drops the internet traffic on port 80. The subnet NSG is only the first check (#1). An allow there does not bypass the NIC NSG. The default inbound rules allow only VirtualNetwork and AzureLoadBalancer traffic (#2), not traffic from the internet. Priority orders rules inside one NSG only (#3), and no rule in the NIC NSG allows port 80 at any priority.",
   "x": "Two NSGs on the path means traffic needs an allow in both. Inbound: subnet NSG, then NIC NSG.",
   "src_ok": true,
   "review": "",
@@ -58,7 +58,7 @@
   "correct": [
    0
   ],
-  "w": "Rules are processed in priority order and the first match wins, and the Internet service tag also covers Azure public addresses such as Storage, so the Storage allow needs a lower number than the Internet deny (#0). With the Internet deny at 100, storage traffic matches it first and the Storage allow at 200 is never reached (#1). Storage is reachable by default only through the AllowInternetOutBound rule (65001), so a custom Internet deny with a lower number blocks Storage too (#2). Traffic from the VM to storage is outbound, so an inbound Storage rule has no effect on it, and replies are allowed anyway because NSGs are stateful (#3).",
+  "w": "Rules are processed in priority order and the first match wins (#0), and the Internet service tag also covers Azure public addresses such as Storage, so the Storage allow needs a lower number than the Internet deny. With the Internet deny at 100 (#1), storage traffic matches it first and the Storage allow at 200 is never reached. Storage is reachable by default only through the AllowInternetOutBound rule (65001) (#2), so a custom Internet deny with a lower number blocks Storage too. Traffic from the VM to storage is outbound (#3), so an inbound Storage rule has no effect on it, and replies are allowed anyway because NSGs are stateful.",
   "x": "Allow the service tag first (lower number), then deny Internet: the Internet tag includes Azure public IPs.",
   "src_ok": true,
   "review": "",
@@ -80,7 +80,7 @@
   "correct": [
    0
   ],
-  "w": "Health probes come from 168.63.129.16 (the AzureLoadBalancer service tag), and the default AllowAzureLoadBalancerInBound rule sits at 65001, so a deny-all at 4000 blocks the probes and every VM is marked unhealthy (#0). NSG rules on the VMs do not affect the load balancer's frontend public IP, and no new address is needed (#1). An inbound rule does not block outbound replies, because NSGs are stateful and allow the return traffic of allowed flows (#2). There is no special priority range for load balancers (#3); every custom rule from 100 to 4096 applies to all traffic it matches.",
+  "w": "Health probes come from 168.63.129.16 (the AzureLoadBalancer service tag) (#0), and the default AllowAzureLoadBalancerInBound rule sits at 65001, so a deny-all at 4000 blocks the probes and every VM is marked unhealthy. NSG rules on the VMs do not affect the load balancer's frontend public IP (#1), and no new address is needed. An inbound rule does not block outbound replies (#2), because NSGs are stateful and allow the return traffic of allowed flows. There is no special priority range for load balancers (#3). Every custom rule from 100 to 4096 applies to all traffic it matches.",
   "x": "Custom inbound deny-all? Add an allow for the AzureLoadBalancer tag at a lower number, or health probes fail.",
   "src_ok": true,
   "review": "",
@@ -102,7 +102,7 @@
   "correct": [
    0
   ],
-  "w": "Standard SKU public IPs are secure by default and closed to inbound traffic, so an NSG that allows the traffic is required (#0). Open-by-default behavior belonged to the Basic SKU, which was retired on September 30, 2025 (#1). No port is opened automatically for remote desktop (#2); the portal's inbound port choice at VM creation only adds NSG rules. There is no automatic allowance for Azure datacenter addresses (#3).",
+  "w": "Standard SKU public IPs are secure by default and closed to inbound traffic (#0), so an NSG that allows the traffic is required. Open-by-default behavior belonged to the Basic SKU (#1), which was retired on September 30, 2025. No port is opened automatically for remote desktop (#2). The portal's inbound port choice at VM creation only adds NSG rules. There is no automatic allowance for Azure datacenter addresses (#3).",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -123,7 +123,7 @@
   "correct": [
    0
   ],
-  "w": "Native client connections from Azure CLI on the admin's computer need the Standard SKU or higher, so Standard is the minimum (#0). Basic supports only browser-based connections through the Azure portal (#1). Developer is a free shared offering that connects to one VM at a time through the portal and has no native client support (#2). Not every SKU supports it (#3), because only Standard and Premium do.",
+  "w": "Native client connections from Azure CLI on the admin's computer need the Standard SKU or higher (#0), so Standard is the minimum. Basic supports only browser-based connections through the Azure portal (#1). Developer is a free shared offering that connects to one VM at a time through the portal and has no native client support (#2). Not every SKU supports it (#3), because only Standard and Premium do.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -144,7 +144,7 @@
   "correct": [
    0
   ],
-  "w": "Clients get the private address only when the service's privatelink zone (for blob, privatelink.blob.core.windows.net) is linked to the virtual network and holds a record for the endpoint's private IP (#0). Service endpoints keep traffic on the Azure backbone but still use the public address, so they do not change name resolution (#1). Private endpoints use a private IP from the subnet and never get a public IP (#2). NSGs control traffic, not name resolution (#3).",
+  "w": "Clients get the private address only when the service's privatelink zone (for blob, privatelink.blob.core.windows.net) is linked to the virtual network and holds a record for the endpoint's private IP (#0). Service endpoints keep traffic on the Azure backbone but still use the public address (#1), so they do not change name resolution. Private endpoints use a private IP from the subnet and never get a public IP (#2). NSGs control traffic, not name resolution (#3).",
   "x": "A private endpoint needs DNS: link the privatelink private DNS zone to every VNet that must resolve it.",
   "src_ok": true,
   "review": "",
@@ -166,7 +166,7 @@
   "correct": [
    0
   ],
-  "w": "Delegation happens at the registrar: replace the domain's name servers with the four Azure DNS name servers shown on the zone (#0). CNAME records cannot delegate a domain; delegation uses NS records (#1). Azure DNS does not require a TXT record to prove domain ownership (#2). Azure does not change registrar settings when you create a zone (#3), so you must update them yourself.",
+  "w": "Delegation happens at the registrar: replace the domain's name servers with the four Azure DNS name servers shown on the zone (#0). CNAME records cannot delegate a domain. Delegation uses NS records (#1). Azure DNS does not require a TXT record to prove domain ownership (#2). Azure does not change registrar settings when you create a zone (#3), so you must update them yourself.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -187,7 +187,7 @@
   "correct": [
    0
   ],
-  "w": "An alias record set can point at an Azure public IP resource, follows it when the address changes, and is allowed at the zone apex (#0). DNS standards do not allow a CNAME at the zone apex (#1). TXT records hold text that clients do not use to connect, and nothing updates them automatically (#2). NS records delegate a zone to other name servers and cannot point to a public IP (#3).",
+  "w": "An alias record set can point at an Azure public IP resource (#0), follows it when the address changes, and is allowed at the zone apex. DNS standards do not allow a CNAME at the zone apex (#1). TXT records hold text that clients do not use to connect (#2), and nothing updates them automatically. NS records delegate a zone to other name servers and cannot point to a public IP (#3).",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -208,7 +208,7 @@
   "correct": [
    0
   ],
-  "w": "Only virtual networks linked to a private DNS zone can resolve it, so link the peered network to the zone as well, as a resolution link; auto-registration is not needed to query the records (#0). Peering never passes private DNS zone resolution, no matter how long you wait (#1). Creating a public zone exposes private addresses on the internet and is not how virtual networks resolve private names (#2). Gateway transit shares a VPN or ExpressRoute gateway and has nothing to do with DNS (#3).",
+  "w": "Only virtual networks linked to a private DNS zone can resolve it, so link the peered network to the zone as well, as a resolution link. Auto-registration is not needed to query the records (#0). Peering never passes private DNS zone resolution (#1), no matter how long you wait. Creating a public zone exposes private addresses on the internet and is not how virtual networks resolve private names (#2). Gateway transit shares a VPN or ExpressRoute gateway and has nothing to do with DNS (#3).",
   "x": "Peering does not share private DNS zones: link the zone to each VNet. A VNet has at most one registration zone.",
   "src_ok": true,
   "review": "",
@@ -230,7 +230,7 @@
   "correct": [
    0
   ],
-  "w": "An HA ports rule on an internal Standard load balancer forwards all flows on all ports and protocols, and it is designed for network virtual appliances such as firewalls (#0). HA ports is available only on an internal load balancer, and separate per-port rules on a public load balancer cannot cover every port and protocol (#1). Application Gateway is a layer 7 load balancer for HTTP and HTTPS, so it cannot forward all protocols (#2). Inbound NAT rules map a port to one VM and do not balance traffic or fail over between the firewalls (#3).",
+  "w": "An HA ports rule on an internal Standard load balancer forwards all flows on all ports and protocols (#0), and it is designed for network virtual appliances such as firewalls. HA ports is available only on an internal load balancer (#1), and separate per-port rules on a public load balancer cannot cover every port and protocol. Application Gateway is a layer 7 load balancer for HTTP and HTTPS (#2), so it cannot forward all protocols. Inbound NAT rules map a port to one VM and do not balance traffic or fail over between the firewalls (#3).",
   "x": "NVAs behind an internal load balancer on all ports and protocols: Standard internal LB with an HA ports rule.",
   "src_ok": true,
   "review": "",
@@ -252,7 +252,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Load Balancer marks an HTTP or HTTPS probe up only on a 200 response, so a redirect such as 301 or 302 marks the VM unhealthy (#0). Treating codes below 400 as healthy is how Application Gateway probes work by default, not Load Balancer (#1). The probe does not follow redirects (#2). The load balancer acts on the probe result and stops sending new connections to an instance whose probe fails (#3).",
+  "w": "Azure Load Balancer marks an HTTP or HTTPS probe up only on a 200 response (#0), so a redirect such as 301 or 302 marks the VM unhealthy. Treating codes below 400 as healthy is how Application Gateway probes work by default (#1), not Load Balancer. The probe does not follow redirects (#2). The load balancer acts on the probe result and stops sending new connections to an instance whose probe fails (#3).",
   "x": "Load Balancer HTTP probe: only 200 is healthy. Application Gateway probe: 200 to 399 by default.",
   "src_ok": true,
   "review": "",
@@ -274,7 +274,7 @@
   "correct": [
    0
   ],
-  "w": "An inbound NAT rule maps one frontend port, such as 50001, to a port on one specific backend VM, such as 3389 for RDP (#0). Load-balancing rules spread traffic across all healthy VMs in the backend pool, so they cannot target one VM (#1). Health probes only check whether instances are healthy and forward no traffic (#2). Outbound rules configure SNAT for traffic leaving the backend pool, not inbound connections (#3).",
+  "w": "An inbound NAT rule maps one frontend port (#0), such as 50001, to a port on one specific backend VM, such as 3389 for RDP. Load-balancing rules spread traffic across all healthy VMs in the backend pool (#1), so they cannot target one VM. Health probes only check whether instances are healthy and forward no traffic (#2). Outbound rules configure SNAT for traffic leaving the backend pool (#3), not inbound connections.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -295,7 +295,7 @@
   "correct": [
    0
   ],
-  "w": "Next hop returns the next hop type and the route table that decided it for a given source and destination, which exposes a user-defined route that sends traffic to the wrong place (#0). IP flow verify tells whether an NSG rule allows or denies a flow, not where the flow is routed (#1). Packet capture records packets on a VM but does not explain the routing decision (#2). Topology shows the resources in a network and how they connect, not the route a packet takes (#3).",
+  "w": "Next hop returns the next hop type and the route table that decided it for a given source and destination (#0), which exposes a user-defined route that sends traffic to the wrong place. IP flow verify tells whether an NSG rule allows or denies a flow (#1), not where the flow is routed. Packet capture records packets on a VM but does not explain the routing decision (#2). Topology shows the resources in a network and how they connect (#3), not the route a packet takes.",
   "x": "Routing problem: Next hop (or effective routes). NSG problem: IP flow verify.",
   "src_ok": true,
   "review": "",
@@ -317,7 +317,7 @@
   "correct": [
    0
   ],
-  "w": "VNet flow logs are the current Network Watcher feature for logging all IP traffic in a virtual network (#0). NSG flow logs retire on September 30, 2027, and new ones can no longer be created (#1). Packet capture is a time-limited capture on individual VMs, not continuous audit logging for a network (#2). Connection monitor tests reachability and latency between endpoints and does not log all traffic (#3).",
+  "w": "VNet flow logs are the current Network Watcher feature for logging all IP traffic in a virtual network (#0). NSG flow logs retire on September 30 (#1), 2027, and new ones can no longer be created. Packet capture is a time-limited capture on individual VMs (#2), not continuous audit logging for a network. Connection monitor tests reachability and latency between endpoints and does not log all traffic (#3).",
   "x": "New flow logging means VNet flow logs. NSG flow logs: no new ones, retired on September 30, 2027.",
   "src_ok": true,
   "review": "",
@@ -339,7 +339,7 @@
   "correct": [
    0
   ],
-  "w": "Attaching a NAT gateway to the subnet gives every VM in it outbound internet access through up to 16 static public IPs, with SNAT ports allocated dynamically, which solves port exhaustion and gives a fixed outbound address (#0). Giving each VM its own public IP avoids shared SNAT ports but leaves hundreds of different outbound addresses instead of one fixed address (#1). An internal load balancer has no public frontend, so an HA ports rule does not provide internet egress (#2). Private endpoints give private access to specific PaaS resources and do not provide general internet access (#3).",
+  "w": "Attaching a NAT gateway to the subnet gives every VM in it outbound internet access through up to 16 static public IPs (#0), with SNAT ports allocated dynamically, which solves port exhaustion and gives a fixed outbound address. Giving each VM its own public IP avoids shared SNAT ports but leaves hundreds of different outbound addresses instead of one fixed address (#1). An internal load balancer has no public frontend (#2), so an HA ports rule does not provide internet egress. Private endpoints give private access to specific PaaS resources and do not provide general internet access (#3).",
   "src_ok": true,
   "review": "out-of-outline: Azure NAT Gateway (outbound SNAT) is not named in the AZ-104 skills outline; filed under 4.1.1 because the NAT gateway is associated with a subnet.",
   "changes": ""
@@ -360,7 +360,7 @@
   "correct": [
    0
   ],
-  "w": "Connection monitor runs tests at set intervals between sources such as Azure VMs and destinations such as on-premises servers, records latency and packet loss, and its metrics can trigger Azure Monitor alerts (#0). Connection troubleshoot runs a single point-in-time check and does not monitor continuously (#1). IP flow verify checks NSG rules for one flow and measures no latency (#2). Next hop shows the routing for one packet and does not measure latency (#3).",
+  "w": "Connection monitor runs tests at set intervals between sources such as Azure VMs and destinations such as on-premises servers (#0), records latency and packet loss, and its metrics can trigger Azure Monitor alerts. Connection troubleshoot runs a single point-in-time check and does not monitor continuously (#1). IP flow verify checks NSG rules for one flow and measures no latency (#2). Next hop shows the routing for one packet and does not measure latency (#3).",
   "x": "Continuous latency checks with alerts: Connection monitor. One-off check: Connection troubleshoot.",
   "src_ok": true,
   "review": "",
@@ -382,7 +382,7 @@
   "correct": [
    0
   ],
-  "w": "Allow forwarded traffic, set on the receiving spoke's peering, lets the spoke accept traffic that the firewall VM in the hub forwards from another spoke; user-defined routes that point to the firewall are still needed (#0). Allow gateway transit lets the peered network use this network's VPN or ExpressRoute gateway or Route Server, not a firewall VM (#1). Use remote gateways makes this network use the peer's gateway, which also has nothing to do with a firewall VM (#2). Virtual network access alone permits only traffic that originates in the peered network itself (#3).",
+  "w": "Allow forwarded traffic, set on the receiving spoke's peering, lets the spoke accept traffic that the firewall VM in the hub forwards from another spoke. User-defined routes that point to the firewall are still needed (#0). Allow gateway transit lets the peered network use this network's VPN or ExpressRoute gateway or Route Server (#1), not a firewall VM. Use remote gateways makes this network use the peer's gateway (#2), which also has nothing to do with a firewall VM. Virtual network access alone permits only traffic that originates in the peered network itself (#3).",
   "src_ok": true,
   "review": "Outdated portal labels: the options use the API names (allowForwardedTraffic, allowGatewayTransit, useRemoteGateways). The portal now shows them as 'Allow ... to receive forwarded traffic from the peered virtual network', 'Allow gateway or route server in ... to forward traffic to the peered virtual network' and 'Enable ... to use the peered virtual networks' remote gateway or route server'. See https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering",
   "changes": ""
@@ -403,7 +403,7 @@
   "correct": [
    0
   ],
-  "w": "Azure virtual networks and subnets are regional and span all availability zones in the region, so you choose the zone on the VM or other zonal resource, not on the subnet (#0). Unlike AWS, an Azure subnet is not tied to one zone (#1). Virtual networks are not zonal either, because one virtual network covers every zone in its region (#2). Many Azure services use availability zones, including VMs, public IPs and load balancers, not only storage (#3).",
+  "w": "Azure virtual networks and subnets are regional and span all availability zones in the region (#0), so you choose the zone on the VM or other zonal resource, not on the subnet. Unlike AWS, an Azure subnet is not tied to one zone (#1). Virtual networks are not zonal either (#2), because one virtual network covers every zone in its region. Many Azure services use availability zones (#3), including VMs, public IPs and load balancers, not only storage.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -424,7 +424,7 @@
   "correct": [
    0
   ],
-  "w": "The activity log keeps events for only 90 days, so a diagnostic setting must export it to a Log Analytics workspace, with table retention set to at least two years, or to a storage account (#0). The default retention is 90 days, not two years (#1). The activity log itself has no retention setting in the subscription settings (#2). Adding a ReadOnly lock blocks changes to resources and does not extend how long activity log events are kept (#3).",
+  "w": "The activity log keeps events for only 90 days (#0), so a diagnostic setting must export it to a Log Analytics workspace, with table retention set to at least two years, or to a storage account. The default retention is 90 days (#1), not two years. The activity log itself has no retention setting in the subscription settings (#2). Adding a ReadOnly lock blocks changes to resources and does not extend how long activity log events are kept (#3).",
   "x": "Activity log keeps 90 days. For longer, use a diagnostic setting to Log Analytics or a storage account.",
   "src_ok": true,
   "review": "",

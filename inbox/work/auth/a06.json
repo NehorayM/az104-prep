@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Standard file shares are limited to 5 TiB until large file shares is enabled on the account, after which a share can be set up to 100 TiB (#0). Page blob accounts (#1) do not host file shares. Containers (#2) belong to Blob Storage, not Azure Files. The hierarchical namespace (#3) is a Data Lake Storage feature for blobs.",
+  "w": "Standard file shares are limited to 5 TiB until large file shares is enabled on the account (#0), after which a share can be set up to 100 TiB. Page blob accounts (#1) do not host file shares. Containers (#2) belong to Blob Storage, not Azure Files. The hierarchical namespace (#3) is a Data Lake Storage feature for blobs.",
   "x": "Standard share > 5 TiB → enable large file shares (up to 100 TiB).",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "Append blobs (#0) are optimized for append operations, such as logging. Block blobs (#1) suit files uploaded or replaced as a whole. Page blobs (#2) are for random read and write, such as VM disks. There is no archive blob type (#3); Archive is an access tier.",
+  "w": "Append blobs (#0) are optimized for append operations, such as logging. Block blobs (#1) suit files uploaded or replaced as a whole. Page blobs (#2) are for random read and write, such as VM disks. There is no archive blob type (#3). Archive is an access tier.",
   "x": "Logs → append blob; VM disks → page blob; most files → block blob.",
   "review": ""
  },
@@ -95,7 +95,7 @@
   "correct": [
    0
   ],
-  "w": "Container names use 3 to 63 lowercase letters, numbers and hyphens, so invoices-2026 (#0) is valid. Invoices2026 (#1) has an uppercase letter. in (#2) is shorter than three characters. invoices_2026 (#3) contains an underscore.",
+  "w": "Container names use 3 to 63 lowercase letters (#0), numbers and hyphens, so invoices-2026 is valid. Invoices2026 (#1) has an uppercase letter. in (#2) is shorter than three characters. invoices_2026 (#3) contains an underscore.",
   "x": "Container names: 3–63 chars, lowercase letters, digits, hyphens.",
   "review": ""
  },
@@ -115,7 +115,7 @@
   "correct": [
    0
   ],
-  "w": "Archive has a minimum storage duration of 180 days, so deleting after 60 days incurs a charge for the remaining 120 days (#0). Archive does have a minimum (#1); Cool is 30 days and Cold is 90 days. Thirty days (#2) would be the figure for Cool, not Archive. Deleting does not rehydrate (#3) the blob.",
+  "w": "Archive has a minimum storage duration of 180 days (#0), so deleting after 60 days incurs a charge for the remaining 120 days. Archive does have a minimum (#1). Cool is 30 days and Cold is 90 days. Thirty days (#2) would be the figure for Cool, not Archive. Deleting does not rehydrate (#3) the blob.",
   "x": "Minimum days: Cool 30, Cold 90, Archive 180 — earlier deletion is charged.",
   "review": ""
  },
@@ -135,7 +135,7 @@
   "correct": [
    0
   ],
-  "w": "The tier can be set on each blob at upload, which places it in Archive immediately (#0). The account's default tier (#1) cannot be Archive. Containers (#2) have no access tier setting. Redundancy (#3) controls copies, not the tier.",
+  "w": "The tier can be set on each blob at upload (#0), which places it in Archive immediately. The account's default tier (#1) cannot be Archive. Containers (#2) have no access tier setting. Redundancy (#3) controls copies, not the tier.",
   "x": "Archive is set per blob (at upload, by Set Blob Tier or lifecycle), never as the account default.",
   "review": ""
  },
@@ -155,7 +155,7 @@
   "correct": [
    0
   ],
-  "w": "Copying an archived blob to a new blob in an online tier rehydrates the copy and leaves the source in Archive (#0). Changing the tier (#1) rehydrates the original, so no archived copy remains. The snapshot (#2) does not make archived data readable; the data stays offline until it is rehydrated. Archived blobs cannot be read directly (#3), with or without a SAS.",
+  "w": "Copying an archived blob to a new blob in an online tier rehydrates the copy and leaves the source in Archive (#0). Changing the tier (#1) rehydrates the original, so no archived copy remains. The snapshot (#2) does not make archived data readable. The data stays offline until it is rehydrated. Archived blobs cannot be read directly (#3), with or without a SAS.",
   "x": "Keep the archive copy and get an online one → Copy Blob to a new blob in Hot/Cool.",
   "review": ""
  },
@@ -175,7 +175,7 @@
   "correct": [
    0
   ],
-  "w": "Blob soft delete retention can be set from 1 to 365 days (#0). One to 30 days (#1) is too narrow. Seven to 90 days (#2) is not the allowed range. Fourteen days (#3) is not a fixed value; you choose it.",
+  "w": "Blob soft delete retention can be set from 1 to 365 days (#0). One to 30 days (#1) is too narrow. Seven to 90 days (#2) is not the allowed range. Fourteen days (#3) is not a fixed value. You choose it.",
   "x": "Blob and container soft delete: 1–365 days.",
   "review": ""
  },
@@ -195,7 +195,7 @@
   "correct": [
    0
   ],
-  "w": "Container soft delete keeps a deleted container and its blobs for the retention period, and you restore it from the list of deleted containers (#0). Blob soft delete (#1) is off and protects individual blobs, not containers. There is no account-level restore from backup (#2) for this. Container soft delete alone is enough here (#3).",
+  "w": "Container soft delete keeps a deleted container and its blobs for the retention period (#0), and you restore it from the list of deleted containers. Blob soft delete (#1) is off and protects individual blobs, not containers. There is no account-level restore from backup (#2) for this. Container soft delete alone is enough here (#3).",
   "x": "Deleted container → container soft delete; deleted or overwritten blob → blob soft delete or versioning.",
   "review": ""
  },
@@ -215,7 +215,7 @@
   "correct": [
    0
   ],
-  "w": "With blob soft delete and no versioning, an overwrite keeps the previous state as a soft-deleted snapshot for the retention period, so you can restore it (#0). Soft delete does cover overwrites (#1) in this way. Container soft delete (#2) is not needed for a blob overwrite. The feature works on standard accounts (#3).",
+  "w": "With blob soft delete and no versioning (#0), an overwrite keeps the previous state as a soft-deleted snapshot for the retention period, so you can restore it. Soft delete does cover overwrites (#1) in this way. Container soft delete (#2) is not needed for a blob overwrite. The feature works on standard accounts (#3).",
   "x": "Blob soft delete also protects overwrites (as soft-deleted snapshots) when versioning is off.",
   "review": ""
  },
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "Soft delete protects data inside the account, not the account resource, so a CanNotDelete lock (#0) is what prevents deleting the account. Versioning (#1) protects blob content, not the account. The longer retention (#2) still protects only containers. Object replication (#3) copies data but would not stop the deletion, and it has its own requirements.",
+  "w": "Soft delete protects data inside the account (#0), not the account resource, so a CanNotDelete lock is what prevents deleting the account. Versioning (#1) protects blob content, not the account. The longer retention (#2) still protects only containers. Object replication (#3) copies data but would not stop the deletion, and it has its own requirements.",
   "x": "Protect the account resource → lock; protect data → soft delete/versioning.",
   "review": ""
  },
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "File share soft delete keeps a deleted share for its retention period, seven days by default, and you undelete it from the list of deleted shares (#0). Share snapshots (#1) are deleted with the share unless soft delete keeps it. The new share with the same name (#2) is empty. The default retention is seven days (#3), not one.",
+  "w": "File share soft delete keeps a deleted share for its retention period (#0), seven days by default, and you undelete it from the list of deleted shares. Share snapshots (#1) are deleted with the share unless soft delete keeps it. The new share with the same name (#2) is empty. The default retention is seven days (#3), not one.",
   "x": "File share soft delete: default 7 days, configurable 1–365.",
   "review": ""
  },
@@ -295,7 +295,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Backup for Azure Files (#0) creates and manages share snapshots on a schedule and deletes them when their retention ends. Lifecycle management (#1) applies to blobs, not file shares. Soft delete (#2) keeps deleted shares; it takes no daily snapshots. AzCopy with Task Scheduler (#3) is a script you would have to maintain.",
+  "w": "Azure Backup for Azure Files (#0) creates and manages share snapshots on a schedule and deletes them when their retention ends. Lifecycle management (#1) applies to blobs, not file shares. Soft delete (#2) keeps deleted shares. It takes no daily snapshots. AzCopy with Task Scheduler (#3) is a script you would have to maintain.",
   "x": "Scheduled share snapshots with retention → Azure Backup for Azure Files.",
   "review": ""
  },
@@ -336,7 +336,7 @@
   "correct": [
    0
   ],
-  "w": "Lifecycle rules can act on previous versions separately, so a delete action on versions 90 days after they became previous (#0) meets the requirement. Deleting base blobs (#1) removes current data, which must stay. Soft delete (#2) keeps deleted data longer; it does not remove old versions. The stored access policy (#3) controls SAS tokens.",
+  "w": "Lifecycle rules can act on previous versions separately (#0), so a delete action on versions 90 days after they became previous meets the requirement. Deleting base blobs (#1) removes current data, which must stay. Soft delete (#2) keeps deleted data longer. It does not remove old versions. The stored access policy (#3) controls SAS tokens.",
   "x": "Lifecycle rules can target base blobs, snapshots and previous versions separately.",
   "review": ""
  },
@@ -397,7 +397,7 @@
   "correct": [
    0
   ],
-  "w": "With versioning, deleting a blob turns its current version into a previous version, and promoting or copying that version restores the blob (#0). Soft delete (#1) is not required for this. There is no 24-hour limit (#2); previous versions stay until they are deleted. Versioning protects against deletions as well as overwrites (#3).",
+  "w": "With versioning, deleting a blob turns its current version into a previous version, and promoting or copying that version restores the blob (#0). Soft delete (#1) is not required for this. There is no 24-hour limit (#2). Previous versions stay until they are deleted. Versioning protects against deletions as well as overwrites (#3).",
   "x": "Versioning keeps a previous version on delete too; promote it to restore.",
   "review": ""
  }

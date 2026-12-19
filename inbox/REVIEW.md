@@ -76,3 +76,10 @@ inbox/work/conv (workbook) and inbox/work/auth (mine). Every paper of 50 follows
 weights (12 / 9–10 / 12 / 10–9 / 7), has one Yes/No series of three, 4–6 multiple-response
 questions, and right answers spread over A–D (no letter above 27%). Each case study stays
 together, at the end of its paper; its stem starts "Case study N, question k of n".
+
+## One change to the engine
+`engine/app.html`, function qStory: when a multiple-response stem is a single sentence, the
+"What happened in this question" box showed "(Select TWO." as "The situation". I added one
+condition so the Select marker is never used as the situation. The template asks for Skyforge's
+regression suite after engine changes; I did not run it, because it needs files from your
+Skyforge checkout, which you asked me not to touch. The smoke test (286 checks) passes.

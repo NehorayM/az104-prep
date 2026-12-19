@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Custom NSG rules use priorities from 100 to 4096, and lower numbers are processed first (#0). One to 100 (#1) is not the allowed range. Priorities from 65000 to 65500 (#2) belong to the default rules, which you cannot use for custom rules. Arbitrary values up to 65535 (#3) are not accepted.",
+  "w": "Custom NSG rules use priorities from 100 to 4096 (#0), and lower numbers are processed first. One to 100 (#1) is not the allowed range. Priorities from 65000 to 65500 (#2) belong to the default rules, which you cannot use for custom rules. Arbitrary values up to 65535 (#3) are not accepted.",
   "x": "NSG custom rules: priority 100–4096, lowest number wins; default rules 65000+.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "Health probes come from the AzureLoadBalancer service tag, so they need an allow rule numbered lower than the deny at 3000 (#0). An allow at 4096 (#1) is evaluated after the deny, and the probes are not Internet traffic anyway. Probes are inbound to the VMs, so an outbound rule (#2) does not help. The default rule (#3) has priority 65001, so the custom deny at 3000 is matched first and blocks the probes.",
+  "w": "Health probes come from the AzureLoadBalancer service tag (#0), so they need an allow rule numbered lower than the deny at 3000. An allow at 4096 (#1) is evaluated after the deny, and the probes are not Internet traffic anyway. Probes are inbound to the VMs (#2), so an outbound rule does not help. The default rule (#3) has priority 65001, so the custom deny at 3000 is matched first and blocks the probes.",
   "x": "A broad inbound deny also blocks probes; allow AzureLoadBalancer above it.",
   "review": ""
  },
@@ -76,7 +76,7 @@
    0,
    1
   ],
-  "w": "Every NSG has AllowVNetInBound (#0), which allows traffic within the virtual network, and AllowAzureLoadBalancerInBound (#1), followed by DenyAllInBound. There is no AllowInternetInBound rule (#2); internet traffic is allowed only outbound by default. There is no default rule for RDP (#3); you must create one.",
+  "w": "Every NSG has AllowVNetInBound (#0), which allows traffic within the virtual network, and AllowAzureLoadBalancerInBound (#1), followed by DenyAllInBound. There is no AllowInternetInBound rule (#2). Internet traffic is allowed only outbound by default. There is no default rule for RDP (#3). You must create one.",
   "x": "Default inbound: VNet allow, AzureLoadBalancer allow, deny all. Default outbound: VNet, Internet, deny all.",
   "review": ""
  },
@@ -96,7 +96,7 @@
   "correct": [
    0
   ],
-  "w": "Inbound traffic must pass the subnet NSG and then the NIC NSG; at the subnet, 203.0.113.10 matches the allow at 200 first and every other address hits the deny at 300, and the NIC allows the rest (#0). The NIC's allow (#1) cannot help traffic the subnet NSG already denied. The deny at 300 (#2) is never reached for 203.0.113.10, because rule 200 matches first. Option (#3) reverses the result of the two subnet rules.",
+  "w": "Inbound traffic must pass the subnet NSG and then the NIC NSG. At the subnet, 203.0.113.10 matches the allow at 200 first and every other address hits the deny at 300, and the NIC allows the rest (#0). The NIC's allow (#1) cannot help traffic the subnet NSG already denied. The deny at 300 (#2) is never reached for 203.0.113.10, because rule 200 matches first. Option (#3) reverses the result of the two subnet rules.",
   "x": "Inbound: subnet NSG, then NIC NSG; in each, the lowest matching priority wins.",
   "review": ""
  },
@@ -116,7 +116,7 @@
   "correct": [
    0
   ],
-  "w": "An NSG associated with a subnet applies to all traffic entering each VM's NIC in that subnet, including traffic from neighbours in the same subnet, so the deny at 100 blocks it (#0). Traffic within a subnet is filtered (#1); there is no implicit bypass. AllowVNetInBound has priority 65000 (#2), so a custom rule at 100 is evaluated first. No ports are exempt (#3).",
+  "w": "An NSG associated with a subnet applies to all traffic entering each VM's NIC in that subnet (#0), including traffic from neighbours in the same subnet, so the deny at 100 blocks it. Traffic within a subnet is filtered (#1). There is no implicit bypass. AllowVNetInBound has priority 65000 (#2), so a custom rule at 100 is evaluated first. No ports are exempt (#3).",
   "x": "Subnet NSG rules apply even to VM-to-VM traffic in the same subnet.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "NSGs are stateful: when an outbound connection is allowed, its return traffic is allowed automatically (#0). DenyAllInBound (#1) applies to new inbound connections, not replies to allowed ones. No inbound rule for the site (#2) is needed. The public IP SKU (#3) does not change how NSGs track connections; VM1 may even use another outbound method.",
+  "w": "NSGs are stateful: when an outbound connection is allowed (#0), its return traffic is allowed automatically. DenyAllInBound (#1) applies to new inbound connections, not replies to allowed ones. No inbound rule for the site (#2) is needed. The public IP SKU (#3) does not change how NSGs track connections. VM1 may even use another outbound method.",
   "x": "NSGs are stateful: allowed flows get their replies automatically.",
   "review": ""
  },
@@ -156,7 +156,7 @@
   "correct": [
    0
   ],
-  "w": "Bastion can reach VMs in virtual networks that are peered with its own, so the hub deployment serves all three spokes (#0). The Bastion in each spoke (#1) triples the cost for no benefit. Public IPs on the VMs (#2) expose them to the internet, which Bastion exists to avoid. NAT rules on a public load balancer (#3) also publish management ports to the internet.",
+  "w": "Bastion can reach VMs in virtual networks that are peered with its own (#0), so the hub deployment serves all three spokes. The Bastion in each spoke (#1) triples the cost for no benefit. Public IPs on the VMs (#2) expose them to the internet, which Bastion exists to avoid. NAT rules on a public load balancer (#3) also publish management ports to the internet.",
   "x": "One Bastion in the hub reaches VMs in peered VNets.",
   "review": ""
  },
@@ -273,7 +273,7 @@
   "correct": [
    0
   ],
-  "w": "Once the service endpoint is on, traffic to Azure Storage leaves Subnet1 with the VMs' private addresses and the VNet's identity, so sa1 must allow Subnet1 with a virtual network rule (#0). There is no blocking until restart (#1). The NAT gateway can stay (#2); it is simply no longer used for that traffic. Service endpoints work with standard accounts too (#3).",
+  "w": "Once the service endpoint is on (#0), traffic to Azure Storage leaves Subnet1 with the VMs' private addresses and the VNet's identity, so sa1 must allow Subnet1 with a virtual network rule. There is no blocking until restart (#1). The NAT gateway can stay (#2). It is simply no longer used for that traffic. Service endpoints work with standard accounts too (#3).",
   "x": "Enabling a service endpoint changes the source to the private IP; add a VNet rule first.",
   "review": ""
  },
@@ -354,7 +354,7 @@
   "correct": [
    0
   ],
-  "w": "Each private endpoint targets one sub-resource, so blob and file need one each (#0). One endpoint (#1) covers only the sub-resource you pick. Management operations (#2) go through Azure Resource Manager and need no private endpoint for this. The private DNS zone (#3) only resolves names; without an endpoint there is no private IP to resolve to.",
+  "w": "Each private endpoint targets one sub-resource (#0), so blob and file need one each. One endpoint (#1) covers only the sub-resource you pick. Management operations (#2) go through Azure Resource Manager and need no private endpoint for this. The private DNS zone (#3) only resolves names. Without an endpoint there is no private IP to resolve to.",
   "x": "One private endpoint per sub-resource (blob, file, queue, table, dfs, web).",
   "review": ""
  }

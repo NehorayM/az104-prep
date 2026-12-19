@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Moving resources needs the moveResources action on the source resource group and write permission (Microsoft.Resources/subscriptions/resourceGroups/write) on the destination group, so the user also needs write rights on resource group 2, for example Contributor there (#0). Owner on resource group 1 (#1) adds nothing useful, because Contributor already covers the source side and the missing permission is on the target. The scenario mentions no lock (#2), and only a read-only lock on the source group, target group or subscription blocks a move. User Access Administrator (#3) only manages role assignments and reads resources, so it does not grant write on resource group 2.",
+  "w": "Moving resources needs the moveResources action on the source resource group and write permission (Microsoft.Resources/subscriptions/resourceGroups/write) on the destination group (#0), so the user also needs write rights on resource group 2, for example Contributor there. Owner on resource group 1 (#1) adds nothing useful, because Contributor already covers the source side and the missing permission is on the target. The scenario mentions no lock (#2), and only a read-only lock on the source group, target group or subscription blocks a move. User Access Administrator (#3) only manages role assignments and reads resources, so it does not grant write on resource group 2.",
   "x": "Move = moveResources on the source RG + write on the target RG; Contributor on both groups is enough.",
   "src_ok": true,
   "review": "",
@@ -37,7 +37,7 @@
   "correct": [
    0
   ],
-  "w": "The system-assigned managed identity gets Microsoft Entra tokens without any stored secret, and Key Vault Secrets User is the built-in data-plane role that lets it read secret contents under the RBAC permission model (#0). The service principal secret saved in a file (#1) is still a stored credential that can leak and must be rotated. An environment variable (#2) stores the secret itself on the VM, which the requirement forbids. Contributor (#3) is a management-plane role that manages the vault but grants no data actions, so it cannot read secret values.",
+  "w": "The system-assigned managed identity gets Microsoft Entra tokens without any stored secret (#0), and Key Vault Secrets User is the built-in data-plane role that lets it read secret contents under the RBAC permission model. The service principal secret saved in a file (#1) is still a stored credential that can leak and must be rotated. An environment variable (#2) stores the secret itself on the VM, which the requirement forbids. Contributor (#3) is a management-plane role that manages the vault but grants no data actions, so it cannot read secret values.",
   "x": "Key Vault RBAC: Contributor manages the vault; Key Vault Secrets User reads secret values.",
   "src_ok": true,
   "review": "out-of-outline: managed identities and Key Vault data-plane roles are not named in the AZ-104 outline; filed under the nearest objective, built-in Azure roles (1.2.1).",
@@ -81,7 +81,7 @@
   "correct": [
    0
   ],
-  "w": "The Global Administrator can set Access management for Azure resources to Yes in the Microsoft Entra ID properties, which assigns them User Access Administrator at root scope (/), and then assign themselves or another user a role such as Owner on the subscription (#0). The support ticket (#1) is unnecessary, because elevated access exists exactly to regain access to subscriptions, even though Entra roles alone grant no access to Azure resources. The deleted user can be restored only within 30 days (#2), so an account deleted two months ago is permanently gone. Transferring the subscription to another tenant (#3) requires Owner on the subscription and billing ownership, which nobody has now, and it would also delete every role assignment.",
+  "w": "The Global Administrator can set Access management for Azure resources to Yes in the Microsoft Entra ID properties (#0), which assigns them User Access Administrator at root scope (/), and then assign themselves or another user a role such as Owner on the subscription. The support ticket (#1) is unnecessary, because elevated access exists exactly to regain access to subscriptions, even though Entra roles alone grant no access to Azure resources. The deleted user can be restored only within 30 days (#2), so an account deleted two months ago is permanently gone. Transferring the subscription to another tenant (#3) requires Owner on the subscription and billing ownership, which nobody has now, and it would also delete every role assignment.",
   "x": "Lost subscription access: a Global Admin elevates in Entra ID Properties to User Access Administrator at root scope.",
   "src_ok": true,
   "review": "",
@@ -103,7 +103,7 @@
   "correct": [
    0
   ],
-  "w": "Role Based Access Control Administrator (#0) is the built-in role designed for delegating role assignment management, and a condition on its assignment can restrict which roles the delegate may assign, such as Reader, Backup Contributor and Backup Reader. User Access Administrator without a condition (#1) can assign any role at its scope, including Owner and User Access Administrator. Owner (#2) can also assign any role, and a lock cannot limit assignments to specific roles; it only blocks changes or deletions for everyone. Contributor (#3) excludes Microsoft.Authorization write actions, so it cannot assign roles at all, and Reader adds only read access.",
+  "w": "Role Based Access Control Administrator (#0) is the built-in role designed for delegating role assignment management, and a condition on its assignment can restrict which roles the delegate may assign, such as Reader, Backup Contributor and Backup Reader. User Access Administrator without a condition (#1) can assign any role at its scope, including Owner and User Access Administrator. Owner (#2) can also assign any role, and a lock cannot limit assignments to specific roles. It only blocks changes or deletions for everyone. Contributor (#3) excludes Microsoft.Authorization write actions, so it cannot assign roles at all, and Reader adds only read access.",
   "x": "Delegate only some roles: Role Based Access Control Administrator plus a condition that limits the roles.",
   "src_ok": true,
   "review": "",
@@ -170,7 +170,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Policy with the Deny effect blocks only new create and update requests, so existing resources in disallowed regions are only flagged as non-compliant in the compliance report (#0). Azure Policy has no effect that deletes resources (#1), so nothing is removed after 24 hours or at any time. Policy cannot move resources between regions (#2); a region move needs a redeployment or Azure Resource Mover. The assignment succeeds even when non-compliant resources already exist (#3), and they then appear in the compliance results.",
+  "w": "Azure Policy with the Deny effect blocks only new create and update requests (#0), so existing resources in disallowed regions are only flagged as non-compliant in the compliance report. Azure Policy has no effect that deletes resources (#1), so nothing is removed after 24 hours or at any time. Policy cannot move resources between regions (#2). A region move needs a redeployment or Azure Resource Mover. The assignment succeeds even when non-compliant resources already exist (#3), and they then appear in the compliance results.",
   "x": "Deny stops new and updated resources only; existing ones are just marked non-compliant, never deleted or moved.",
   "src_ok": true,
   "review": "",
@@ -192,7 +192,7 @@
   "correct": [
    0
   ],
-  "w": "The policy assignment can list excluded scopes (the notScopes property), so assigning at the subscription and excluding the development resource group (#0) covers everything else, including resource groups created later. Assigning to each resource group separately (#1) misses new resource groups and multiplies the assignments you must manage. The lock (#2) protects resources from deletion or change but does not exempt them from Azure Policy. The resource group itself cannot be moved to another subscription (#3); only its resources can, which is disruptive and unnecessary here.",
+  "w": "The policy assignment can list excluded scopes (the notScopes property) (#0), so assigning at the subscription and excluding the development resource group covers everything else, including resource groups created later. Assigning to each resource group separately (#1) misses new resource groups and multiplies the assignments you must manage. The lock (#2) protects resources from deletion or change but does not exempt them from Azure Policy. The resource group itself cannot be moved to another subscription (#3). Only its resources can, which is disruptive and unnecessary here.",
   "x": "Carve a scope out of a policy: an exclusion in the assignment, or an exemption, which can have an expiry date.",
   "src_ok": true,
   "review": "",
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "Tags are not inherited from a resource group or subscription, so the new VM has no tags (#0). It does not get the group's Department tag (#1) unless a policy with the Modify effect, such as the built-in Inherit a tag from the resource group, adds it. No background process adds the tag after 24 hours (#2). Subscription tags (#3) are not inherited by resources either.",
+  "w": "Tags are not inherited from a resource group or subscription (#0), so the new VM has no tags. It does not get the group's Department tag (#1) unless a policy with the Modify effect, such as the built-in Inherit a tag from the resource group, adds it. No background process adds the tag after 24 hours (#2). Subscription tags (#3) are not inherited by resources either.",
   "x": "Tags never inherit; use an Azure Policy with the Modify effect to copy a tag from the resource group.",
   "src_ok": true,
   "review": "",
@@ -257,7 +257,7 @@
   "correct": [
    0
   ],
-  "w": "The Cost Management budget tracks spending and sends alert notifications when its thresholds are reached, while resources keep running (#0). It does not stop resources (#1); stopping them needs automation you set up yourself, for example triggered through an action group. The budget never blocks resource creation (#2); only controls such as Azure Policy or RBAC can do that. Disabling a subscription when money runs out (#3) is the spending limit of credit-based offers such as free trials, not budget behavior.",
+  "w": "The Cost Management budget tracks spending and sends alert notifications when its thresholds are reached (#0), while resources keep running. It does not stop resources (#1). Stopping them needs automation you set up yourself, for example triggered through an action group. The budget never blocks resource creation (#2). Only controls such as Azure Policy or RBAC can do that. Disabling a subscription when money runs out (#3) is the spending limit of credit-based offers such as free trials, not budget behavior.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -278,7 +278,7 @@
   "correct": [
    0
   ],
-  "w": "Cost analysis in Microsoft Cost Management shows actual past costs and can group or filter them by tag, so grouping last month's costs by the department tag answers the question (#0). Advisor cost recommendations (#1) suggest savings such as resizing, not spending per department. The pricing calculator (#2) estimates the future cost of planned resources, not actual spending. The activity log (#3) records control-plane operations and contains no cost data.",
+  "w": "Cost analysis in Microsoft Cost Management shows actual past costs and can group or filter them by tag (#0), so grouping last month's costs by the department tag answers the question. Advisor cost recommendations (#1) suggest savings such as resizing, not spending per department. The pricing calculator (#2) estimates the future cost of planned resources, not actual spending. The activity log (#3) records control-plane operations and contains no cost data.",
   "x": "Past spend by tag, RG or service: Cost analysis. Future estimate: pricing calculator. Savings ideas: Advisor.",
   "src_ok": true,
   "review": "",
@@ -344,7 +344,7 @@
   "correct": [
    0
   ],
-  "w": "When a subscription is transferred to another Microsoft Entra directory, all Azure role assignments and custom roles are permanently deleted, so you must re-create them in the target directory (#0). They do not move with the subscription (#1), because the users, groups and service principals they point to live in the old directory. Group assignments are deleted too (#2), and managed identities must also be re-enabled or re-created. There is no 30-day retention period (#3); the deletion is permanent and cannot be restored.",
+  "w": "When a subscription is transferred to another Microsoft Entra directory (#0), all Azure role assignments and custom roles are permanently deleted, so you must re-create them in the target directory. They do not move with the subscription (#1), because the users, groups and service principals they point to live in the old directory. Group assignments are deleted too (#2), and managed identities must also be re-enabled or re-created. There is no 30-day retention period (#3). The deletion is permanent and cannot be restored.",
   "x": "Cross-tenant subscription transfer permanently deletes all role assignments and custom roles; export them first.",
   "src_ok": true,
   "review": "",
@@ -366,7 +366,7 @@
   "correct": [
    0
   ],
-  "w": "The management group tree supports up to six levels of depth (#0), not counting the root level or the subscription level. Three levels (#1) is too low. Ten levels (#2) is too high; the related number is 10,000, the maximum count of management groups in one directory. The fixed depth limit exists, so unlimited nesting (#3) is not possible.",
+  "w": "The management group tree supports up to six levels of depth (#0), not counting the root level or the subscription level. Three levels (#1) is too low. Ten levels (#2) is too high. The related number is 10,000, the maximum count of management groups in one directory. The fixed depth limit exists (#3), so unlimited nesting is not possible.",
   "x": "Management groups: 6 levels below the root (root and subscriptions not counted), up to 10,000 per directory.",
   "src_ok": true,
   "review": "",
@@ -388,7 +388,7 @@
   "correct": [
    0
   ],
-  "w": "The new policy assignment is not enforced the instant you save it; Microsoft's documentation says it takes around five minutes to be applied to the scope, so a request sent immediately afterwards can still succeed (#0). Deny (#1) evaluates new create and update requests; existing resources are only marked non-compliant. Remediation tasks (#2) apply only to Modify and DeployIfNotExists policies, never to Deny. Azure Policy applies to every caller regardless of role (#3), Owners included.",
+  "w": "The new policy assignment is not enforced the instant you save it. Microsoft's documentation says it takes around five minutes to be applied to the scope (#0), so a request sent immediately afterwards can still succeed. Deny (#1) evaluates new create and update requests. Existing resources are only marked non-compliant. Remediation tasks (#2) apply only to Modify and DeployIfNotExists policies, never to Deny. Azure Policy applies to every caller regardless of role (#3), Owners included.",
   "x": "A new or changed policy assignment needs a few minutes before it is enforced.",
   "src_ok": true,
   "review": "",
@@ -410,7 +410,7 @@
   "correct": [
    0
   ],
-  "w": "Locks are inherited from parent scopes, so a CanNotDelete lock on the subscription applies to every resource group in it, and deleting the empty group fails (#0). Being empty (#1) does not matter, because the inherited lock applies to the resource group itself. The lock overrides RBAC permissions for every user, so an Owner (#2) also fails until the lock is removed. Azure has no 14-day pending deletion for resource groups (#3); the delete request is simply rejected.",
+  "w": "Locks are inherited from parent scopes (#0), so a CanNotDelete lock on the subscription applies to every resource group in it, and deleting the empty group fails. Being empty (#1) does not matter, because the inherited lock applies to the resource group itself. The lock overrides RBAC permissions for every user (#2), so an Owner also fails until the lock is removed. Azure has no 14-day pending deletion for resource groups (#3). The delete request is simply rejected.",
   "x": "A lock at a parent scope applies to every child and overrides all roles, Owner included, until it is removed.",
   "src_ok": true,
   "review": "",
@@ -432,7 +432,7 @@
   "correct": [
    0
   ],
-  "w": "The policy with the Deny effect evaluates the create request and rejects it when the required tag is missing, so creation is blocked (#0). Adding the tag automatically (#1) is what the Modify effect does, not Deny. Creating the VM and marking it non-compliant (#2) is the Audit effect. No policy effect creates a resource and then deletes it later (#3).",
+  "w": "The policy with the Deny effect evaluates the create request and rejects it when the required tag is missing (#0), so creation is blocked. Adding the tag automatically (#1) is what the Modify effect does, not Deny. Creating the VM and marking it non-compliant (#2) is the Audit effect. No policy effect creates a resource and then deletes it later (#3).",
   "src_ok": true,
   "review": "",
   "changes": ""

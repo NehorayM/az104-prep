@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Windows event logs live inside the guest OS, so you install the Azure Monitor Agent and create a data collection rule (#0) that names the event logs and sends them to the workspace; one rule can be associated with all 50 VMs. The diagnostic setting on each VM (#1) exports only the VM resource's platform metrics, not guest OS events, and the old Azure Diagnostics extension was retired on March 31, 2026. The activity log (#2) records control-plane operations on Azure resources, such as starting or deleting a VM, not events from inside Windows. Flow logs (#3) record IP traffic through the virtual network and contain no Windows event log entries.",
+  "w": "Windows event logs live inside the guest OS (#0), so you install the Azure Monitor Agent and create a data collection rule that names the event logs and sends them to the workspace. One rule can be associated with all 50 VMs. The diagnostic setting on each VM (#1) exports only the VM resource's platform metrics, not guest OS events, and the old Azure Diagnostics extension was retired on March 31, 2026. The activity log (#2) records control-plane operations on Azure resources, such as starting or deleting a VM, not events from inside Windows. Flow logs (#3) record IP traffic through the virtual network and contain no Windows event log entries.",
   "x": "Guest OS data (event logs, syslog, performance counters) = Azure Monitor Agent + a data collection rule.",
   "src_ok": true,
   "review": "",
@@ -58,7 +58,7 @@
   "correct": [
    0
   ],
-  "w": "Deleting a VM is a control-plane operation recorded in the activity log, so an activity log alert on the Delete Virtual Machine operation with an action group that sends email (#0) fires every time it happens. The metric alert (#1) watches numeric time series, while a deletion is a single management event that the activity log already records with who did it and when. The budget (#2) alerts when cost reaches a set threshold, not when cost drops, and cost data arrives hours later. Azure Policy (#3) evaluates create and update requests, the Audit effect only marks resources noncompliant, and policy has no email action.",
+  "w": "Deleting a VM is a control-plane operation recorded in the activity log (#0), so an activity log alert on the Delete Virtual Machine operation with an action group that sends email fires every time it happens. The metric alert (#1) watches numeric time series, while a deletion is a single management event that the activity log already records with who did it and when. The budget (#2) alerts when cost reaches a set threshold, not when cost drops, and cost data arrives hours later. Azure Policy (#3) evaluates create and update requests, the Audit effect only marks resources noncompliant, and policy has no email action.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -166,7 +166,7 @@
   "correct": [
    0
   ],
-  "w": "The ago() function returns a time relative to now, so where TimeGenerated > ago(24h) (#0) keeps only records from the last 24 hours. The take 24 operator (#1) returns 24 arbitrary rows, not a time range, and is not a where condition. The top 24 by TimeGenerated operator (#2) returns only the 24 newest records, which can miss records from the last day or include older ones. The bin(TimeGenerated, 24h) function (#3) rounds timestamps down into 24-hour buckets, usually inside summarize, and filters nothing.",
+  "w": "The ago() function returns a time relative to now (#0), so where TimeGenerated > ago(24h) keeps only records from the last 24 hours. The take 24 operator (#1) returns 24 arbitrary rows, not a time range, and is not a where condition. The top 24 by TimeGenerated operator (#2) returns only the 24 newest records, which can miss records from the last day or include older ones. The bin(TimeGenerated, 24h) function (#3) rounds timestamps down into 24-hour buckets, usually inside summarize, and filters nothing.",
   "x": "Time filter: where TimeGenerated > ago(24h). bin() groups time into buckets; it does not filter.",
   "src_ok": true,
   "review": "",
@@ -209,7 +209,7 @@
   "correct": [
    0
   ],
-  "w": "The query averages CPU per computer, and top 5 sorts by that average in descending order by default, so it returns the five computers with the highest average CPU (#0). Random rows (#1) come from take, not top, which always sorts. The average of the first five computers (#2) is wrong because the averaging happens first and top then picks the leaders from all computers. Nothing in the query limits time to the last five minutes (#3); the 5 in top 5 is a row count, not a time span.",
+  "w": "The query averages CPU per computer (#0), and top 5 sorts by that average in descending order by default, so it returns the five computers with the highest average CPU. Random rows (#1) come from take, not top, which always sorts. The average of the first five computers (#2) is wrong because the averaging happens first and top then picks the leaders from all computers. Nothing in the query limits time to the last five minutes (#3). The 5 in top 5 is a row count, not a time span.",
   "src_ok": true,
   "review": "Minor: in KQL, top needs a by clause; the stem implies top 5 by the average CPU column.",
   "changes": ""
@@ -230,7 +230,7 @@
   "correct": [
    0
   ],
-  "w": "The take 10 operator (#0) returns any 10 rows with no guaranteed order, while top 10 by Count sorts by the Count column, descending by default, and returns the 10 highest. There is a difference (#1): take does not sort at all, and top sorts by the column it is given, not by time. The roles are reversed in (#2), because take is the one that does not sort and top is the one that sorts by the column. Both operators return rows, not columns (#3), and the by Count part only names the sort column.",
+  "w": "The take 10 operator (#0) returns any 10 rows with no guaranteed order, while top 10 by Count sorts by the Count column, descending by default, and returns the 10 highest. There is a difference (#1): take does not sort at all, and top sorts by the column it is given, not by time. The roles are reversed in (#2), because take is the one that does not sort and top is the one that sorts by the column. Both operators return rows (#3), not columns, and the by Count part only names the sort column.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -251,7 +251,7 @@
   "correct": [
    0
   ],
-  "w": "Tables in a Log Analytics workspace keep data for 30 days by default (#0); you can extend analytics retention up to two years and total retention, including long-term retention, up to 12 years. Seven days (#1) was the retention of the legacy Free pricing tier, not the default. Ninety days (#2) is the free default only for certain tables, such as AzureActivity and Usage, not for the workspace as a whole. One year (#3) is a value you can configure, not the default.",
+  "w": "Tables in a Log Analytics workspace keep data for 30 days by default (#0). You can extend analytics retention up to two years and total retention, including long-term retention, up to 12 years. Seven days (#1) was the retention of the legacy Free pricing tier, not the default. Ninety days (#2) is the free default only for certain tables, such as AzureActivity and Usage, not for the workspace as a whole. One year (#3) is a value you can configure, not the default.",
   "x": "Log Analytics: 30 days by default, analytics retention up to 2 years, total retention up to 12 years.",
   "src_ok": true,
   "review": "",
@@ -273,7 +273,7 @@
   "correct": [
    0
   ],
-  "w": "The Recovery Services vault's storage replication type (LRS, ZRS or GRS) can be changed only before any backup is configured; after that the option is disabled, so the documented workarounds are a new vault, or stopping protection and deleting the existing backup data (#0). The setting cannot be changed at any time (#1), and existing backups are not copied to a secondary region. Cross Region Restore (#2) is available only on a vault that already uses GRS, and enabling it does not change the redundancy. There is no feature that replicates a Recovery Services vault to another region and moves its protected items (#3), and a VM is backed up to a vault in its own region.",
+  "w": "The Recovery Services vault's storage replication type (LRS, ZRS or GRS) can be changed only before any backup is configured. After that the option is disabled (#0), so the documented workarounds are a new vault, or stopping protection and deleting the existing backup data. The setting cannot be changed at any time (#1), and existing backups are not copied to a secondary region. Cross Region Restore (#2) is available only on a vault that already uses GRS, and enabling it does not change the redundancy. There is no feature that replicates a Recovery Services vault to another region and moves its protected items (#3), and a VM is backed up to a vault in its own region.",
   "x": "Set vault redundancy (LRS/ZRS/GRS) before protecting the first item; after that it is locked.",
   "src_ok": true,
   "review": "",
@@ -295,7 +295,7 @@
   "correct": [
    0
   ],
-  "w": "Cross Region Restore lets you restore from the paired secondary region at any time, for drills or real outages, and it is supported only on a vault that uses GRS, so you need both (#0). Zone redundancy and soft delete (#1) keep data in one region and protect against deletion, so they give no copy in a secondary region. An Enhanced policy (#2) allows several backups a day but does not make recovery points available in another region. Enhanced soft delete (#3) extends how long deleted backup data can be recovered, up to 180 days, but does nothing for restoring in another region.",
+  "w": "Cross Region Restore lets you restore from the paired secondary region at any time (#0), for drills or real outages, and it is supported only on a vault that uses GRS, so you need both. Zone redundancy and soft delete (#1) keep data in one region and protect against deletion, so they give no copy in a secondary region. An Enhanced policy (#2) allows several backups a day but does not make recovery points available in another region. Enhanced soft delete (#3) extends how long deleted backup data can be recovered, up to 180 days, but does nothing for restoring in another region.",
   "x": "Restore in the paired region on demand = GRS vault + Cross Region Restore enabled.",
   "src_ok": true,
   "review": "",
@@ -317,7 +317,7 @@
   "correct": [
    0
   ],
-  "w": "The Recovery Services vault cannot be deleted while it contains protected items, backup data, soft-deleted backup data, registered servers or storage accounts, or private endpoints (#0); soft-deleted items stay for 14 days by default unless you remove them. Tags (#1) never block the deletion of a resource. The resource can be in a different region from its resource group (#2), and that never blocks deletion. Reader (#3) is a read-only role that cannot delete anything, so it is not the permission that vault deletion depends on.",
+  "w": "The vault cannot be deleted while it still holds something (#0): protected items, backup data, soft-deleted backup data, registered servers or storage accounts, or private endpoints. Soft-deleted items stay for 14 days by default unless you remove them. Tags (#1) never block the deletion of a resource. The resource can be in a different region from its resource group (#2), and that never blocks deletion. Reader (#3) is a read-only role that cannot delete anything, so it is not the permission that vault deletion depends on.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -338,7 +338,7 @@
   "correct": [
    0
   ],
-  "w": "File Recovery (#0) generates a script or executable that mounts the recovery point's disks as local drives over iSCSI, so you copy just the three files; the script is valid for 12 hours. Restoring a whole new VM (#1) works, but it restores far more than needed, takes longer and goes against the requirement. Replacing the VM's disks (#2) overwrites the current disks with week-old data and loses every change made since. Test failover (#3) is an Azure Site Recovery feature for replicated VMs, not a way to read files from a backup recovery point.",
+  "w": "File Recovery (#0) generates a script or executable that mounts the recovery point's disks as local drives over iSCSI, so you copy just the three files. The script is valid for 12 hours. Restoring a whole new VM (#1) works, but it restores far more than needed, takes longer and goes against the requirement. Replacing the VM's disks (#2) overwrites the current disks with week-old data and loses every change made since. Test failover (#3) is an Azure Site Recovery feature for replicated VMs, not a way to read files from a backup recovery point.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -380,7 +380,7 @@
   "correct": [
    0
   ],
-  "w": "For Azure-to-Azure Site Recovery, you create the Recovery Services vault in any region except the source region, and the target region (#0) is a common choice so that the vault survives an outage in the source. Placing the vault in the VMs' region (#1) is the rule for Azure Backup, but Site Recovery does not allow the source region. Any region (#2) is wrong because the source region is excluded, and the replicated VMs can even be in another subscription of the same Microsoft Entra tenant. The Recovery Services vault is required (#3), because replication is enabled and managed from the vault.",
+  "w": "For Azure-to-Azure Site Recovery (#0), you create the Recovery Services vault in any region except the source region, and the target region is a common choice so that the vault survives an outage in the source. Placing the vault in the VMs' region (#1) is the rule for Azure Backup, but Site Recovery does not allow the source region. Any region (#2) is wrong because the source region is excluded, and the replicated VMs can even be in another subscription of the same Microsoft Entra tenant. The Recovery Services vault is required (#3), because replication is enabled and managed from the vault.",
   "x": "Azure Backup: vault in the VM's region. Site Recovery: vault in any region except the source.",
   "src_ok": true,
   "review": "",
@@ -402,7 +402,7 @@
   "correct": [
    0
   ],
-  "w": "After a disaster you fail over to the secondary region, commit to finalize the recovery point, re-protect so the VM replicates back to the primary, and fail back when the primary is healthy (#0); you then re-protect again to restore the original direction. Re-protect cannot come first (#1), because it reverses the replication direction and needs a committed failover. Commit (#2) finalizes a failover, so it cannot happen before the failover, and failback is impossible before re-protect. Failback (#3) needs the VM to be replicating back to the primary, so it cannot come before commit and re-protect.",
+  "w": "After a disaster you fail over to the secondary region (#0), commit to finalize the recovery point, re-protect so the VM replicates back to the primary, and fail back when the primary is healthy. You then re-protect again to restore the original direction. Re-protect cannot come first (#1), because it reverses the replication direction and needs a committed failover. Commit (#2) finalizes a failover, so it cannot happen before the failover, and failback is impossible before re-protect. Failback (#3) needs the VM to be replicating back to the primary, so it cannot come before commit and re-protect.",
   "x": "Site Recovery order: Failover → Commit → Re-protect → Failback → Re-protect.",
   "src_ok": true,
   "review": "",

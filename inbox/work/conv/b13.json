@@ -58,7 +58,7 @@
   "correct": [
    0
   ],
-  "w": "The data collection rule collects only from machines associated with it that run the Azure Monitor Agent, and VM3 was created after the rule, so it needs the agent and an association to the rule (#0); Azure Policy can do this automatically for new VMs. Workspace retention (#1) controls how long data is kept, not whether VM3 sends any. The diagnostic setting on the VM (#2) sends only platform metrics of the VM resource, not guest operating system logs such as Windows events or Syslog. Restarting VM3 (#3) does not install the agent or create the missing association.",
+  "w": "The data collection rule collects only from machines associated with it that run the Azure Monitor Agent (#0), and VM3 was created after the rule, so it needs the agent and an association to the rule. Azure Policy can do this automatically for new VMs. Workspace retention (#1) controls how long data is kept, not whether VM3 sends any. The diagnostic setting on the VM (#2) sends only platform metrics of the VM resource, not guest operating system logs such as Windows events or Syslog. Restarting VM3 (#3) does not install the agent or create the missing association.",
   "x": "A DCR collects only from associated machines running the Azure Monitor Agent; use Azure Policy to cover new VMs.",
   "src_ok": true,
   "review": "",
@@ -80,7 +80,7 @@
   "correct": [
    0
   ],
-  "w": "Peering is not transitive, so each spoke needs a user-defined route for the other spoke's address space with next hop type Virtual appliance and next hop address 10.0.1.4 (#0), and the firewall then forwards the traffic. Peering Spoke1 and Spoke2 directly (#1) gives them a direct path that bypasses the firewall. Gateway transit (#2) only shares a VPN or ExpressRoute gateway in the hub, and the hub has no gateway, so it adds no spoke-to-spoke route. An NSG (#3) only allows or denies traffic and cannot create a route through the firewall.",
+  "w": "Peering is not transitive (#0), so each spoke needs a user-defined route for the other spoke's address space with next hop type Virtual appliance and next hop address 10.0.1.4, and the firewall then forwards the traffic. Peering Spoke1 and Spoke2 directly (#1) gives them a direct path that bypasses the firewall. Gateway transit (#2) only shares a VPN or ExpressRoute gateway in the hub, and the hub has no gateway, so it adds no spoke-to-spoke route. An NSG (#3) only allows or denies traffic and cannot create a route through the firewall.",
   "x": "Peering is not transitive: spoke-to-spoke through a hub firewall needs a UDR in each spoke with next hop Virtual appliance.",
   "src_ok": true,
   "review": "",
@@ -124,7 +124,7 @@
   "correct": [
    3
   ],
-  "w": "The private DNS zone answers only for virtual networks that are linked to it, and links are not inherited through peering, so you link the same privatelink zone to Spoke1 and Spoke2 as well (#3). The separate private DNS zone in each spoke (#0) duplicates the zone and its address records, which adds work against the requirement to minimize administrative effort. The hosts file entry on each VM (#1) is manual, does not scale, and breaks if the private endpoint IP changes. Waiting (#2) does not help, because a zone link never passes to peered networks by itself.",
+  "w": "The private DNS zone answers only for virtual networks that are linked to it (#3), and links are not inherited through peering, so you link the same privatelink zone to Spoke1 and Spoke2 as well. The separate private DNS zone in each spoke (#0) duplicates the zone and its address records, which adds work against the requirement to minimize administrative effort. The hosts file entry on each VM (#1) is manual, does not scale, and breaks if the private endpoint IP changes. Waiting (#2) does not help, because a zone link never passes to peered networks by itself.",
   "x": "Private DNS zone links are not inherited through peering: link every VNet that must resolve the zone.",
   "src_ok": true,
   "review": "",
@@ -234,7 +234,7 @@
    0,
    1
   ],
-  "w": "Each subscription has exactly one parent management group (#0), and a management group tree supports up to six levels of depth (#1), not counting the root level or the subscription level. Management groups contain only other management groups and subscriptions, and resource groups always live inside a subscription (#2). The subscription cannot have several parents at once (#3), because each management group and subscription supports only one parent.",
+  "w": "Each subscription has exactly one parent management group (#0), and a management group tree supports up to six levels of depth (#1), not counting the root level or the subscription level. Management groups contain only other management groups and subscriptions (#2), and resource groups always live inside a subscription. The subscription cannot have several parents at once (#3), because each management group and subscription supports only one parent.",
   "x": "Management groups: one parent each, up to six levels below the root (root and subscriptions not counted).",
   "src_ok": true,
   "review": "",
@@ -257,7 +257,7 @@
    0,
    1
   ],
-  "w": "The budget sends alert notifications when actual or forecasted spending reaches a threshold (#0), and for subscription and resource group scopes it can also call an action group (#1). The budget never stops resources by itself (#2); any shutdown needs automation, such as a runbook or function called by the action group. Budgets are not limited to management groups (#3), because you can also create them on subscriptions, resource groups and billing scopes.",
+  "w": "The budget sends alert notifications when actual or forecasted spending reaches a threshold (#0), and for subscription and resource group scopes it can also call an action group (#1). The budget never stops resources by itself (#2). Any shutdown needs automation, such as a runbook or function called by the action group. Budgets are not limited to management groups (#3), because you can also create them on subscriptions, resource groups and billing scopes.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -326,7 +326,7 @@
    1,
    2
   ],
-  "w": "Object replication requires blob versioning on the source account (#0) and on the destination account (#1), and change feed on the source account (#2). Hierarchical namespace (#3) is not required; object replication is not supported on accounts that have it enabled. The accounts do not have to share a region (#4), and replicating to another region is one of the main uses.",
+  "w": "Object replication requires blob versioning on the source account (#0) and on the destination account (#1), and change feed on the source account (#2). Hierarchical namespace (#3) is not required. Object replication is not supported on accounts that have it enabled. The accounts do not have to share a region (#4), and replicating to another region is one of the main uses.",
   "x": "Object replication: versioning on both accounts, change feed on the source, no hierarchical namespace, cross-region allowed.",
   "src_ok": true,
   "review": "",
@@ -371,7 +371,7 @@
    0,
    1
   ],
-  "w": "The lifecycle management rule can move blobs to the cool, cold or archive tier (#0) and delete base blobs, previous versions and snapshots (#1), based on creation, last modified or last access time. Lifecycle management works inside one account and does not copy blobs to another account (#2); object replication or AzCopy does that. Account redundancy (#3) is an account setting that you change separately, and a lifecycle rule cannot change it.",
+  "w": "The lifecycle management rule can move blobs to the cool, cold or archive tier (#0) and delete base blobs, previous versions and snapshots (#1), based on creation, last modified or last access time. Lifecycle management works inside one account and does not copy blobs to another account (#2). Object replication or AzCopy does that. Account redundancy (#3) is an account setting that you change separately, and a lifecycle rule cannot change it.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
@@ -393,7 +393,7 @@
    0,
    1
   ],
-  "w": "The SAS can limit the allowed client IP range (#0) and must have an expiry time (#1), along with permissions, an optional start time and the allowed protocol. The SAS has no virtual network field (#2); restricting access to a virtual network is done with a virtual network rule in the storage account firewall. The SAS is a bearer token, so it cannot require MFA (#3); MFA is enforced through Microsoft Entra Conditional Access at sign-in.",
+  "w": "The SAS can limit the allowed client IP range (#0) and must have an expiry time (#1), along with permissions, an optional start time and the allowed protocol. The SAS has no virtual network field (#2). Restricting access to a virtual network is done with a virtual network rule in the storage account firewall. The SAS is a bearer token (#3), so it cannot require MFA. MFA is enforced through Microsoft Entra Conditional Access at sign-in.",
   "x": "A SAS can limit permissions, start and expiry, IP range and protocol; virtual network limits belong to the storage firewall.",
   "src_ok": true,
   "review": "",
@@ -416,7 +416,7 @@
    0,
    1
   ],
-  "w": "AzCopy can authorize blob operations with a Microsoft Entra ID identity after azcopy login (#0), which also needs a data role such as Storage Blob Data Contributor, or with a SAS token appended to the URL (#1). AzCopy does not use FTP at all (#2), and Azure Storage offers no anonymous FTP login. The storage account does not accept uploaded certificates for authorization (#3); a certificate can only sign in a service principal to Microsoft Entra ID during azcopy login.",
+  "w": "AzCopy can authorize blob operations with a Microsoft Entra ID identity after azcopy login (#0), which also needs a data role such as Storage Blob Data Contributor, or with a SAS token appended to the URL (#1). AzCopy does not use FTP at all (#2), and Azure Storage offers no anonymous FTP login. The storage account does not accept uploaded certificates for authorization (#3). A certificate can only sign in a service principal to Microsoft Entra ID during azcopy login.",
   "src_ok": true,
   "review": "",
   "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."

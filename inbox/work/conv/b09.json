@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "Backup reports are an Azure Monitor workbook that queries a Log Analytics workspace, so you first configure diagnostic settings on each vault to send its data to that workspace (#0). Cross Region Restore (#1) lets you restore backup data in the paired secondary region and has nothing to do with reporting. An enhanced policy (#2) is an Azure VM backup policy type for features such as backups every 4 hours, not a reporting setting. The workbook connected directly to the vaults (#3) does not work, because the Backup reports workbook reads vault data only from Log Analytics.",
+  "w": "Backup reports are an Azure Monitor workbook that queries a Log Analytics workspace (#0), so you first configure diagnostic settings on each vault to send its data to that workspace. Cross Region Restore (#1) lets you restore backup data in the paired secondary region and has nothing to do with reporting. An enhanced policy (#2) is an Azure VM backup policy type for features such as backups every 4 hours, not a reporting setting. The workbook connected directly to the vaults (#3) does not work, because the Backup reports workbook reads vault data only from Log Analytics.",
   "src_ok": true,
   "review": "",
   "changes": ""

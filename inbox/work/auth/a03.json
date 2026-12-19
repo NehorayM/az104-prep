@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "The resource group's location is where its metadata is stored, and its resources can be in any region (#0). There is no rule that resources must match the group's region (#1). The resource group's location cannot be changed after creation (#2). Regional resources such as a storage account (#3) can sit in a group in another region, not only global ones.",
+  "w": "The resource group's location is where its metadata is stored (#0), and its resources can be in any region. There is no rule that resources must match the group's region (#1). The resource group's location cannot be changed after creation (#2). Regional resources such as a storage account (#3) can sit in a group in another region, not only global ones.",
   "x": "Resource group region = metadata location only; resources can be anywhere.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "During a move, Azure blocks write and delete operations on both the source and target groups until it completes, but the resources themselves keep running (#0). The VM is not stopped (#1); a move between groups is a metadata operation. The source group is locked as well (#2), not only the target. Nothing is deleted (#3); only the resources' resource group, and so their resource IDs, change.",
+  "w": "During a move, Azure blocks write and delete operations on both the source and target groups until it completes, but the resources themselves keep running (#0). The VM is not stopped (#1). A move between groups is a metadata operation. The source group is locked as well (#2), not only the target. Nothing is deleted (#3). Only the resources' resource group, and so their resource IDs, change.",
   "x": "During a move both resource groups are write-locked; resources keep running.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "The resource group's location cannot be changed, so you create a new group in West Europe and move the resources into it (#0). The location property (#1) is read-only after creation. The policy (#2) affects new requests and cannot relocate a group. The tag (#3) is only metadata and changes nothing about where the group's metadata lives.",
+  "w": "The resource group's location cannot be changed (#0), so you create a new group in West Europe and move the resources into it. The location property (#1) is read-only after creation. The policy (#2) affects new requests and cannot relocate a group. The tag (#3) is only metadata and changes nothing about where the group's metadata lives.",
   "x": "You cannot change a resource group's region; create a new one and move resources.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "The subscription is the unit of billing and quotas, and a new one in the same tenant keeps the existing identities (#0). The resource group (#1) shares its subscription's bill and quotas. The new tenant (#2) would need new accounts or guest invitations for every user. The management group (#3) organizes subscriptions for policy and access but has no invoice or quotas of its own.",
+  "w": "The subscription is the unit of billing and quotas (#0), and a new one in the same tenant keeps the existing identities. The resource group (#1) shares its subscription's bill and quotas. The new tenant (#2) would need new accounts or guest invitations for every user. The management group (#3) organizes subscriptions for policy and access but has no invoice or quotas of its own.",
   "x": "Separate billing and quotas → separate subscription (same tenant).",
   "review": ""
  },
@@ -156,7 +156,7 @@
   "correct": [
    0
   ],
-  "w": "Each subscription trusts one Microsoft Entra tenant for identity, while one tenant can be trusted by many subscriptions (#0). The subscription cannot trust two tenants at once (#1). The tenant is not limited to one subscription (#2). The relationship is the other way round (#3): tenants hold identities, and subscriptions trust a tenant.",
+  "w": "Each subscription trusts one Microsoft Entra tenant for identity (#0), while one tenant can be trusted by many subscriptions. The subscription cannot trust two tenants at once (#1). The tenant is not limited to one subscription (#2). The relationship is the other way round (#3): tenants hold identities, and subscriptions trust a tenant.",
   "x": "Tenant 1 → many subscriptions; subscription → exactly 1 tenant.",
   "review": ""
  },
@@ -176,7 +176,7 @@
   "correct": [
    0
   ],
-  "w": "vCPU quotas are set per subscription, per region and per VM family, and you raise them with a quota request (#0). The new resource group (#1) shares the subscription's quota. Management groups (#2) do not affect quotas. Permissions (#3) are not the problem; the quota is.",
+  "w": "vCPU quotas are set per subscription (#0), per region and per VM family, and you raise them with a quota request. The new resource group (#1) shares the subscription's quota. Management groups (#2) do not affect quotas. Permissions (#3) are not the problem here.",
   "x": "vCPU quotas: per subscription, per region, per VM family → request an increase.",
   "review": ""
  },
@@ -197,7 +197,7 @@
    0,
    1
   ],
-  "w": "Changing a subscription's directory deletes its Azure role assignments (#0), and key vaults and managed identities are bound to the old tenant, so the vaults' tenant ID must be updated and the identities re-created (#1). VM disks (#2) and other resources are not deleted. The subscription ID stays the same, so resource IDs (#3) do not change.",
+  "w": "Changing a subscription's directory deletes its Azure role assignments (#0), and key vaults and managed identities are bound to the old tenant, so the vaults' tenant ID must be updated and the identities re-created (#1). VM disks (#2) and other resources are not deleted. The subscription ID stays the same (#3), so resource IDs do not change.",
   "x": "Changing a subscription's tenant: role assignments gone; fix Key Vault tenant and managed identities.",
   "review": ""
  },
@@ -314,7 +314,7 @@
   "correct": [
    0
   ],
-  "w": "Hierarchy settings let you choose the default management group where new subscriptions land, instead of the root (#0). The policy (#1) cannot move subscriptions between management groups. The role assignment (#2) grants access and does not place subscriptions. The tag (#3) is metadata and has no effect on the hierarchy.",
+  "w": "Hierarchy settings let you choose the default management group where new subscriptions land (#0), instead of the root. The policy (#1) cannot move subscriptions between management groups. The role assignment (#2) grants access and does not place subscriptions. The tag (#3) is metadata and has no effect on the hierarchy.",
   "x": "New subscriptions land in the root group unless you set a default management group.",
   "review": ""
  },
@@ -354,7 +354,7 @@
   "correct": [
    0
   ],
-  "w": "Every management group and subscription sits under the tenant root group, so one assignment there applies to all of them, now and later (#0). Assigning per subscription (#1) means many assignments and misses new subscriptions. Resource groups (#2) are below subscriptions and would need even more assignments. Azure Policy is not assigned in the tenant's properties (#3).",
+  "w": "Every management group and subscription sits under the tenant root group (#0), so one assignment there applies to all of them, now and later. Assigning per subscription (#1) means many assignments and misses new subscriptions. Resource groups (#2) are below subscriptions and would need even more assignments. Azure Policy is not assigned in the tenant's properties (#3).",
   "x": "Tenant-wide policy → root management group.",
   "review": ""
  }

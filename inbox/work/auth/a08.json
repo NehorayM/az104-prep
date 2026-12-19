@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "VMs in an availability set share a hardware cluster, so to get a size from another cluster you must deallocate every VM in the set before resizing (#0). Deallocating only VM1 (#1) is enough for a standalone VM, not for one in an availability set. Changing resource group (#2) does not change the hardware cluster. The restart (#3) keeps the VM on the same cluster.",
+  "w": "VMs in an availability set share a hardware cluster (#0), so to get a size from another cluster you must deallocate every VM in the set before resizing. Deallocating only VM1 (#1) is enough for a standalone VM, not for one in an availability set. Changing resource group (#2) does not change the hardware cluster. The restart (#3) keeps the VM on the same cluster.",
   "x": "Size missing in an availability set → deallocate all VMs in the set.",
   "review": ""
  },
@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "Expanding a managed disk in Azure adds unallocated space, which you then extend into the partition inside the OS (#0). The OS does not grow the volume on its own (#1). Managed disks can be expanded (#2), so a copy is not required. Managed disks cannot be shrunk (#3), and the OS disk is unrelated.",
+  "w": "Expanding a managed disk in Azure adds unallocated space (#0), which you then extend into the partition inside the OS. The OS does not grow the volume on its own (#1). Managed disks can be expanded (#2), so a copy is not required. Managed disks cannot be shrunk (#3), and the OS disk is unrelated.",
   "x": "Expand the disk in Azure + extend the volume in the guest; disks never shrink.",
   "review": ""
  },
@@ -115,7 +115,7 @@
   "correct": [
    0
   ],
-  "w": "Host caching gives little benefit for a write-heavy sequential log, so Microsoft recommends None (#0) for log disks. ReadOnly (#1) helps disks that are mostly read, such as data files. ReadWrite (#2) suits the OS disk and is risky for database files that need write consistency. Write-through with ReadWrite (#3) is not a disk caching option.",
+  "w": "Host caching gives little benefit for a write-heavy sequential log (#0), so Microsoft recommends None for log disks. ReadOnly (#1) helps disks that are mostly read, such as data files. ReadWrite (#2) suits the OS disk and is risky for database files that need write consistency. Write-through with ReadWrite (#3) is not a disk caching option.",
   "x": "Disk caching: data (reads) → ReadOnly; log (writes) → None; OS disk → ReadWrite.",
   "review": ""
  },
@@ -272,7 +272,7 @@
   "correct": [
    0
   ],
-  "w": "Registry names use 5 to 50 alphanumeric characters, so contosoregistry01 (#0) is valid. Hyphens (#1) are not allowed. Two characters (#2) is too short. Underscores (#3) are not allowed.",
+  "w": "Registry names use 5 to 50 alphanumeric characters (#0), so contosoregistry01 is valid. Hyphens (#1) are not allowed. Two characters (#2) is too short. Underscores (#3) are not allowed.",
   "x": "ACR names: 5–50 alphanumeric characters; login server is the name followed by .azurecr.io.",
   "review": ""
  },
@@ -313,7 +313,7 @@
   "correct": [
    0
   ],
-  "w": "The admin user is a single account with full push and pull access whose password is shared, so individual Microsoft Entra identities with AcrPull or AcrPush are recommended instead (#0). It can push as well as pull (#1). It works with the command line and other clients, not only the portal (#2). Its passwords do not expire every 24 hours (#3).",
+  "w": "The admin user is a single account with full push and pull access whose password is shared (#0), so individual Microsoft Entra identities with AcrPull or AcrPush are recommended instead. It can push as well as pull (#1). It works with the command line and other clients (#2), not only the portal. Its passwords do not expire every 24 hours (#3).",
   "x": "Disable the registry admin user; use Entra identities with Acr* roles.",
   "review": ""
  },
@@ -333,7 +333,7 @@
   "correct": [
    0
   ],
-  "w": "ACR Tasks (#0) builds images in Azure and can be triggered by commits to a Git repository. Container Instances (#1) runs containers; it is not a build service with commit triggers. Geo-replication (#2) copies images to other regions. The registry webhook (#3) fires after images are pushed; it does not build them.",
+  "w": "ACR Tasks (#0) builds images in Azure and can be triggered by commits to a Git repository. Container Instances (#1) runs containers. It is not a build service with commit triggers. Geo-replication (#2) copies images to other regions. The registry webhook (#3) fires after images are pushed. It does not build them.",
   "x": "Build images in Azure on commit/base image update → ACR Tasks.",
   "review": ""
  },
@@ -493,7 +493,7 @@
   "correct": [
    0
   ],
-  "w": "Container Instances sets CPU and memory per container in the group definition, so you redeploy the group with the larger request (#0). Container Instances has no autoscale (#1). There is no Scale blade (#2) that resizes a running group in place. The restart policy (#3) only decides when the container restarts, and it would keep running out of memory.",
+  "w": "Container Instances sets CPU and memory per container in the group definition (#0), so you redeploy the group with the larger request. Container Instances has no autoscale (#1). There is no Scale blade (#2) that resizes a running group in place. The restart policy (#3) only decides when the container restarts, and it would keep running out of memory.",
   "x": "ACI sizing: set CPU/memory in the definition and redeploy; no autoscale.",
   "review": ""
  }

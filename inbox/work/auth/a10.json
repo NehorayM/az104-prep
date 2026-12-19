@@ -15,7 +15,7 @@
   "correct": [
    0
   ],
-  "w": "The virtual network's address space can hold several ranges, so adding 10.1.0.0/24 (#0) gives room for new subnets with no disruption. The new network (#1) means re-creating the VMs' network configuration, which the requirement rules out. The subnet that contains resources (#2) cannot be resized, and the address space is full anyway. Subnets in a network cannot overlap (#3).",
+  "w": "The virtual network's address space can hold several ranges (#0), so adding 10.1.0.0/24 gives room for new subnets with no disruption. The new network (#1) means re-creating the VMs' network configuration, which the requirement rules out. The subnet that contains resources (#2) cannot be resized, and the address space is full anyway. Subnets in a network cannot overlap (#3).",
   "x": "Out of space → add another address range to the VNet's address space.",
   "review": ""
  },
@@ -55,7 +55,7 @@
   "correct": [
    0
   ],
-  "w": "The Disconnected peering cannot be repaired from one side, so you delete the remaining link and create the peering again in both directions (#0). Sync (#1) updates a connected peering after an address space change. Gateway transit (#2) shares a VPN gateway and does not reconnect a peering. Restarting VMs (#3) has no effect on peering state.",
+  "w": "The Disconnected peering cannot be repaired from one side (#0), so you delete the remaining link and create the peering again in both directions. Sync (#1) updates a connected peering after an address space change. Gateway transit (#2) shares a VPN gateway and does not reconnect a peering. Restarting VMs (#3) has no effect on peering state.",
   "x": "Peering Disconnected → delete both links and re-create; Connected but address changed → sync.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "The public IP is a separate resource, so you can dissociate it from VM1's IP configuration and associate it with VM2's, keeping the address (#0). Deleting it (#1) releases the address, and you cannot ask for it back. The new public IP (#2) means the partner must change its list, which the requirement avoids. Changing resource group (#3) does not attach the IP to VM2.",
+  "w": "The public IP is a separate resource (#0), so you can dissociate it from VM1's IP configuration and associate it with VM2's, keeping the address. Deleting it (#1) releases the address, and you cannot ask for it back. The new public IP (#2) means the partner must change its list, which the requirement avoids. Changing resource group (#3) does not attach the IP to VM2.",
   "x": "A public IP is its own resource: dissociate and re-associate to keep the address.",
   "review": ""
  },
@@ -176,7 +176,7 @@
   "correct": [
    0
   ],
-  "w": "Each subnet can be associated with at most one route table, while one route table can serve many subnets (#0). Several route tables per subnet (#1) are not supported. Limiting a table to one subnet (#2) is not a rule. Route tables are associated with subnets, not with network interfaces (#3).",
+  "w": "Each subnet can be associated with at most one route table (#0), while one route table can serve many subnets. Several route tables per subnet (#1) are not supported. Limiting a table to one subnet (#2) is not a rule. Route tables are associated with subnets (#3), not with network interfaces.",
   "x": "Route table ↔ subnet: one table per subnet, many subnets per table.",
   "review": ""
  },
@@ -216,7 +216,7 @@
   "correct": [
    0
   ],
-  "w": "With the default route also applied to the appliance's subnet, the appliance's internet-bound traffic is routed back to the appliance, so nothing leaves (#0); its subnet should not use that table. The 0.0.0.0/0 user-defined route (#1) is the normal way to force traffic through an appliance. No gateway subnet (#2) is involved. IP forwarding must be enabled (#3), not disabled, for the appliance to forward traffic.",
+  "w": "With the default route also applied to the appliance's subnet (#0), the appliance's internet-bound traffic is routed back to the appliance, so nothing leaves. Its subnet should not use that table. The 0.0.0.0/0 user-defined route (#1) is the normal way to force traffic through an appliance. No gateway subnet (#2) is involved. IP forwarding must be enabled (#3), not disabled, for the appliance to forward traffic.",
   "x": "Do not apply the 'everything to the NVA' route to the NVA's own subnet.",
   "review": ""
  },
@@ -236,7 +236,7 @@
   "correct": [
    0
   ],
-  "w": "When the NSGs and routes are fine, the problem is usually inside VM2: the guest OS firewall or an application that is not listening on 8080 (#0). Resource locks (#1) block management operations, not network traffic. The storage firewall (#2) protects storage accounts, not VM ports. The public IP SKU (#3) does not matter for traffic between VMs on private addresses.",
+  "w": "When the NSGs and routes are fine (#0), the problem is usually inside VM2: the guest OS firewall or an application that is not listening on 8080. Resource locks (#1) block management operations, not network traffic. The storage firewall (#2) protects storage accounts, not VM ports. The public IP SKU (#3) does not matter for traffic between VMs on private addresses.",
   "x": "NSG and routes OK but no connection → guest OS firewall or the service itself.",
   "review": ""
  },
@@ -256,7 +256,7 @@
   "correct": [
    0
   ],
-  "w": "Azure-provided name resolution works only within one virtual network, so a private DNS zone linked to both networks (#0) lets each VM register and resolve names across them. Forwarded traffic (#1) is about routing traffic from an appliance, not name resolution. The route to the Azure DNS address (#2) does not extend name resolution across networks. The public zone (#3) would publish private names to the internet.",
+  "w": "Azure-provided name resolution works only within one virtual network (#0), so a private DNS zone linked to both networks lets each VM register and resolve names across them. Forwarded traffic (#1) is about routing traffic from an appliance, not name resolution. The route to the Azure DNS address (#2) does not extend name resolution across networks. The public zone (#3) would publish private names to the internet.",
   "x": "Azure-provided DNS = one VNet only; across VNets → private DNS zone linked to each.",
   "review": ""
  },

@@ -9171,7 +9171,7 @@ function qStory(q){
   const numRe=/\b\d[\d,.]*\s?(ms|milliseconds?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|[KMGTP]B|[KMGTP]iB|%|percent|IOPS|requests|users|transactions|messages|instances|Mbps|Gbps)\b/i;
   let prob=S.filter(x=>(probRe.test(x)||numRe.test(x))&&!ask.includes(x)).slice(0,2).join(' ');
   // nothing went wrong in it and no numbers: the setup is the situation
-  if(!prob) prob=S.find(x=>!ask.includes(x))||'';
+  if(!prob) prob=S.find(x=>!ask.includes(x)&&!/^\(?select (two|three)/i.test(x))||'';
   return {prob, ask};
 }
 // the words that decide between four plausible answers, in bold (input is already escaped)

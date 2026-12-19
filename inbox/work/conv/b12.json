@@ -15,7 +15,7 @@
   "correct": [
    3
   ],
-  "w": "The AzureAD and MSOnline modules were replaced by the Microsoft Graph PowerShell SDK, where New-MgUser (#3) creates a user (the Microsoft Entra PowerShell module, with New-EntraUser, is the other supported path). New-MsolUser (#0) belongs to the MSOnline module, which was retired in 2025 and no longer works. New-AzureADMSUser (#1) uses the old AzureAD naming, so it is not part of any supported module. There is no Add-MgUser cmdlet (#2), because Microsoft Graph PowerShell creates users with the New verb.",
+  "w": "The AzureAD and MSOnline modules were replaced by the Microsoft Graph PowerShell SDK (#3), where New-MgUser creates a user (the Microsoft Entra PowerShell module, with New-EntraUser, is the other supported path). New-MsolUser (#0) belongs to the MSOnline module, which was retired in 2025 and no longer works. New-AzureADMSUser (#1) uses the old AzureAD naming, so it is not part of any supported module. There is no Add-MgUser cmdlet (#2), because Microsoft Graph PowerShell creates users with the New verb.",
   "x": "Retired AzureAD cmdlets map to Microsoft Graph PowerShell: replace AzureAD or AzureADMS with Mg, e.g. New-AzureADUser becomes New-MgUser.",
   "src_ok": true,
   "review": "",
@@ -103,7 +103,7 @@
   "correct": [
    1
   ],
-  "w": "The summarize stage gives each computer its latest heartbeat time, and the where stage keeps only computers whose latest heartbeat is older than 15 minutes, so the result is computers that stopped reporting more than 15 minutes ago (#1). Computers that sent a heartbeat in the last 15 minutes (#0) are exactly the ones the where stage removes. The number of heartbeats per computer (#2) would need a count aggregation, but this summarize takes the latest time. Nothing in the query detects restarts (#3), and a computer that restarted and reports again has a recent heartbeat, so it is filtered out.",
+  "w": "The summarize stage gives each computer its latest heartbeat time (#1), and the where stage keeps only computers whose latest heartbeat is older than 15 minutes, so the result is computers that stopped reporting more than 15 minutes ago. Computers that sent a heartbeat in the last 15 minutes (#0) are exactly the ones the where stage removes. The number of heartbeats per computer (#2) would need a count aggregation, but this summarize takes the latest time. Nothing in the query detects restarts (#3), and a computer that restarted and reports again has a recent heartbeat, so it is filtered out.",
   "x": "Latest heartbeat per computer, then keep only old ones: the standard query for agents that stopped reporting.",
   "src_ok": true,
   "review": "",
@@ -125,7 +125,7 @@
   "correct": [
    0
   ],
-  "w": "The AzureActivity table records management operations with the caller, so filtering on successful VM deletes and projecting the time, caller and resource name shows who deleted VMs, and when (#0). The daily count of deletions (#1) would need a summarize by day, but this query has no summarize, so it returns one row per deletion. Delete attempts blocked by a lock (#2) failed, and the where stage keeps only operations that succeeded. Actions inside the guest operating system (#3) are not Azure management operations, so the activity log does not record them.",
+  "w": "The AzureActivity table records management operations with the caller (#0), so filtering on successful VM deletes and projecting the time, caller and resource name shows who deleted VMs, and when. The daily count of deletions (#1) would need a summarize by day, but this query has no summarize, so it returns one row per deletion. Delete attempts blocked by a lock (#2) failed, and the where stage keeps only operations that succeeded. Actions inside the guest operating system (#3) are not Azure management operations, so the activity log does not record them.",
   "x": "Who did what to an Azure resource, and when: query the activity log (AzureActivity) and read the Caller column.",
   "src_ok": true,
   "review": "",
@@ -147,7 +147,7 @@
   "correct": [
    2
   ],
-  "w": "When a query has no time filter, Log Analytics applies the time range picker, so a picker set to the last hour (#2) limits the results to that hour. Table retention (#0) is configured in days, never in hours, so it cannot explain a one-hour window. The take operator (#1) only limits the number of rows returned and has nothing to do with time. The agent (#3) sends data continuously, usually within minutes, not in hourly batches.",
+  "w": "When a query has no time filter (#2), Log Analytics applies the time range picker, so a picker set to the last hour limits the results to that hour. Table retention (#0) is configured in days, never in hours, so it cannot explain a one-hour window. The take operator (#1) only limits the number of rows returned and has nothing to do with time. The agent (#3) sends data continuously, usually within minutes, not in hourly batches.",
   "x": "No time filter in the query? The time range picker sets the window, and its default is the last 24 hours.",
   "src_ok": true,
   "review": "",
@@ -169,7 +169,7 @@
   "correct": [
    3
   ],
-  "w": "Summarizing the average CPU by computer and by 5-minute bin creates one time series per computer, and render timechart draws each series as a line, so you get a line per computer with a point every 5 minutes (#3). One overall average (#0) would need a summarize with no grouping, but this query groups by computer and by time. The table of the five busiest computers (#1) would need a top operator, and render turns the result into a chart, not a table. The pie chart (#2) comes from render piechart, not from render timechart.",
+  "w": "Summarizing the average CPU by computer and by 5-minute bin creates one time series per computer (#3), and render timechart draws each series as a line, so you get a line per computer with a point every 5 minutes. One overall average (#0) would need a summarize with no grouping, but this query groups by computer and by time. The table of the five busiest computers (#1) would need a top operator, and render turns the result into a chart, not a table. The pie chart (#2) comes from render piechart, not from render timechart.",
   "src_ok": true,
   "review": "",
   "changes": "Table converted to prose; added parentheses around the operator names bin and timechart."
@@ -190,7 +190,7 @@
   "correct": [
    0
   ],
-  "w": "Inbound traffic is checked by the subnet NSG first and then by the NIC NSG, and both must allow it; NSG-NIC has only the default rules, so DenyAllInBound at priority 65500 blocks the connection at the NIC (#0). The subnet NSG allowing port 3389 (#1) is not enough, because the NIC NSG is still evaluated and denies the traffic. The default rule AllowVnetInBound (#2) covers the VirtualNetwork service tag, such as the VNet, peered VNets and connected on-premises ranges, not traffic from the internet. The subnet NSG does not block the traffic (#3), because its priority 100 rule allows port 3389 from the internet.",
+  "w": "Inbound traffic is checked by the subnet NSG first and then by the NIC NSG, and both must allow it. NSG-NIC has only the default rules (#0), so DenyAllInBound at priority 65500 blocks the connection at the NIC. The subnet NSG allowing port 3389 (#1) is not enough, because the NIC NSG is still evaluated and denies the traffic. The default rule AllowVnetInBound (#2) covers the VirtualNetwork service tag, such as the VNet, peered VNets and connected on-premises ranges, not traffic from the internet. The subnet NSG does not block the traffic (#3), because its priority 100 rule allows port 3389 from the internet.",
   "x": "Inbound: subnet NSG, then NIC NSG. Outbound: NIC NSG, then subnet NSG. Traffic passes only if both allow it.",
   "src_ok": true,
   "review": "",
@@ -212,7 +212,7 @@
   "correct": [
    2
   ],
-  "w": "Outbound traffic is evaluated by the NIC NSG first, and its priority 100 rule denies port 443 to the internet, so the traffic is blocked (#2). The allow-all rule in the subnet NSG (#0) cannot override a deny in the NIC NSG, because both NSGs must allow the traffic. The default rule AllowInternetOutBound at priority 65001 (#1) is never reached, because the custom deny rule at priority 100 matches first. The subnet NSG does not also need to deny the traffic (#3), because a single deny in either NSG blocks it.",
+  "w": "Outbound traffic is evaluated by the NIC NSG first (#2), and its priority 100 rule denies port 443 to the internet, so the traffic is blocked. The allow-all rule in the subnet NSG (#0) cannot override a deny in the NIC NSG, because both NSGs must allow the traffic. The default rule AllowInternetOutBound at priority 65001 (#1) is never reached, because the custom deny rule at priority 100 matches first. The subnet NSG does not also need to deny the traffic (#3), because a single deny in either NSG blocks it.",
   "src_ok": true,
   "review": "",
   "changes": "Table converted to prose."
@@ -233,7 +233,7 @@
   "correct": [
    3
   ],
-  "w": "When two routes have the same prefix, Azure prefers a user-defined route over a BGP route and a BGP route over a system route, so traffic to 10.20.5.5 goes to the firewall appliance (#3). The BGP route learned from on-premises (#0) wins only over system routes, not over a UDR with the same prefix. Azure does not split traffic between a UDR and a BGP route (#1), because it picks one route by prefix length and then by route source. Equal prefixes from different sources do not cause dropped traffic (#2), because the route source priority breaks the tie.",
+  "w": "When two routes have the same prefix (#3), Azure prefers a user-defined route over a BGP route and a BGP route over a system route, so traffic to 10.20.5.5 goes to the firewall appliance. The BGP route learned from on-premises (#0) wins only over system routes, not over a UDR with the same prefix. Azure does not split traffic between a UDR and a BGP route (#1), because it picks one route by prefix length and then by route source. Equal prefixes from different sources do not cause dropped traffic (#2), because the route source priority breaks the tie.",
   "x": "Longest prefix wins first. On equal prefixes: UDR beats BGP, and BGP beats system routes.",
   "src_ok": true,
   "review": "",
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "Azure picks the route with the longest matching prefix first, and the system route for the VNet address space 10.0.0.0/16 is more specific than 0.0.0.0/0, so traffic between subnets follows the system route (#0). User-defined routes do apply inside a VNet (#1), and a UDR for the destination subnet's prefix with the firewall as next hop would redirect that traffic. IP forwarding (#2) is needed on the firewall appliance's NIC, not on the sending VM, and it does not change which route the sender selects. Associating the route table with the firewall's subnet (#3) would affect traffic leaving the firewall, not traffic leaving the source subnet.",
+  "w": "Azure picks the route with the longest matching prefix first (#0), and the system route for the VNet address space 10.0.0.0/16 is more specific than 0.0.0.0/0, so traffic between subnets follows the system route. User-defined routes do apply inside a VNet (#1), and a UDR for the destination subnet's prefix with the firewall as next hop would redirect that traffic. IP forwarding (#2) is needed on the firewall appliance's NIC, not on the sending VM, and it does not change which route the sender selects. Associating the route table with the firewall's subnet (#3) would affect traffic leaving the firewall, not traffic leaving the source subnet.",
   "x": "A 0.0.0.0/0 UDR does not catch traffic inside the VNet; add a UDR for the destination subnet prefix to force it through an NVA.",
   "src_ok": true,
   "review": "",
@@ -321,7 +321,7 @@
   "correct": [
    1
   ],
-  "w": "VNet3 (10.0.128.0/17) lies inside the 10.0.0.0/16 range of VNet1, so only that pair cannot be peered, and because peering is not transitive a VM in VNet1 cannot reach VNet3 through VNet2 without extra configuration (#1). The option that makes transit possible (#0) ignores that peering is not transitive, so transit needs an NVA or gateway in the middle network plus user-defined routes. The option that allows VNet1–VNet3 peering (#2) misses that a /17 inside a /16 is an overlap, even though the prefix lengths differ. The option where every situation is possible (#3) makes both mistakes: it ignores the overlap and assumes transitive peering.",
+  "w": "VNet3 (10.0.128.0/17) lies inside the 10.0.0.0/16 range of VNet1 (#1), so only that pair cannot be peered, and because peering is not transitive a VM in VNet1 cannot reach VNet3 through VNet2 without extra configuration. The option that makes transit possible (#0) ignores that peering is not transitive, so transit needs an NVA or gateway in the middle network plus user-defined routes. The option that allows VNet1–VNet3 peering (#2) misses that a /17 inside a /16 is an overlap, even though the prefix lengths differ. The option where every situation is possible (#3) makes both mistakes: it ignores the overlap and assumes transitive peering.",
   "x": "Peered VNets must not overlap (a smaller range inside a bigger one counts), and peering is never transitive.",
   "src_ok": true,
   "review": "Rows are judged independently; the docs require only that the two peered VNets have non-overlapping address spaces. Subnet peering (CLI, PowerShell or ARM only) can link non-overlapping subnets of VNets whose address spaces overlap, but the question is about VNet peering. https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering ; https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
@@ -343,7 +343,7 @@
   "correct": [
    0
   ],
-  "w": "Native client connections require the Standard or Premium SKU, so you upgrade Bastion to Standard (#0) and then enable Native Client Support on its Configuration page. The public IP on each VM (#1) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. The larger AzureBastionSubnet (#2) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (#3) does not add native client support to Bastion and exposes RDP.",
+  "w": "Native client connections require the Standard or Premium SKU (#0), so you upgrade Bastion to Standard and then enable Native Client Support on its Configuration page. The public IP on each VM (#1) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. The larger AzureBastionSubnet (#2) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (#3) does not add native client support to Bastion and exposes RDP.",
   "x": "Bastion Basic is browser-only; native client, shareable links, custom ports and host scaling need Standard or higher.",
   "src_ok": true,
   "review": "",

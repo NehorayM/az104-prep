@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "The parameter (#0) is the input the deployer supplies; allowedValues restricts the choice and defaultValue applies when none is given. The variable (#1) is fixed inside the template and cannot be chosen at deployment. Outputs (#2) return values after deployment and take no input. dependsOn (#3) orders resources and has nothing to do with SKUs.",
+  "w": "The parameter (#0) is the input the deployer supplies. allowedValues restricts the choice and defaultValue applies when none is given. The variable (#1) is fixed inside the template and cannot be chosen at deployment. Outputs (#2) return values after deployment and take no input. dependsOn (#3) orders resources and has nothing to do with SKUs.",
   "x": "Let deployers choose from a list → parameter with allowedValues + defaultValue.",
   "review": ""
  },
@@ -95,7 +95,7 @@
   "correct": [
    0
   ],
-  "w": "The existing keyword (#0) references a deployed resource without redeploying it, so the container can use it as its parent. Redeclaring it as a new resource (#1) makes the deployment manage the account's properties and can change them. The parameter (#2) passes values in; it does not give a resource reference to use as a parent. The module (#3) deploys another Bicep file; it does not reference an existing resource.",
+  "w": "The existing keyword (#0) references a deployed resource without redeploying it, so the container can use it as its parent. Redeclaring it as a new resource (#1) makes the deployment manage the account's properties and can change them. The parameter (#2) passes values in. It does not give a resource reference to use as a parent. The module (#3) deploys another Bicep file. It does not reference an existing resource.",
   "x": "Reference something already deployed → resource … existing.",
   "review": ""
  },
@@ -115,7 +115,7 @@
   "correct": [
    0
   ],
-  "w": "Bicep uses a for loop expression (#0) to deploy a resource once per item in an array. The copy element (#1) is the ARM JSON syntax; Bicep uses for loops instead. An if condition (#2) decides whether a resource is deployed, not how many times. Separate declarations (#3) cannot follow an array whose length changes.",
+  "w": "Bicep uses a for loop expression (#0) to deploy a resource once per item in an array. The copy element (#1) is the ARM JSON syntax. Bicep uses for loops instead. An if condition (#2) decides whether a resource is deployed, not how many times. Separate declarations (#3) cannot follow an array whose length changes.",
   "x": "Loops: Bicep for expression ↔ ARM JSON copy element.",
   "review": ""
  },
@@ -175,7 +175,7 @@
   "correct": [
    0
   ],
-  "w": "An exported template is a snapshot of the current resources, with most names and settings hard-coded, and some resource types cannot be exported, so it needs review and parameters before reuse (#0). It is not parameterized for you (#1). It includes the resources that exist now, not only recent ones (#2). It is not a ready-made module with dependencies removed (#3).",
+  "w": "An exported template is a snapshot of the current resources (#0), with most names and settings hard-coded, and some resource types cannot be exported, so it needs review and parameters before reuse. It is not parameterized for you (#1). It includes the resources that exist now (#2), not only recent ones. It is not a ready-made module with dependencies removed (#3).",
   "x": "Exported templates are a starting point: hard-coded values, possible gaps.",
   "review": ""
  },
@@ -336,7 +336,7 @@
   "correct": [
    0
   ],
-  "w": "Encryption at host covers the temporary disk and caches, and a disk encryption set with a customer-managed key in Key Vault gives your company control of the keys (#0). Infrastructure encryption on a storage account (#1) does not apply to managed disks. Platform-managed keys (#2) are controlled by Microsoft, and disks have no soft delete setting. Encryption at host alone with platform-managed keys (#3) does not meet the customer-controlled key requirement.",
+  "w": "Encryption at host covers the temporary disk and caches (#0), and a disk encryption set with a customer-managed key in Key Vault gives your company control of the keys. Infrastructure encryption on a storage account (#1) does not apply to managed disks. Platform-managed keys (#2) are controlled by Microsoft, and disks have no soft delete setting. Encryption at host alone with platform-managed keys (#3) does not meet the customer-controlled key requirement.",
   "x": "Customer-controlled disk keys → disk encryption set (Key Vault key).",
   "review": ""
  }

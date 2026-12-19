@@ -35,7 +35,7 @@
   "correct": [
    0
   ],
-  "w": "Only a role-assignable group can receive a Microsoft Entra role, and that option can be set only when the group is created, so you create a new group with it enabled (#0). Dynamic membership (#1) is not allowed for role-assignable groups at all. Converting to a Microsoft 365 group (#2) does not make an existing group role-assignable. Adding the group to an administrative unit (#3) limits where admins can manage it, but does not let it hold a role.",
+  "w": "Only a role-assignable group can receive a Microsoft Entra role (#0), and that option can be set only when the group is created, so you create a new group with it enabled. Dynamic membership (#1) is not allowed for role-assignable groups at all. Converting to a Microsoft 365 group (#2) does not make an existing group role-assignable. Adding the group to an administrative unit (#3) limits where admins can manage it, but does not let it hold a role.",
   "x": "Role-assignable groups: set at creation only, assigned membership only, needs Entra ID P1.",
   "review": ""
  },
@@ -95,7 +95,7 @@
   "correct": [
    0
   ],
-  "w": "Blocking sign-in (the account enabled property) stops new sign-ins, and revoking sessions ends existing ones, while the account keeps all its properties and access (#0). The deleted user (#1) stays restorable for only 30 days, far less than six months. Removing licenses (#2) breaks their mailbox and apps and does not stop them from signing in. Removing group memberships (#3) loses the access you must keep and still lets the account sign in.",
+  "w": "Blocking sign-in (the account enabled property) stops new sign-ins (#0), and revoking sessions ends existing ones, while the account keeps all its properties and access. The deleted user (#1) stays restorable for only 30 days, far less than six months. Removing licenses (#2) breaks their mailbox and apps and does not stop them from signing in. Removing group memberships (#3) loses the access you must keep and still lets the account sign in.",
   "x": "Keep the account but stop access → Block sign in + Revoke sessions.",
   "review": ""
  },
@@ -135,7 +135,7 @@
   "correct": [
    0
   ],
-  "w": "Deleted Microsoft 365 groups are kept for 30 days, and restoring one from Deleted groups (#0) brings back its mailbox, files and members. The new group with the same name (#1) is a different object with an empty mailbox and site. Microsoft Entra ID has no tenant restore from backup (#2). Deletion is not permanent within the 30-day window (#3).",
+  "w": "Deleted Microsoft 365 groups are kept for 30 days (#0), and restoring one from Deleted groups brings back its mailbox, files and members. The new group with the same name (#1) is a different object with an empty mailbox and site. Microsoft Entra ID has no tenant restore from backup (#2). Deletion is not permanent within the 30-day window (#3).",
   "x": "Deleted Microsoft 365 groups can be restored for 30 days.",
   "review": ""
  },
@@ -155,7 +155,7 @@
   "correct": [
    0
   ],
-  "w": "When an assigned group becomes dynamic, its existing members are removed and the membership rule is processed to add the users who match (#0). The hand-added members do not stay (#1), so anyone who does not match the rule loses the group's access. You can change the membership type of an existing group (#2) in its properties. The dynamic group has no static exceptions (#3); the rule alone decides membership.",
+  "w": "When an assigned group becomes dynamic (#0), its existing members are removed and the membership rule is processed to add the users who match. The hand-added members do not stay (#1), so anyone who does not match the rule loses the group's access. You can change the membership type of an existing group (#2) in its properties. The dynamic group has no static exceptions (#3). The rule alone decides membership.",
   "x": "Assigned → dynamic: current members are dropped and the rule repopulates the group.",
   "review": ""
  },
@@ -175,7 +175,7 @@
   "correct": [
    0
   ],
-  "w": "Group-based licensing does not support nested groups: only the first-level user members of the licensed group get the license (#0). The group type (#1) is not the issue; the nesting is. No directory role (#2) is involved in receiving a license. Waiting (#3) does not help, because nested members are never processed.",
+  "w": "Group-based licensing does not support nested groups: only the first-level user members of the licensed group get the license (#0). The group type (#1) is not the issue. The nesting is. No directory role (#2) is involved in receiving a license. Waiting (#3) does not help, because nested members are never processed.",
   "x": "Group-based licensing ignores nested groups; license the inner group directly.",
   "review": ""
  },
@@ -195,7 +195,7 @@
   "correct": [
    0
   ],
-  "w": "The group license assignment lets you choose which service plans are on, so turning off Exchange Online in that assignment (#0) applies to every member at once. Direct assignment per user (#1) works but is exactly the manual effort group-based licensing avoids. An inherited license (#2) cannot be edited on the user; it can be changed only on the group. The dynamic group (#3) decides who is a member and has no effect on which service plans are enabled.",
+  "w": "The group license assignment lets you choose which service plans are on (#0), so turning off Exchange Online in that assignment applies to every member at once. Direct assignment per user (#1) works but is exactly the manual effort group-based licensing avoids. An inherited license (#2) cannot be edited on the user. It can be changed only on the group. The dynamic group (#3) decides who is a member and has no effect on which service plans are enabled.",
   "x": "Disable service plans in the group's license assignment, not per user.",
   "review": ""
  },
@@ -215,7 +215,7 @@
   "correct": [
    0
   ],
-  "w": "An inherited license comes from group-based licensing and can be removed only at the group, so you remove the user from that group or remove the license from the group (#0). Blocking sign-in (#1) does not change how the license is assigned. Usage location (#2) affects whether a license can be assigned, not how it is removed. License Administrator (#3) is a role for admins and gives the user nothing that unlocks the option.",
+  "w": "An inherited license comes from group-based licensing and can be removed only at the group (#0), so you remove the user from that group or remove the license from the group. Blocking sign-in (#1) does not change how the license is assigned. Usage location (#2) affects whether a license can be assigned, not how it is removed. License Administrator (#3) is a role for admins and gives the user nothing that unlocks the option.",
   "x": "Inherited (group) license → change it at the group.",
   "review": ""
  },
@@ -235,7 +235,7 @@
   "correct": [
    0
   ],
-  "w": "External collaboration settings include guest user access, and its most restrictive level limits guests to their own directory objects (#0). Conditional Access (#1) decides how guests sign in, not what they can see in the directory. Blocking inbound B2B collaboration (#2) stops guests from accessing your tenant entirely, which is more than limiting what they can browse. Directory Readers (#3) would give guests more read access, not less.",
+  "w": "External collaboration settings include guest user access (#0), and its most restrictive level limits guests to their own directory objects. Conditional Access (#1) decides how guests sign in, not what they can see in the directory. Blocking inbound B2B collaboration (#2) stops guests from accessing your tenant entirely, which is more than limiting what they can browse. Directory Readers (#3) would give guests more read access, not less.",
   "x": "What guests can see → External collaboration settings → Guest user access.",
   "review": ""
  },
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "Guest invite settings in External collaboration settings control who can invite, and the option for specific admin roles allows only admins and Guest Inviters (#0). Collaboration restrictions (#1) control which domains can be invited, not who sends invitations. Conditional Access (#2) controls sign-in conditions to apps and is not the setting for invitation rights. There is no User role (#3) you can remove to take away the ability to invite.",
+  "w": "Guest invite settings in External collaboration settings control who can invite (#0), and the option for specific admin roles allows only admins and Guest Inviters. Collaboration restrictions (#1) control which domains can be invited, not who sends invitations. Conditional Access (#2) controls sign-in conditions to apps and is not the setting for invitation rights. There is no User role (#3) you can remove to take away the ability to invite.",
   "x": "Who may invite → guest invite settings; which domains → collaboration restrictions.",
   "review": ""
  },
@@ -335,7 +335,7 @@
   "correct": [
    0
   ],
-  "w": "Administrators always get a stricter two-method policy, and security questions (#0) are not allowed for them. Authenticator notifications (#1) are allowed for administrators. The text message to a mobile phone (#2) is allowed for administrators. An email to an alternate address (#3) is also allowed for administrators.",
+  "w": "Administrators always get a stricter two-method policy (#0), and security questions are not allowed for them. Authenticator notifications (#1) are allowed for administrators. The text message to a mobile phone (#2) is allowed for administrators. An email to an alternate address (#3) is also allowed for administrators.",
   "x": "Admins: always two methods, never security questions.",
   "review": ""
  },

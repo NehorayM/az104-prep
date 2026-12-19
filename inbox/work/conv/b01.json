@@ -79,7 +79,7 @@
   "correct": [
    1
   ],
-  "w": "The delete fails until the lock is removed (#1), because a CanNotDelete lock on a resource group is inherited by every resource in it and applies to all users, including Owners. Being Owner (#0) does not bypass a lock: an Owner can remove the lock first, but the delete is blocked while the lock exists. The lock blocks the whole delete request, so the VM is not deleted with its disks kept (#2). The lock never turns a delete into a stop operation (#3); the request is simply rejected.",
+  "w": "The delete fails until the lock is removed (#1), because a CanNotDelete lock on a resource group is inherited by every resource in it and applies to all users, including Owners. Being Owner (#0) does not bypass a lock: an Owner can remove the lock first, but the delete is blocked while the lock exists. The lock blocks the whole delete request (#2), so the VM is not deleted with its disks kept. The lock never turns a delete into a stop operation (#3). The request is simply rejected.",
   "x": "Locks override RBAC: even an Owner must remove a CanNotDelete lock before deleting.",
   "src_ok": true,
   "review": "",
@@ -252,7 +252,7 @@
   "correct": [
    1
   ],
-  "w": "Lifecycle management (#1) runs rule-based policies that move blobs to a cooler tier or delete them based on days since last modification, creation or last access. Azure Policy (#0) governs how resources are configured, not the age of the data inside a storage account. Object replication (#2) copies blobs to another storage account and does not change tiers or delete by age. The command-line copy tool, AzCopy (#3), copies data only when you run it and has no age-based rules.",
+  "w": "Lifecycle management (#1) runs rule-based policies that move blobs to a cooler tier or delete them based on days since last modification, creation or last access. Azure Policy (#0) governs how resources are configured, not the age of the data inside a storage account. Object replication (#2) copies blobs to another storage account and does not change tiers or delete by age. The command-line copy tool (#3), AzCopy, copies data only when you run it and has no age-based rules.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -339,7 +339,7 @@
   "correct": [
    1
   ],
-  "w": "Shutting down from inside the OS leaves the VM stopped but not deallocated (#1), so the hardware stays reserved and compute is still billed; only Stopped (deallocated), done from the portal, CLI or PowerShell, ends compute charges. Disks (#0) are billed in every state, but that is a storage charge, not a compute charge. The reservation (#2) is a prepaid billing discount, not a reason why an OS shutdown keeps the VM allocated. The public IP address (#3) is a networking charge, not a compute charge.",
+  "w": "Shutting down from inside the OS leaves the VM stopped but not deallocated (#1), so the hardware stays reserved and compute is still billed. Only Stopped (deallocated), done from the portal, CLI or PowerShell, ends compute charges. Disks (#0) are billed in every state, but that is a storage charge, not a compute charge. The reservation (#2) is a prepaid billing discount, not a reason why an OS shutdown keeps the VM allocated. The public IP address (#3) is a networking charge, not a compute charge.",
   "x": "Only Stopped (deallocated) ends compute billing; an OS shutdown leaves the VM allocated.",
   "src_ok": true,
   "review": "out-of-outline: VM power states and billing are not named in the 3.2 objectives; filed under the nearest, 3.2.1.",
@@ -382,7 +382,7 @@
   "correct": [
    1
   ],
-  "w": "Deployment slots need the Standard, Premium or Isolated tier, so the first step is to scale the plan up to at least Standard (#1), which allows five slots. Another Basic plan (#0) still has no slots, and a swap works only between slots of the same app. Adding an instance (#2) scales out the Basic plan but does not add deployment slots. Backup and restore to a new app (#3) creates a separate app with its own hostname and offers no warmed-up swap.",
+  "w": "Deployment slots need the Standard (#1), Premium or Isolated tier, so the first step is to scale the plan up to at least Standard, which allows five slots. Another Basic plan (#0) still has no slots, and a swap works only between slots of the same app. Adding an instance (#2) scales out the Basic plan but does not add deployment slots. Backup and restore to a new app (#3) creates a separate app with its own hostname and offers no warmed-up swap.",
   "src_ok": true,
   "review": "",
   "changes": ""

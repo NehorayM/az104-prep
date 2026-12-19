@@ -37,7 +37,7 @@
   "correct": [
    0
   ],
-  "w": "The storage account can't be changed to a different type after it is created, so moving to premium performance means creating a new premium account and copying the data (#0), for example with AzCopy. The performance setting (#1) is fixed at creation and can't be edited on the existing account. Changing redundancy to ZRS (#2) does not unlock a performance change, because standard and premium are different account types. Infrastructure encryption (#3) adds a second layer of encryption at rest and has nothing to do with the performance tier.",
+  "w": "The storage account can't be changed to a different type after it is created (#0), so moving to premium performance means creating a new premium account and copying the data, for example with AzCopy. The performance setting (#1) is fixed at creation and can't be edited on the existing account. Changing redundancy to ZRS (#2) does not unlock a performance change, because standard and premium are different account types. Infrastructure encryption (#3) adds a second layer of encryption at rest and has nothing to do with the performance tier.",
   "x": "Standard to premium is never an in-place change: create a new premium account and copy the data.",
   "src_ok": true,
   "review": "",
@@ -81,7 +81,7 @@
   "correct": [
    0
   ],
-  "w": "Only accounts configured for LRS, GRS or RA-GRS support the archive tier, so an account that uses zone redundancy (ZRS, GZRS or RA-GZRS) can't move blobs to Archive (#0). Archive is a feature of standard general-purpose v2 accounts (#1), and premium block blob accounts don't support the hot, cool, cold or archive tiers at all. Archive is not supported with every redundancy type (#2), because all the zone-redundant options are excluded. Blob versioning and soft delete (#3) are not prerequisites for moving blobs to the archive tier.",
+  "w": "Only accounts configured for LRS (#0), GRS or RA-GRS support the archive tier, so an account that uses zone redundancy (ZRS, GZRS or RA-GZRS) can't move blobs to Archive. Archive is a feature of standard general-purpose v2 accounts (#1), and premium block blob accounts don't support the hot, cool, cold or archive tiers at all. Archive is not supported with every redundancy type (#2), because all the zone-redundant options are excluded. Blob versioning and soft delete (#3) are not prerequisites for moving blobs to the archive tier.",
   "x": "Archive tier works only with LRS, GRS or RA-GRS, never with ZRS, GZRS or RA-GZRS.",
   "src_ok": true,
   "review": "",
@@ -103,7 +103,7 @@
   "correct": [
    0
   ],
-  "w": "Lifecycle conditions based on last access time are available only after last access time tracking is enabled on the storage account (#0); without it, rules can use only creation time and last-modified time. Blob versioning (#1) keeps previous versions of a blob but does not record when a blob was last read. Change feed (#2) logs changes to blobs and is not what lifecycle access-time conditions depend on. Premium performance (#3) is not required, and premium block blob accounts don't support tiering to Cool through lifecycle rules anyway.",
+  "w": "Lifecycle conditions based on last access time are available only after last access time tracking is enabled on the storage account (#0). Without it, rules can use only creation time and last-modified time. Blob versioning (#1) keeps previous versions of a blob but does not record when a blob was last read. Change feed (#2) logs changes to blobs and is not what lifecycle access-time conditions depend on. Premium performance (#3) is not required, and premium block blob accounts don't support tiering to Cool through lifecycle rules anyway.",
   "x": "A 'not accessed for N days' lifecycle rule needs last access time tracking enabled on the account first.",
   "src_ok": true,
   "review": "",
@@ -171,7 +171,7 @@
   "correct": [
    0
   ],
-  "w": "The Storage service endpoint on the subnet plus a virtual network rule on the account firewall (#0) lets only that subnet reach the account, while the traffic still goes to the service's public endpoint. The private endpoint with a private DNS zone (#1) gives the account a private IP address inside the virtual network, which is not the public-endpoint access the requirement asks for. The SAS for each VM (#2) only authorizes requests that carry the token; it is not a network control, so the account would still accept traffic from other networks. An NSG outbound rule to the Storage tag (#3) only controls traffic leaving the subnet and does nothing to stop other networks from reaching the account.",
+  "w": "The Storage service endpoint on the subnet plus a virtual network rule on the account firewall (#0) lets only that subnet reach the account, while the traffic still goes to the service's public endpoint. The private endpoint with a private DNS zone (#1) gives the account a private IP address inside the virtual network, which is not the public-endpoint access the requirement asks for. The SAS for each VM (#2) only authorizes requests that carry the token. It is not a network control, so the account would still accept traffic from other networks. An NSG outbound rule to the Storage tag (#3) only controls traffic leaving the subnet and does nothing to stop other networks from reaching the account.",
   "x": "Service endpoint: the subnet reaches the public endpoint and the firewall trusts it. Private endpoint: a private IP in your VNet.",
   "src_ok": true,
   "review": "",
@@ -193,7 +193,7 @@
   "correct": [
    0
   ],
-  "w": "The SAS signed with an account key stays valid until it expires or until that key is regenerated, so regenerating the signing key (#0) is the way to revoke a leaked account SAS; an account SAS can't be tied to a stored access policy at all. Deleting and re-creating the container (#1) does not help, because an account SAS is scoped to the whole account and would also work on the new container. Changing the redundancy to LRS (#2) has no effect on SAS tokens. The SAS is not a stored object (#3), just a signed URI, so there is nothing to soft delete or delete.",
+  "w": "The SAS signed with an account key stays valid until it expires or until that key is regenerated (#0), so regenerating the signing key is the way to revoke a leaked account SAS. An account SAS can't be tied to a stored access policy at all. Deleting and re-creating the container (#1) does not help, because an account SAS is scoped to the whole account and would also work on the new container. Changing the redundancy to LRS (#2) has no effect on SAS tokens. The SAS is not a stored object (#3), just a signed URI, so there is nothing to soft delete or delete.",
   "x": "Leaked key-signed SAS with no stored access policy: regenerate the key that signed it. Account SAS can never use a policy.",
   "src_ok": true,
   "review": "",
@@ -215,7 +215,7 @@
   "correct": [
    0
   ],
-  "w": "The user delegation SAS is signed with a user delegation key obtained with Microsoft Entra credentials, and that key can be valid for at most 7 days (#0), so the SAS can't be valid longer. 1 day (#1) is shorter than the real maximum. 30 days (#2) exceeds the 7-day limit of the user delegation key. 365 days (#3) is far beyond the 7-day limit.",
+  "w": "The user delegation SAS is signed with a user delegation key obtained with Microsoft Entra credentials (#0), and that key can be valid for at most 7 days, so the SAS can't be valid longer. 1 day (#1) is shorter than the real maximum. 30 days (#2) exceeds the 7-day limit of the user delegation key. 365 days (#3) is far beyond the 7-day limit.",
   "x": "User delegation SAS: secured with Microsoft Entra credentials, valid for up to 7 days.",
   "src_ok": true,
   "review": "",
@@ -237,7 +237,7 @@
   "correct": [
    0
   ],
-  "w": "Azure File Sync (#0) caches the share on a Windows Server at the branch, so employees get fast local SMB access, while the server syncs with Azure Files over HTTPS on port 443 instead of SMB on port 445. Moving the share to the premium tier (#1) improves performance but still needs SMB over port 445, which the ISP blocks. The service endpoint (#2) is configured on an Azure virtual network subnet, not on an on-premises branch network, and it does not change the port that SMB uses. The SAS for each employee (#3) only authorizes REST requests; it does not let staff mount the share over SMB and gives no local cache for fast access.",
+  "w": "Azure File Sync (#0) caches the share on a Windows Server at the branch, so employees get fast local SMB access, while the server syncs with Azure Files over HTTPS on port 443 instead of SMB on port 445. Moving the share to the premium tier (#1) improves performance but still needs SMB over port 445, which the ISP blocks. The service endpoint (#2) is configured on an Azure virtual network subnet, not on an on-premises branch network, and it does not change the port that SMB uses. The SAS for each employee (#3) only authorizes REST requests. It does not let staff mount the share over SMB and gives no local cache for fast access.",
   "x": "Port 445 blocked? Azure File Sync syncs over HTTPS 443 and serves users from a local Windows Server cache.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not listed in the April 17, 2026 skills outline; filed under 2.3.1 (Azure Files share) as the nearest objective.",
@@ -281,7 +281,7 @@
   "correct": [
    0
   ],
-  "w": "The sync group contains exactly one cloud endpoint (#0), which represents one Azure file share, plus one or more server endpoints. Two cloud endpoints (#1) are not allowed, and a file share already used as a cloud endpoint can't be added to another sync group either. Up to 50 (#2) is not a real limit here, because the cloud endpoint count is always one; only the server endpoint side can have several members. No limit (#3) is wrong for the same reason: each sync group has exactly one cloud endpoint.",
+  "w": "The sync group contains exactly one cloud endpoint (#0), which represents one Azure file share, plus one or more server endpoints. Two cloud endpoints (#1) are not allowed, and a file share already used as a cloud endpoint can't be added to another sync group either. Up to 50 (#2) is not a real limit here, because the cloud endpoint count is always one. Only the server endpoint side can have several members. No limit (#3) is wrong for the same reason: each sync group has exactly one cloud endpoint.",
   "x": "One sync group = one cloud endpoint (one Azure file share) + one or more server endpoints.",
   "src_ok": true,
   "review": "out-of-outline: Azure File Sync is not listed in the April 17, 2026 skills outline; filed under 2.3.1 (Azure Files share) as the nearest objective.",
@@ -303,7 +303,7 @@
   "correct": [
    0
   ],
-  "w": "Storage account names must be 3 to 24 characters long and contain only lowercase letters and numbers, so contosodata01 (#0) is valid. Contoso-Data01 (#1) contains uppercase letters and a hyphen, which are not allowed. cd (#2) has only 2 characters, below the 3-character minimum. contoso_data_01 (#3) contains underscores, which are not allowed.",
+  "w": "Storage account names must be 3 to 24 characters long and contain only lowercase letters and numbers (#0), so contosodata01 is valid. Contoso-Data01 (#1) contains uppercase letters and a hyphen, which are not allowed. cd (#2) has only 2 characters, below the 3-character minimum. contoso_data_01 (#3) contains underscores, which are not allowed.",
   "x": "Storage account name: 3 to 24 characters, lowercase letters and numbers only, unique across Azure.",
   "src_ok": true,
   "review": "",
@@ -325,7 +325,7 @@
   "correct": [
    0
   ],
-  "w": "AzCopy (#0) copies between storage accounts by using server-to-server APIs, so the data moves directly between storage servers without passing through your computer, and a large job can be scripted, tuned and resumed. Storage Explorer (#1) is a graphical tool for interactive work; it runs AzCopy in the background, but drag and drop gives far less control over a 5 TB transfer than running AzCopy directly. Downloading to a computer and uploading again (#2) pushes all 5 TB through your own network connection twice, which is the slowest path. Lifecycle management (#3) changes tiers or deletes blobs inside one account and never copies data between accounts.",
+  "w": "AzCopy (#0) copies between storage accounts by using server-to-server APIs, so the data moves directly between storage servers without passing through your computer, and a large job can be scripted, tuned and resumed. Storage Explorer (#1) is a graphical tool for interactive work. It runs AzCopy in the background, but drag and drop gives far less control over a 5 TB transfer than running AzCopy directly. Downloading to a computer and uploading again (#2) pushes all 5 TB through your own network connection twice, which is the slowest path. Lifecycle management (#3) changes tiers or deletes blobs inside one account and never copies data between accounts.",
   "x": "Bulk copy between storage accounts: AzCopy, server to server, with no data passing through your computer.",
   "src_ok": true,
   "review": "Storage Explorer performs its transfers through AzCopy in the background (its blob guide refers to the AzCopy retry window), so a Storage Explorer copy between accounts is not client-routed; AzCopy is still the expected answer for a large scripted job. https://learn.microsoft.com/en-us/azure/storage/storage-explorer/vs-azure-tools-storage-explorer-blobs",
@@ -348,7 +348,7 @@
    0,
    1
   ],
-  "w": "Azure Storage customer-managed keys require the key vault to have soft delete (#0) and purge protection (#1) enabled, so a deleted key can be recovered and can't be purged before the retention period ends. The private endpoint (#2) is optional; it limits network access to the vault but is not a requirement for customer-managed keys. The Premium tier (#3) is needed only for HSM-protected keys, and a Standard vault with an RSA key of 2048, 3072 or 4096 bits works.",
+  "w": "Azure Storage customer-managed keys require the key vault to have soft delete (#0) and purge protection (#1) enabled, so a deleted key can be recovered and can't be purged before the retention period ends. The private endpoint (#2) is optional. It limits network access to the vault but is not a requirement for customer-managed keys. The Premium tier (#3) is needed only for HSM-protected keys, and a Standard vault with an RSA key of 2048, 3072 or 4096 bits works.",
   "x": "Storage customer-managed keys need Key Vault soft delete and purge protection; purge protection is off by default.",
   "src_ok": true,
   "review": "Note: soft delete is on by default for new key vaults and can't be disabled, so in practice only purge protection must be turned on; the key is still correct. https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview",
@@ -370,7 +370,7 @@
   "correct": [
    0
   ],
-  "w": "When anonymous access is disallowed on the storage account (the Allow Blob anonymous access setting), a container's anonymous access level can't be changed and the option is disabled (#0), so you must allow it on the account first. An empty container (#1) can still have its access level set like any other container. The access level is set with management permissions or the account key, not with a data role (#2), so a missing data role is not the cause. The account's default access tier (#3) affects storage pricing and has no effect on anonymous access.",
+  "w": "When anonymous access is disallowed on the storage account (the Allow Blob anonymous access setting) (#0), a container's anonymous access level can't be changed and the option is disabled, so you must allow it on the account first. An empty container (#1) can still have its access level set like any other container. The access level is set with management permissions or the account key (#2), not with a data role, so a missing data role is not the cause. The account's default access tier (#3) affects storage pricing and has no effect on anonymous access.",
   "x": "Container anonymous access can be set only after Allow Blob anonymous access is enabled on the storage account.",
   "src_ok": true,
   "review": "",
@@ -392,7 +392,7 @@
   "correct": [
    0
   ],
-  "w": "After a customer-managed unplanned failover, the secondary region becomes the new primary and the account is converted to LRS (#0), so you must re-enable geo-redundancy, which re-replicates the data at extra cost. Keeping geo-redundancy with the old region as the new secondary (#1) describes a planned failover, not an unplanned one. The account does not become ZRS (#2); even a GZRS account is converted to LRS by an unplanned failover. The account is not read-only (#3), because clients can write to the new primary endpoints once the failover completes.",
+  "w": "After a customer-managed unplanned failover (#0), the secondary region becomes the new primary and the account is converted to LRS, so you must re-enable geo-redundancy, which re-replicates the data at extra cost. Keeping geo-redundancy with the old region as the new secondary (#1) describes a planned failover, not an unplanned one. The account does not become ZRS (#2). Even a GZRS account is converted to LRS by an unplanned failover. The account is not read-only (#3), because clients can write to the new primary endpoints once the failover completes.",
   "x": "Unplanned storage failover leaves LRS in the new primary; planned failover keeps geo-redundancy and swaps the regions.",
   "src_ok": true,
   "review": "",
@@ -414,7 +414,7 @@
   "correct": [
    0
   ],
-  "w": "Blob versioning (#0) automatically keeps the previous version each time a blob is overwritten, so you can restore the earlier content by promoting that version. Container soft delete (#1) only protects against deleting a whole container, not against overwriting a blob inside it. Object replication (#2) asynchronously copies blobs to another account, so the overwrite is copied too; it relies on versioning but is not itself a way to restore content. Lifecycle management (#3) moves blobs between tiers or deletes them by rule and keeps no earlier content.",
+  "w": "Blob versioning (#0) automatically keeps the previous version each time a blob is overwritten, so you can restore the earlier content by promoting that version. Container soft delete (#1) only protects against deleting a whole container, not against overwriting a blob inside it. Object replication (#2) asynchronously copies blobs to another account, so the overwrite is copied too. It relies on versioning but is not itself a way to restore content. Lifecycle management (#3) moves blobs between tiers or deletes them by rule and keeps no earlier content.",
   "x": "Overwritten blob? Versioning keeps every previous version; container soft delete only covers deleted containers.",
   "src_ok": true,
   "review": "",
@@ -436,7 +436,7 @@
   "correct": [
    0
   ],
-  "w": "Azure Files supports up to 200 share snapshots per file share (#0); each snapshot is an incremental, read-only copy of the whole share. 50 (#1) is below the real limit of 200. 500 (#2) is above the 200-snapshot limit. 1000 (#3) is also above the 200-snapshot limit.",
+  "w": "Azure Files supports up to 200 share snapshots per file share (#0). Each snapshot is an incremental, read-only copy of the whole share. 50 (#1) is below the real limit of 200. 500 (#2) is above the 200-snapshot limit. 1000 (#3) is also above the 200-snapshot limit.",
   "x": "Azure Files: up to 200 share snapshots per share; snapshots are share-level, incremental and read-only.",
   "src_ok": true,
   "review": "",

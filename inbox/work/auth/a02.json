@@ -75,7 +75,7 @@
   "correct": [
    0
   ],
-  "w": "Access inherited from a management group applies only to subscriptions below it, so once Sub1 sits under MG2 the MG1 assignment no longer reaches it (#0). Role assignments stay at the scope where they were created (#1); they do not travel with a child. There is no 30-day grace period for inherited access (#2). Existing role assignments do not block moving a subscription (#3).",
+  "w": "Access inherited from a management group applies only to subscriptions below it (#0), so once Sub1 sits under MG2 the MG1 assignment no longer reaches it. Role assignments stay at the scope where they were created (#1). They do not travel with a child. There is no 30-day grace period for inherited access (#2). Existing role assignments do not block moving a subscription (#3).",
   "x": "Inherited access follows the hierarchy: move the child, lose what the old parent gave.",
   "review": ""
  },
@@ -136,7 +136,7 @@
   "correct": [
    0
   ],
-  "w": "Azure checks deny assignments before role assignments, so the deny wins even over Owner (#0). Owner (#1) does not override a deny assignment; only the principals excluded from the deny can act. No confirmation prompt (#2) bypasses a deny assignment. The lock (#3) is a separate mechanism, and the deny assignment blocks the delete on its own.",
+  "w": "Azure checks deny assignments before role assignments (#0), so the deny wins even over Owner. Owner (#1) does not override a deny assignment. Only the principals excluded from the deny can act. No confirmation prompt (#2) bypasses a deny assignment. The lock (#3) is a separate mechanism, and the deny assignment blocks the delete on its own.",
   "x": "Deny assignments (created by Azure, e.g. deployment stacks, managed apps) beat role assignments.",
   "review": ""
  },
@@ -157,7 +157,7 @@
    0,
    1
   ],
-  "w": "Role assignments add up across the user and their groups: Contributor on RG2 allows creating a storage account there (#0), and Virtual Machine Contributor on VM5 allows restarting it (#1). In RG3 User2 has only Reader, inherited from Sub1, because the VM role is scoped to VM5 alone, so creating a VM there (#2) fails. Contributor cannot write role assignments (#3), which needs Owner, User Access Administrator or Role Based Access Control Administrator.",
+  "w": "Role assignments add up across the user and their groups: Contributor on RG2 allows creating a storage account there (#0), and Virtual Machine Contributor on VM5 allows restarting it (#1). In RG3 User2 has only Reader (#2), inherited from Sub1, because the VM role is scoped to VM5 alone, so creating a VM there fails. Contributor cannot write role assignments (#3), which needs Owner, User Access Administrator or Role Based Access Control Administrator.",
   "x": "Add up every assignment, from the user and from each group, scope by scope.",
   "review": ""
  },
@@ -177,7 +177,7 @@
   "correct": [
    0
   ],
-  "w": "With key access disabled, the portal must read blob data with Microsoft Entra ID, which requires a data role such as Storage Blob Data Reader (#0); Contributor has only management-plane actions. Owner (#1) also has no data actions, so it fails the same way and grants far more. Re-enabling key access (#2) weakens a security setting someone chose deliberately. Reader on the resource group (#3) is another management-plane role with no blob data access.",
+  "w": "With key access disabled (#0), the portal must read blob data with Microsoft Entra ID, which requires a data role such as Storage Blob Data Reader. Contributor has only management-plane actions. Owner (#1) also has no data actions, so it fails the same way and grants far more. Re-enabling key access (#2) weakens a security setting someone chose deliberately. Reader on the resource group (#3) is another management-plane role with no blob data access.",
   "x": "Contributor/Owner have no DataActions: data access with Entra ID needs a Storage … Data role.",
   "review": ""
  },
@@ -197,7 +197,7 @@
   "correct": [
    0
   ],
-  "w": "NotActions subtracts the delete action from what this role grants, and Reader grants no delete, so User4 cannot delete the VM (#0). The wildcard (#1) is trimmed by NotActions before the role is evaluated. NotActions is not a deny (#2): if another role assignment granted the delete action, User4 could delete the VM. Reader (#3) grants only read actions.",
+  "w": "NotActions subtracts the delete action from what this role grants (#0), and Reader grants no delete, so User4 cannot delete the VM. The wildcard (#1) is trimmed by NotActions before the role is evaluated. NotActions is not a deny (#2): if another role assignment granted the delete action, User4 could delete the VM. Reader (#3) grants only read actions.",
   "x": "NotActions is subtraction from one role, not a deny across roles.",
   "review": ""
  },
@@ -217,7 +217,7 @@
   "correct": [
    0
   ],
-  "w": "Azure RBAC is additive, so in RG1 User5 has Contributor rights on top of the inherited Reader (#0). The higher scope does not override a lower one (#1); both apply. There is no 'most restrictive wins' rule for role assignments (#2); only deny assignments subtract access. Overlapping assignments are normal and cause no conflict (#3).",
+  "w": "Azure RBAC is additive (#0), so in RG1 User5 has Contributor rights on top of the inherited Reader. The higher scope does not override a lower one (#1). Both apply. There is no 'most restrictive wins' rule for role assignments (#2). Only deny assignments subtract access. Overlapping assignments are normal and cause no conflict (#3).",
   "x": "RBAC is additive: the union of every role at every scope.",
   "review": ""
  },
@@ -237,7 +237,7 @@
   "correct": [
    0
   ],
-  "w": "An assignment with enforcement mode Disabled (DoNotEnforce) evaluates and reports compliance but never blocks a request, so you can review the results and later switch enforcement on (#0). Exempting every resource group (#1) hides them from evaluation, so you see nothing. The ReadOnly lock (#2) blocks every change in the subscription, which is not a preview. Adding the policy twice to an initiative (#3) changes nothing about enforcement.",
+  "w": "An assignment with enforcement mode Disabled (DoNotEnforce) evaluates and reports compliance but never blocks a request (#0), so you can review the results and later switch enforcement on. Exempting every resource group (#1) hides them from evaluation, so you see nothing. The ReadOnly lock (#2) blocks every change in the subscription, which is not a preview. Adding the policy twice to an initiative (#3) changes nothing about enforcement.",
   "x": "Preview a Deny policy → enforcement mode Disabled (DoNotEnforce), then enable.",
   "review": ""
  },
@@ -257,7 +257,7 @@
   "correct": [
    0
   ],
-  "w": "Remediation runs as the assignment's managed identity, so that identity needs the roles listed in the definition (for example Monitoring Contributor) at the scope (#0). Your own permissions (#1) are not used when the task deploys resources. Append (#2) only adds fields during create or update and cannot deploy a related resource. The lock (#3) does not grant permissions and could even block remediation.",
+  "w": "Remediation runs as the assignment's managed identity (#0), so that identity needs the roles listed in the definition (for example Monitoring Contributor) at the scope. Your own permissions (#1) are not used when the task deploys resources. Append (#2) only adds fields during create or update and cannot deploy a related resource. The lock (#3) does not grant permissions and could even block remediation.",
   "x": "Remediation runs as the assignment's managed identity; give that identity the needed role.",
   "review": ""
  },
@@ -313,7 +313,7 @@
   "correct": [
    1
   ],
-  "w": "No (#1): Contributor can still delete the storage account, so the deletion risk remains. Yes (#0) would require a role without delete permission or a lock; changing Owner to Contributor only removes the ability to grant access.",
+  "w": "No (#1): Contributor can still delete the storage account, so the deletion risk remains. Yes (#0) would require a role without delete permission or a lock. Changing Owner to Contributor only removes the ability to grant access.",
   "x": "Contributor can delete resources; only a lock stops deletion for everyone.",
   "review": "",
   "series": "d0-locks"

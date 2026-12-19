@@ -15,7 +15,7 @@
   "correct": [
    1
   ],
-  "w": "Virtual network peering is not transitive, so the simple fix is a direct peering between the first and the third network (#1), set up in both directions. Enabling forwarded traffic on the middle network (#0) only lets peerings accept traffic forwarded by a network virtual appliance, and without an appliance there and user-defined routes it creates no path between the outer networks. The public IP on the VM in the third network (#2) exposes it to the internet and creates no private connectivity between the networks. Adding a subnet to the middle network (#3) changes nothing, because peering joins whole virtual networks and the middle network still does not route traffic between its peers.",
+  "w": "Virtual network peering is not transitive (#1), so the simple fix is a direct peering between the first and the third network, set up in both directions. Enabling forwarded traffic on the middle network (#0) only lets peerings accept traffic forwarded by a network virtual appliance, and without an appliance there and user-defined routes it creates no path between the outer networks. The public IP on the VM in the third network (#2) exposes it to the internet and creates no private connectivity between the networks. Adding a subnet to the middle network (#3) changes nothing, because peering joins whole virtual networks and the middle network still does not route traffic between its peers.",
   "x": "Peering is not transitive: A-B plus B-C does not give A-C. Peer A and C, or use a hub with an NVA or firewall and UDRs.",
   "src_ok": true,
   "review": "",
@@ -37,7 +37,7 @@
   "correct": [
    1
   ],
-  "w": "NSG rules are processed in priority order, lowest number first, and processing stops at the first matching rule, so the deny-all rule at priority 100 (#1) blocks RDP before the allow rule at 200 is ever evaluated. Specificity plays no part in NSG evaluation, so the allow rule is not preferred for being more specific (#0). The deny-all rule matches every source, including traffic from inside the virtual network, so RDP from inside the VNet is denied as well (#2). The default rules sit at priorities 65000 to 65500 and are reached only when no custom rule matches, so they do not change the result here (#3).",
+  "w": "NSG rules are processed in priority order (#1), lowest number first, and processing stops at the first matching rule, so the deny-all rule at priority 100 blocks RDP before the allow rule at 200 is ever evaluated. Specificity plays no part in NSG evaluation (#0), so the allow rule is not preferred for being more specific. The deny-all rule matches every source (#2), including traffic from inside the virtual network, so RDP from inside the VNet is denied as well. The default rules sit at priorities 65000 to 65500 and are reached only when no custom rule matches (#3), so they do not change the result here.",
   "x": "NSG: the lowest priority number wins and evaluation stops at the first match. Specificity is ignored.",
   "src_ok": true,
   "review": "",
@@ -255,7 +255,7 @@
   "correct": [
    0
   ],
-  "w": "Services in a license depend on country, so usage location (#0) is the property behind license failures for only some users: direct assignment requires it, and with group-based licensing the 'Usage location isn't allowed' error appears when a user's location is missing or not supported for a service in the license. Group-based licensing works with dynamic groups (#1) just as it does with assigned groups. MFA (#2) has nothing to do with license assignment. Administrative units (#3) scope administration and are not needed for group-based licensing.",
+  "w": "Services in a license depend on country (#0), so usage location is the property behind license failures for only some users: direct assignment requires it, and with group-based licensing the 'Usage location isn't allowed' error appears when a user's location is missing or not supported for a service in the license. Group-based licensing works with dynamic groups (#1) just as it does with assigned groups. MFA (#2) has nothing to do with license assignment. Administrative units (#3) scope administration and are not needed for group-based licensing.",
   "x": "Licenses depend on usage location. With group licensing, a user with no usage location inherits the tenant's location.",
   "src_ok": true,
   "review": "Nuance: Microsoft docs say that in group-based licensing a user with no usage location inherits the tenant's location, and the 'Usage location isn't allowed' error covers a missing or unsupported location. 'Not enough licenses' is also a common cause but is not offered. The key is the best option; consider rewording it to 'Their usage location is missing or not supported for a service in the license'. https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses",
@@ -320,7 +320,7 @@
   "correct": [
    0
   ],
-  "w": "The dynamic membership rule targets either users or devices and cannot contain both, so you create one group for Sales users and another for Sales devices (#0). One rule with a user condition and a device condition (#1) is not allowed, and device rules can reference only device attributes, not the owner's department. The dynamic Microsoft 365 group (#2) can contain only users, never devices. No license adds combined user and device groups (#3), since dynamic groups need Microsoft Entra ID P1 and P2 does not lift this limit.",
+  "w": "The dynamic membership rule targets either users or devices and cannot contain both (#0), so you create one group for Sales users and another for Sales devices. One rule with a user condition and a device condition (#1) is not allowed, and device rules can reference only device attributes, not the owner's department. The dynamic Microsoft 365 group (#2) can contain only users, never devices. No license adds combined user and device groups (#3), since dynamic groups need Microsoft Entra ID P1 and P2 does not lift this limit.",
   "x": "One dynamic group holds users only or devices only. Microsoft 365 groups hold users only.",
   "src_ok": true,
   "review": "",

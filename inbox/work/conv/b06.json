@@ -144,7 +144,7 @@
   "correct": [
    0
   ],
-  "w": "The Basic tier allows up to 3 dedicated instances, set manually (#0), because autoscale is not available on Basic. Up to 10 with autoscale (#1) describes the Standard tier. Up to 30 with autoscale (#2) describes Premium v2, v3 and v4. Only one instance (#3) applies to the Free and Shared tiers, which run on shared infrastructure.",
+  "w": "The Basic tier allows up to 3 dedicated instances (#0), set manually, because autoscale is not available on Basic. Up to 10 with autoscale (#1) describes the Standard tier. Up to 30 with autoscale (#2) describes Premium v2, v3 and v4. Only one instance (#3) applies to the Free and Shared tiers, which run on shared infrastructure.",
   "x": "App Service max instances: Basic 3 (manual), Standard 10, Premium v2-v4 30, Isolated 100. Autoscale starts at Standard.",
   "src_ok": true,
   "review": "",
@@ -188,7 +188,7 @@
   "correct": [
    0
   ],
-  "w": "The region of an App Service plan cannot be changed, and an app can move only to another plan in the same resource group, region and OS type, so you create or clone the app in the target region (#0). Change plan in the app settings (#1) lists only plans in the same resource group and region, so it cannot move the app to another region. Moving the app to another resource group (#2) changes only its logical container, not the region where its plan runs. The deployment slot (#3) always runs in the same App Service plan as its app, so it cannot be placed in another region.",
+  "w": "The region of an App Service plan cannot be changed (#0), and an app can move only to another plan in the same resource group, region and OS type, so you create or clone the app in the target region. Change plan in the app settings (#1) lists only plans in the same resource group and region, so it cannot move the app to another region. Moving the app to another resource group (#2) changes only its logical container, not the region where its plan runs. The deployment slot (#3) always runs in the same App Service plan as its app, so it cannot be placed in another region.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -252,7 +252,7 @@
   "correct": [
    0
   ],
-  "w": "An App Service managed certificate (#0) is free, is issued for a custom domain already mapped to the app, and renews automatically; it needs the Basic tier or higher and does not support wildcard domains. The self-signed certificate (#1) is not signed by a trusted certificate authority, so browsers reject it and App Service does not accept it for a custom-domain TLS binding. The Key Vault certificate renewed by hand (#2) usually costs money from a certificate authority and fails the requirement to renew itself. There is no free option (#3) is wrong because the managed certificate is free.",
+  "w": "An App Service managed certificate (#0) is free, is issued for a custom domain already mapped to the app, and renews automatically. It needs the Basic tier or higher and does not support wildcard domains. The self-signed certificate (#1) is not signed by a trusted certificate authority, so browsers reject it and App Service does not accept it for a custom-domain TLS binding. The Key Vault certificate renewed by hand (#2) usually costs money from a certificate authority and fails the requirement to renew itself. There is no free option (#3) is wrong because the managed certificate is free.",
   "x": "Free App Service managed certificate: Basic tier or higher, auto-renews, no wildcard, not exportable.",
   "src_ok": true,
   "review": "",
@@ -318,7 +318,7 @@
   "correct": [
    0
   ],
-  "w": "The /28 subnet has 16 addresses, and Azure reserves 5 in every subnet (the first four and the last), so 11 (#0) are left for VMs. 16 (#1) is the total size of the range before the reserved addresses are removed. 14 (#2) is the usable count in traditional networking, which reserves only the network and broadcast addresses. 8 (#3) is the size of a /29, the smallest subnet Azure supports, which leaves only 3 usable addresses.",
+  "w": "The /28 subnet has 16 addresses (#0), and Azure reserves 5 in every subnet (the first four and the last), so 11 are left for VMs. 16 (#1) is the total size of the range before the reserved addresses are removed. 14 (#2) is the usable count in traditional networking, which reserves only the network and broadcast addresses. 8 (#3) is the size of a /29, the smallest subnet Azure supports, which leaves only 3 usable addresses.",
   "x": "Usable addresses in an Azure subnet = total minus 5. A /28 gives 11, a /29 (the smallest) gives 3.",
   "src_ok": true,
   "review": "",
@@ -340,7 +340,7 @@
   "correct": [
    0
   ],
-  "w": "Virtual network peering requires nonoverlapping address spaces, so you must change the range of one network before the two can be peered (#0). Azure does not translate addresses across a peering (#1), and it rejects a peering between networks with overlapping ranges. Global peering (#2) has the same rule, because overlap is checked whatever regions the networks are in. Allowing forwarded traffic (#3) only lets traffic that originates outside a peered network cross the peering and does nothing about overlapping ranges.",
+  "w": "Virtual network peering requires nonoverlapping address spaces (#0), so you must change the range of one network before the two can be peered. Azure does not translate addresses across a peering (#1), and it rejects a peering between networks with overlapping ranges. Global peering (#2) has the same rule, because overlap is checked whatever regions the networks are in. Allowing forwarded traffic (#3) only lets traffic that originates outside a peered network cross the peering and does nothing about overlapping ranges.",
   "src_ok": true,
   "review": "",
   "changes": ""
@@ -361,7 +361,7 @@
   "correct": [
    0
   ],
-  "w": "After the address space of a peered virtual network changes, you sync the peering (#0) so the other network learns the new range, without deleting and re-creating the peering. Adding a route in a route table (#1) does not make the peering carry the new range, because the peering itself must be updated by a sync. Gateway transit (#2) lets a network use a VPN or ExpressRoute gateway in the peered network and does not update peered address ranges. An NSG rule (#3) only filters traffic and cannot add the missing route to the new range.",
+  "w": "After the address space of a peered virtual network changes (#0), you sync the peering so the other network learns the new range, without deleting and re-creating the peering. Adding a route in a route table (#1) does not make the peering carry the new range, because the peering itself must be updated by a sync. Gateway transit (#2) lets a network use a VPN or ExpressRoute gateway in the peered network and does not update peered address ranges. An NSG rule (#3) only filters traffic and cannot add the missing route to the new range.",
   "x": "Changed the address space of a peered VNet? Sync the peering so the other side learns the new range.",
   "src_ok": true,
   "review": "",
