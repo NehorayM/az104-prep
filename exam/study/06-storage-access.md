@@ -1,0 +1,130 @@
+---
+title: Storage security: firewalls, keys & SAS
+emoji: 🔐
+summary: Who and what can reach a storage account. Network rules, access keys, the three kinds of SAS, stored access policies and Microsoft Entra authorization.
+sections: Storage access
+---
+
+## Network rules: the storage firewall
+
+By default a storage account accepts traffic from any network (it still needs valid authorization). Under **Networking** you choose public network access: enabled from all networks, enabled from **selected virtual networks and IP addresses**, or disabled (private endpoints only).
+
+| Rule type | Allows | Needs |
+|---|---|---|
+| Virtual network rule | A subnet in an Azure VNet | A Microsoft.Storage service endpoint on that subnet |
+| IP rule | A public IP address or range | Public addresses only; private ranges are not accepted |
+| Resource instance rule | A specific Azure resource instance (by its managed identity) | The resource type to be supported |
+| Trusted Microsoft services exception | Services such as Azure Backup, Event Grid, Azure Monitor | Ticking the exception box |
+| Private endpoint | Clients that reach the account's private IP | Works even when public access is disabled |
+
+When you browse blobs in the portal, the request comes from your own computer, so your public IP must be in the IP rules once the firewall is on.
+
+VMs in Subnet1 → Service endpoint (Microsoft.Storage) → Public endpoint of the account → VNet rule allows Subnet1
+
+? Only VMs in one subnet, public endpoint is fine → service endpoint + virtual network rule
+? Office computers through the internet → IP rule with the office's public range
+? Azure Backup must keep working behind the firewall → allow trusted Microsoft services
+? No public access at all, also from on-premises → private endpoint, public access disabled
+
+> **Must know:** IP rules take public addresses only. Traffic from Azure VNets is allowed with virtual network rules (service endpoints) or private endpoints.
+
+> **Exam trap:** an NSG on the VMs' subnet filters what the VMs can reach; it does not stop the rest of the internet from reaching the storage account.
+
+## Access keys
+
+Every account has two 512-bit **access keys**. A key gives full access to the account's data (Shared Key authorization) and signs account and service SAS tokens. Two keys exist so you can rotate without downtime.
+
+App uses key1 → switch app to key2 → regenerate key1 → later switch back and regenerate key2
+
+| Control | What it does |
+|---|---|
+| Store keys in Azure Key Vault | Keeps them out of code and config files |
+| Key expiration policy (rotation reminder) | Flags keys older than N days; does not rotate them |
+| Disable Allow storage account key access | Rejects Shared Key and key-signed SAS; Entra ID only |
+| Storage Account Key Operator Service Role | List and regenerate keys, nothing else |
+
+Reader cannot see the keys. Contributor, Storage Account Contributor and Owner can list them, which effectively gives data access.
+
+> **Must know:** regenerating a key immediately invalidates every SAS signed with it.
+
+> **Exam trap:** handing a partner the second access key gives full access to everything in the account, and the only way to revoke it is to regenerate the key, which breaks every other app using it.
+
+## Shared access signatures
+
+A **SAS** is a token appended to a URL that grants limited access for a limited time.
+
+| Type | Signed with | Scope | Revoke by |
+|---|---|---|---|
+| Account SAS | An account key | One or more services (blob, file, queue, table), service- and object-level operations | Regenerating the key |
+| Service SAS | An account key | One service, for example one container | A stored access policy, or regenerating the key |
+| User delegation SAS | A user delegation key from Microsoft Entra ID | Blob Storage only | Revoking user delegation keys, or removing the user's role |
+
+A user delegation SAS is the most secure choice: no account key is involved, and it keeps working when shared key access is disabled. It is valid for at most 7 days. The user who creates it needs a role that allows getting a user delegation key and the data actions being delegated.
+
+What you can restrict in a SAS:
+
+| Field | Example |
+|---|---|
+| Permissions | Read, Add, Create, Write, Delete, List (Create = new blobs only; Write can overwrite) |
+| Start and expiry time | Omit the start, or set it 15 minutes in the past, to avoid clock skew |
+| Allowed IP range | Only the partner's public range |
+| Allowed protocols | HTTPS only |
+
+> **Must know:** user delegation SAS = Entra ID-signed, blobs only, up to 7 days, works with shared key disabled.
+
+> **Exam trap:** a SAS cannot be limited to a virtual network, and it cannot require MFA.
+
+## Stored access policies
+
+A **stored access policy** sits on a container (or file share, queue or table) and holds a start time, expiry and permissions. A service SAS that references it takes those values from the policy, so changing the policy changes every SAS tied to it at once.
+
+| Action | Effect on linked SAS tokens |
+|---|---|
+| Change the expiry | Extends or shortens all of them |
+| Change the permissions | Changes what all of them allow |
+| Delete or rename the policy | Revokes all of them immediately |
+
+A container can have up to **five** stored access policies. They work only with **service SAS** tokens, not account SAS or user delegation SAS.
+
+? External app, 30 days, revoke anytime without rotating keys → service SAS + stored access policy
+? Partner uploads to one container for 7 days, revocable → service SAS (Create/Write) + stored access policy
+? Several services in one token → account SAS
+
+> **Must know:** revoking a stored access policy revokes every service SAS that uses it, without touching the keys.
+
+> **Exam trap:** an account SAS that leaked and is not tied to a policy can be revoked only by regenerating the key that signed it.
+
+## Microsoft Entra ID authorization
+
+The recommended way to access blobs and queues is with Microsoft Entra identities and data roles, not keys. It gives per-user auditing and least privilege, and it works for users, groups, service principals and managed identities.
+
+| Need | Role |
+|---|---|
+| Read blobs | Storage Blob Data Reader |
+| Read, write, delete blobs | Storage Blob Data Contributor |
+| Full blob data access plus POSIX ACLs | Storage Blob Data Owner |
+| Read queue messages / process them | Storage Queue Data Reader / Message Processor |
+
+Management roles such as Owner, Contributor and Reader have no data actions; data access through the portal with them works only by falling back to the keys.
+
+> **Must know:** least privilege for blob data is a Storage Blob Data role at the container or account scope.
+
+> **Exam trap:** "Reader and Data Access" works through the account keys, so it is wrong whenever keys must stay hidden.
+
+## Check yourself
+
+1. A partner needs read access to one container for 30 days, and you must be able to revoke it at once without rotating keys. What do you give them?
+   - [ ] An account SAS valid for 30 days
+   - [x] A service SAS tied to a stored access policy
+   - [ ] The second access key
+   - [ ] Public read access on the container
+2. Shared key access will be disabled. Which SAS keeps working?
+   - [x] A user delegation SAS
+   - [ ] An account SAS
+   - [ ] A service SAS with a stored access policy
+   - [ ] An ad hoc service SAS
+3. You add the private IPs of Azure VMs to a storage account's IP rules. What happens?
+   - [ ] The VMs get access through their private addresses
+   - [x] It does not work: IP rules accept public addresses only; use a virtual network rule or a private endpoint
+   - [ ] The VMs get access only over HTTPS
+   - [ ] The IPs are converted to a virtual network rule automatically

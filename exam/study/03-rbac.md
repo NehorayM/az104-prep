@@ -101,7 +101,7 @@ Three things subtract:
 | Deny assignment | Blocks operations even for Owners; created by Azure (deployment stacks, managed apps), not by you |
 | Resource lock | Blocks delete or write on the control plane, even for Owners |
 
-To see what someone can actually do, open **Access control (IAM) → Check access** at the scope. It lists their assignments, including inherited ones and those through groups.
+To see what someone can actually do, open **Access control (IAM)** and choose **Check access** at the scope. It lists their assignments, including inherited ones and those through groups.
 
 A Global Administrator who needs to take over orphaned subscriptions can turn on **Access management for Azure resources** in Entra ID properties, which grants User Access Administrator at the root scope; they then assign themselves a role.
 
