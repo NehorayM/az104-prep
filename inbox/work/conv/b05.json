@@ -1,0 +1,442 @@
+[
+ {
+  "wid": 81,
+  "type": "single",
+  "s": 7,
+  "obj": "2.1.5",
+  "lvl": 2,
+  "q": "Employees use computers joined only to Entra ID. Their identities are synced from on-premises AD. They must open a file share without line of sight to domain controllers. Which identity-based authentication method?",
+  "o": [
+   "Microsoft Entra Kerberos",
+   "On-premises AD DS",
+   "The account key on employees' computers",
+   "Microsoft Entra Domain Services"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Microsoft Entra Kerberos (#0) lets Microsoft Entra ID issue the Kerberos tickets for SMB access, so hybrid identities on Microsoft Entra joined computers can open the share without line of sight to a domain controller. On-premises AD DS authentication (#1) needs clients joined to the AD DS domain with network access to a domain controller, which these computers do not have. The storage account key (#2) is not identity-based: every holder gets full superuser access to the share and the key must be stored on each computer, so it is not a per-user authentication method. Microsoft Entra Domain Services (#3) needs the clients joined to the managed domain and able to reach its domain controllers, but these computers are joined only to Microsoft Entra ID.",
+  "x": "Entra-joined clients with no domain controller line of sight: use Microsoft Entra Kerberos for Azure Files.",
+  "src_ok": true,
+  "review": "",
+  "changes": "\"Which authentication method?\" → \"Which identity-based authentication method?\" (the account key would also mount the share)"
+ },
+ {
+  "wid": 82,
+  "type": "single",
+  "s": 5,
+  "obj": "2.1.1",
+  "lvl": 2,
+  "q": "File share backup failed after you enabled the firewall on the storage account. How do you fix it without opening the account to everyone?",
+  "o": [
+   "Allow trusted Microsoft services in the account firewall",
+   "Add your public IP to the account firewall",
+   "Turn off customer-managed key encryption on the account",
+   "Switch to LRS so backup works in the same region"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Backup is on the trusted Microsoft services list, so allowing trusted Microsoft services in the account firewall (#0) lets the backup reach the file share while the firewall keeps blocking other public traffic. Adding your public IP (#1) admits only traffic from your own network, and the Azure Backup service does not connect from that address. Customer-managed key encryption (#2) controls how data is encrypted at rest and has nothing to do with the network block that began when the firewall was enabled. Switching to LRS (#3) does not change the firewall rules, which are what block the backup traffic.",
+  "x": "Storage firewall breaks Azure Backup? Allow trusted Microsoft services instead of opening the account to all networks.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 83,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 2,
+  "q": "A template has a location parameter with a list of three allowed values. During deployment you entered a fourth region. What happens?",
+  "o": [
+   "The deployment fails validation, before anything is created",
+   "The resources are created in the resource group's region",
+   "The resources are created in the fourth region with a warning",
+   "Some of the resources are created"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Resource Manager checks parameter values against allowedValues when it validates the template, so the deployment fails validation before anything is created (#0). Resource Manager does not fall back to the resource group's region (#1), because a value outside the list is an error, not a trigger for a default. It does not accept the value with a warning (#2), because allowedValues is a hard restriction. Partial creation (#3) can happen when a resource fails during deployment, but a validation error stops the deployment before any resource is deployed.",
+  "x": "allowedValues is enforced at validation: a value outside the list fails before any resource is created.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 84,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.2",
+  "lvl": 1,
+  "q": "The template creates a storage account whose name must be globally unique for each deployment to a different group. Which function do you use in the name?",
+  "o": [
+   "uniqueString",
+   "resourceGroup().location",
+   "parameters",
+   "outputs"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "uniqueString (#0) returns a deterministic 13-character hash of its inputs, so using it with the resource group ID gives each resource group a different, repeatable name suffix. resourceGroup().location (#1) returns the group's region, which many groups share, so it cannot make a name unique. The parameters function (#2) only returns a value supplied at deployment, so uniqueness would depend on whoever deploys the template. outputs (#3) is the template section that returns values after deployment, not a function you can use to build a name.",
+  "x": "Unique storage account name in a template: a prefix plus uniqueString of the resource group ID.",
+  "src_ok": true,
+  "review": "Minor: the ARM docs note that uniqueString is a deterministic hash and is not guaranteed to be globally unique; it is still the standard answer for this requirement. https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-string",
+  "changes": ""
+ },
+ {
+  "wid": 85,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.2",
+  "lvl": 2,
+  "q": "The template creates a NIC and a VM. The VM fails because the NIC does not exist yet. What do you add to the VM?",
+  "o": [
+   "dependsOn",
+   "copy",
+   "condition",
+   "outputs"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "dependsOn (#0) tells Resource Manager to deploy the VM only after the NIC is created, so the NIC exists when the VM references it; in Bicep, referencing the NIC by its symbolic name adds this dependency automatically. copy (#1) creates several instances of a resource and does not control deployment order. condition (#2) decides whether a resource is deployed at all, not when it is deployed. outputs (#3) returns values after the deployment completes and has no effect on the order of resources.",
+  "x": "",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 86,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.2",
+  "lvl": 1,
+  "q": "You need to deploy five identical disks in one template without copying the definition five times. What do you use?",
+  "o": [
+   "copy",
+   "dependsOn",
+   "variables",
+   "condition"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The copy element (#0) deploys several instances of one resource definition, with copyIndex giving each instance a distinct name; in Bicep the same thing is a for loop. dependsOn (#1) only sets deployment order and does not create extra instances. variables (#2) store reusable values, but you would still need a separate resource definition for each disk. condition (#3) decides whether a single resource is deployed and cannot multiply it.",
+  "x": "N identical resources: copy in JSON (count up to 800), a for loop in Bicep.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 87,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 2,
+  "q": "A parameter file references a Key Vault secret, and deployment fails when accessing the secret. What is missing on the vault?",
+  "o": [
+   "Access for template deployment",
+   "A private endpoint for the vault",
+   "Purge protection",
+   "The Premium tier of the vault"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "When a parameter file references a Key Vault secret, the vault must allow access for template deployment (#0), meaning enabledForTemplateDeployment is set, and the deploying identity needs the Microsoft.KeyVault/vaults/deploy/action permission on the vault. A private endpoint (#1) is not required, because the vault only needs network rules that let Resource Manager reach it. Purge protection (#2) stops deleted secrets from being permanently removed and plays no part in reading a secret during deployment. The Premium tier (#3) adds HSM-protected keys, and a Standard vault serves secrets to template deployments just as well.",
+  "x": "Key Vault secret in a parameter file: enable the vault for template deployment and grant the deployer vaults/deploy/action.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 88,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.5",
+  "lvl": 1,
+  "q": "You have an old JSON template and want to maintain it in Bicep from now on. What do you do?",
+  "o": [
+   "Convert it to Bicep with the decompile command",
+   "Rewrite it by hand, because there is no way to convert",
+   "Export the resource group and get Bicep",
+   "Deploy in Complete mode and save the result as Bicep"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Bicep decompile command (#0), also run as az bicep decompile, converts a JSON ARM template into a Bicep file that you then review and tidy. Rewriting by hand (#1) is unnecessary, because a supported conversion exists. Exporting the resource group (#2) generates a new snapshot of the deployed resources, with hard-coded values and extra properties, so it does not convert your existing template with its parameters and logic. Complete mode (#3) deletes resources in the group that are not in the template, and a deployment never produces a Bicep file.",
+  "x": "JSON template to Bicep: decompile it once, then treat the Bicep file as the source of truth.",
+  "src_ok": true,
+  "review": "Ambiguity: the portal's Export template can now output Bicep directly, so distractor (#2) is not impossible; it is wrong because it exports a snapshot of deployed resources instead of converting the existing template. https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/export-template-portal",
+  "changes": ""
+ },
+ {
+  "wid": 89,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 1,
+  "q": "Before deploying to production, you want to see which resources will be created, changed or deleted. What do you do?",
+  "o": [
+   "Run a what-if of the deployment",
+   "Deploy in Incremental mode and check the output",
+   "Export a template and compare it by hand",
+   "Check previous deployment history"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A what-if operation (#0) compares the template with the current state of the resources and lists what would be created, changed or deleted, without changing anything. Deploying in Incremental mode (#1) actually makes the changes in production, so you only see the result after the fact. Exporting a template and comparing it by hand (#2) is slow and error-prone, and an export does not predict what the new deployment will do. Deployment history (#3) shows what earlier deployments did, not what this new template will change.",
+  "x": "Preview a deployment's effect without changing anything: run what-if.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 90,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 2,
+  "q": "The template must create the resource group itself, and then resources inside it. At which scope do you deploy?",
+  "o": [
+   "Subscription scope",
+   "Resource group scope",
+   "Resource scope",
+   "You cannot create a resource group in a template"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A resource group is a subscription-level resource, so the template is deployed at subscription scope (#0), and a module or nested deployment that targets the new group deploys the resources inside it. A resource group scope deployment (#1) needs the target group to exist before the deployment starts, so it cannot create that group. Resource scope (#2) is not a deployment scope, because deployments target a resource group, a subscription, a management group or the tenant. Templates can create resource groups (#3) with the Microsoft.Resources/resourceGroups resource type in a subscription-scope deployment.",
+  "x": "Template must create the resource group? Deploy at subscription scope and use a module for the resources inside.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 91,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.6",
+  "lvl": 2,
+  "q": "An existing VM must join an availability set. What do you do?",
+  "o": [
+   "Re-create the VM inside the availability set, from the existing disk",
+   "Change the VM's availability setting while it is deallocated",
+   "Move the VM to the availability set's resource group",
+   "Resize the VM to a size that supports availability sets"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A VM can join an availability set only when it is created, so you delete the VM while keeping its disks and re-create it inside the availability set from the existing disk (#0). There is no availability setting you can change on an existing VM (#1), even while it is deallocated. Moving the VM to the availability set's resource group (#2) changes only its resource group and does not add it to the set. Resizing the VM (#3) does not change its availability set, because membership is fixed at creation.",
+  "x": "Availability set membership is fixed at creation; to change it, delete the VM and re-create it from its disks.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 92,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.3",
+  "lvl": 1,
+  "q": "You need to move a VM to a different Azure region. Which tool is designed for this?",
+  "o": [
+   "Azure Resource Mover",
+   "Moving to another resource group",
+   "Exporting a template only",
+   "Resizing"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Resource Mover (#0) moves VMs and related resources, such as NICs, virtual networks and public IPs, to another region, checks dependencies and lets you commit or discard the move. Moving to another resource group (#1) changes only the resource group and never the region. Exporting a template only (#2) can recreate the configuration but does not copy the VM's disks or data. Resizing (#3) changes the VM size within the same region.",
+  "x": "Cross-region VM move: Azure Resource Mover (or Site Recovery). Resource group and subscription moves keep the region.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 93,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.3",
+  "lvl": 2,
+  "q": "You are moving a VM to another subscription. What must move with it?",
+  "o": [
+   "Its dependent resources, such as disks and NIC",
+   "Only the VM, the disks move automatically with it",
+   "Only the disks, the VM is re-created at the target",
+   "Nothing, permissions in the other subscription are enough"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "For a move across subscriptions, the VM and its dependent resources, such as managed disks, NICs and public IPs, must be in the same resource group and move together (#0), and both subscriptions must be in the same Microsoft Entra tenant. Managed disks are separate top-level resources, so they do not move automatically with the VM (#1); only child resources such as VM extensions follow their parent. Moving only the disks and re-creating the VM (#2) is a workaround for special cases such as Marketplace plans, not what a standard move requires. Permissions in the other subscription (#3) are not enough, because the resources themselves must be included in the move request.",
+  "x": "Cross-subscription move: same tenant, dependent resources in one resource group, moved together.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 94,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 2,
+  "q": "An app saved files on the temporary drive of a Windows VM. After maintenance the files were gone. Why?",
+  "o": [
+   "The temporary drive is wiped on deallocation, on moving to another host and on maintenance",
+   "The disk was not encrypted, so its contents were wiped during maintenance",
+   "No daily backup was configured, so the files were not restored",
+   "The disk was Standard, and Standard disks do not survive maintenance"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The temporary drive (#0), usually drive D on Windows, is local storage on the host server, so its data can be lost when the VM is deallocated, redeployed or moved to another host during maintenance. Encryption (#1) protects data but has nothing to do with whether the temporary drive survives a move to another host. Azure Backup does not back up the temporary drive, so a daily backup (#2) would not have restored those files. Standard managed disks (#3) are durable and survive maintenance; the lost files were on the non-persistent temporary drive, not on a managed disk.",
+  "x": "Never keep data on the VM temporary disk (drive D on Windows): it can vanish on deallocation, redeploy or a host move.",
+  "src_ok": true,
+  "review": "Minor wording: option (#0) says the drive is wiped on maintenance; the docs say data might be lost during a maintenance event (memory-preserving maintenance keeps the VM on its host). https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
+  "changes": ""
+ },
+ {
+  "wid": 95,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.5",
+  "lvl": 1,
+  "q": "You want to change a VM disk from Standard HDD to Premium SSD. What do you do first?",
+  "o": [
+   "Stop and deallocate the VM",
+   "Delete the VM",
+   "Create a snapshot and change region",
+   "Nothing, the change is immediate while running"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Changing a managed disk's type requires the VM to be stopped and deallocated first (#0), and for Premium SSD the VM size must also support Premium storage. Deleting the VM (#1) is unnecessary, because the type is changed on the existing disk. A snapshot and a region change (#2) are not needed to change the disk type within the same region. The change cannot be made while the VM is running (#3); the documented process deallocates the VM, changes the disk SKU and then starts the VM again.",
+  "x": "Disk type change: deallocate the VM, check its size supports Premium storage, change the SKU. Allowed twice per day.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 96,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.2",
+  "lvl": 2,
+  "q": "You want to enable encryption at host on an existing VM. What do you do?",
+  "o": [
+   "Register the feature on the subscription, deallocate the VM and enable the setting",
+   "Install an encryption extension inside the VM, without stopping it",
+   "Move the VM's keys to a new Key Vault",
+   "Add an encrypted disk and move the OS to it"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Encryption at host needs the EncryptionAtHost feature registered on the subscription, and an existing VM must be deallocated before you enable the setting (#0). It works on the host server, so no extension is installed inside the VM (#1); the in-guest extension is Azure Disk Encryption, which cannot be combined with encryption at host. Moving keys to a new Key Vault (#2) does not enable the feature, and encryption at host works with platform-managed keys without any vault. Adding an encrypted disk and moving the OS to it (#3) does not encrypt the temp disk and disk caches, which is what encryption at host adds.",
+  "x": "Encryption at host: register the feature, deallocate the VM, enable it. It also encrypts temp disks and caches.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 97,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.2",
+  "lvl": 1,
+  "q": "You enable disk encryption inside the guest OS. Where must the Key Vault be?",
+  "o": [
+   "In the same region and subscription as the VM",
+   "In any region, as long as it is in the same subscription",
+   "In the paired region, to survive a regional outage",
+   "Only in the VM's own resource group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Disk Encryption requires the Key Vault to be in the same Azure region and subscription as the VM (#0), and the vault must be enabled for Azure Disk Encryption for volume encryption. Any region in the same subscription (#1) is not allowed, because ADE keeps encryption secrets from crossing regional boundaries. The paired region (#2) is a different region, so the vault cannot be used there. The vault does not have to be in the VM's own resource group (#3), because only the region and subscription matter.",
+  "x": "ADE Key Vault: same region and subscription as the VM, enabled for disk encryption. ADE retires 15 September 2028.",
+  "src_ok": true,
+  "review": "out-of-outline: Azure Disk Encryption (the April 2026 outline lists encryption at host under 3.2.2, not ADE). ADE retires on September 15, 2028, and Microsoft recommends encryption at host for new VMs. The docs differ slightly: the ADE overview says same region and subscription, while the key vault setup page says same region and tenant. https://learn.microsoft.com/en-us/azure/virtual-machines/windows/disk-encryption-overview",
+  "changes": ""
+ },
+ {
+  "wid": 98,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 2,
+  "q": "An autoscaling scale set drops to one VM at night, and you want at least two at all times. What do you change?",
+  "o": [
+   "The minimum instance count in the autoscale settings",
+   "The threshold of the scale-in rule in the autoscale settings",
+   "The scale set's scale-in policy",
+   "The size of the VMs in the scale set"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The minimum instance count in the autoscale settings (#0) is the floor that autoscale never goes below, so setting it to 2 keeps at least two VMs at all times. Changing the scale-in rule threshold (#1) only changes when scale-in starts, and the set could still shrink to a minimum of one. The scale-in policy (#2) decides which VM is removed during scale-in, not how many remain. The VM size (#3) changes each instance's capacity but not the number of instances.",
+  "x": "Autoscale floor is the minimum instance count; the scale-in policy only picks which VM is removed.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 99,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 1,
+  "q": "When the scale set scales in, you want the newest VM removed first. What do you configure?",
+  "o": [
+   "A NewestVM scale-in policy",
+   "An OldestVM scale-in policy",
+   "The default policy",
+   "Scale-in protection"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The NewestVM scale-in policy (#0) removes the most recently created VM first, after balancing VMs across availability zones in a zone-spanning scale set. The OldestVM policy (#1) does the opposite and removes the oldest VM first. The default policy (#2) balances across zones and fault domains before deleting the VM with the highest instance ID, so it does not explicitly target the newest VM. Scale-in protection (#3) stops specific VMs from being removed but does not set the order for the others.",
+  "x": "Scale-in policies: Default, NewestVM, OldestVM. All balance across zones first, and protected VMs are skipped.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 100,
+  "type": "single",
+  "s": 10,
+  "obj": "3.2.7",
+  "lvl": 2,
+  "q": "You want an autoscaling scale set that includes different VM sizes and spreads across availability zones. Which orchestration mode?",
+  "o": [
+   "Flexible",
+   "Uniform",
+   "Availability set",
+   "No orchestration mode is needed"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Flexible orchestration (#0) supports mixing VM sizes, including instance mix with up to five sizes, together with autoscale and spreading across availability zones. Uniform orchestration (#1) builds every instance from one VM profile, so all VMs have the same size. An availability set (#2) is not a scale set orchestration mode, and it supports neither autoscale nor availability zones. Every scale set has an orchestration mode (#3), which is chosen at creation and cannot be changed later.",
+  "x": "Mixed VM sizes, Spot plus on-demand, or adding existing VMs to a scale set: Flexible orchestration, fixed at creation.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ }
+]

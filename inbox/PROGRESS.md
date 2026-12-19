@@ -20,21 +20,18 @@ Read this first after a context refresh, then `git log --oneline`.
 ## Phase status
 - [x] Phase 1 — repo set up, material in inbox/workbook/, exam.json, objectives.md
 - [ ] Phase 2 — question bank
-  - [ ] convert 278 workbook questions (workflow: convert → verify → judge) → inbox/work/conv/
-  - [ ] author original questions to 500
-  - [ ] order bank by paper, check table
-- [ ] Phase 3 — study chapters, glossary, extras
+  - [x] 278 workbook questions converted and every key checked (conv/b01–b14.json; b10/b11 by
+        hand via inbox/work/manual/). Domains now: D0 65, D1 42, D2 62, D3 52, D4 57.
+  - [ ] author 222 original questions → inbox/work/auth/aNN.json (written by hand with
+        inbox/work/manual/aNN.py). Targets: D0 +55, D1 +53, D2 +58, D3 +43, D4 +13; 25 multi;
+        6 Yes/No series of 3 (one series per paper in the end).
+  - [ ] bank_tools.py build → per-paper table → build.py --check
+- [ ] Phase 3 — study chapters (none written yet; the workflow was stopped), glossary, extras
 - [ ] Phase 4 — build and test locally
 - [ ] Phase 5 — GitHub, Pages, Supabase
 
-## Next step (paused 2026-12-19: usage limit reached)
-Two workflows were stopped mid-run; finished agent calls are cached, so resume them:
-- Conversion: Workflow scriptPath ~/.claude/projects/-home-nehoray-Downloads-az-104/7371628e-de09-4026-895d-94ffebf86b54/workflows/scripts/convert-workbook-questions-wf_995efed1-ed7.js, resumeFromRunId wf_995efed1-ed7
-  (writes inbox/work/conv/bNN.json; batches whose verify/judge did not finish must be re-run).
-- Study chapters: .../workflows/scripts/write-study-chapters-wf_9e840f46-ac2.js, resumeFromRunId wf_9e840f46-ac2
-  (writes exam/study/NN-*.md; check each with inbox/work/check_study.py).
-If resume is unavailable (new session), re-run the same scripts; they only overwrite their own files.
-Then: `python3 inbox/work/bank_tools.py check` → count per domain/objective → author ~222 original
-questions into inbox/work/auth/aNN.json (same record shape, key "aid", "(#i)" placeholders) with a
-convert→verify→judge style workflow → `bank_tools.py build` → table → build.py --check.
-Tools ready: inbox/work/dump_workbook.js, parse_wb.py, extract_en.py (wb_text/), check_study.py, bank_tools.py.
+**Work without agents or workflows** — the user asked for this on 2026-12-19.
+
+## Next step
+Write inbox/work/manual/a01.py … a12.py (authored batches, allocation in the plan below), run
+each, then `python3 inbox/work/bank_tools.py check`.

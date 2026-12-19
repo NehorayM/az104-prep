@@ -1,0 +1,442 @@
+[
+ {
+  "wid": 181,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.4",
+  "lvl": 2,
+  "q": "Case study — Case 1: a logistics company. The company has one Entra tenant and two subscriptions, Production and Development, both under the company's management group. There are no on-premises servers. Requirements: • All resources must be in West Europe or North Europe only. • Every resource, including existing ones, must have a cost-center tag that comes from its resource group. • The operations team must manage the VMs in the Production subscription, but must not change the networks. • The finance team must see the costs of both subscriptions, with no ability to change anything. • Accidental deletion of the central resource group in Production must be prevented, while still allowing changes to it. • Contractors from a partner company are invited as guests, and only from that company's domain. • Minimal administrative effort and least privilege. Question: How do you meet the contractor requirement?",
+  "o": [
+   "In external collaboration settings, allow invitations only to the partner's domain",
+   "Create internal member users for the contractors, with the partner's suffix",
+   "A Conditional Access policy that blocks guest sign-in from other domains",
+   "An administrative unit for contractors, with an admin who invites only from the partner domain"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The external collaboration settings in Microsoft Entra ID hold the collaboration restrictions, where an allow list limits B2B invitations to the partner's domain only (#0). Creating internal member accounts for contractors (#1) ignores the requirement that they join as guests and adds accounts you must manage yourself. Conditional Access (#2) controls how users sign in, not which domains can be invited. An administrative unit (#3) only scopes which objects an admin manages and does not restrict invitation domains.",
+  "x": "Limit which domains can be invited → collaboration restrictions in External collaboration settings.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 182,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.2",
+  "lvl": 2,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: What do you do first with the App Service plan to allow zero-downtime deployment and autoscale, at minimal cost?",
+  "o": [
+   "Scale up to Standard",
+   "Add instances on Basic",
+   "Move to the Free tier",
+   "Move to the Isolated tier"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Standard (#0) is the cheapest tier that has both deployment slots and autoscale, and it scales out to 10 instances, which covers the 8 needed. Basic (#1) can add instances manually but has no autoscale and no slots. Free (#2) has neither slots nor scale-out. Isolated (#3) would work but costs far more than Standard, which breaks the minimal-cost requirement.",
+  "x": "Slots + autoscale start at the Standard App Service tier.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 183,
+  "type": "single",
+  "s": 12,
+  "obj": "3.4.7",
+  "lvl": 2,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: How does the app reach the database on a private address?",
+  "o": [
+   "VNet integration for the app",
+   "A private endpoint for the app in the subnet",
+   "A public IP for the database with a firewall",
+   "Access restrictions in the app for the data subnet"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "VNet integration (#0) carries the app's outbound traffic into the virtual network, so it can reach the database VM on its private IP. A private endpoint for the app (#1) gives the app a private inbound address and does nothing for the app's outbound calls. A public IP on the database (#2) breaks the requirement of a private address. Access restrictions (#3) filter inbound traffic to the app and do not connect it to the network.",
+  "x": "App Service: VNet integration = outbound; private endpoint = inbound.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 184,
+  "type": "single",
+  "s": 4,
+  "obj": "2.2.2",
+  "lvl": 1,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: Which redundancy for the images, at minimal cost?",
+  "o": [
+   "ZRS",
+   "LRS",
+   "GRS",
+   "GZRS"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "ZRS (#0) keeps three copies across availability zones in one region, so the images survive a zone outage at the lowest cost that meets the requirement. LRS (#1) keeps all copies in one datacenter, which a zone outage can take down. GRS (#2) protects against a regional outage, but its primary region copies are LRS, so a zone outage still makes the primary unavailable until failover. GZRS (#3) also survives a zone outage but costs more and adds a secondary region the requirement does not ask for.",
+  "x": "Zone outage at minimal cost → ZRS.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 185,
+  "type": "single",
+  "s": 6,
+  "obj": "2.3.6",
+  "lvl": 2,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: How do you automatically move images not read for 180 days?",
+  "o": [
+   "Enable last access time tracking and create a lifecycle rule based on last access",
+   "Create a lifecycle rule based on creation date, after 180 days",
+   "Assign an Azure Policy with the Modify effect that changes the tier",
+   "Configure object replication to a second account in Cool, and delete from the first"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A lifecycle rule can use days since last access only after last access time tracking is enabled on the account (#0), and the requirement is about images not read for 180 days. A rule on creation date (#1) would move images that are still read often. Azure Policy with Modify (#2) changes resource properties, not the access tier of individual blobs. Object replication (#3) copies blobs to another account and does not move or tier them by last read.",
+  "x": "\"Not read for N days\" → enable last access tracking + lifecycle rule.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 186,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.3",
+  "lvl": 2,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: How do admins connect to the database without a public IP?",
+  "o": [
+   "Azure Bastion with a dedicated subnet of at least /26",
+   "A public IP on the VM with an NSG allowing only the admins",
+   "An inbound NAT rule on a public load balancer to the VM",
+   "A service endpoint on the data subnet"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Bastion (#0) gives RDP or SSH to the VM over TLS from the portal, reaching the VM on its private IP; the Basic and higher SKUs need a subnet named AzureBastionSubnet of at least /26. A public IP on the VM (#1) breaks the requirement even with a restrictive NSG. An inbound NAT rule on a public load balancer (#2) publishes the VM's management port to the internet. A service endpoint (#3) connects a subnet to Azure PaaS services and gives no admin access to a VM.",
+  "x": "Admin access with no public IP on the VM → Azure Bastion.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 187,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 2,
+  "q": "Case study — Case 2: an online store. The site runs as a web app on a Basic App Service plan in West Europe. Product images are in a general-purpose storage account with LRS. The database runs on a VM in a virtual network, in a data subnet, with no public IP. Requirements: • Deploy new versions with no downtime, with a quick rollback to the previous version. • Scale automatically at peak hours, up to 8 instances. • The app must reach the database on a private address. • The images must survive an availability zone outage. Images not read for 180 days must move automatically to a cheaper tier. • Database admins must connect to the VM without a public IP. • The on-call engineer must be notified when there are more than 50 server errors in five minutes. • Minimal cost. Question: How do you alert the on-call engineer about server errors?",
+  "o": [
+   "A metric alert on the app's server errors metric, with an action group that sends a message",
+   "An activity log alert on app errors, with an action group that sends a message",
+   "A diagnostic setting sending logs to a workspace, with no alert rule",
+   "A budget on the app's resource group, with an alert message to the on-call"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "App Service emits an HTTP server errors (Http5xx) platform metric, so a metric alert with a threshold above 50 over a five-minute window, plus an action group that notifies the on-call engineer, meets the requirement (#0). The activity log (#1) records control-plane operations such as restarts and configuration changes, not HTTP errors. A diagnostic setting alone (#2) only sends data to a workspace and never notifies anyone. A budget (#3) alerts on spending, not on application errors.",
+  "x": "Threshold on a platform metric in a time window → metric alert + action group.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 188,
+  "type": "single",
+  "s": 7,
+  "obj": "2.3.1",
+  "lvl": 2,
+  "q": "Case study — Case 3: a law firm. The firm has an on-premises file server at headquarters and two branches, with 20 TB of documents. Identities come from on-premises Active Directory, synced to Entra ID. The subscription has a Windows VM named App1 in West Europe. Requirements: • Move the files to a cloud file share, and keep fast, local access at the branches. • Employees access the share with their existing identities, and folder permissions are preserved. • App1 is backed up daily, with 30-day retention. It must be possible to restore it in another region even without Microsoft declaring a disaster. • Disaster recovery for this VM is needed in North Europe, with data loss of minutes only. • Recovery must be tested once a quarter without affecting production. Question: How do you keep fast local access at the branches?",
+  "o": [
+   "Azure File Sync with a Windows server at each branch, caching hot files locally",
+   "Connect each employee directly to the cloud share, with a SAS per branch",
+   "A premium file share, which gives low latency even from the branches",
+   "A nightly download of all files to a server at each branch, with AzCopy"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure File Sync with a Windows Server at each branch (#0) caches the frequently used files locally and tiers the rest to the Azure file share, which keeps branch access fast. Connecting every employee straight to the cloud share (#1) sends all traffic over the WAN, and SAS tokens do not apply to SMB access. A premium share (#2) lowers latency inside Azure, not across the branch network link. A nightly AzCopy download (#3) creates stale copies and no two-way sync.",
+  "x": "Local cache of a cloud file share at branches → Azure File Sync with cloud tiering.",
+  "src_ok": true,
+  "review": "out-of-outline: Azure File Sync is not named in the April 17, 2026 outline; filed under 2.3.1.",
+  "changes": "case prefix; out-of-outline: Azure File Sync"
+ },
+ {
+  "wid": 189,
+  "type": "single",
+  "s": 7,
+  "obj": "2.1.5",
+  "lvl": 2,
+  "q": "Case study — Case 3: a law firm. The firm has an on-premises file server at headquarters and two branches, with 20 TB of documents. Identities come from on-premises Active Directory, synced to Entra ID. The subscription has a Windows VM named App1 in West Europe. Requirements: • Move the files to a cloud file share, and keep fast, local access at the branches. • Employees access the share with their existing identities, and folder permissions are preserved. • App1 is backed up daily, with 30-day retention. It must be possible to restore it in another region even without Microsoft declaring a disaster. • Disaster recovery for this VM is needed in North Europe, with data loss of minutes only. • Recovery must be tested once a quarter without affecting production. Question: How do employees access the share with their existing identities while keeping the permissions?",
+  "o": [
+   "Enable on-premises AD DS authentication on the account, grant a share-level role, and keep the folder permissions",
+   "Give all employees the account key through Group Policy, keeping folder permissions on the server",
+   "Create a SAS for each employee by department, with a stored access policy per department",
+   "Invite the employees as guests to the tenant and give them a share-level role by department"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Identity-based access with existing AD identities takes three steps: enable on-premises AD DS authentication on the storage account, grant a share-level RBAC role, and keep the directory and file (NTFS) permissions, which move with the files (#0). Handing out the account key (#1) gives every holder full superuser access and ignores identities. A SAS per department (#2) is not supported for SMB access and does not use the employees' identities. Inviting employees as guests (#3) is wrong because they are already synced members, and guests cannot use AD DS Kerberos access to the share.",
+  "x": "Azure Files identity access = identity source + share-level role + NTFS permissions.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 190,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.3",
+  "lvl": 3,
+  "q": "Case study — Case 3: a law firm. The firm has an on-premises file server at headquarters and two branches, with 20 TB of documents. Identities come from on-premises Active Directory, synced to Entra ID. The subscription has a Windows VM named App1 in West Europe. Requirements: • Move the files to a cloud file share, and keep fast, local access at the branches. • Employees access the share with their existing identities, and folder permissions are preserved. • App1 is backed up daily, with 30-day retention. It must be possible to restore it in another region even without Microsoft declaring a disaster. • Disaster recovery for this VM is needed in North Europe, with data loss of minutes only. • Recovery must be tested once a quarter without affecting production. Question: What do you configure for backing up App1?",
+  "o": [
+   "A Recovery Services vault in West Europe with GRS and Cross Region Restore, plus a daily policy with 30-day retention",
+   "A Recovery Services vault in North Europe with LRS, plus a daily policy with 30-day retention",
+   "A Backup vault in West Europe with ZRS, plus a daily policy with 30-day retention",
+   "Daily disk snapshots, copied to North Europe and kept for 30 days"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A VM is backed up to a Recovery Services vault in its own region, West Europe; with GRS and Cross Region Restore enabled you can restore in the paired region, North Europe, at any time, and a daily policy with 30-day retention meets the schedule (#0). A vault in North Europe (#1) cannot protect a VM in West Europe, and LRS gives no copy in another region. A Backup vault (#2) does not protect Azure VMs, which need a Recovery Services vault. Disk snapshots copied by hand (#3) are not an Azure Backup policy and add the work of managing copies.",
+  "x": "VM backup vault = same region as the VM; restore in the paired region → GRS + Cross Region Restore.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 191,
+  "type": "single",
+  "s": 23,
+  "obj": "5.2.5",
+  "lvl": 2,
+  "q": "Case study — Case 3: a law firm. The firm has an on-premises file server at headquarters and two branches, with 20 TB of documents. Identities come from on-premises Active Directory, synced to Entra ID. The subscription has a Windows VM named App1 in West Europe. Requirements: • Move the files to a cloud file share, and keep fast, local access at the branches. • Employees access the share with their existing identities, and folder permissions are preserved. • App1 is backed up daily, with 30-day retention. It must be possible to restore it in another region even without Microsoft declaring a disaster. • Disaster recovery for this VM is needed in North Europe, with data loss of minutes only. • Recovery must be tested once a quarter without affecting production. Question: What provides disaster recovery with data loss of minutes?",
+  "o": [
+   "Site Recovery to North Europe, with a Recovery Services vault in North Europe",
+   "Daily backup with Cross Region Restore, to a vault in West Europe",
+   "Site Recovery to North Europe, with a Recovery Services vault in West Europe",
+   "An availability set with two VMs, one in each region"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Site Recovery replicates the VM continuously, so data loss is measured in minutes, and for Azure-to-Azure replication the Recovery Services vault is created in the target region, North Europe (#0). Daily backup with Cross Region Restore (#1) can lose up to a day of data. Site Recovery with the vault in West Europe (#2) is wrong because the vault must not be in the source region; if West Europe fails, the vault fails with it. An availability set (#3) works inside one datacenter and cannot span two regions.",
+  "x": "ASR for Azure VMs: the vault lives in the target (DR) region.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 192,
+  "type": "single",
+  "s": 23,
+  "obj": "5.2.6",
+  "lvl": 1,
+  "q": "Case study — Case 3: a law firm. The firm has an on-premises file server at headquarters and two branches, with 20 TB of documents. Identities come from on-premises Active Directory, synced to Entra ID. The subscription has a Windows VM named App1 in West Europe. Requirements: • Move the files to a cloud file share, and keep fast, local access at the branches. • Employees access the share with their existing identities, and folder permissions are preserved. • App1 is backed up daily, with 30-day retention. It must be possible to restore it in another region even without Microsoft declaring a disaster. • Disaster recovery for this VM is needed in North Europe, with data loss of minutes only. • Recovery must be tested once a quarter without affecting production. Question: How do you test recovery every quarter without affecting production?",
+  "o": [
+   "A test failover to an isolated network, then cleanup",
+   "A planned failover to North Europe, then fail back",
+   "An unplanned failover to North Europe, without commit",
+   "Restore from backup in place of the VM, then revert"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A test failover (#0) creates the VM from a recovery point in an isolated network while replication keeps running, and the cleanup removes it, so production is not affected. A planned failover (#1) moves production to the other region, which is the opposite of not affecting it. An unplanned failover (#2) also brings up the VM as the active copy and stops replication from the source, even before you commit. Restoring from backup in place of the VM (#3) overwrites the production VM.",
+  "x": "DR drill without impact → test failover to an isolated network, then clean up.",
+  "src_ok": true,
+  "review": "",
+  "changes": "case prefix"
+ },
+ {
+  "wid": 193,
+  "type": "match",
+  "s": 1,
+  "obj": "1.2.3",
+  "lvl": 3,
+  "q": "These are the assignments and locks in subscription Sub1. VM VM1 is in resource group RG1. Configuration: Subscription Sub1 — User1 has the Reader role; resource group RG1 — User1 has the Contributor role; VM VM1 — User1 has the Virtual Machine Contributor role; resource group RG1 — a CanNotDelete lock. For each action by User1, does it succeed? Which option gives the correct result for every action?",
+  "o": [
+   "Restart VM1: Succeeds; Create a storage account in RG1: Succeeds; Delete VM1: Fails; Create a resource group in Sub1: Fails; Grant Reader on RG1: Fails; Remove the RG1 lock: Fails",
+   "Restart VM1: Succeeds; Create a storage account in RG1: Succeeds; Delete VM1: Succeeds; Create a resource group in Sub1: Fails; Grant Reader on RG1: Fails; Remove the RG1 lock: Fails",
+   "Restart VM1: Succeeds; Create a storage account in RG1: Succeeds; Delete VM1: Fails; Create a resource group in Sub1: Succeeds; Grant Reader on RG1: Fails; Remove the RG1 lock: Fails",
+   "Restart VM1: Succeeds; Create a storage account in RG1: Succeeds; Delete VM1: Fails; Create a resource group in Sub1: Fails; Grant Reader on RG1: Succeeds; Remove the RG1 lock: Succeeds"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Role assignments add up, so in RG1 User1 is a Contributor: the restart and the new storage account succeed, the CanNotDelete lock blocks deleting VM1 for everyone, Reader at the subscription cannot create a resource group, and Contributor cannot grant roles or remove locks because both need Microsoft.Authorization write or delete permissions (#0). Option (#1) lets the delete succeed, but a CanNotDelete lock on the resource group is inherited by every resource in it, whatever the user's role. Option (#2) lets User1 create a resource group, but creating one is a subscription-level write and User1 is only a Reader there. Option (#3) lets a Contributor grant roles and remove locks, which only Owner, User Access Administrator or another role with Microsoft.Authorization permissions can do.",
+  "x": "Contributor can do everything except Microsoft.Authorization: no role assignments, no locks.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; table as prose"
+ },
+ {
+  "wid": 194,
+  "type": "match",
+  "s": 1,
+  "obj": "1.2.3",
+  "lvl": 3,
+  "q": "User2 is a member of GroupA and GroupB. Storage account storage1 is in resource group RG1. These are the assignments: GroupA — Reader on subscription Sub1; GroupB — Storage Blob Data Reader on storage1; User2 directly — Contributor on resource group RG2. For each action by User2, does it succeed? Which option gives the correct result for every action?",
+  "o": [
+   "Read blobs in storage1 with their own identity: Succeeds; Create a container in storage1: Fails; Create a VM in RG2: Succeeds; Show the storage1 access keys: Fails; View all resources in Sub1: Succeeds",
+   "Read blobs in storage1 with their own identity: Succeeds; Create a container in storage1: Succeeds; Create a VM in RG2: Succeeds; Show the storage1 access keys: Fails; View all resources in Sub1: Succeeds",
+   "Read blobs in storage1 with their own identity: Succeeds; Create a container in storage1: Fails; Create a VM in RG2: Succeeds; Show the storage1 access keys: Succeeds; View all resources in Sub1: Succeeds",
+   "Read blobs in storage1 with their own identity: Fails; Create a container in storage1: Fails; Create a VM in RG2: Succeeds; Show the storage1 access keys: Fails; View all resources in Sub1: Succeeds"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The user's own roles and their groups' roles add up: Storage Blob Data Reader lets User2 read blob data with Entra ID, Contributor on RG2 lets them create a VM there, and Reader on Sub1 lets them view every resource, while creating a container and listing keys both fail (#0). Option (#1) lets User2 create a container, but Storage Blob Data Reader is read-only and Reader is a read-only management role. Option (#2) lets User2 show the keys, but listing keys is the listKeys action on the management plane, which Reader does not include. Option (#3) blocks reading blobs, but a data role such as Storage Blob Data Reader grants exactly that, with no key needed.",
+  "x": "Reader (management plane) ≠ data access; Storage Blob Data roles grant data access with Entra ID.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; table as prose"
+ },
+ {
+  "wid": 195,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "You created a custom role with these allowed actions and assigned it to User3 on resource group RG1: Microsoft.Compute/virtualMachines/read; Microsoft.Compute/virtualMachines/start/action; Microsoft.Compute/virtualMachines/restart/action. User3 must also stop VMs so that compute billing stops. Which action do you add?",
+  "o": [
+   "Microsoft.Compute/virtualMachines/powerOff/action",
+   "Microsoft.Compute/virtualMachines/deallocate/action",
+   "Microsoft.Compute/virtualMachines/extensions/write",
+   "Microsoft.Compute/*/read"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Deallocate (#1) stops the VM and releases its compute resources, which is what stops compute billing. powerOff (#0) only shuts down the operating system; the VM stays allocated and compute is still billed. extensions/write (#2) lets the user install and change VM extensions, which is unrelated and more than needed. Microsoft.Compute/*/read (#3) only grants read access and cannot stop anything.",
+  "x": "Stopped (allocated) is still billed; Stopped (deallocated) is not.",
+  "src_ok": true,
+  "review": "out-of-outline: custom roles are not named in the outline; filed under 1.2.2.",
+  "changes": "table as prose"
+ },
+ {
+  "wid": 196,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "In a custom role, the allowed assignment scope AssignableScopes is set to subscription Sub1 only. Where can the role be assigned?",
+  "o": [
+   "Only at the Sub1 subscription itself, not below it",
+   "In any subscription in the tenant, because a custom role belongs to the tenant",
+   "In Sub1 and in every resource group and resource inside it",
+   "In the management group above Sub1, and it is inherited from there"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "AssignableScopes sets where the role can be assigned: at that scope and at every scope below it, so with Sub1 the role can be assigned to Sub1 and to its resource groups and resources (#2). It is not limited to the subscription itself (#0), because scopes below an assignable scope are included. A custom role is stored in the tenant but is assignable only where AssignableScopes allows (#1). A management group above Sub1 (#3) is outside the assignable scope, so the role cannot be assigned there.",
+  "x": "AssignableScopes = that scope and everything under it.",
+  "src_ok": true,
+  "review": "out-of-outline: custom roles are not named in the outline; filed under 1.2.2.",
+  "changes": ""
+ },
+ {
+  "wid": 197,
+  "type": "match",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 3,
+  "q": "Management group MG1 contains Sub1. Sub1 has two resource groups: RG-Prod, which has an Env tag, and RG-Lab. These are the settings: Allowed locations (West Europe and North Europe), assigned to MG1, effect Deny; Require an Env tag on resource groups, assigned to Sub1, effect Deny; an exemption from the locations policy on RG-Lab. For each action, does it succeed? Which option gives the correct result for every action?",
+  "o": [
+   "Storage account in East US, in RG-Prod: Fails; VM in West Europe, in RG-Prod: Succeeds; Resource group with no tags, in North Europe: Fails; Storage account in East US, in RG-Lab: Succeeds",
+   "Storage account in East US, in RG-Prod: Fails; VM in West Europe, in RG-Prod: Succeeds; Resource group with no tags, in North Europe: Succeeds; Storage account in East US, in RG-Lab: Succeeds",
+   "Storage account in East US, in RG-Prod: Fails; VM in West Europe, in RG-Prod: Succeeds; Resource group with no tags, in North Europe: Fails; Storage account in East US, in RG-Lab: Fails",
+   "Storage account in East US, in RG-Prod: Succeeds; VM in West Europe, in RG-Prod: Succeeds; Resource group with no tags, in North Europe: Fails; Storage account in East US, in RG-Lab: Succeeds"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A policy assigned to a management group applies to every subscription and resource group under it, so East US is denied in RG-Prod, West Europe is allowed, the untagged resource group is denied by the tag policy, and RG-Lab's exemption lets the East US storage account through (#0). Option (#1) lets the untagged resource group through, but the tag policy targets resource groups and denies one without Env, whatever its location. Option (#2) ignores the exemption, which removes RG-Lab from the locations assignment. Option (#3) lets East US through in RG-Prod, but the MG1 assignment is inherited by Sub1 and RG-Prod.",
+  "x": "Policy assignments inherit down; an exemption removes one scope from one assignment.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; table as prose"
+ },
+ {
+  "wid": 198,
+  "type": "match",
+  "s": 2,
+  "obj": "1.3.2",
+  "lvl": 3,
+  "q": "Storage account storage1 has a ReadOnly lock. For each action, does it succeed? Which option gives the correct result for every action?",
+  "o": [
+   "Read a blob with a SAS created before the lock: Succeeds; Show the access keys in the portal: Fails; Change the account redundancy: Fails; Upload a blob as a user with Storage Blob Data Contributor: Succeeds",
+   "Read a blob with a SAS created before the lock: Succeeds; Show the access keys in the portal: Succeeds; Change the account redundancy: Fails; Upload a blob as a user with Storage Blob Data Contributor: Succeeds",
+   "Read a blob with a SAS created before the lock: Succeeds; Show the access keys in the portal: Fails; Change the account redundancy: Fails; Upload a blob as a user with Storage Blob Data Contributor: Fails",
+   "Read a blob with a SAS created before the lock: Fails; Show the access keys in the portal: Fails; Change the account redundancy: Fails; Upload a blob as a user with Storage Blob Data Contributor: Fails"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A lock applies only to management-plane operations, so data operations with a SAS or a data role still work, while listing keys (a POST that counts as a write) and changing redundancy are blocked (#0). Option (#1) lets the portal show the keys, but listKeys is a write-type action that a ReadOnly lock blocks. Option (#2) blocks the upload, but a data-plane write with Storage Blob Data Contributor is not governed by the lock. Option (#3) blocks every action, but reading through a SAS is a data operation that the lock does not touch.",
+  "x": "Locks protect the management plane only; data reads and writes still work.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings"
+ },
+ {
+  "wid": 199,
+  "type": "match",
+  "s": 3,
+  "obj": "1.3.7",
+  "lvl": 3,
+  "q": "Management group MG1 contains Sub1 and Sub2. These are the assignments: UserA — Owner on MG1; UserB — Reader on MG1; UserB — Contributor on Sub1. For each action, does it succeed? Which option gives the correct result for every action?",
+  "o": [
+   "UserB creates a VM in Sub2: Fails; UserB creates a VM in Sub1: Succeeds; UserA grants UserB Contributor in Sub2: Succeeds; UserB moves Sub1 to another management group: Fails",
+   "UserB creates a VM in Sub2: Succeeds; UserB creates a VM in Sub1: Succeeds; UserA grants UserB Contributor in Sub2: Succeeds; UserB moves Sub1 to another management group: Fails",
+   "UserB creates a VM in Sub2: Fails; UserB creates a VM in Sub1: Succeeds; UserA grants UserB Contributor in Sub2: Fails; UserB moves Sub1 to another management group: Fails",
+   "UserB creates a VM in Sub2: Fails; UserB creates a VM in Sub1: Succeeds; UserA grants UserB Contributor in Sub2: Succeeds; UserB moves Sub1 to another management group: Succeeds"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "In Sub2 UserB has only the inherited Reader role, in Sub1 UserB is a Contributor, UserA's Owner role on MG1 is inherited by both subscriptions, and moving a subscription needs role-assignment write permission on it (for example Owner) plus write permission on the management groups, which Contributor lacks (#0). Option (#1) lets UserB create a VM in Sub2, but the Contributor assignment is on Sub1 only. Option (#2) blocks UserA, but an Owner assignment on a management group flows down to every subscription in it. Option (#3) lets UserB move Sub1, but Contributor cannot write role assignments, which the move requires.",
+  "x": "Roles inherit from management groups; moving a subscription needs Owner-level rights.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; table as prose"
+ },
+ {
+  "wid": 200,
+  "type": "order",
+  "s": 12,
+  "obj": "3.4.8",
+  "lvl": 2,
+  "q": "A web app runs on a Basic plan. You want to deploy a new version with no downtime, with a fast way back. Which sequence of steps is correct?",
+  "o": [
+   "Scale the plan up to Standard → Create a deployment slot named staging → Deploy the new version to the slot and test it → Swap with production → If there is a problem, swap again",
+   "Create a deployment slot named staging → Scale the plan up to Standard → Deploy the new version to the slot and test it → Swap with production → If there is a problem, swap again",
+   "Scale the plan up to Standard → Create a deployment slot named staging → Swap with production → Deploy the new version to the slot and test it → If there is a problem, swap again",
+   "Scale the plan up to Standard → Deploy the new version to production → Create a deployment slot named staging → Swap with production → If there is a problem, swap again"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Basic has no deployment slots, so you scale up to Standard first, then create the staging slot, deploy and test there, swap, and swap back if needed, because the previous version stays in the staging slot after the swap (#0). Sequence (#1) creates the slot before scaling up, which the Basic tier does not allow. Sequence (#2) swaps before the new version is deployed and tested, so the swap would move nothing new into production. Sequence (#3) deploys straight to production, which causes the downtime the slot was meant to avoid.",
+  "x": "Slots need Standard or higher; after a swap the old version waits in the other slot.",
+  "src_ok": true,
+  "review": "",
+  "changes": "order converted to 4 full sequences; \"Put the steps in order.\" → \"Which sequence of steps is correct?\"; last step shortened"
+ }
+]

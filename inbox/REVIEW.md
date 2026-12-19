@@ -18,3 +18,36 @@ choice you may want to change.
 - **Your workbook's "update reported on November 24, 2026".** Microsoft's study guide (page
   updated 2026-11-30, read 2026-12-19) shows only the April 17, 2026 outline and announces no
   newer one. I followed Microsoft's page.
+
+## Questions from your workbook (bank ids wb-001 … wb-278)
+All 278 were converted from the English side (QS_EN) and every answer key was checked against
+Microsoft's documentation. **No key was found wrong.** What changed, and why:
+
+- **Format conversions (app shows single and multiple choice only):** the 13 matching and 5
+  ordering questions each became one question with four full candidate pairings or sequences,
+  one of them right (wb-193 … wb-210, wb-216, wb-235). Tables inside stems became plain prose.
+  Case-study questions carry the full case text in each stem. "(Choose two)" became
+  "(Select TWO.)". The options were re-ordered for letter balance; their wording is unchanged.
+- **Small wording fixes (please glance at them):**
+  - wb-058 — option "A new assignment takes effect after about 30 minutes" now reads "takes a
+    few minutes to take effect". Microsoft's documentation now says about five minutes. The
+    same 30-minute figure is in your workbook's numbers table (Azure Policy).
+  - wb-024 — "What is required?" → "What should you deploy?" (Bastion's Developer SKU needs no
+    dedicated subnet, so "required" was not strictly true).
+  - wb-079 — "overwrote a file" → "overwrote a blob" (every option is a Blob Storage feature).
+  - wb-081 — "Which authentication method?" → "Which identity-based authentication method?"
+    (the storage account key would technically also mount the share).
+  - wb-212 — "In the template from the previous question" → "In a template, the storage
+    account's location is …" (in the app the previous question is a different one).
+- **Kept, with a note on screen:** wb-145 (VM insights Map / Dependency agent) — the feature is
+  deprecated: no new onboarding since 2025-09-30, retirement 2028-06-30. The exam may still ask.
+- **Topics outside the April 2026 outline, kept and filed under the nearest objective:**
+  administrative units (wb-033), custom roles (wb-040, wb-195, wb-196), managed identities and
+  Key Vault roles (wb-042, wb-043), blob immutability and point-in-time restore (wb-066,
+  wb-067), Azure File Sync (wb-071 … wb-073, wb-188), Azure Disk Encryption (wb-097, which
+  retires 2028-09-15), VM extensions and power states (wb-016, wb-101, wb-217, wb-222), NAT
+  gateway (wb-136), site-to-site VPN (wb-272).
+- **Nuances the explanations mention but that do not change the key:** Complete deployment mode
+  is now "not recommended" in favour of deployment stacks (wb-014, wb-266); cloud-only SSPR
+  needs Entra ID P1 or Microsoft 365 Business Standard (wb-254); the asuid TXT record is
+  recommended rather than strictly required for a CNAME mapping (wb-019).

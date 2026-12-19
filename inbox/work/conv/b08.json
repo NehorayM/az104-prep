@@ -1,0 +1,433 @@
+[
+ {
+  "wid": 141,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.2",
+  "lvl": 2,
+  "q": "You need to collect Windows event logs from 50 VMs into a Log Analytics workspace. What do you configure?",
+  "o": [
+   "The Azure Monitor Agent on the VMs, and a data collection rule",
+   "A diagnostic setting on each VM, for the event logs",
+   "The activity log, which sends events from the VMs",
+   "Flow logs on the VMs' network, to the workspace"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Windows event logs live inside the guest OS, so you install the Azure Monitor Agent and create a data collection rule (#0) that names the event logs and sends them to the workspace; one rule can be associated with all 50 VMs. A diagnostic setting on each VM (#1) exports only the VM resource's platform metrics, not guest OS events, and the old Azure Diagnostics extension was retired on March 31, 2026. The activity log (#2) records control-plane operations on Azure resources, such as starting or deleting a VM, not events from inside Windows. Flow logs (#3) record IP traffic through the virtual network and contain no Windows event log entries.",
+  "x": "Guest OS data (event logs, syslog, performance counters) = Azure Monitor Agent + a data collection rule.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 142,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 2,
+  "q": "You need an alert when a certain error appears in application logs collected into a workspace. Which alert type?",
+  "o": [
+   "A log search alert",
+   "A metric alert",
+   "An activity log alert",
+   "A service health alert"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A log search alert (#0) runs a KQL query against the workspace on a schedule and fires when the results meet the condition, so it can match a specific error in application logs. A metric alert (#1) evaluates numeric metric values, not the text of log records. An activity log alert (#2) fires on control-plane events in the activity log, such as resource deletions, not on application log content. A service health alert (#3) reports Azure platform incidents and planned maintenance, not errors from your own application.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 143,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 2,
+  "q": "You want an email every time someone deletes a VM in the subscription. What do you configure?",
+  "o": [
+   "An activity log alert on VM deletion, with an action group",
+   "A metric alert on the number of VMs in the subscription, with an action group",
+   "A budget on the subscription, alerting when cost suddenly drops",
+   "A policy with the Audit effect on VM deletion, with an email"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Deleting a VM is a control-plane operation recorded in the activity log, so an activity log alert on the Delete Virtual Machine operation with an action group that sends email (#0) fires every time it happens. A metric alert (#1) watches numeric time series, while a deletion is a single management event that the activity log already records with who did it and when. A budget (#2) alerts when cost reaches a set threshold, not when cost drops, and cost data arrives hours later. Azure Policy (#3) evaluates create and update requests, the Audit effect only marks resources noncompliant, and policy has no email action.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 144,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 2,
+  "q": "When an alert fires, a workflow must run that opens a ticket in the support system. Where do you configure this?",
+  "o": [
+   "In the action group, as a Logic App or webhook action",
+   "In the alert rule itself, as an extra condition that runs the workflow",
+   "In the resource's diagnostic settings, as another log destination",
+   "Only in an alert processing rule, because only it can run actions"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An action group (#0) defines what happens when an alert fires, including notifications and actions such as a Logic App, webhook, Azure Function or Automation runbook, so the ticket workflow is added there and linked to the alert rule. The alert rule's condition (#1) only decides when the alert fires and cannot run a workflow by itself. Diagnostic settings (#2) route a resource's logs and metrics to destinations and play no part in alert actions. An alert processing rule (#3) can add action groups to fired alerts or suppress their notifications, but the actions are still defined in action groups, so it is not the only place that runs actions.",
+  "x": "Alert rule = when it fires; action group = what happens; alert processing rule = add or suppress action groups at scale.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 145,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.5",
+  "lvl": 2,
+  "q": "You want a diagram of the processes on VMs and the connections between them. What do you enable?",
+  "o": [
+   "VM insights, with the dependency map",
+   "Diagnostic settings on each VM",
+   "The VMs' platform metrics",
+   "The subscription's activity log"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Map feature of VM insights (#0) uses the Dependency agent to discover the processes running on each VM and the connections between them, and draws them as a diagram. Diagnostic settings (#1) export platform logs and metrics and draw no diagram of processes. Platform metrics (#2) are host-level numbers such as CPU percentage and network bytes, with no process or connection details. The activity log (#3) records control-plane operations on resources, not processes or network connections inside VMs.",
+  "x": "VM insights Map is being retired (no new onboarding since Sep 30, 2025; retires Jun 30, 2028).",
+  "src_ok": true,
+  "review": "VM insights Map and the Dependency agent are deprecated; kept because the exam may still ask, with a note on screen.",
+  "changes": ""
+ },
+ {
+  "wid": 146,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "In a log query you want to show only the Computer and TimeGenerated columns. Which operator?",
+  "o": [
+   "project",
+   "summarize",
+   "where",
+   "extend"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The project operator (#0) keeps only the columns you name, such as Computer and TimeGenerated, and drops the rest. The summarize operator (#1) aggregates rows into groups, for example count() by Computer, rather than selecting columns. The where operator (#2) filters rows by a condition and keeps every column. The extend operator (#3) adds a new calculated column and keeps all existing ones.",
+  "x": "Columns: project chooses, extend adds. Rows: where filters. Groups: summarize aggregates.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 147,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "You want to count how many events each computer has. Which operator?",
+  "o": [
+   "summarize",
+   "project",
+   "take",
+   "render"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The summarize operator (#0) with count() by Computer groups the rows by computer and returns one row per computer with its event count. The project operator (#1) only selects columns and does not aggregate. The take operator (#2) returns a number of arbitrary rows without grouping or counting. The render operator (#3) draws the results as a chart and does not compute the counts itself.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 148,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "A query must return only records from the last 24 hours. What do you write after where?",
+  "o": [
+   "TimeGenerated > ago(24h)",
+   "take 24",
+   "top 24 by TimeGenerated",
+   "bin(TimeGenerated, 24h)"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The ago() function returns a time relative to now, so where TimeGenerated > ago(24h) (#0) keeps only records from the last 24 hours. The take 24 operator (#1) returns 24 arbitrary rows, not a time range, and is not a where condition. The top 24 by TimeGenerated operator (#2) returns only the 24 newest records, which can miss records from the last day or include older ones. The bin(TimeGenerated, 24h) function (#3) rounds timestamps down into 24-hour buckets, usually inside summarize, and filters nothing.",
+  "x": "Time filter: where TimeGenerated > ago(24h). bin() groups time into buckets; it does not filter.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 149,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "You want to find VMs that stopped reporting to the workspace. Which table do you search?",
+  "o": [
+   "Heartbeat",
+   "Perf",
+   "AzureActivity",
+   "Event"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Azure Monitor Agent writes a record to the Heartbeat table (#0) every minute, so a VM whose latest heartbeat is several minutes old has stopped reporting. The Perf table (#1) holds performance counters only if a data collection rule collects them, so it is not a reliable health signal. The AzureActivity table (#2) holds activity log control-plane events, which do not show whether an agent is still sending data. The Event table (#3) holds Windows event log entries, which arrive irregularly and only for the logs a rule collects.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 150,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "A query starts with the Perf table, filters to the CPU counter, computes an average by computer, and ends with top 5. What does it return?",
+  "o": [
+   "The five computers with the highest average CPU",
+   "Five random rows",
+   "The average of the first five computers in the table",
+   "The last five minutes"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The query averages CPU per computer, and top 5 sorts by that average in descending order by default, so it returns the five computers with the highest average CPU (#0). Random rows (#1) come from take, not top, which always sorts. The average of the first five computers (#2) is wrong because the averaging happens first and top then picks the leaders from all computers. Nothing in the query limits time to the last five minutes (#3); the 5 in top 5 is a row count, not a time span.",
+  "src_ok": true,
+  "review": "Minor: in KQL, top needs a by clause; the stem implies top 5 by the average CPU column.",
+  "changes": ""
+ },
+ {
+  "wid": 151,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "What is the difference between take 10 and top 10 by Count?",
+  "o": [
+   "take returns any 10 rows, top returns the 10 with the highest value",
+   "No difference. Both return the first 10 rows by time order",
+   "take sorts by the column and returns 10, top returns 10 rows without sorting",
+   "top returns 10 columns by Count, take returns 10 rows"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The take 10 operator (#0) returns any 10 rows with no guaranteed order, while top 10 by Count sorts by the Count column, descending by default, and returns the 10 highest. There is a difference (#1): take does not sort at all, and top sorts by the column it is given, not by time. The roles are reversed in (#2), because take is the one that does not sort and top is the one that sorts by the column. Both operators return rows, not columns (#3), and the by Count part only names the sort column.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 152,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.2",
+  "lvl": 1,
+  "q": "What is the default data retention in a Log Analytics workspace?",
+  "o": [
+   "30 days",
+   "7 days",
+   "90 days",
+   "One year"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Tables in a Log Analytics workspace keep data for 30 days by default (#0); you can extend analytics retention up to two years and total retention, including long-term retention, up to 12 years. Seven days (#1) was the retention of the legacy Free pricing tier, not the default. Ninety days (#2) is the free default only for certain tables, such as AzureActivity and Usage, not for the workspace as a whole. One year (#3) is a value you can configure, not the default.",
+  "x": "Log Analytics: 30 days by default, analytics retention up to 2 years, total retention up to 12 years.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 153,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.1",
+  "lvl": 2,
+  "q": "You created a Recovery Services vault with LRS and backed up VMs to it. Now you want geo-redundancy. What is true?",
+  "o": [
+   "Once backups exist you cannot change it. You need a new vault, or stop protection and delete the data",
+   "You change the setting at any time, and existing backups are copied to the secondary region",
+   "You enable Cross Region Restore, which switches redundancy to GRS automatically",
+   "You replicate the vault to the secondary region and move the protected items to it"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A Recovery Services vault's storage replication type (LRS, ZRS or GRS) can be changed only before any backup is configured; after that the option is disabled, so the documented workarounds are a new vault, or stopping protection and deleting the existing backup data (#0). The setting cannot be changed at any time (#1), and existing backups are not copied to a secondary region. Cross Region Restore (#2) is available only on a vault that already uses GRS, and enabling it does not change the redundancy. There is no feature that replicates a Recovery Services vault to another region and moves its protected items (#3), and a VM is backed up to a vault in its own region.",
+  "x": "Set vault redundancy (LRS/ZRS/GRS) before protecting the first item; after that it is locked.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 154,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.1",
+  "lvl": 2,
+  "q": "You need to restore a VM in the secondary region even without Microsoft declaring a disaster. What does the vault need?",
+  "o": [
+   "Geo-redundancy and Cross Region Restore enabled",
+   "Zone redundancy and soft delete enabled",
+   "An enhanced policy with several backups a day",
+   "Enhanced soft delete with 180-day retention"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Cross Region Restore lets you restore from the paired secondary region at any time, for drills or real outages, and it is supported only on a vault that uses GRS, so you need both (#0). Zone redundancy and soft delete (#1) keep data in one region and protect against deletion, so they give no copy in a secondary region. An Enhanced policy (#2) allows several backups a day but does not make recovery points available in another region. Enhanced soft delete (#3) extends how long deleted backup data can be recovered, up to 180 days, but does nothing for restoring in another region.",
+  "x": "Restore in the paired region on demand = GRS vault + Cross Region Restore enabled.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 155,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.1",
+  "lvl": 2,
+  "q": "You tried to delete a Recovery Services vault and failed. What is the likely reason?",
+  "o": [
+   "It still contains protected items or backup data, including soft-deleted data",
+   "It has tags, which must be removed before deletion",
+   "It is in a different region from its resource group",
+   "You do not have Reader on its resource group"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A Recovery Services vault cannot be deleted while it contains protected items, backup data, soft-deleted backup data, registered servers or storage accounts, or private endpoints (#0); soft-deleted items stay for 14 days by default unless you remove them. Tags (#1) never block the deletion of a resource. A resource can be in a different region from its resource group (#2), and that never blocks deletion. Reader (#3) is a read-only role that cannot delete anything, so it is not the permission that vault deletion depends on.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 156,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.4",
+  "lvl": 2,
+  "q": "You need to restore three files from a VM backed up a week ago, without restoring the whole VM. What do you do?",
+  "o": [
+   "File recovery, which mounts the recovery point as a drive",
+   "Restore a new VM and copy the files from it",
+   "Replace the VM's disks with the disks from backup",
+   "Run a test failover of the VM to an isolated network"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "File Recovery (#0) generates a script or executable that mounts the recovery point's disks as local drives over iSCSI, so you copy just the three files; the script is valid for 12 hours. Restoring a whole new VM (#1) works, but it restores far more than needed, takes longer and goes against the requirement. Replacing the VM's disks (#2) overwrites the current disks with week-old data and loses every change made since. Test failover (#3) is an Azure Site Recovery feature for replicated VMs, not a way to read files from a backup recovery point.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 157,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.4",
+  "lvl": 2,
+  "q": "You want to test a VM backup without touching the original running VM. Which restore option?",
+  "o": [
+   "Create a new VM from the recovery point",
+   "Replace the VM's existing disks",
+   "Restore files only into the existing VM",
+   "Delete the VM and restore in its place with the same name"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Creating a new VM from the recovery point (#0) builds a separate VM and leaves the original running and unchanged, which makes it the safe way to test a backup. Replacing the existing disks (#1) overwrites the original VM's disks, so it changes the production VM. Restoring files into the existing VM (#2) writes data into the original machine and tests only some files, not the whole backup. Deleting the VM and restoring in its place (#3) destroys the original VM, the opposite of the requirement.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 158,
+  "type": "single",
+  "s": 23,
+  "obj": "5.2.5",
+  "lvl": 2,
+  "q": "You configure Site Recovery for VMs in West Europe with North Europe as the target. Where do you create the Recovery Services vault?",
+  "o": [
+   "In a region other than the source, usually the target region",
+   "In the same region as the VMs, as with regular backup",
+   "In any region, as long as it is in the same subscription",
+   "No vault is needed, replication is configured on the VM"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "For Azure-to-Azure Site Recovery, you create the Recovery Services vault in any region except the source region, and the target region (#0) is a common choice so that the vault survives an outage in the source. Placing the vault in the VMs' region (#1) is the rule for Azure Backup, but Site Recovery does not allow the source region. Any region (#2) is wrong because the source region is excluded, and the replicated VMs can even be in another subscription of the same Microsoft Entra tenant. A Recovery Services vault is required (#3), because replication is enabled and managed from the vault.",
+  "x": "Azure Backup: vault in the VM's region. Site Recovery: vault in any region except the source.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 159,
+  "type": "single",
+  "s": 23,
+  "obj": "5.2.6",
+  "lvl": 2,
+  "q": "What is the correct order after a disaster in the primary region?",
+  "o": [
+   "Failover to the secondary, commit, re-protect, then fail back to the primary",
+   "Re-protect, failover to the secondary, commit, then fail back",
+   "Commit, failover to the secondary, fail back, then re-protect",
+   "Failover to the secondary, fail back, commit, then re-protect"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "After a disaster you fail over to the secondary region, commit to finalize the recovery point, re-protect so the VM replicates back to the primary, and fail back when the primary is healthy (#0); you then re-protect again to restore the original direction. Re-protect cannot come first (#1), because it reverses the replication direction and needs a committed failover. Commit (#2) finalizes a failover, so it cannot happen before the failover, and failback is impossible before re-protect. Failback (#3) needs the VM to be replicating back to the primary, so it cannot come before commit and re-protect.",
+  "x": "Site Recovery order: Failover → Commit → Re-protect → Failback → Re-protect.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 160,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.1",
+  "lvl": 1,
+  "q": "In which vault do you back up a file share?",
+  "o": [
+   "Recovery Services vault",
+   "Backup vault",
+   "Key Vault",
+   "You cannot back up a file share"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Files backup, in both the snapshot tier and the vaulted tier, is configured in a Recovery Services vault (#0), the same vault type used for Azure VMs and SQL Server in Azure VMs. A Backup vault (#1) protects other workloads, such as Azure Blobs, Azure Disks, Azure Database for PostgreSQL and AKS, not Azure Files. Azure Key Vault (#2) stores keys, secrets and certificates and does not hold backups. Azure Files backup is fully supported (#3), with scheduled backups, retention policies and file-level restore.",
+  "x": "Recovery Services vault: VMs, SQL/SAP HANA in VMs, Azure Files, MARS. Backup vault: Blobs, Disks, PostgreSQL, AKS.",
+  "src_ok": true,
+  "review": "Doc wording conflict, key stands: the Azure Backup What's new entries for Azure Files vaulted backup GA say data is stored in 'the Backup vault', but the Azure Files backup overview (https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview) and the October 2026 cross-tenant restore entry list Azure Files as a Recovery Services vault workload.",
+  "changes": ""
+ }
+]

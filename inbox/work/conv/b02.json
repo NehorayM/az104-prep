@@ -71,7 +71,7 @@
   "s": 15,
   "obj": "4.2.3",
   "lvl": 2,
-  "q": "You want remote access to VMs with no public IP and no ports open to the internet. What is required?",
+  "q": "You want remote access to VMs with no public IP and no ports open to the internet. What should you deploy?",
   "o": [
    "A public load balancer with an inbound NAT rule per VM",
    "Azure Bastion with a dedicated subnet of at least /26",
@@ -84,8 +84,8 @@
   "w": "Azure Bastion (#1) gives RDP and SSH access to VMs over TLS through their private IPs, and the Basic, Standard and Premium SKUs need a dedicated subnet named AzureBastionSubnet of /26 or larger. A public load balancer with inbound NAT rules (#0) publishes RDP or SSH ports to the internet, which the requirement forbids. A public IP on each VM (#2) breaks the no-public-IP requirement, even when an NSG limits the source addresses. A service endpoint (#3) secures traffic from a subnet to Azure PaaS services and provides no remote access to VMs.",
   "x": "Bastion Basic, Standard and Premium: dedicated subnet named AzureBastionSubnet, /26 or larger.",
   "src_ok": true,
-  "review": "Ambiguity (minor): the Bastion Developer SKU needs no AzureBastionSubnet and no public IP, so 'required' holds only for Basic, Standard and Premium. Consider 'What do you deploy?' or naming the SKU. https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
-  "changes": ""
+  "review": "",
+  "changes": "\"What is required?\" → \"What should you deploy?\" (the Developer SKU of Bastion needs no dedicated subnet)"
  },
  {
   "wid": 25,

@@ -1,0 +1,442 @@
+[
+ {
+  "wid": 201,
+  "type": "order",
+  "s": 2,
+  "obj": "1.3.3",
+  "lvl": 2,
+  "q": "You want every resource in the subscription, including existing ones, to get the CostCenter tag from its resource group. Which sequence of steps is correct?",
+  "o": [
+   "Choose a policy definition with the Modify effect that copies the tag → Assign it on the subscription, with a managed identity that has permission to change tags → Wait for the compliance evaluation to mark existing resources as non-compliant → Create a remediation task for the existing resources",
+   "Choose a policy definition with the Modify effect that copies the tag → Create a remediation task for the existing resources → Assign it on the subscription, with a managed identity that has permission to change tags → Wait for the compliance evaluation to mark existing resources as non-compliant",
+   "Choose a policy definition with the Modify effect that copies the tag → Wait for the compliance evaluation to mark existing resources as non-compliant → Assign it on the subscription, with a managed identity that has permission to change tags → Create a remediation task for the existing resources",
+   "Choose a policy definition with the Append effect that copies the tag → Assign it on the subscription, with a managed identity that has permission to change tags → Wait for the compliance evaluation to mark existing resources as non-compliant → Create a remediation task for the existing resources"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Modify can add or replace a tag and, through a remediation task that runs with the assignment's managed identity, fix resources that already exist, so you pick the definition, assign it with an identity, let evaluation find the non-compliant resources, then remediate (#0). Sequence (#1) creates the remediation task before there is an assignment, and a remediation task always belongs to an assignment. Sequence (#2) waits for an evaluation before assigning, but nothing is evaluated until the policy is assigned. Sequence (#3) uses Append, which acts only when a resource is created or updated and cannot be remediated on existing resources.",
+  "x": "Existing resources are fixed only by a remediation task (Modify or DeployIfNotExists).",
+  "src_ok": true,
+  "review": "",
+  "changes": "order converted to 4 full sequences"
+ },
+ {
+  "wid": 202,
+  "type": "order",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "You want the five computers with the most error events in the last 24 hours. Which sequence of query stages is correct?",
+  "o": [
+   "Event table → where (error level, last 24 hours) → summarize count() by Computer → sort by count descending → take 5",
+   "Event table → summarize count() by Computer → where (error level, last 24 hours) → sort by count descending → take 5",
+   "Event table → where (error level, last 24 hours) → summarize count() by Computer → take 5 → sort by count descending",
+   "Event table → where (error level, last 24 hours) → sort by count descending → summarize count() by Computer → take 5"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A KQL query flows left to right: start from the table, filter with where, count per computer with summarize, sort from high to low and take the first five, and the last two stages together are what top does (#0). Sequence (#1) summarizes before filtering, so the error level and time columns no longer exist when where runs. Sequence (#2) takes five arbitrary rows before sorting, so they are not the top five. Sequence (#3) sorts before summarize, and summarize does not keep that order, so take would again return arbitrary rows.",
+  "x": "Filter early (where), aggregate (summarize), then sort + take, or top.",
+  "src_ok": true,
+  "review": "",
+  "changes": "order converted to 4 full sequences; operator names moved into each step"
+ },
+ {
+  "wid": 203,
+  "type": "order",
+  "s": 23,
+  "obj": "5.2.6",
+  "lvl": 2,
+  "q": "You set up disaster recovery for a VM, and at the end you move to the secondary region for good. Which sequence of steps is correct?",
+  "o": [
+   "Enable replication to the secondary region → Run a test failover to an isolated network and clean it up → Fail over to the secondary region → Commit the failover → Re-protect (reverse replication)",
+   "Enable replication to the secondary region → Fail over to the secondary region → Run a test failover to an isolated network and clean it up → Commit the failover → Re-protect (reverse replication)",
+   "Enable replication to the secondary region → Run a test failover to an isolated network and clean it up → Fail over to the secondary region → Re-protect (reverse replication) → Commit the failover",
+   "Run a test failover to an isolated network and clean it up → Enable replication to the secondary region → Fail over to the secondary region → Commit the failover → Re-protect (reverse replication)"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Replication comes first, the test failover proves recovery without touching production, then you fail over, commit to the chosen recovery point and re-protect so the VM replicates back for a future failback (#0). Sequence (#1) runs the drill after the real failover, when it no longer protects you from surprises. Sequence (#2) re-protects before committing, but Site Recovery requires the failover to be committed before reverse replication can start. Sequence (#3) runs a test failover before replication exists, so there is no recovery point to fail over to.",
+  "x": "ASR order: replicate → test failover → failover → commit → re-protect.",
+  "src_ok": true,
+  "review": "",
+  "changes": "order converted to 4 full sequences; step wording shortened"
+ },
+ {
+  "wid": 204,
+  "type": "order",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 1,
+  "q": "A template has three resources with these dependencies (dependsOn): VM VM1 depends on network interface NIC1; NIC1 depends on network VNet1; VNet1 depends on nothing. In which order are the resources created?",
+  "o": [
+   "VNet1 → NIC1 → VM1",
+   "VM1 → NIC1 → VNet1",
+   "NIC1 → VNet1 → VM1",
+   "All three at the same time, in parallel"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Resource Manager creates a resource only after every resource in its dependsOn is ready, so VNet1 comes first, then NIC1, then VM1 (#0). Order (#1) is the reverse, creating each resource before the one it depends on. Order (#2) creates NIC1 before the network it must attach to. Parallel creation (#3) is what happens only to resources with no dependency between them.",
+  "x": "dependsOn forces order; resources without dependencies deploy in parallel.",
+  "src_ok": true,
+  "review": "",
+  "changes": "table as prose; order converted to 4 candidate sequences"
+ },
+ {
+  "wid": 205,
+  "type": "match",
+  "s": 4,
+  "obj": "2.2.2",
+  "lvl": 3,
+  "q": "Match the redundancy type to each requirement. Choose the cheapest option that meets the requirement. Requirements: cheapest, three copies in one datacenter; survives an availability zone failure, with no need for a copy in another region; a copy in another region, and reading from the secondary even without failover; survives a zone failure and also a whole region failure, without reading from the secondary; a copy in another region, and use of the archive tier. Which option matches every requirement correctly?",
+  "o": [
+   "Cheapest, one datacenter: LRS; Zone failure only: ZRS; Other region + read the secondary: RA-GRS; Zone and region failure, no read: GZRS; Other region + archive tier: GRS",
+   "Cheapest, one datacenter: LRS; Zone failure only: ZRS; Other region + read the secondary: RA-GRS; Zone and region failure, no read: GZRS; Other region + archive tier: GZRS",
+   "Cheapest, one datacenter: LRS; Zone failure only: ZRS; Other region + read the secondary: GRS; Zone and region failure, no read: GZRS; Other region + archive tier: GRS",
+   "Cheapest, one datacenter: LRS; Zone failure only: ZRS; Other region + read the secondary: RA-GZRS; Zone and region failure, no read: RA-GZRS; Other region + archive tier: GRS"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "LRS keeps three copies in one datacenter, ZRS spreads them across zones, RA-GRS adds read access to the secondary region, GZRS covers zone and region failures, and GRS is the cheapest geo option that supports the archive tier (#0). Option (#1) uses GZRS with archive, but the archive tier is not supported with zone-redundant options (ZRS, GZRS, RA-GZRS). Option (#2) uses GRS where the secondary must be readable without failover, which needs the RA variant. Option (#3) uses RA-GZRS, which works but costs more than RA-GRS and GZRS, so it is not the cheapest for either requirement.",
+  "x": "Read the secondary → RA-*; archive tier → LRS, GRS or RA-GRS only.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; values (LRS…RA-GZRS) were in the Hebrew data only"
+ },
+ {
+  "wid": 206,
+  "type": "match",
+  "s": 21,
+  "obj": "5.1.6",
+  "lvl": 2,
+  "q": "Match the Network Watcher tool to each question: will a packet from a given address to port 3389 be allowed, and which rule decides; where traffic from a VM to a destination is sent, and which route decides; an end-to-end connection test from a VM to an address and port, including latency; continuous recording of all flows in the network, for later analysis; recording the packets themselves on a VM, for deep analysis; the list of rules that actually apply to a network interface, from both NSGs together. Which option matches every question correctly?",
+  "o": [
+   "Allowed to port 3389, which rule: IP flow verify; Where traffic is sent, which route: Next hop; End-to-end test with latency: Connection troubleshoot; Record all flows: VNet flow logs; Record packets on a VM: Packet capture; Rules that apply to a NIC: Effective security rules",
+   "Allowed to port 3389, which rule: Effective security rules; Where traffic is sent, which route: Next hop; End-to-end test with latency: Connection troubleshoot; Record all flows: VNet flow logs; Record packets on a VM: Packet capture; Rules that apply to a NIC: IP flow verify",
+   "Allowed to port 3389, which rule: IP flow verify; Where traffic is sent, which route: Next hop; End-to-end test with latency: Connection troubleshoot; Record all flows: Packet capture; Record packets on a VM: VNet flow logs; Rules that apply to a NIC: Effective security rules",
+   "Allowed to port 3389, which rule: IP flow verify; Where traffic is sent, which route: Connection troubleshoot; End-to-end test with latency: Next hop; Record all flows: VNet flow logs; Record packets on a VM: Packet capture; Rules that apply to a NIC: Effective security rules"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "IP flow verify tests one packet against the NSGs and names the deciding rule, next hop names the route and next hop type, connection troubleshoot tests a path end to end with latency, VNet flow logs record flows continuously, packet capture records the packets, and effective security rules list the combined NSG rules on a NIC (#0). Option (#1) swaps IP flow verify and effective security rules; the first answers about a single packet, the second lists all applied rules. Option (#2) swaps packet capture and flow logs; flow logs keep flow records (5-tuple and bytes), not packet contents. Option (#3) swaps next hop and connection troubleshoot; next hop does not test reachability and connection troubleshoot is not a routing lookup.",
+  "x": "One packet → IP flow verify; route → next hop; full path → connection troubleshoot.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; values were in the Hebrew data only"
+ },
+ {
+  "wid": 207,
+  "type": "match",
+  "s": 22,
+  "obj": "5.2.2",
+  "lvl": 2,
+  "q": "Match each workload to the vault type that backs it up (or manages it): virtual machines; file shares; blobs; managed disks, backing up the disk itself; a database server running inside a VM; disaster recovery replication between regions. Which option matches every workload correctly?",
+  "o": [
+   "Virtual machines: Recovery Services vault; File shares: Recovery Services vault; Blobs: Backup vault; Managed disks: Backup vault; Database server in a VM: Recovery Services vault; Cross-region DR replication: Recovery Services vault",
+   "Virtual machines: Recovery Services vault; File shares: Backup vault; Blobs: Backup vault; Managed disks: Backup vault; Database server in a VM: Recovery Services vault; Cross-region DR replication: Recovery Services vault",
+   "Virtual machines: Recovery Services vault; File shares: Recovery Services vault; Blobs: Backup vault; Managed disks: Recovery Services vault; Database server in a VM: Recovery Services vault; Cross-region DR replication: Recovery Services vault",
+   "Virtual machines: Recovery Services vault; File shares: Recovery Services vault; Blobs: Backup vault; Managed disks: Backup vault; Database server in a VM: Recovery Services vault; Cross-region DR replication: Backup vault"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The Recovery Services vault protects Azure VMs, Azure file shares and databases running inside VMs, and also manages Site Recovery, while the Backup vault protects blobs and managed disks (#0). Option (#1) sends file shares to the Backup vault, but Azure Files backup is configured in a Recovery Services vault. Option (#2) sends managed disks to the Recovery Services vault, but Azure Disk Backup of a single disk uses a Backup vault. Option (#3) puts Site Recovery in the Backup vault, which has no disaster recovery feature.",
+  "x": "RSV: VMs, Files, SQL/SAP in VM, MARS, Site Recovery. Backup vault: blobs, disks, PostgreSQL, AKS.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings"
+ },
+ {
+  "wid": 208,
+  "type": "match",
+  "s": 11,
+  "obj": "3.3.3",
+  "lvl": 1,
+  "q": "Match the compute service to each need: a container that runs every night for a few minutes, with no servers and no scaling; containerized microservices, scaling by requests and down to zero; a website with deployment slots and a custom domain, without containers; dozens of identical VMs that scale by CPU load; legacy software that needs full access to the operating system. Which option matches every need correctly?",
+  "o": [
+   "Nightly short container job: Container Instances; Microservices, scale to zero: Container Apps; Website with slots and custom domain: App Service; Dozens of identical VMs, scale by CPU: VM Scale Sets; Legacy app needing the full OS: Virtual Machines",
+   "Nightly short container job: Container Apps; Microservices, scale to zero: Container Instances; Website with slots and custom domain: App Service; Dozens of identical VMs, scale by CPU: VM Scale Sets; Legacy app needing the full OS: Virtual Machines",
+   "Nightly short container job: Container Instances; Microservices, scale to zero: Container Apps; Website with slots and custom domain: App Service; Dozens of identical VMs, scale by CPU: Virtual Machines; Legacy app needing the full OS: VM Scale Sets",
+   "Nightly short container job: Container Instances; Microservices, scale to zero: App Service; Website with slots and custom domain: Container Apps; Dozens of identical VMs, scale by CPU: VM Scale Sets; Legacy app needing the full OS: Virtual Machines"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Container Instances runs a single container on demand with no servers to manage, Container Apps adds request- and event-driven scaling down to zero, App Service hosts websites with slots and custom domains, a scale set adds identical VMs by load, and a single VM gives full OS control (#0). Option (#1) swaps the two container services; Container Instances has no built-in autoscaling or scale to zero for microservices. Option (#2) swaps the VM services; a single VM does not scale out by CPU, and the legacy app needs one controllable OS, not a scale set. Option (#3) puts the microservices on App Service and the website on Container Apps, which misses the scale-to-zero need and the slot-based site.",
+  "x": "One short container → ACI; scale by events/HTTP to zero → Container Apps.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; values were in the Hebrew data only"
+ },
+ {
+  "wid": 209,
+  "type": "match",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "Match the policy effect to each requirement: block creation of a resource that does not meet the rule; only flag resources that do not meet the rule, without blocking; add or update a tag, including on existing resources with a remediation task; deploy a diagnostic setting to a resource that has none; flag a VM that lacks a certain extension, without deploying it; temporarily turn off the rule without deleting the assignment. Which option matches every requirement correctly?",
+  "o": [
+   "Block non-compliant create: Deny; Flag only: Audit; Add or update a tag, incl. existing: Modify; Deploy a missing diagnostic setting: DeployIfNotExists; Flag a VM missing an extension: AuditIfNotExists; Turn the rule off temporarily: Disabled",
+   "Block non-compliant create: Deny; Flag only: Audit; Add or update a tag, incl. existing: Append; Deploy a missing diagnostic setting: DeployIfNotExists; Flag a VM missing an extension: AuditIfNotExists; Turn the rule off temporarily: Disabled",
+   "Block non-compliant create: Deny; Flag only: AuditIfNotExists; Add or update a tag, incl. existing: Modify; Deploy a missing diagnostic setting: DeployIfNotExists; Flag a VM missing an extension: Audit; Turn the rule off temporarily: Disabled",
+   "Block non-compliant create: Deny; Flag only: Audit; Add or update a tag, incl. existing: Modify; Deploy a missing diagnostic setting: Modify; Flag a VM missing an extension: AuditIfNotExists; Turn the rule off temporarily: Disabled"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Deny blocks, Audit flags, Modify adds or updates tags and can remediate existing resources, DeployIfNotExists deploys a missing related resource, AuditIfNotExists flags a missing related resource, and Disabled switches the rule off (#0). Option (#1) uses Append for the tag, but Append works only on create or update and cannot remediate existing resources. Option (#2) swaps Audit and AuditIfNotExists; the IfNotExists effects check a related resource such as an extension, while Audit checks the resource itself. Option (#3) uses Modify to add a diagnostic setting, but a diagnostic setting is a separate related resource, which only DeployIfNotExists can create.",
+  "x": "Tags on existing resources → Modify + remediation; missing related resource → *IfNotExists.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; values were in the Hebrew data only"
+ },
+ {
+  "wid": 210,
+  "type": "match",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 1,
+  "q": "Match the query language (KQL) operator to each action: filter rows by a condition; group and calculate, for example a count per computer; choose which columns are shown; add a calculated column; show the result as a chart; combine rows from two tables by a shared column. Which option matches every action correctly?",
+  "o": [
+   "Filter rows: where; Group and calculate: summarize; Choose columns: project; Add a calculated column: extend; Show as a chart: render; Combine two tables: join",
+   "Filter rows: where; Group and calculate: summarize; Choose columns: extend; Add a calculated column: project; Show as a chart: render; Combine two tables: join",
+   "Filter rows: where; Group and calculate: project; Choose columns: summarize; Add a calculated column: extend; Show as a chart: render; Combine two tables: join",
+   "Filter rows: take; Group and calculate: summarize; Choose columns: project; Add a calculated column: extend; Show as a chart: render; Combine two tables: union"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "where filters, summarize groups and aggregates, project chooses columns, extend adds a calculated column, render draws a chart and join combines rows from two tables on a shared column (#0). Option (#1) swaps project and extend; extend keeps every column and adds one, project keeps only the columns you name. Option (#2) swaps summarize and project; project does not group or count. Option (#3) uses take to filter and union to combine, but take returns any N rows with no condition, and union stacks tables rather than matching rows on a column.",
+  "x": "where → filter; summarize → aggregate; project → pick columns; extend → add a column.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; values were in the Hebrew data only"
+ },
+ {
+  "wid": 211,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.2",
+  "lvl": 1,
+  "q": "This is the storage account in a template: type Microsoft.Storage/storageAccounts; name from a parameter; location resourceGroup().location; sku.name Standard_LRS; kind StorageV2. The account must survive an availability zone failure. What do you change?",
+  "o": [
+   "kind, to BlobStorage, which is meant for blobs",
+   "sku.name, to Standard_ZRS",
+   "location, to another region",
+   "Add dependsOn on the network"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "Redundancy is part of the SKU name, so changing sku.name from Standard_LRS to Standard_ZRS (#1) makes the account zone-redundant. Changing kind to BlobStorage (#0) picks a legacy account type and does not change redundancy. Changing the location (#2) only puts the account in another region, still with LRS. A dependsOn on the network (#3) affects deployment order, not durability.",
+  "x": "In a template, storage redundancy lives in sku.name (Standard_LRS, Standard_ZRS…).",
+  "src_ok": true,
+  "review": "",
+  "changes": "table as prose"
+ },
+ {
+  "wid": 212,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 1,
+  "q": "In a template, the storage account's location is resourceGroup().location. The resource group is in North Europe, and the deployment was run from a computer in Israel. Where is the account created?",
+  "o": [
+   "In the region of the computer that ran the deployment",
+   "In North Europe",
+   "In the subscription's default region",
+   "In West Europe, because it is the nearest region"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "resourceGroup().location returns the region of the resource group the deployment targets, so the account is created in North Europe (#1). The computer that runs the deployment (#0) has no effect on resource locations. A subscription has no default region (#2). Nothing in Resource Manager picks the nearest region (#3); the location comes from the template.",
+  "x": "resourceGroup().location = the resource group's region.",
+  "src_ok": true,
+  "review": "",
+  "changes": "\"In the template from the previous question\" → \"In a template, the storage account's location is\" (the previous question is not next to it in the app)"
+ },
+ {
+  "wid": 213,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 2,
+  "q": "This is the network interface in a template: type Microsoft.Network/networkInterfaces; name is the prefix nic- followed by the copy number copyIndex(); copy loop with count: 3. Which interfaces are created?",
+  "o": [
+   "nic-1, nic-2, nic-3",
+   "nic-0, nic-1, nic-2",
+   "nic-3 only",
+   "nic-0 to nic-3"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "copyIndex() starts at 0, so three copies are named nic-0, nic-1 and nic-2 (#1). nic-1 to nic-3 (#0) would need an offset, written as copyIndex(1). Only nic-3 (#2) ignores that the loop creates three resources. nic-0 to nic-3 (#3) is four interfaces, one more than count.",
+  "x": "copyIndex() is zero-based; copyIndex(1) starts at 1.",
+  "src_ok": true,
+  "review": "",
+  "changes": "table as prose"
+ },
+ {
+  "wid": 214,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 2,
+  "q": "The template has: parameter deployBastion of type bool with default false; the Bastion resource has a condition equal to the value of deployBastion; the other resources (a network and a VM) have no condition. You run the deployment without giving a value for the parameter. What happens?",
+  "o": [
+   "The deployment fails, because the resource condition is not met",
+   "The deployment stops and asks for a value for the parameter",
+   "The network and the VM are deployed, and Bastion is not",
+   "All resources are deployed, including Bastion"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "The parameter takes its default, false, so the Bastion resource is skipped and the network and VM are deployed (#2). A false condition (#0) is not a failure; the resource is simply not deployed. No prompt appears (#1) because the parameter has a default value. Bastion is not deployed (#3) because its condition evaluates to false.",
+  "x": "A false condition skips the resource; it does not fail the deployment.",
+  "src_ok": true,
+  "review": "",
+  "changes": "table as prose"
+ },
+ {
+  "wid": 215,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.2",
+  "lvl": 1,
+  "q": "These are the parameters in a VM template: adminUsername, type string, default azureuser; adminPassword, type string, no default. What do you change so that the password does not appear in the deployment history?",
+  "o": [
+   "Move the password to a variable",
+   "Add a list of allowed values",
+   "Change the type to secureString",
+   "Add the password to the outputs to keep it"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "A secureString parameter (#2) is not logged or shown in the deployment history; in Bicep the same is done with the @secure() decorator, and a Key Vault reference is better still. A variable (#0) is part of the template and would expose the password in plain text. Allowed values (#1) restrict input but do not hide it. Outputs (#3) are saved in the deployment history, so putting the password there exposes it.",
+  "x": "Secrets in templates → secureString / @secure(), ideally a Key Vault reference.",
+  "src_ok": true,
+  "review": "",
+  "changes": "table as prose"
+ },
+ {
+  "wid": 216,
+  "type": "match",
+  "s": 8,
+  "obj": "3.1.1",
+  "lvl": 2,
+  "q": "The template has: parameter env with allowed values dev and prod; variable diskSku is Premium_LRS if env is prod, otherwise Standard_LRS; the disk takes its SKU from diskSku. For each value of env, what happens? Which option is correct for every value?",
+  "o": [
+   "env = prod: Premium disk; env = dev: Standard disk; env = test: Fails validation before any resource is created",
+   "env = prod: Premium disk; env = dev: Standard disk; env = test: Standard disk",
+   "env = prod: Premium disk; env = dev: Standard disk; env = test: Deploys other resources, then fails on the disk",
+   "env = prod: Standard disk; env = dev: Premium disk; env = test: Fails validation before any resource is created"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The variable gives prod a Premium disk and dev a Standard disk, and test is not in allowedValues, so the deployment is rejected at validation before anything is created (#0). Option (#1) treats test as the otherwise branch, but the parameter check runs before the variable is ever evaluated. Option (#2) starts deploying, but an invalid parameter value stops the deployment during validation. Option (#3) reverses the condition, which gives Premium to prod.",
+  "x": "allowedValues are checked at validation, before any resource is deployed.",
+  "src_ok": true,
+  "review": "",
+  "changes": "match converted to 4 full pairings; table as prose"
+ },
+ {
+  "wid": 217,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.1",
+  "lvl": 1,
+  "q": "You want to stop a VM with the Azure CLI so that compute billing stops. What do you run?",
+  "o": [
+   "az vm stop",
+   "az vm deallocate",
+   "az vm stop --skip-shutdown",
+   "az vm delete"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "az vm deallocate (#1) stops the VM and releases its compute, which stops compute billing. az vm stop (#0) only powers the VM off, so it stays allocated and billed. Adding --skip-shutdown (#2) only skips the graceful shutdown and still leaves the VM allocated. az vm delete (#3) removes the VM, which is more than stopping it.",
+  "x": "CLI: stop keeps billing, deallocate stops it. PowerShell Stop-AzVM deallocates by default.",
+  "src_ok": true,
+  "review": "out-of-outline: VM power states are not named in the outline; filed under 3.2.1.",
+  "changes": ""
+ },
+ {
+  "wid": 218,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.1",
+  "lvl": 2,
+  "q": "In PowerShell you read a network with Get-AzVirtualNetwork and added a subnet to it with Add-AzVirtualNetworkSubnetConfig. The subnet does not appear in the portal. What is missing?",
+  "o": [
+   "New-AzVirtualNetwork",
+   "Update-AzVirtualNetwork",
+   "Set-AzVirtualNetwork",
+   "Add-AzVirtualNetwork"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Add-AzVirtualNetworkSubnetConfig only changes the network object in your PowerShell session, and Set-AzVirtualNetwork (#2) writes that object back to Azure. New-AzVirtualNetwork (#0) creates a network and would fail or replace instead of updating the one you read. Update-AzVirtualNetwork (#1) is not the cmdlet that commits a changed network object. Add-AzVirtualNetwork (#3) is not the cmdlet that commits it either; the pattern is Get, change in memory, then Set.",
+  "x": "PowerShell networking pattern: Get-Az… → change the object → Set-Az….",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 219,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.4",
+  "lvl": 2,
+  "q": "In PowerShell you read a VM with Get-AzVM and changed its size in the object. Which command sends the change to Azure?",
+  "o": [
+   "Set-AzVM",
+   "New-AzVM",
+   "Restart-AzVM",
+   "Update-AzVM"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "For a VM object you changed in memory, Update-AzVM (#3) sends the new configuration, such as the size, to Azure. Set-AzVM (#0) exists but is used for operations such as generalizing or redeploying a VM, not for saving a changed object. New-AzVM (#1) creates a VM and fails because this one already exists. Restart-AzVM (#2) restarts the VM without applying the changed object.",
+  "x": "VM object changes → Update-AzVM (network objects → Set-Az…).",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 220,
+  "type": "single",
+  "s": 8,
+  "obj": "3.1.4",
+  "lvl": 1,
+  "q": "You want to deploy a Bicep file to an existing resource group from the Azure CLI. What do you run?",
+  "o": [
+   "az deployment sub create",
+   "az deployment group create",
+   "az bicep build",
+   "az deployment group what-if"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "az deployment group create (#1) deploys a Bicep file or ARM template to an existing resource group, and the CLI compiles the Bicep for you. az deployment sub create (#0) deploys at subscription scope, used for example to create resource groups. az bicep build (#2) only converts Bicep to an ARM JSON template. az deployment group what-if (#3) previews the changes without deploying.",
+  "x": "Scope decides the command: group / sub / mg / tenant.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ }
+]

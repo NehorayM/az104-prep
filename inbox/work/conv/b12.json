@@ -1,0 +1,440 @@
+[
+ {
+  "wid": 221,
+  "type": "single",
+  "s": 0,
+  "obj": "1.1.1",
+  "lvl": 1,
+  "q": "An old script that creates users uses New-AzureADUser, and it no longer works because the module is retired. What do you replace it with?",
+  "o": [
+   "New-MsolUser",
+   "New-AzureADMSUser",
+   "Add-MgUser",
+   "New-MgUser"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "The AzureAD and MSOnline modules were replaced by the Microsoft Graph PowerShell SDK, where New-MgUser (#3) creates a user (the Microsoft Entra PowerShell module, with New-EntraUser, is the other supported path). New-MsolUser (#0) belongs to the MSOnline module, which was retired in 2025 and no longer works. New-AzureADMSUser (#1) uses the old AzureAD naming, so it is not part of any supported module. There is no Add-MgUser cmdlet (#2), because Microsoft Graph PowerShell creates users with the New verb.",
+  "x": "Retired AzureAD cmdlets map to Microsoft Graph PowerShell: replace AzureAD or AzureADMS with Mg, e.g. New-AzureADUser becomes New-MgUser.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 222,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.1",
+  "lvl": 1,
+  "q": "You want to stop a VM in PowerShell but keep it allocated on the host, so the next start is fast. What do you run?",
+  "o": [
+   "Stop-AzVM",
+   "Stop-AzVM -Force",
+   "Stop-AzVM -StayProvisioned",
+   "Stop-AzVM -NoWait"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Stop-AzVM -StayProvisioned (#2) shuts down the VM but keeps it allocated on its host, so compute billing continues and the next start does not need a new allocation. Plain Stop-AzVM (#0) deallocates the VM by default, which releases the host and stops compute billing. Adding -Force (#1) only skips the confirmation prompt, so the VM is still deallocated. Adding -NoWait (#3) only returns control before the operation finishes, and the VM is still deallocated.",
+  "x": "az vm stop keeps a VM allocated, but Stop-AzVM deallocates it unless you add -StayProvisioned.",
+  "src_ok": true,
+  "review": "out-of-outline: VM power state (stop vs deallocate) in PowerShell; nearest objective 3.2.1.",
+  "changes": ""
+ },
+ {
+  "wid": 223,
+  "type": "single",
+  "s": 4,
+  "obj": "2.2.5",
+  "lvl": 2,
+  "q": "You want a local folder and a container to be identical: copy only what changed, and delete from the container files that were deleted from the folder. Which AzCopy command?",
+  "o": [
+   "azcopy copy",
+   "azcopy sync",
+   "azcopy make",
+   "azcopy remove"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "azcopy sync (#1) compares file names and last modified times, copies only new or changed files, and with --delete-destination set to true also deletes destination files that no longer exist in the source. azcopy copy (#0) transfers everything it is pointed at and never deletes anything at the destination. azcopy make (#2) only creates a container or file share. azcopy remove (#3) deletes blobs or files but does not copy any changes.",
+  "x": "azcopy sync deletes extra destination files only with --delete-destination set to true; the default is false.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 224,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.3",
+  "lvl": 2,
+  "q": "A resource has five tags. You want to add a sixth tag in PowerShell without deleting the existing ones. What do you run?",
+  "o": [
+   "New-AzTag",
+   "Update-AzTag -Operation Replace",
+   "Set-AzResource -Tag",
+   "Update-AzTag -Operation Merge"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "Update-AzTag -Operation Merge (#3) adds the new tag and keeps the existing five, updating only tags that have the same name. New-AzTag (#0) with a resource ID creates or replaces the entire tag set, so the five existing tags are lost unless you send them again. Update-AzTag -Operation Replace (#1) also replaces the whole set with only the tags you send. Set-AzResource -Tag (#2) writes exactly the tag set you pass, so passing only the new tag removes the other five.",
+  "x": "To add a tag and keep the others, use Update-AzTag -Operation Merge; Replace and New-AzTag overwrite the whole set.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 225,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "This is a query in four stages: stage 1 — the Heartbeat table; stage 2 — summarize: the last heartbeat time per computer; stage 3 — where: the last time is older than 15 minutes; stage 4 — project: computer name and last time. What does the query return?",
+  "o": [
+   "All computers that sent a heartbeat in the last 15 minutes",
+   "Computers that stopped reporting more than 15 minutes ago",
+   "The number of heartbeats per computer in the last quarter hour",
+   "Computers that restarted in the last quarter hour"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "The summarize stage gives each computer its latest heartbeat time, and the where stage keeps only computers whose latest heartbeat is older than 15 minutes, so the result is computers that stopped reporting more than 15 minutes ago (#1). Computers that sent a heartbeat in the last 15 minutes (#0) are exactly the ones the where stage removes. A number of heartbeats per computer (#2) would need a count aggregation, but this summarize takes the latest time. Nothing in the query detects restarts (#3), and a computer that restarted and reports again has a recent heartbeat, so it is filtered out.",
+  "x": "Latest heartbeat per computer, then keep only old ones: the standard query for agents that stopped reporting.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 226,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "This is a query in three stages: stage 1 — the AzureActivity table; stage 2 — where: a VM delete operation that succeeded; stage 3 — project: the time, who did it, and the resource name. What does the query return?",
+  "o": [
+   "Who deleted VMs, and when",
+   "How many VMs were deleted each day",
+   "Delete attempts that failed because of a lock",
+   "VMs that were deleted from inside the operating system"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "The AzureActivity table records management operations with the caller, so filtering on successful VM deletes and projecting the time, caller and resource name shows who deleted VMs, and when (#0). A daily count of deletions (#1) would need a summarize by day, but this query has no summarize, so it returns one row per deletion. Delete attempts blocked by a lock (#2) failed, and the where stage keeps only operations that succeeded. Actions inside the guest operating system (#3) are not Azure management operations, so the activity log does not record them.",
+  "x": "Who did what to an Azure resource, and when: query the activity log (AzureActivity) and read the Caller column.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 227,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "You ran a query in a Log Analytics workspace with no time condition, and it returns only the last hour. Why?",
+  "o": [
+   "The table's retention was set to one hour only",
+   "The query is missing take",
+   "The time range picker in the portal is set to the last hour",
+   "The agent sends data to the workspace only once an hour"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "When a query has no time filter, Log Analytics applies the time range picker, so a picker set to the last hour (#2) limits the results to that hour. Table retention (#0) is configured in days, never in hours, so it cannot explain a one-hour window. The take operator (#1) only limits the number of rows returned and has nothing to do with time. The agent (#3) sends data continuously, usually within minutes, not in hourly batches.",
+  "x": "No time filter in the query? The time range picker sets the window, and its default is the last 24 hours.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 228,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.3",
+  "lvl": 2,
+  "q": "This is a query in four stages: stage 1 — the Perf table; stage 2 — where: the CPU percentage counter; stage 3 — summarize: average per computer, in 5-minute windows (bin); stage 4 — render: a time chart (timechart). What does the result look like?",
+  "o": [
+   "One number: the CPU average of all computers together, for the whole period",
+   "A table of the five busiest computers",
+   "A pie chart of CPU by computer",
+   "A line chart with a line per computer, a point every 5 minutes"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "Summarizing the average CPU by computer and by 5-minute bin creates one time series per computer, and render timechart draws each series as a line, so you get a line per computer with a point every 5 minutes (#3). One overall average (#0) would need a summarize with no grouping, but this query groups by computer and by time. A table of the five busiest computers (#1) would need a top operator, and render turns the result into a chart, not a table. A pie chart (#2) comes from render piechart, not from render timechart.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose; added parentheses around the operator names bin and timechart."
+ },
+ {
+  "wid": 229,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 2,
+  "q": "VM1 has a public IP. These are the NSGs: NSG-Subnet, associated with the subnet of VM1, has the inbound rule priority 100: allow port 3389 from the internet; NSG-NIC, associated with the network interface of VM1, has default inbound rules only. A user tries to connect from home on port 3389. What happens?",
+  "o": [
+   "The connection is blocked by the NIC's NSG",
+   "The connection succeeds, because the subnet NSG allows it",
+   "The connection succeeds, because the default rules allow traffic from the virtual network",
+   "The connection is blocked by the subnet NSG"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Inbound traffic is checked by the subnet NSG first and then by the NIC NSG, and both must allow it; NSG-NIC has only the default rules, so DenyAllInBound at priority 65500 blocks the connection at the NIC (#0). The subnet NSG allowing port 3389 (#1) is not enough, because the NIC NSG is still evaluated and denies the traffic. The default rule AllowVnetInBound (#2) covers the VirtualNetwork service tag, such as the VNet, peered VNets and connected on-premises ranges, not traffic from the internet. The subnet NSG does not block the traffic (#3), because its priority 100 rule allows port 3389 from the internet.",
+  "x": "Inbound: subnet NSG, then NIC NSG. Outbound: NIC NSG, then subnet NSG. Traffic passes only if both allow it.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 230,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 2,
+  "q": "These are the outbound rules of VM2: NSG-NIC, associated with the network interface of VM2, has priority 100: deny port 443 to the internet; NSG-Subnet, associated with the subnet of VM2, has priority 100: allow all. VM2 tries to browse a site on port 443. What happens?",
+  "o": [
+   "Succeeds, because the subnet NSG allows all",
+   "Succeeds, because the default rule allows outbound internet at priority 65001",
+   "Blocked, because outbound the NIC NSG is evaluated first",
+   "Blocked only if the subnet NSG also denies it"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Outbound traffic is evaluated by the NIC NSG first, and its priority 100 rule denies port 443 to the internet, so the traffic is blocked (#2). The allow-all rule in the subnet NSG (#0) cannot override a deny in the NIC NSG, because both NSGs must allow the traffic. The default rule AllowInternetOutBound at priority 65001 (#1) is never reached, because the custom deny rule at priority 100 matches first. The subnet NSG does not also need to deny the traffic (#3), because a single deny in either NSG blocks it.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 231,
+  "type": "single",
+  "s": 14,
+  "obj": "4.1.4",
+  "lvl": 2,
+  "q": "The subnet of VM3 has these routes: a user-defined route (UDR) for prefix 10.20.0.0/16 with next hop firewall appliance 10.0.2.4; a route learned from the gateway (BGP) for prefix 10.20.0.0/16 with next hop virtual network gateway. VM3 sends traffic to 10.20.5.5. Where does it go?",
+  "o": [
+   "To the gateway, because a route learned from on-premises wins",
+   "It is split between the two routes",
+   "It is dropped, because there are two identical routes",
+   "To the firewall appliance, because a user-defined route wins"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "When two routes have the same prefix, Azure prefers a user-defined route over a BGP route and a BGP route over a system route, so traffic to 10.20.5.5 goes to the firewall appliance (#3). A BGP route learned from on-premises (#0) wins only over system routes, not over a UDR with the same prefix. Azure does not split traffic between a UDR and a BGP route (#1), because it picks one route by prefix length and then by route source. Equal prefixes from different sources do not cause dropped traffic (#2), because the route source priority breaks the tie.",
+  "x": "Longest prefix wins first. On equal prefixes: UDR beats BGP, and BGP beats system routes.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 232,
+  "type": "single",
+  "s": 14,
+  "obj": "4.1.4",
+  "lvl": 3,
+  "q": "VNet1 is 10.0.0.0/16. Subnet A has a route table with one route: prefix 0.0.0.0/0, next hop firewall appliance 10.0.9.4. Traffic from subnet A to subnet B in the same network does not pass through the firewall. Why?",
+  "o": [
+   "The system route 10.0.0.0/16 is more specific, so it wins",
+   "User-defined routes do not apply to traffic between subnets of the same network",
+   "IP forwarding is missing on the NIC of a VM in subnet A",
+   "The table must also be associated with the firewall's subnet"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure picks the route with the longest matching prefix first, and the system route for the VNet address space 10.0.0.0/16 is more specific than 0.0.0.0/0, so traffic between subnets follows the system route (#0). User-defined routes do apply inside a VNet (#1), and a UDR for the prefix of subnet B with the firewall as next hop would redirect that traffic. IP forwarding (#2) is needed on the firewall appliance's NIC, not on the sending VM, and it does not change which route the sender selects. Associating the route table with the firewall's subnet (#3) would affect traffic leaving the firewall, not traffic leaving subnet A.",
+  "x": "A 0.0.0.0/0 UDR does not catch traffic inside the VNet; add a UDR for the destination subnet prefix to force it through an NVA.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Table converted to prose."
+ },
+ {
+  "wid": 233,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.1",
+  "lvl": 2,
+  "q": "VNet2 is 10.1.0.0/16. It has the subnets 10.1.0.0/24 and 10.1.1.0/24. Which subnet can you add?",
+  "o": [
+   "10.1.1.128/25",
+   "10.2.0.0/24",
+   "10.1.0.0/23",
+   "10.1.2.0/24"
+  ],
+  "correct": [
+   3
+  ],
+  "w": "10.1.2.0/24 (#3) is inside the 10.1.0.0/16 address space and does not overlap 10.1.0.0/24 or 10.1.1.0/24, so it can be added. 10.1.1.128/25 (#0) is the upper half of the existing 10.1.1.0/24, so it overlaps that subnet. 10.2.0.0/24 (#1) is outside the 10.1.0.0/16 address space of the VNet. 10.1.0.0/23 (#2) covers 10.1.0.0 to 10.1.1.255, so it overlaps both existing subnets.",
+  "x": "A new subnet must sit inside the VNet address space and must not overlap any existing subnet.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 234,
+  "type": "single",
+  "s": 13,
+  "obj": "4.1.1",
+  "lvl": 2,
+  "q": "You need a subnet for 50 VMs, as small as possible. Which size?",
+  "o": [
+   "/27",
+   "/26",
+   "/25",
+   "/28"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "A /26 (#1) has 64 addresses, and after Azure reserves 5 in every subnet, 59 remain, which fits 50 VMs at the smallest size. A /27 (#0) has 32 addresses, which leaves only 27 usable. A /25 (#2) has 128 addresses (123 usable), which works but is larger than needed. A /28 (#3) has 16 addresses, which leaves only 11 usable.",
+  "x": "Usable IPs per subnet = addresses minus 5: Azure reserves the first four and the last address.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 235,
+  "type": "match",
+  "s": 13,
+  "obj": "4.1.2",
+  "lvl": 3,
+  "q": "These are three networks: VNet1 has address space 10.0.0.0/16; VNet2 has 10.1.0.0/16; VNet3 has 10.0.128.0/17. For each situation, is it possible? Which option gives the correct result for every situation?",
+  "o": [
+   "VNet1–VNet2 peering: Possible; VNet1–VNet3 peering: Not possible; VNet2–VNet3 peering: Possible; VM in VNet1 reaches VNet3 through the two peerings with VNet2, no extra configuration: Possible",
+   "VNet1–VNet2 peering: Possible; VNet1–VNet3 peering: Not possible; VNet2–VNet3 peering: Possible; VM in VNet1 reaches VNet3 through the two peerings with VNet2, no extra configuration: Not possible",
+   "VNet1–VNet2 peering: Possible; VNet1–VNet3 peering: Possible; VNet2–VNet3 peering: Possible; VM in VNet1 reaches VNet3 through the two peerings with VNet2, no extra configuration: Not possible",
+   "VNet1–VNet2 peering: Possible; VNet1–VNet3 peering: Possible; VNet2–VNet3 peering: Possible; VM in VNet1 reaches VNet3 through the two peerings with VNet2, no extra configuration: Possible"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "VNet3 (10.0.128.0/17) lies inside the 10.0.0.0/16 range of VNet1, so only that pair cannot be peered, and because peering is not transitive a VM in VNet1 cannot reach VNet3 through VNet2 without extra configuration (#1). The option that makes transit possible (#0) ignores that peering is not transitive, so transit needs an NVA or gateway in the middle network plus user-defined routes. The option that allows VNet1–VNet3 peering (#2) misses that a /17 inside a /16 is an overlap, even though the prefix lengths differ. The option where every situation is possible (#3) makes both mistakes: it ignores the overlap and assumes transitive peering.",
+  "x": "Peered VNets must not overlap (a smaller range inside a bigger one counts), and peering is never transitive.",
+  "src_ok": true,
+  "review": "Rows are judged independently; the docs require only that the two peered VNets have non-overlapping address spaces. Subnet peering (CLI, PowerShell or ARM only) can link non-overlapping subnets of VNets whose address spaces overlap, but the question is about VNet peering. https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering ; https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
+  "changes": "Table converted to prose; match converted to one single-answer question with 4 full pairing sets (row labels shortened); added the closing question."
+ },
+ {
+  "wid": 236,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.3",
+  "lvl": 2,
+  "q": "Employees connect to VMs through Azure Bastion Basic, in the browser. Now they want to connect from the native client installed on their computer. What do you do?",
+  "o": [
+   "Upgrade Bastion to the Standard SKU",
+   "Give each VM a public IP",
+   "Enlarge the Bastion subnet to /24",
+   "Open port 3389 in the NSG of the VMs' subnet"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Native client connections require the Standard or Premium SKU, so you upgrade Bastion to Standard (#0) and then enable Native Client Support on its Configuration page. A public IP on each VM (#1) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. A larger AzureBastionSubnet (#2) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (#3) does not add native client support to Bastion and exposes RDP.",
+  "x": "Bastion Basic is browser-only; native client, shareable links, custom ports and host scaling need Standard or higher.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 237,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.4",
+  "lvl": 2,
+  "q": "An admin accidentally deleted a VM's backup 20 days ago. The vault has default settings. Can you restore it?",
+  "o": [
+   "Yes, soft delete keeps it for 30 days",
+   "No, the default keeps it for 14 days",
+   "Yes, if the vault has geo-redundancy",
+   "Yes, the backup is kept until the vault is deleted"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "With default settings, soft delete keeps deleted backup data for 14 days, so a backup deleted 20 days ago is already permanently gone (#1). Soft delete does not keep data for 30 days by default (#0), because the default is 14 days and a longer period, up to 180 days, must be set before the deletion. Geo-redundant vault storage (#2) copies backup data to the paired region but does not extend the soft-delete period. Deleted backup data is not kept until the vault is deleted (#3), because it is purged when the soft-delete period ends.",
+  "x": "Azure Backup soft delete keeps data 14 days by default (configurable 14–180); the setting in force at deletion time applies.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 238,
+  "type": "single",
+  "s": 20,
+  "obj": "5.1.4",
+  "lvl": 2,
+  "q": "The subscription has 40 alert rules. You want all of them to also notify the on-call engineer, without editing each rule. What do you create?",
+  "o": [
+   "An alert processing rule at subscription scope that adds an action group",
+   "A new action group, and wait for all existing rules to pick it up automatically",
+   "A diagnostic setting for each alert rule",
+   "A policy that adds an action group to new rules"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An alert processing rule at subscription scope (#0) acts on every alert fired in that scope, so it can add the on-call action group to all 40 rules without editing them. A new action group (#1) does nothing until a rule or processing rule references it, and existing rules never pick it up automatically. Diagnostic settings (#2) route platform logs and metrics to destinations and do not add notifications to alerts. A policy that targets new rules (#3) leaves the 40 existing rules unchanged, so it does not meet the requirement.",
+  "x": "To add or suppress actions across many alert rules at once, use an alert processing rule instead of editing each rule.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 239,
+  "type": "single",
+  "s": 19,
+  "obj": "5.1.2",
+  "lvl": 1,
+  "q": "The security team wants resource logs in real time in an external security monitoring system. Where do you send them in the diagnostic settings?",
+  "o": [
+   "To a storage account",
+   "To a Log Analytics workspace",
+   "To Event Hubs",
+   "To a queue in a storage account"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Event Hubs (#2) is the diagnostic settings destination for streaming logs in near real time to external systems such as a third-party SIEM. A storage account (#0) suits low-cost archiving and auditing, not real-time streaming. A Log Analytics workspace (#1) is for queries and alerts inside Azure Monitor, not for feeding an external tool. A storage queue (#3) is not a diagnostic settings destination at all.",
+  "x": "Diagnostic settings: Log Analytics to query, storage account to archive, Event Hubs to stream to external tools.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 240,
+  "type": "single",
+  "s": 22,
+  "obj": "5.2.4",
+  "lvl": 2,
+  "q": "An update broke a VM. You want to return its disks to yesterday's recovery point and keep the same VM, with the same IP and settings. Which restore option?",
+  "o": [
+   "Create a new VM from the recovery point",
+   "Restore disks and attach them manually",
+   "Replace existing",
+   "File recovery"
+  ],
+  "correct": [
+   2
+  ],
+  "w": "Replace existing (#2) swaps the current VM's disks for the disks from the chosen recovery point and keeps the same VM, NIC, IP and settings, after Azure Backup takes a snapshot of the current state. Create a new VM (#0) builds a different VM with its own name and network settings, so it is not the same VM. Restore disks (#1) only creates disks that you must attach or swap in yourself, which is manual work rather than a built-in in-place restore. File recovery (#3) mounts the recovery point so you can copy individual files, so it does not roll back whole disks.",
+  "x": "Same VM, same IP, disks rolled back: Replace existing. The VM must still exist and use unencrypted managed disks.",
+  "src_ok": true,
+  "review": "Minor: Restore disks followed by a manual OS disk swap could also keep the same VM; Replace existing is the built-in option for this, so the key stands.",
+  "changes": ""
+ }
+]

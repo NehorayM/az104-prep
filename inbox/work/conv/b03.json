@@ -1,0 +1,440 @@
+[
+ {
+  "wid": 41,
+  "type": "single",
+  "s": 9,
+  "obj": "3.2.3",
+  "lvl": 2,
+  "q": "A user has Contributor on resource group 1 only. They try to move a VM to resource group 2 and fail. What is missing?",
+  "o": [
+   "Write permission on resource group 2 as well",
+   "Owner on resource group 1",
+   "Removing the lock from the subscription of both groups",
+   "User Access Administrator on the subscription"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Moving resources needs the moveResources action on the source resource group and write permission (Microsoft.Resources/subscriptions/resourceGroups/write) on the destination group, so the user also needs write rights on resource group 2, for example Contributor there (#0). Owner on resource group 1 (#1) adds nothing useful, because Contributor already covers the source side and the missing permission is on the target. The scenario mentions no lock (#2), and only a read-only lock on the source group, target group or subscription blocks a move. User Access Administrator (#3) only manages role assignments and reads resources, so it does not grant write on resource group 2.",
+  "x": "Move = moveResources on the source RG + write on the target RG; Contributor on both groups is enough.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 42,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.1",
+  "lvl": 2,
+  "q": "An app on a VM must read a secret from Key Vault without storing any password anywhere. The vault uses the Azure RBAC permission model. What do you do?",
+  "o": [
+   "Enable a system-assigned managed identity on the VM and give it Key Vault Secrets User on the vault",
+   "Create a service principal and store its secret in an encrypted file on the VM's disk",
+   "Copy the secret to a VM environment variable and restrict access to admins",
+   "Give the VM's managed identity Contributor on the vault, with no other role"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A system-assigned managed identity gets Microsoft Entra tokens without any stored secret, and Key Vault Secrets User is the built-in data-plane role that lets it read secret contents under the RBAC permission model (#0). A service principal secret saved in a file (#1) is still a stored credential that can leak and must be rotated. An environment variable (#2) stores the secret itself on the VM, which the requirement forbids. Contributor (#3) is a management-plane role that manages the vault but grants no data actions, so it cannot read secret values.",
+  "x": "Key Vault RBAC: Contributor manages the vault; Key Vault Secrets User reads secret values.",
+  "src_ok": true,
+  "review": "out-of-outline: managed identities and Key Vault data-plane roles are not named in the AZ-104 outline; filed under the nearest objective, built-in Azure roles (1.2.1).",
+  "changes": ""
+ },
+ {
+  "wid": 43,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "Twenty VMs need the same identity to access a storage account, and the identity must remain when a VM is deleted. Which identity?",
+  "o": [
+   "A user-assigned managed identity",
+   "A system-assigned managed identity on each VM",
+   "A separate service principal for each VM",
+   "A guest user"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A user-assigned managed identity (#0) is a standalone Azure resource that can be attached to many VMs at once and has its own lifecycle, so it survives when a VM is deleted. A system-assigned identity (#1) is tied to one resource, cannot be shared, and is deleted together with its VM. Separate service principals (#2) are twenty different identities that need secrets or certificates you must store and rotate. A guest user (#3) is an external person's account, not a workload identity for VMs.",
+  "x": "Shared identity that outlives its VMs: user-assigned. One VM, lifecycle tied to it: system-assigned.",
+  "src_ok": true,
+  "review": "out-of-outline: managed identity types are not named in the AZ-104 outline; filed under the nearest objective, assigning access to Azure resources (1.2.2).",
+  "changes": ""
+ },
+ {
+  "wid": 44,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.2",
+  "lvl": 2,
+  "q": "The only employee who owned a subscription left, and their account was deleted two months ago. A Global Administrator must take control of the subscription. What do they do?",
+  "o": [
+   "Turn on Access management for Azure resources in the Entra ID properties, then grant themselves a role on the subscription",
+   "Open a Microsoft support ticket, because an Entra role has no access to subscriptions",
+   "Restore the employee's account from the Deleted users list and sign in with it",
+   "Transfer the subscription to another tenant and grant themselves Owner there"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A Global Administrator can set Access management for Azure resources to Yes in the Microsoft Entra ID properties, which assigns them User Access Administrator at root scope (/), and then assign themselves or another user a role such as Owner on the subscription (#0). A support ticket (#1) is unnecessary, because elevated access exists exactly to regain access to subscriptions, even though Entra roles alone grant no access to Azure resources. A deleted user can be restored only within 30 days (#2), so an account deleted two months ago is permanently gone. Transferring the subscription to another tenant (#3) requires Owner on the subscription and billing ownership, which nobody has now, and it would also delete every role assignment.",
+  "x": "Lost subscription access: a Global Admin elevates in Entra ID Properties to User Access Administrator at root scope.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 45,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.1",
+  "lvl": 2,
+  "q": "A team lead must be able to assign others only the Reader role and the backup roles, and no other role. What fits?",
+  "o": [
+   "Role Based Access Control Administrator with a condition that limits the roles",
+   "User Access Administrator scoped to the resource group only",
+   "Owner scoped to the resource group, with a lock on the group",
+   "Contributor at subscription scope, together with Reader"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Role Based Access Control Administrator (#0) is the built-in role designed for delegating role assignment management, and a condition on its assignment can restrict which roles the delegate may assign, such as Reader, Backup Contributor and Backup Reader. User Access Administrator without a condition (#1) can assign any role at its scope, including Owner and User Access Administrator. Owner (#2) can also assign any role, and a lock cannot limit assignments to specific roles; it only blocks changes or deletions for everyone. Contributor (#3) excludes Microsoft.Authorization write actions, so it cannot assign roles at all, and Reader adds only read access.",
+  "x": "Delegate only some roles: Role Based Access Control Administrator plus a condition that limits the roles.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 46,
+  "type": "single",
+  "s": 1,
+  "obj": "1.2.3",
+  "lvl": 1,
+  "q": "A user wants to know their actual permissions on a resource group, including inherited ones and those received through groups. Where do they check?",
+  "o": [
+   "In Check access, on the resource group's Access control (IAM) blade",
+   "In the resource group's activity log, filtered by user name",
+   "In the policy compliance report, filtered by the user",
+   "On the user's page in Entra ID, in the roles tab"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Check access on the resource group's Access control (IAM) blade (#0), including View my access, lists the role and deny assignments that apply to the principal at that scope and those inherited from parent scopes. The activity log (#1) records control-plane operations that were performed, not the permissions someone holds. The policy compliance report (#2) shows whether resources meet Azure Policy rules and says nothing about user permissions. The roles tab on the user's Entra ID page (#3) shows Microsoft Entra directory roles, which are separate from the Azure RBAC roles that grant access to a resource group.",
+  "x": "Effective RBAC access at a scope: IAM blade, Check access. The activity log shows what was done, not who can.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 47,
+  "type": "multi",
+  "s": 0,
+  "obj": "1.1.3",
+  "lvl": 1,
+  "q": "Which two capabilities require an Entra ID Premium license, at least P1? (Select TWO.)",
+  "o": [
+   "Conditional Access",
+   "Dynamic groups",
+   "Bulk user creation",
+   "Inviting guests"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Conditional Access (#0) and dynamic groups (#1) both require Microsoft Entra ID P1, and dynamic membership groups need a P1 license for each unique user who is a member. Bulk user creation (#2) needs only the User Administrator role (or higher) and works on the Free tier. Inviting guests through B2B collaboration (#3) is also available on the Free tier.",
+  "x": "P1 unlocks Conditional Access and dynamic groups; bulk create and B2B guest invites work on Free.",
+  "src_ok": true,
+  "review": "Outdated names in the stem (kept word for word): the license is now Microsoft Entra ID P1 (the word Premium was dropped in the 2023 rename), and dynamic groups are now called dynamic membership groups. Answer is correct: https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership#license-requirements",
+  "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
+ },
+ {
+  "wid": 48,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "You assigned an Allowed locations policy to a subscription that already has resources in a disallowed region. What happens to them?",
+  "o": [
+   "They are marked non-compliant and are not deleted",
+   "They are deleted automatically within 24 hours",
+   "They are moved automatically to an allowed region",
+   "The assignment fails until the resources are removed"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Policy with the Deny effect blocks only new create and update requests, so existing resources in disallowed regions are only flagged as non-compliant in the compliance report (#0). Azure Policy has no effect that deletes resources (#1), so nothing is removed after 24 hours or at any time. Policy cannot move resources between regions (#2); a region move needs a redeployment or Azure Resource Mover. The assignment succeeds even when non-compliant resources already exist (#3), and they then appear in the compliance results.",
+  "x": "Deny stops new and updated resources only; existing ones are just marked non-compliant, never deleted or moved.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 49,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "You want to apply a policy to the whole subscription except the development resource group. What do you do?",
+  "o": [
+   "Configure an exclusion for that resource group in the assignment",
+   "Assign the policy to every resource group except development",
+   "Put a lock on the development group",
+   "Move the development group to another subscription"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A policy assignment can list excluded scopes (the notScopes property), so assigning at the subscription and excluding the development resource group (#0) covers everything else, including resource groups created later. Assigning to each resource group separately (#1) misses new resource groups and multiplies the assignments you must manage. A lock (#2) protects resources from deletion or change but does not exempt them from Azure Policy. A resource group itself cannot be moved to another subscription (#3); only its resources can, which is disruptive and unnecessary here.",
+  "x": "Carve a scope out of a policy: an exclusion in the assignment, or an exemption, which can have an expiry date.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 50,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 1,
+  "q": "You must assign 15 rules of a security standard and see one compliance score for all of them. What do you create?",
+  "o": [
+   "An initiative, meaning a set of policies",
+   "15 separate assignments at the same scope",
+   "A custom role with all the rules",
+   "A workbook that combines the rules"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An initiative, also called a policy set definition (#0), groups many policy definitions into one assignment with one aggregated compliance view. Fifteen separate assignments (#1) would work but give fifteen compliance results to track instead of one. A custom role (#2) belongs to Azure RBAC, which controls who can perform actions, not how resources must be configured. A workbook (#3) can visualize data but does not assign or evaluate policies.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 51,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.3",
+  "lvl": 1,
+  "q": "A resource group has a Department tag. A new VM with no tags was created in it. Which tags will the VM have?",
+  "o": [
+   "No tags",
+   "The Department tag from the group",
+   "The Department tag, after 24 hours",
+   "All of the subscription's tags"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Tags are not inherited from a resource group or subscription, so the new VM has no tags (#0). It does not get the group's Department tag (#1) unless a policy with the Modify effect, such as the built-in Inherit a tag from the resource group, adds it. No background process adds the tag after 24 hours (#2). Subscription tags (#3) are not inherited by resources either.",
+  "x": "Tags never inherit; use an Azure Policy with the Modify effect to copy a tag from the resource group.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 52,
+  "type": "single",
+  "s": 3,
+  "obj": "1.3.6",
+  "lvl": 1,
+  "q": "You set a monthly budget of 1000 dollars on a subscription. What happens when spending passes that amount?",
+  "o": [
+   "An alert is sent, and resources keep running",
+   "All resources in the subscription stop until the end of the month",
+   "New resources cannot be created in the subscription",
+   "The subscription is disabled until you approve the overage"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A Cost Management budget tracks spending and sends alert notifications when its thresholds are reached, while resources keep running (#0). It does not stop resources (#1); stopping them needs automation you set up yourself, for example triggered through an action group. A budget never blocks resource creation (#2); only controls such as Azure Policy or RBAC can do that. Disabling a subscription when money runs out (#3) is the spending limit of credit-based offers such as free trials, not budget behavior.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 53,
+  "type": "single",
+  "s": 3,
+  "obj": "1.3.6",
+  "lvl": 1,
+  "q": "The finance manager wants to see how much each department spent last month. All resources are tagged by department. What is the tool?",
+  "o": [
+   "Cost analysis grouped by tag",
+   "Advisor recommendations in the Cost category",
+   "The pricing calculator, with an estimate per department",
+   "The activity log, filtered by tag"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Cost analysis in Microsoft Cost Management shows actual past costs and can group or filter them by tag, so grouping last month's costs by the department tag answers the question (#0). Advisor cost recommendations (#1) suggest savings such as resizing, not spending per department. The pricing calculator (#2) estimates the future cost of planned resources, not actual spending. The activity log (#3) records control-plane operations and contains no cost data.",
+  "x": "Past spend by tag, RG or service: Cost analysis. Future estimate: pricing calculator. Savings ideas: Advisor.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 54,
+  "type": "single",
+  "s": 3,
+  "obj": "1.3.6",
+  "lvl": 1,
+  "q": "You want a list of underused VMs with a recommendation to resize or shut them down. What is the tool?",
+  "o": [
+   "Azure Advisor, Cost category",
+   "Azure Policy with the Audit effect",
+   "The pricing calculator with a size comparison",
+   "VM insights, Performance tab"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Azure Advisor's Cost category analyzes VM utilization and recommends resizing or shutting down underutilized VMs (#0). Azure Policy with the Audit effect (#1) checks configuration rules, not CPU or network usage. The pricing calculator (#2) only estimates prices for sizes you choose and has no view of actual usage. The VM insights Performance tab (#3) shows utilization charts but does not produce resize or shutdown recommendations.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 55,
+  "type": "multi",
+  "s": 2,
+  "obj": "1.3.2",
+  "lvl": 3,
+  "q": "You put a ReadOnly lock on a storage account. Which two operations will fail? (Select TWO.)",
+  "o": [
+   "Listing the access keys in the portal",
+   "Changing the account's redundancy type",
+   "Uploading a blob with an existing SAS",
+   "Reading a blob with the user's identity"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "A ReadOnly lock blocks control-plane writes and POST actions, so listing the access keys (#0), which is a POST listKeys call, and changing the redundancy setting (#1), which is a write, both fail. Uploading a blob with an existing SAS (#2) is a data-plane request to the blob endpoint, and locks do not apply to the data plane. Reading a blob with the user's Microsoft Entra identity (#3) is also a data-plane request, so it succeeds.",
+  "x": "Locks guard the control plane only; a ReadOnly lock even blocks listing keys (POST), but not blob data access.",
+  "src_ok": true,
+  "review": "",
+  "changes": "Replaced \"(Choose two)\" with \"(Select TWO.)\"."
+ },
+ {
+  "wid": 56,
+  "type": "single",
+  "s": 3,
+  "obj": "1.3.5",
+  "lvl": 1,
+  "q": "You transfer a subscription to another Entra tenant. What happens to role assignments?",
+  "o": [
+   "They are deleted and must be re-created",
+   "They move as they are, with the subscription",
+   "Only group assignments move to the new tenant",
+   "They are kept for 30 days and then deleted"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "When a subscription is transferred to another Microsoft Entra directory, all Azure role assignments and custom roles are permanently deleted, so you must re-create them in the target directory (#0). They do not move with the subscription (#1), because the users, groups and service principals they point to live in the old directory. Group assignments are deleted too (#2), and managed identities must also be re-enabled or re-created. There is no 30-day retention period (#3); the deletion is permanent and cannot be restored.",
+  "x": "Cross-tenant subscription transfer permanently deletes all role assignments and custom roles; export them first.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 57,
+  "type": "single",
+  "s": 3,
+  "obj": "1.3.7",
+  "lvl": 1,
+  "q": "What is the maximum depth of management groups below the root management group?",
+  "o": [
+   "6 levels",
+   "3 levels",
+   "10 levels",
+   "No limit"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A management group tree supports up to six levels of depth (#0), not counting the root level or the subscription level. Three levels (#1) is too low. Ten levels (#2) is too high; the related number is 10,000, the maximum count of management groups in one directory. A fixed depth limit exists, so unlimited nesting (#3) is not possible.",
+  "x": "Management groups: 6 levels below the root (root and subscriptions not counted), up to 10,000 per directory.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 58,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 2,
+  "q": "You assigned a new Deny policy, and immediately afterwards you managed to create a resource that should have been blocked. Why?",
+  "o": [
+   "A new assignment takes a few minutes to take effect",
+   "Deny applies only to resources that already exist",
+   "A remediation task is needed for Deny to apply",
+   "Deny does not apply to users with the Owner role"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A new policy assignment is not enforced the instant you save it; Microsoft's documentation says it takes around five minutes to be applied to the scope, so a request sent immediately afterwards can still succeed (#0). Deny (#1) evaluates new create and update requests; existing resources are only marked non-compliant. Remediation tasks (#2) apply only to Modify and DeployIfNotExists policies, never to Deny. Azure Policy applies to every caller regardless of role (#3), Owners included.",
+  "x": "A new or changed policy assignment needs a few minutes before it is enforced.",
+  "src_ok": true,
+  "review": "",
+  "changes": "option A \"takes effect after about 30 minutes\" → \"takes a few minutes to take effect\" (current docs: about five minutes)"
+ },
+ {
+  "wid": 59,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.2",
+  "lvl": 2,
+  "q": "You put a CanNotDelete lock on a subscription. An admin tries to delete an empty resource group. What happens?",
+  "o": [
+   "The delete fails, because the lock is inherited",
+   "The delete succeeds, because the group has no resources",
+   "The delete succeeds only for a user with Owner",
+   "The group is marked for deletion and deleted after 14 days"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Locks are inherited from parent scopes, so a CanNotDelete lock on the subscription applies to every resource group in it, and deleting the empty group fails (#0). Being empty (#1) does not matter, because the inherited lock applies to the resource group itself. A lock overrides RBAC permissions for every user, so an Owner (#2) also fails until the lock is removed. Azure has no 14-day pending deletion for resource groups (#3); the delete request is simply rejected.",
+  "x": "A lock at a parent scope applies to every child and overrides all roles, Owner included, until it is removed.",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ },
+ {
+  "wid": 60,
+  "type": "single",
+  "s": 2,
+  "obj": "1.3.1",
+  "lvl": 1,
+  "q": "A Deny policy requires a cost-center tag. What happens when someone tries to create a VM without the tag?",
+  "o": [
+   "Creation is blocked",
+   "The VM is created and gets the tag",
+   "The VM is created and marked non-compliant",
+   "The VM is created and deleted after 24 hours"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A policy with the Deny effect evaluates the create request and rejects it when the required tag is missing, so creation is blocked (#0). Adding the tag automatically (#1) is what the Modify effect does, not Deny. Creating the VM and marking it non-compliant (#2) is the Audit effect. No policy effect creates a resource and then deletes it later (#3).",
+  "src_ok": true,
+  "review": "",
+  "changes": ""
+ }
+]
