@@ -58,7 +58,7 @@ G = {
  "service endpoint": "הגדרה על Subnet: תעבורה ל-PaaS עם זהות ה-VNet. ה-Endpoint נשאר ציבורי. חינם.",
  "private endpoint": "NIC עם IP פרטי מה-Subnet שלך ל-PaaS אחד דרך Private Link. עובד גם מ-On-premises.",
  "archive": "Tier לא מקוון, הכי זול לאחסון. מינימום 180 יום וצריך Rehydration לפני קריאה.",
- "rehydrat": "החזרת Blob מ-Archive ל-Tier מקוון. Standard עד כ-15 שעות, High לרוב פחות משעה.",
+ "rehydration": "החזרת Blob מ-Archive ל-Tier מקוון. Standard עד כ-15 שעות, High לרוב פחות משעה.",
  "lifecycle management": "חוקים שמזיזים Blobs בין Tiers או מוחקים אותם לפי ימים מאז שינוי, יצירה או גישה.",
  "soft delete": "שומר נתונים שנמחקו לתקופה מוגדרת: Blobs, Containers, File shares או גיבויים.",
  "versioning": "שומר גרסה קודמת של Blob בכל כתיבה ומחיקה, אוטומטית.",
