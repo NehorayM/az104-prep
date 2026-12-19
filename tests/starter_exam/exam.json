@@ -1,0 +1,37 @@
+{
+ "id": "sample",
+ "brand": {
+  "name": "Quizforge",
+  "logo": ["QUIZ", "FORGE"],
+  "tagline": "Sample exam training, wired into an arcade.",
+  "title": "Quizforge — sample exam prep"
+ },
+ "exam": {
+  "code": "SAMPLE-101",
+  "name": "Sample Certification (replace this with your exam)",
+  "vendor": [],
+  "questionsPerExam": 10,
+  "secondsPerQuestion": 120,
+  "passPercent": 70,
+  "scale": {"min": 100, "max": 1000, "pass": 700}
+ },
+ "words": {
+  "term": "term",
+  "terms": "key terms",
+  "question": "exam question"
+ },
+ "domains": [
+  {"name": "Networking Fundamentals", "short": "Networking", "weight": 40},
+  {"name": "Security Basics", "short": "Security", "weight": 35},
+  {"name": "Operations", "short": "Operations", "weight": 25}
+ ],
+ "sections": [
+  {"name": "IP addressing & subnets", "short": "IP & subnets", "domain": 0, "emoji": "🌐"},
+  {"name": "DNS & name resolution", "short": "DNS", "domain": 0, "emoji": "🧭"},
+  {"name": "Identity & access", "short": "Identity", "domain": 1, "emoji": "🔑"},
+  {"name": "Encryption", "short": "Encryption", "domain": 1, "emoji": "🔒"},
+  {"name": "Backup & recovery", "short": "Backup", "domain": 2, "emoji": "💾"},
+  {"name": "Monitoring", "short": "Monitoring", "domain": 2, "emoji": "📈"}
+ ],
+ "cloud": {"url": "", "key": ""}
+}

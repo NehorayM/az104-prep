@@ -1,0 +1,88 @@
+{
+ "questions": [
+  {
+   "s": "IP & subnets",
+   "q": "A team needs a private network range for about 60 servers and wants the smallest standard subnet that fits them all. Which subnet should they use?",
+   "o": [["A", "/28"], ["B", "/27"], ["C", "/24"], ["D", "/26"]],
+   "a": ["D"],
+   "w": "D: a /26 holds 64 addresses, and 62 of them are usable once the network and broadcast addresses are taken out, which is enough for 60 servers. A (/28) has only 14 usable addresses and B (/27) only 30. C (/24) works, but it is four times bigger than needed."
+  },
+  {
+   "s": "IP & subnets",
+   "q": "Which of these addresses is a private IPv4 address that will not be routed on the public internet?",
+   "o": [["A", "8.8.8.8"], ["B", "11.0.0.1"], ["C", "172.16.4.10"], ["D", "100.64.300.1"]],
+   "a": ["C"],
+   "w": "C is in 172.16.0.0/12, one of the three private ranges in RFC 1918, along with 10.0.0.0/8 and 192.168.0.0/16. A and B are public addresses. D is not a valid address at all, because 300 is above 255."
+  },
+  {
+   "s": "DNS",
+   "q": "A company wants www.example.com to point at another host name rather than at an IP address. Which DNS record does this?",
+   "o": [["A", "A CNAME record"], ["B", "An A record"], ["C", "An AAAA record"], ["D", "An MX record"]],
+   "a": ["A"],
+   "w": "A: a CNAME maps one name to another name. B and C map a name to an address, IPv4 and IPv6. D names the mail servers for a domain."
+  },
+  {
+   "s": "DNS",
+   "q": "After a DNS record is changed, some users still reach the old server for an hour. What most likely explains this?",
+   "o": [["A", "The new server's firewall blocks DNS"], ["B", "The record's TTL let resolvers cache the old answer"], ["C", "The domain's registration expired"], ["D", "The MX record has a higher priority"]],
+   "a": ["B"],
+   "w": "B: resolvers keep an answer for as long as its TTL allows, so a one-hour TTL means up to an hour of old answers after a change. Lower the TTL before a planned change. A and C would break access for everyone, not just for an hour, and D only affects mail."
+  },
+  {
+   "s": "Identity",
+   "q": "A new employee needs to read reports but must not change anything. Which principle should decide their permissions?",
+   "o": [["A", "Defense in depth"], ["B", "Separation of duties"], ["C", "Single sign-on"], ["D", "Least privilege"]],
+   "a": ["D"],
+   "w": "D: least privilege means granting only what the job needs, which here is read-only access. A is about layering several controls, B splits sensitive tasks between people, and C is about how people sign in, not what they may do."
+  },
+  {
+   "s": "Identity",
+   "q": "Which TWO of these are examples of multi-factor authentication? (Select TWO.)",
+   "o": [["A", "A password and a one-time code from an app"], ["B", "A password and a security question"], ["C", "A smart card and a PIN"], ["D", "Two different passwords"], ["E", "A username and a password"]],
+   "a": ["A", "C"],
+   "w": "A and C: MFA combines different kinds of factor, meaning something you know, something you have and something you are. A pairs a password (know) with an app code (have), and C pairs a card (have) with a PIN (know). B, D and E are all things you know, so none of them adds a second factor."
+  },
+  {
+   "s": "Encryption",
+   "q": "Data must be protected while it travels between a browser and a web server. What protects it?",
+   "o": [["A", "TLS"], ["B", "Encryption at rest"], ["C", "Hashing the data"], ["D", "A stronger password policy"]],
+   "a": ["A"],
+   "w": "A: TLS encrypts data in transit, which is what HTTPS uses. B protects stored data, not data on the wire. C is one-way, so the data could never be read back, and D does nothing for traffic."
+  },
+  {
+   "s": "Encryption",
+   "q": "Which statement about symmetric encryption is correct?",
+   "o": [["A", "It uses a public key to encrypt and a private key to decrypt"], ["B", "It produces a fixed-length digest"], ["C", "The same key encrypts and decrypts"], ["D", "It cannot be used for large amounts of data"]],
+   "a": ["C"],
+   "w": "C: symmetric encryption uses one shared key in both directions, and it is fast, which is why bulk data uses it. A describes asymmetric encryption, and B describes a hash. D is backwards: symmetric encryption is the kind used for large amounts of data."
+  },
+  {
+   "s": "Backup",
+   "q": "A business can lose at most 15 minutes of data after a failure. Which metric does this requirement set?",
+   "o": [["A", "RTO"], ["B", "RPO"], ["C", "MTTR"], ["D", "SLA"]],
+   "a": ["B"],
+   "w": "B: the Recovery Point Objective is how much data you can afford to lose, measured back in time from the failure. A (RTO) is how long recovery may take, C (MTTR) is the average time to repair, and D (an SLA) is a promise about availability."
+  },
+  {
+   "s": "Backup",
+   "q": "Backups are taken every night, but nobody knows whether they can actually be restored. What should be added first?",
+   "o": [["A", "More frequent backups"], ["B", "A second copy in the same data center"], ["C", "Compression"], ["D", "Regular test restores"]],
+   "a": ["D"],
+   "w": "D: a backup is only proven by restoring it, and scheduled test restores show that both the data and the procedure work. A, B and C change how many backups there are or how big they are, but none of them shows that any backup can be restored."
+  },
+  {
+   "s": "Monitoring",
+   "q": "An operations team wants to be told automatically when a server's CPU stays above 90% for ten minutes. What should they configure?",
+   "o": [["A", "A dashboard"], ["B", "A log archive"], ["C", "An alarm on the CPU metric"], ["D", "A monthly report"]],
+   "a": ["C"],
+   "w": "C: an alarm watches a metric against a threshold over a period, and notifies someone when it is crossed. A only shows the data to someone who is already looking, and B and D arrive far too late."
+  },
+  {
+   "s": "Monitoring",
+   "q": "Which data source best answers the question \"who changed this firewall rule, and when?\"",
+   "o": [["A", "An audit log of configuration changes"], ["B", "CPU metrics"], ["C", "The application's error log"], ["D", "Network throughput graphs"]],
+   "a": ["A"],
+   "w": "A: an audit log records who did what and when, which is exactly this question. B and D measure performance, and C records the application's own failures, not administrative changes."
+  }
+ ]
+}

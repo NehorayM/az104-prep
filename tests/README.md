@@ -10,7 +10,10 @@ plays every game against it:
 - **the SAA-C03 example:** casino and blackjack, roulette, duels, exam history, the weekly
   leaderboard, and tournaments. These are the suites Skyforge runs.
 - **the starter exam:** a tournament on a 12-question bank, which has to repeat questions
-  instead of stalling.
+  instead of stalling. Its exam is kept in `tests/starter_exam/`.
+- **this app's exam (`exam/`):** the same suites against this app's own `setup.sql`, with the
+  bank-size checks (question count, exam count, which questions belong to exam 3 and to the
+  last exam) worked out from `exam/questions.json` and `exam.json`.
 
 ```bash
 tests/sql/run.sh
