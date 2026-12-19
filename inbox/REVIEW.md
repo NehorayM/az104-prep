@@ -57,17 +57,17 @@ Written to fill every objective in inbox/objectives.md to its domain weight, in 
 style. They are original, not taken from any exam dump. Each answer was checked against my
 knowledge of current Microsoft documentation; I left out any number I could not stand behind.
 Facts worth a second look, because Azure changes them:
-- au-1221/au-1223 — Backup center is now Azure Business Continuity Center; built-in backup
+- au-1223/au-1224 — Backup center is now Azure Business Continuity Center; built-in backup
   alerts need an alert processing rule to notify anyone.
-- au-1214 — platform metrics are kept 93 days.
-- au-905 … au-907 (App Service certificates) — managed certificates: no wildcard, not exportable.
-- au-1006 / au-1014 — Basic public IPs are retired; "private subnets" (no default outbound access).
-- au-701 … au-705 (Bicep) — written by name only, no code, per your workbook rule.
+- au-1212 — platform metrics are kept 93 days.
+- au-908 … au-910 (App Service TLS) — managed certificates: no wildcard, not exportable; IP based SSL for clients without SNI.
+- au-1004 / au-1014 — Basic public IPs are retired; "private subnets" (no default outbound access).
+- au-703 … au-707 (Bicep) — written by name only, no code, per your workbook rule.
 
 ## Near-duplicates (kept on purpose)
 - wb-024 and wb-186 both test Bastion for admin access without public IPs (one standalone, one
   inside case study 2).
-- au-1106 and wb-124 both test NSG rules that block load balancer health probes, from opposite
+- au-1103 and wb-124 both test NSG rules that block load balancer health probes, from opposite
   angles (the fix versus the cause).
 
 ## How the bank is ordered
