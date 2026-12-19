@@ -1,0 +1,361 @@
+[
+ {
+  "aid": 1101,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.1",
+  "lvl": 1,
+  "q": "Which priority values can you give a custom rule in a network security group?",
+  "o": [
+   "100 to 4096",
+   "1 to 100",
+   "100 to 65500",
+   "Any number from 1 to 65535"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Custom NSG rules use priorities from 100 to 4096, and lower numbers are processed first (#0). One to 100 (#1) is not the allowed range. Priorities from 65000 to 65500 (#2) belong to the default rules, which you cannot use for custom rules. Arbitrary values up to 65535 (#3) are not accepted.",
+  "x": "NSG custom rules: priority 100–4096, lowest number wins; default rules 65000+.",
+  "review": ""
+ },
+ {
+  "aid": 1102,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.1",
+  "lvl": 2,
+  "q": "Web VMs must accept HTTPS from the internet, and database VMs must accept TCP 1433 only from the web VMs. VMs are added and removed often, and you must not maintain IP addresses in rules. What should you use?",
+  "o": [
+   "Application security groups for the web and database VMs, referenced as source and destination in NSG rules",
+   "A separate NSG for every VM, with its IP address in the rules",
+   "Service tags named Web and Sql",
+   "A route table that sends database traffic through the web VMs"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Application security groups (#0) group NICs by role, so rules such as 'web ASG to database ASG on 1433' keep working as VMs join or leave. Per-VM NSGs with IP addresses (#1) are exactly the upkeep to avoid. Service tags (#2) represent Azure services or address ranges, not your own VM roles. A route table (#3) changes paths but does not filter traffic.",
+  "x": "Rules by workload role instead of IPs → application security groups.",
+  "review": ""
+ },
+ {
+  "aid": 1103,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.1",
+  "lvl": 2,
+  "q": "You add an inbound NSG rule at priority 3000 that denies all traffic from any source to the backend VMs of a public load balancer, and a rule at priority 200 that allows HTTPS from the Internet service tag. The load balancer's health probes must keep working. What else do you need?",
+  "o": [
+   "A rule that allows the AzureLoadBalancer service tag with a priority number lower than 3000",
+   "A rule that allows the Internet service tag at priority 4096",
+   "An outbound rule that allows the AzureLoadBalancer service tag",
+   "Nothing, because the default rule AllowAzureLoadBalancerInBound always applies"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Health probes come from the AzureLoadBalancer service tag, so they need an allow rule numbered lower than the deny at 3000 (#0). An allow at 4096 (#1) is evaluated after the deny, and the probes are not Internet traffic anyway. Probes are inbound to the VMs, so an outbound rule (#2) does not help. The default rule (#3) has priority 65001, so the custom deny at 3000 is matched first and blocks the probes.",
+  "x": "A broad inbound deny also blocks probes; allow AzureLoadBalancer above it.",
+  "review": ""
+ },
+ {
+  "aid": 1104,
+  "type": "multi",
+  "s": 15,
+  "obj": "4.2.1",
+  "lvl": 1,
+  "q": "Which two default inbound rules in every network security group allow traffic? (Select TWO.)",
+  "o": [
+   "AllowVNetInBound",
+   "AllowAzureLoadBalancerInBound",
+   "AllowInternetInBound",
+   "AllowRdpInBound"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Every NSG has AllowVNetInBound (#0), which allows traffic within the virtual network, and AllowAzureLoadBalancerInBound (#1), followed by DenyAllInBound. There is no AllowInternetInBound rule (#2); internet traffic is allowed only outbound by default. There is no default rule for RDP (#3); you must create one.",
+  "x": "Default inbound: VNet allow, AzureLoadBalancer allow, deny all. Default outbound: VNet, Internet, deny all.",
+  "review": ""
+ },
+ {
+  "aid": 1105,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 3,
+  "q": "The subnet NSG of VM1 has inbound rules: priority 200 allows TCP 3389 from 203.0.113.10, and priority 300 denies TCP 3389 from any source. VM1's NIC NSG has an inbound rule at priority 100 that allows TCP 3389 from any source. Who can connect to VM1 on port 3389 from the internet?",
+  "o": [
+   "Only 203.0.113.10",
+   "Any address, because the NIC NSG allows all sources",
+   "No one, because the deny at priority 300 blocks everyone",
+   "Any address except 203.0.113.10"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Inbound traffic must pass the subnet NSG and then the NIC NSG; at the subnet, 203.0.113.10 matches the allow at 200 first and every other address hits the deny at 300, and the NIC allows the rest (#0). The NIC's allow (#1) cannot help traffic the subnet NSG already denied. The deny at 300 (#2) is never reached for 203.0.113.10, because rule 200 matches first. Option (#3) reverses the result of the two subnet rules.",
+  "x": "Inbound: subnet NSG, then NIC NSG; in each, the lowest matching priority wins.",
+  "review": ""
+ },
+ {
+  "aid": 1106,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 3,
+  "q": "VM1 and VM2 are in the same subnet. The subnet's NSG has a custom inbound rule at priority 100 that denies all traffic from any source. Can VM1 connect to VM2?",
+  "o": [
+   "No, because a subnet NSG also filters traffic between VMs in the same subnet",
+   "Yes, because traffic inside a subnet never passes through its NSG",
+   "Yes, because AllowVNetInBound always overrides custom rules",
+   "Yes, but only on ports 80 and 443"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "An NSG associated with a subnet applies to all traffic entering each VM's NIC in that subnet, including traffic from neighbours in the same subnet, so the deny at 100 blocks it (#0). Traffic within a subnet is filtered (#1); there is no implicit bypass. AllowVNetInBound has priority 65000 (#2), so a custom rule at 100 is evaluated first. No ports are exempt (#3).",
+  "x": "Subnet NSG rules apply even to VM-to-VM traffic in the same subnet.",
+  "review": ""
+ },
+ {
+  "aid": 1107,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.2",
+  "lvl": 2,
+  "q": "An NSG's outbound rules allow VM1 to send HTTPS requests to an internet site. Its inbound rules include only the default rules. Will the site's responses reach VM1?",
+  "o": [
+   "Yes, because NSGs are stateful and allow the return traffic of an allowed connection",
+   "No, because DenyAllInBound blocks the responses",
+   "Only if you add an inbound rule that allows the site's IP address",
+   "Only if VM1 has a Standard public IP"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "NSGs are stateful: when an outbound connection is allowed, its return traffic is allowed automatically (#0). DenyAllInBound (#1) applies to new inbound connections, not replies to allowed ones. No inbound rule for the site (#2) is needed. The public IP SKU (#3) does not change how NSGs track connections; VM1 may even use another outbound method.",
+  "x": "NSGs are stateful: allowed flows get their replies automatically.",
+  "review": ""
+ },
+ {
+  "aid": 1108,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.3",
+  "lvl": 2,
+  "q": "A hub virtual network contains Azure Bastion with the Standard SKU. VMs are in three spoke networks that are peered with the hub. Admins must connect to all the VMs through Bastion with the least cost and effort. What should you do?",
+  "o": [
+   "Use the existing Bastion in the hub, because it can connect to VMs in peered virtual networks",
+   "Deploy Bastion in each spoke network",
+   "Add a public IP to each VM in the spokes",
+   "Create inbound NAT rules on a public load balancer for each VM"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Bastion can reach VMs in virtual networks that are peered with its own, so the hub deployment serves all three spokes (#0). A Bastion in each spoke (#1) triples the cost for no benefit. Public IPs on the VMs (#2) expose them to the internet, which Bastion exists to avoid. NAT rules on a public load balancer (#3) also publish management ports to the internet.",
+  "x": "One Bastion in the hub reaches VMs in peered VNets.",
+  "review": ""
+ },
+ {
+  "aid": 1109,
+  "type": "single",
+  "s": 15,
+  "obj": "4.2.3",
+  "lvl": 2,
+  "q": "A contractor must connect to one VM through a web browser, without having an account in the Azure portal. You use Azure Bastion. What should you use?",
+  "o": [
+   "A Bastion shareable link, which needs the Standard or Premium SKU",
+   "The Bastion native client support",
+   "A public IP on the VM, with an NSG for the contractor's address",
+   "A Bastion Developer SKU with the contractor added as a guest"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Shareable links (#0) let a user connect to a VM through Bastion in a browser without signing in to the Azure portal, and they require the Standard or Premium SKU. Native client support (#1) is for users who sign in with Azure CLI from their own computer. A public IP (#2) bypasses Bastion and exposes the VM. The Developer SKU (#3) does not offer shareable links, and adding a guest still means portal access.",
+  "x": "Browser access without a portal account → Bastion shareable link (Standard/Premium).",
+  "review": ""
+ },
+ {
+  "aid": 1110,
+  "type": "yn",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 2,
+  "q": "Series: private storage access. On-premises servers connect to VNet1 through a site-to-site VPN. Both the on-premises servers and the VMs in VNet1 must reach storage account sa1 over private addresses only, and sa1's public network access must be disabled. Solution: You enable the Microsoft.Storage service endpoint on the VMs' subnet and add the subnet as a virtual network rule on sa1. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "No (#1): a service endpoint still uses sa1's public endpoint, so public network access cannot be disabled, and it does not apply to on-premises servers at all. Yes (#0) confuses service endpoints with private endpoints.",
+  "x": "Service endpoints: public endpoint, Azure subnets only. Private endpoints: private IP, reachable from on-premises.",
+  "review": "",
+  "series": "d3-private"
+ },
+ {
+  "aid": 1111,
+  "type": "yn",
+  "s": 16,
+  "obj": "4.2.5",
+  "lvl": 3,
+  "q": "Series: private storage access. On-premises servers connect to VNet1 through a site-to-site VPN. Both the on-premises servers and the VMs in VNet1 must reach storage account sa1 over private addresses only, and sa1's public network access must be disabled. Solution: You create a private endpoint for sa1's blob service in VNet1 with the privatelink.blob.core.windows.net private DNS zone linked to VNet1, configure the on-premises DNS servers to forward that zone to an inbound endpoint of a DNS Private Resolver in VNet1, and disable sa1's public network access. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Yes (#0): the private endpoint gives sa1 a private IP in VNet1, the linked zone lets VNet1 resolve it, and forwarding through the Private Resolver lets on-premises servers resolve the same private IP over the VPN. No (#1) would apply if on-premises name resolution were missing, which the forwarding solves.",
+  "x": "On-premises → private endpoint needs DNS forwarding (e.g. DNS Private Resolver inbound endpoint).",
+  "review": "",
+  "series": "d3-private"
+ },
+ {
+  "aid": 1112,
+  "type": "yn",
+  "s": 16,
+  "obj": "4.2.5",
+  "lvl": 2,
+  "q": "Series: private storage access. On-premises servers connect to VNet1 through a site-to-site VPN. Both the on-premises servers and the VMs in VNet1 must reach storage account sa1 over private addresses only, and sa1's public network access must be disabled. Solution: You add the on-premises network's public IP range to sa1's firewall and allow access from selected networks only. Does this meet the goal?",
+  "o": [
+   "Yes",
+   "No"
+  ],
+  "correct": [
+   1
+  ],
+  "w": "No (#1): the on-premises servers would still reach sa1 over the internet through its public endpoint, which also means public network access stays enabled. Yes (#0) restricts who can connect but not how, and the requirement is private addresses only.",
+  "x": "Firewall IP rules still use the public endpoint.",
+  "review": "",
+  "series": "d3-private"
+ },
+ {
+  "aid": 1113,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 1,
+  "q": "Where do you enable a service endpoint for Azure Storage?",
+  "o": [
+   "On the subnet whose resources need access, for the Microsoft.Storage service",
+   "On the storage account's networking page only",
+   "On the virtual network gateway",
+   "On each VM's network interface"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Service endpoints are enabled per subnet and per service (#0), and then the PaaS resource can allow that subnet in its firewall. The storage account (#1) adds the virtual network rule, but the endpoint itself is a subnet setting. A gateway (#2) is not involved. Network interfaces (#3) do not have service endpoint settings.",
+  "x": "Service endpoint = subnet setting per service; then a VNet rule on the resource.",
+  "review": ""
+ },
+ {
+  "aid": 1114,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 3,
+  "q": "Storage account sa1's firewall allows the public IP of the NAT gateway used by Subnet1. After you enable the Microsoft.Storage service endpoint on Subnet1, VMs in Subnet1 lose access to sa1. Why?",
+  "o": [
+   "With the service endpoint, the VMs reach sa1 with their private addresses, so the public IP rule no longer matches and a virtual network rule is needed",
+   "Service endpoints block all access to storage accounts until you restart the VMs",
+   "The NAT gateway must be removed before service endpoints work",
+   "Service endpoints work only with premium storage accounts"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Once the service endpoint is on, traffic to Azure Storage leaves Subnet1 with the VMs' private addresses and the VNet's identity, so sa1 must allow Subnet1 with a virtual network rule (#0). There is no blocking until restart (#1). The NAT gateway can stay (#2); it is simply no longer used for that traffic. Service endpoints work with standard accounts too (#3).",
+  "x": "Enabling a service endpoint changes the source to the private IP; add a VNet rule first.",
+  "review": ""
+ },
+ {
+  "aid": 1115,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 2,
+  "q": "VMs in Subnet1 use a service endpoint for Azure Storage. Security must prevent them from copying data to any storage account other than three approved accounts. What should you configure?",
+  "o": [
+   "A service endpoint policy on Subnet1 that allows only the three accounts",
+   "A private DNS zone with records for the three accounts",
+   "An NSG rule that allows the Storage service tag",
+   "A lifecycle management rule on the three accounts"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A service endpoint policy (#0) limits which storage accounts can be reached through the subnet's service endpoint, which helps prevent data exfiltration. A private DNS zone (#1) affects name resolution, not which accounts are allowed. The Storage service tag (#2) covers every storage account in the region, not three. Lifecycle rules (#3) manage blob tiers and deletion.",
+  "x": "Restrict a service endpoint to specific storage accounts → service endpoint policy.",
+  "review": ""
+ },
+ {
+  "aid": 1116,
+  "type": "multi",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 1,
+  "q": "Which two Azure services support virtual network service endpoints? (Select TWO.)",
+  "o": [
+   "Azure Storage",
+   "Azure SQL Database",
+   "Azure Bastion",
+   "Azure Load Balancer"
+  ],
+  "correct": [
+   0,
+   1
+  ],
+  "w": "Azure Storage (#0) and Azure SQL Database (#1) are among the PaaS services that support service endpoints. Azure Bastion (#2) is deployed into your network and is not reached through a service endpoint. Azure Load Balancer (#3) is a network resource in your VNet, not a PaaS service with a service endpoint.",
+  "x": "Service endpoints: PaaS such as Storage, SQL, Key Vault, Cosmos DB, Service Bus.",
+  "review": ""
+ },
+ {
+  "aid": 1117,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.4",
+  "lvl": 2,
+  "q": "An Azure SQL database must accept connections only from VMs in Subnet2. Using its public endpoint is acceptable, and the solution must add no hourly cost. What should you configure?",
+  "o": [
+   "A Microsoft.Sql service endpoint on Subnet2 and a virtual network rule on the SQL server",
+   "A private endpoint for the SQL server in Subnet2",
+   "An Azure Firewall in front of the SQL server",
+   "A public IP prefix for the SQL server"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "A service endpoint with a virtual network rule (#0) limits the server to Subnet2 at no extra charge, and the public endpoint is allowed. A private endpoint (#1) works but is billed per hour and per GB, which the requirement rules out. Azure Firewall (#2) adds significant cost. A public IP prefix (#3) is for your own public IPs and does not restrict database access.",
+  "x": "Service endpoints are free; private endpoints are billed but give a private IP.",
+  "review": ""
+ },
+ {
+  "aid": 1118,
+  "type": "single",
+  "s": 16,
+  "obj": "4.2.5",
+  "lvl": 2,
+  "q": "VMs must reach both the blob service and the file service of storage account sa1 through private endpoints. How many private endpoints do you need?",
+  "o": [
+   "Two, one for the blob sub-resource and one for the file sub-resource",
+   "One, because a private endpoint covers every service of the account",
+   "Three, including one for the account's management plane",
+   "None, because a private DNS zone alone is enough"
+  ],
+  "correct": [
+   0
+  ],
+  "w": "Each private endpoint targets one sub-resource, so blob and file need one each (#0). One endpoint (#1) covers only the sub-resource you pick. Management operations (#2) go through Azure Resource Manager and need no private endpoint for this. A private DNS zone (#3) only resolves names; without an endpoint there is no private IP to resolve to.",
+  "x": "One private endpoint per sub-resource (blob, file, queue, table, dfs, web).",
+  "review": ""
+ }
+]
