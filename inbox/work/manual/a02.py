@@ -1,0 +1,77 @@
+from authlib import Batch
+B = Batch(2)
+B.q(1, '1.2.1', 2, "A network engineer must create and manage virtual networks, network security groups and load balancers in subscription Sub1. The engineer must not manage virtual machines or grant access to others. Which built-in role should you assign at the subscription scope?",
+ ["Network Contributor", "Contributor", "Owner", "Virtual Machine Contributor"], 0,
+ "Network Contributor (#0) manages networking resources and nothing else, which matches the requirement with least privilege. Contributor (#1) would also let the engineer manage virtual machines and every other resource type. Owner (#2) adds the ability to grant access, which is explicitly not wanted. Virtual Machine Contributor (#3) manages VMs, the opposite of what is needed.",
+ "Service-specific built-in roles (Network/VM/Storage Account Contributor) beat Contributor for least privilege.")
+B.q(1, '1.2.1', 2, "An application team must read, upload and delete blobs in storage account sa1 by using their Microsoft Entra identities. They must not change the account's settings or read its access keys. Which role should you assign on sa1?",
+ ["Storage Blob Data Contributor", "Storage Account Contributor", "Storage Blob Data Owner", "Reader and Data Access"], 0,
+ "Storage Blob Data Contributor (#0) grants read, write and delete on blob data through Microsoft Entra ID and no management-plane rights. Storage Account Contributor (#1) manages the account's settings and can list its keys, which is exactly what must be avoided. Storage Blob Data Owner (#2) also sets POSIX access control on blobs, which is more than needed. Reader and Data Access (#3) works by letting the user view the access keys, which is forbidden.",
+ "Blob data with Entra ID → Storage Blob Data Reader/Contributor/Owner (data plane).")
+B.q(1, '1.2.1', 1, "An external auditor must view every resource in a subscription and its configuration. The auditor must not change anything, list storage account keys or read secrets from key vaults. Which built-in role meets the requirement with least privilege?",
+ ["Reader", "Contributor", "Reader and Data Access", "Key Vault Secrets User"], 0,
+ "Reader (#0) views all resources and their settings but cannot change them, list storage keys or read key vault secrets. Contributor (#1) can change every resource. Reader and Data Access (#2) adds the ability to view storage account keys. Key Vault Secrets User (#3) is a data role that reads secret contents, which is forbidden, and it does not show other resources.",
+ "Reader = view the management plane only; no keys, no secrets, no data.")
+B.q(1, '1.2.2', 2, "GroupA has the Reader role assigned at management group MG1, and subscription Sub1 is under MG1. You move Sub1 from MG1 to management group MG2, where GroupA has no assignments. What happens to GroupA's access to Sub1?",
+ ["GroupA loses its access to Sub1, because Sub1 no longer inherits the MG1 assignment", "GroupA keeps Reader on Sub1, because the assignment moves with the subscription", "GroupA keeps Reader on Sub1 for 30 days, then loses it", "The move is blocked until the MG1 assignment is removed"], 0,
+ "Access inherited from a management group applies only to subscriptions below it, so once Sub1 sits under MG2 the MG1 assignment no longer reaches it (#0). Role assignments stay at the scope where they were created (#1); they do not travel with a child. There is no 30-day grace period for inherited access (#2). Existing role assignments do not block moving a subscription (#3).",
+ "Inherited access follows the hierarchy: move the child, lose what the old parent gave.")
+B.q(1, '1.2.2', 1, "At which two scopes can you assign an Azure role?",
+ ["A management group", "An individual resource, such as one virtual machine", "A Microsoft Entra administrative unit", "A tag value"], [0, 1],
+ "Azure roles can be assigned at four levels: management group (#0), subscription, resource group and individual resource (#1). An administrative unit (#2) is a scope for Microsoft Entra roles, not Azure resource roles. A tag value (#3) is metadata and is not an assignment scope.",
+ "Azure RBAC scopes: management group → subscription → resource group → resource.")
+B.q(1, '1.2.2', 2, "Resource group RG1 contains 10 virtual machines. A support engineer must be able to restart and manage only VM5. You must use a built-in role and follow the principle of least privilege. What should you do?",
+ ["Assign Virtual Machine Contributor at the scope of VM5", "Assign Virtual Machine Contributor at the scope of RG1", "Assign Contributor at the scope of VM5", "Assign Owner at the scope of VM5"], 0,
+ "Virtual Machine Contributor scoped to VM5 (#0) gives the narrowest built-in role at the narrowest scope. Assigning it on RG1 (#1) lets the engineer manage all 10 VMs. Contributor (#2) on VM5 is a broader role than needed for managing a VM. Owner (#3) also lets the engineer grant access to others.",
+ "Least privilege = narrowest role at the narrowest scope.")
+B.q(1, '1.2.3', 2, "User1 has the Owner role on resource group RG1. A storage account in RG1 was deployed by a deployment stack that created a deny assignment blocking delete operations for everyone except the stack. User1 tries to delete the storage account. What happens?",
+ ["The delete fails, because a deny assignment takes precedence over role assignments", "The delete succeeds, because Owner overrides every other setting", "The delete succeeds after User1 confirms a warning", "The delete fails only if a lock is also applied"], 0,
+ "Azure checks deny assignments before role assignments, so the deny wins even over Owner (#0). Owner (#1) does not override a deny assignment; only the principals excluded from the deny can act. No confirmation prompt (#2) bypasses a deny assignment. A lock (#3) is a separate mechanism, and the deny assignment blocks the delete on its own.",
+ "Deny assignments (created by Azure, e.g. deployment stacks, managed apps) beat role assignments.")
+B.q(1, '1.2.3', 3, "User2 is a member of GroupA and GroupB. GroupA has Reader on subscription Sub1. GroupB has Virtual Machine Contributor on VM5, which is in resource group RG3. User2 has Contributor assigned directly on resource group RG2. All resources are in Sub1. Which two actions can User2 perform?",
+ ["Create a storage account in RG2", "Restart VM5", "Create a new virtual machine in RG3", "Assign the Reader role to another user on RG2"], [0, 1],
+ "Role assignments add up across the user and their groups: Contributor on RG2 allows creating a storage account there (#0), and Virtual Machine Contributor on VM5 allows restarting it (#1). In RG3 User2 has only Reader, inherited from Sub1, because the VM role is scoped to VM5 alone, so creating a VM there (#2) fails. Contributor cannot write role assignments (#3), which needs Owner, User Access Administrator or Role Based Access Control Administrator.",
+ "Add up every assignment, from the user and from each group, scope by scope.")
+B.q(1, '1.2.3', 3, "Storage account sa1 has Allow storage account key access disabled. User3 has the Contributor role on sa1. In the Azure portal, User3 opens a container and gets an authorization error when listing blobs. What should you do with least privilege?",
+ ["Assign User3 the Storage Blob Data Reader role on sa1", "Assign User3 the Owner role on sa1", "Enable storage account key access on sa1", "Assign User3 the Reader role on the resource group"], 0,
+ "With key access disabled, the portal must read blob data with Microsoft Entra ID, which requires a data role such as Storage Blob Data Reader (#0); Contributor has only management-plane actions. Owner (#1) also has no data actions, so it fails the same way and grants far more. Re-enabling key access (#2) weakens a security setting someone chose deliberately. Reader on the resource group (#3) is another management-plane role with no blob data access.",
+ "Contributor/Owner have no DataActions: data access with Entra ID needs a Storage … Data role.")
+B.q(1, '1.2.3', 3, "A custom role has Actions Microsoft.Compute/* and NotActions Microsoft.Compute/virtualMachines/delete. User4 has this role on resource group RG1 and the Reader role on the subscription. No other roles are assigned. Can User4 delete a VM in RG1?",
+ ["No, because the custom role excludes the delete action and no other assignment grants it", "Yes, because Microsoft.Compute/* includes every compute action", "No, because NotActions works as a deny that would block the delete even if another role granted it", "Yes, because Reader on the subscription allows delete operations"], 0,
+ "NotActions subtracts the delete action from what this role grants, and Reader grants no delete, so User4 cannot delete the VM (#0). The wildcard (#1) is trimmed by NotActions before the role is evaluated. NotActions is not a deny (#2): if another role assignment granted the delete action, User4 could delete the VM. Reader (#3) grants only read actions.",
+ "NotActions is subtraction from one role, not a deny across roles.")
+B.q(1, '1.2.3', 1, "User5 has the Reader role on subscription Sub1 and the Contributor role on resource group RG1 in Sub1. What can User5 do in RG1?",
+ ["Create, change and delete resources, because effective access is the sum of all assignments", "Only view resources, because the subscription assignment wins", "Only view resources, because the more restrictive role always wins", "Nothing until one of the two assignments is removed"], 0,
+ "Azure RBAC is additive, so in RG1 User5 has Contributor rights on top of the inherited Reader (#0). A higher scope does not override a lower one (#1); both apply. There is no 'most restrictive wins' rule for role assignments (#2); only deny assignments subtract access. Overlapping assignments are normal and cause no conflict (#3).",
+ "RBAC is additive: the union of every role at every scope.")
+B.q(2, '1.3.1', 2, "You plan to assign a policy that denies public IP addresses in subscription Sub1. Before blocking anything, you must see which existing resources would be non-compliant, without changing the definition later. What should you do?",
+ ["Assign the policy with its enforcement mode set to Disabled, then review the compliance results", "Assign the policy with the Deny effect and add an exemption for every resource group", "Put a ReadOnly lock on the subscription while the policy is assigned", "Create an initiative that contains the policy twice"], 0,
+ "An assignment with enforcement mode Disabled (DoNotEnforce) evaluates and reports compliance but never blocks a request, so you can review the results and later switch enforcement on (#0). Exempting every resource group (#1) hides them from evaluation, so you see nothing. A ReadOnly lock (#2) blocks every change in the subscription, which is not a preview. Adding the policy twice to an initiative (#3) changes nothing about enforcement.",
+ "Preview a Deny policy → enforcement mode Disabled (DoNotEnforce), then enable.")
+B.q(2, '1.3.1', 3, "You assign a policy with the DeployIfNotExists effect that deploys a diagnostic setting to resources that lack one. When you run the remediation task, it fails with an authorization error. What should you do?",
+ ["Grant the policy assignment's managed identity the role that the definition requires, at the assignment scope", "Grant your own account the Owner role and run the remediation task again", "Change the effect to Append", "Add a CanNotDelete lock to the target resources"], 0,
+ "Remediation runs as the assignment's managed identity, so that identity needs the roles listed in the definition (for example Monitoring Contributor) at the scope (#0). Your own permissions (#1) are not used when the task deploys resources. Append (#2) only adds fields during create or update and cannot deploy a related resource. A lock (#3) does not grant permissions and could even block remediation.",
+ "Remediation runs as the assignment's managed identity; give that identity the needed role.")
+SERIES = "Series: protect a storage account. Storage account sa1 holds important data. Nobody, including users with the Owner role, may delete sa1, but administrators must still be able to change its settings, such as its firewall rules."
+B.yn(2, '1.3.2', 1, 'd0-locks', SERIES, "You apply a CanNotDelete lock to sa1.", True,
+ "Yes (#0): a CanNotDelete lock blocks deleting sa1 for every user, Owners included, while settings can still be changed. No (#1) would be right only if the lock also blocked changes, which is what a ReadOnly lock does.",
+ "Block deletion but allow changes → CanNotDelete lock.")
+B.yn(2, '1.3.2', 2, 'd0-locks', SERIES, "You apply a ReadOnly lock to sa1.", False,
+ "No (#1): a ReadOnly lock blocks deletion but also blocks every management change, so administrators could no longer edit the firewall rules. Yes (#0) ignores that ReadOnly is stricter than the requirement allows.",
+ "ReadOnly also blocks updates (and listing keys).")
+B.yn(2, '1.3.2', 2, 'd0-locks', SERIES, "You remove the Owner role from all users and assign them the Contributor role on sa1 instead.", False,
+ "No (#1): Contributor can still delete the storage account, so the deletion risk remains. Yes (#0) would require a role without delete permission or a lock; changing Owner to Contributor only removes the ability to grant access.",
+ "Contributor can delete resources; only a lock stops deletion for everyone.")
+B.q(2, '1.3.3', 2, "Every new resource group in subscription Sub1 must have an Owner tag. A request to create a resource group without the tag must fail. What should you do?",
+ ["Assign the built-in policy that requires a tag on resource groups, with the Deny effect", "Assign the built-in policy that inherits a tag from the subscription, with the Modify effect", "Assign a policy with the Audit effect that checks for the tag", "Add an Owner tag to the subscription"], 0,
+ "The built-in policy that requires a tag on resource groups uses Deny (#0), so a create request without the Owner tag is rejected. Inheriting a tag with Modify (#1) adds a value instead of failing the request. Audit (#2) only reports non-compliance and lets the request succeed. A tag on the subscription (#3) is not inherited by resource groups and enforces nothing.",
+ "Fail requests without a tag → Deny policy (require a tag).")
+B.q(2, '1.3.3', 2, "The finance team must be able to add, change and remove tags on all resources in a subscription. They must not be able to change the resources themselves or read their data. Which built-in role should you assign?",
+ ["Tag Contributor", "Contributor", "Reader", "Cost Management Contributor"], 0,
+ "Tag Contributor (#0) manages tags on resources without access to the resources themselves. Contributor (#1) can change and delete every resource. Reader (#2) can see tags but cannot change them. Cost Management Contributor (#3) manages budgets and cost views, not resource tags.",
+ "Manage tags only → Tag Contributor.")
+B.q(2, '1.3.3', 1, "What is the maximum number of tag name-value pairs that you can apply to a single resource, resource group or subscription?",
+ ["50", "15", "100", "There is no limit"], 0,
+ "Each resource, resource group and subscription can have up to 50 tag name-value pairs (#0). 15 (#1) is the old limit and is no longer correct. 100 (#2) is more than Azure allows. Tags are limited (#3), so you plan a small, consistent set.",
+ "Up to 50 tags per resource, resource group or subscription; tags are not inherited by default.")
+B.save()
