@@ -132,3 +132,7 @@ managed certificates (Basic+, no wildcard, not exportable), encryption at host (
   readiness 80%+, every domain at 75%+ accuracy (80+ answers each) and every chapter quiz at 75%+.
 - "Read" counts once a chapter is opened (the engine marks it read on open); the quiz task is
   what proves it was read.
+- Update (same day): at the user's request the levels use only Study (chapters, "Check yourself")
+  and Exam (the 10 numbered papers). Level 10: all 10 papers at 700+ in exam mode, 3 different
+  papers in a row at 700+, every chapter quiz at 100%. Task ids carry their definition, so marks
+  saved under the earlier layout do not tick the new tasks.

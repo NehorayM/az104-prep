@@ -2924,7 +2924,7 @@ function normaliseProfile(p){
     pp:Math.max(-1,n0(m.pp)|0), k:m.k==='m'?'m':'', n:Math.max(0,n0(m.n)|0)}));
   if(p.road&&typeof p.road==='object'){
     const day=o=>{ const r={}; if(o&&typeof o==='object') Object.keys(o).forEach(k=>{
-      if(/^[a-z0-9_.-]{1,24}$/i.test(k)&&dstr(o[k])) r[k]=dstr(o[k]); }); return r; };
+      if(/^[a-z0-9_.-]{1,32}$/i.test(k)&&dstr(o[k])) r[k]=dstr(o[k]); }); return r; };
     p.road={t:day(p.road.t), done:day(p.road.done)};
   }
   if(Array.isArray(p.examLog)) p.examLog=p.examLog.filter(e=>e&&typeof e==='object').slice(0,20).map(e=>
@@ -5670,17 +5670,28 @@ function checkStageUp(){
 // ================= FEATURE: EXAM ROADMAP =================
 // exam/roadmap.json: ten levels of tasks, each checked against the learner's own record.
 // A task met once stays met (road.t), and a level counts only once the one before it is done.
-const roadId=(li,ti)=>'L'+li+'.'+ti;
+// Ids carry the task's own definition, so a mark saved under an older roadmap never ticks a
+// different task that now sits in the same place.
+const roadId=(li,ti)=>{ const t=ROAD[li].tasks[ti]||{};
+  return 'L'+li+'.'+ti+'.'+t.t+(t.n||'')+'_'+(t.min||t.pct||'')+(t.distinct?'d':''); };
+function roadLvKey(li){ const str=JSON.stringify(ROAD[li].tasks); let h=7;
+  for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0; return li+'.'+h.toString(36); }
 function roadState(){ P.road=P.road&&typeof P.road==='object'?P.road:{}; P.road.t=P.road.t||{}; P.road.done=P.road.done||{}; return P.road; }
 // full, timed sittings: not practice, not a finish-later, not a mistakes exam
 function roadSits(){
   return (P.sitLog||[]).filter(m=>m&&!m.pr&&!m.ct&&m.k!=='m'&&(Number(m.n)||0)>=PAPER_LEN);
 }
-function roadRun(min){       // the longest run of back-to-back full sittings at or above min
+// The longest run of back-to-back full sittings at or above min. With distinct, a paper sat
+// twice inside the run starts it again from that sitting, so a retake cannot carry it.
+function roadRun(min,distinct){
   const all=(P.sitLog||[]).filter(m=>m&&m.k!=='m'&&!m.ct&&(Number(m.n)||0)>=PAPER_LEN)
     .slice().sort((a,b)=>(Number(a.t)||0)-(Number(b.t)||0));
-  let best=0,cur=0;
-  all.forEach(m=>{ if(!m.pr&&m.sc>=min){ cur++; best=Math.max(best,cur); } else cur=0; });
+  let best=0,run=[];
+  all.forEach(m=>{
+    if(m.pr||m.sc<min){ run=[]; return; }
+    if(distinct){ const k=run.findIndex(x=>x.pp>0&&x.pp===m.pp); if(k>=0) run=run.slice(k+1); }
+    run.push(m); best=Math.max(best,run.length);
+  });
   return best;
 }
 // The mock tile asks first when another exam is open, on the home screen; show it there.
@@ -5724,8 +5735,8 @@ function roadTask(t){
     case 'mock': { const c=roadSits().filter(m=>m.pp===0&&m.sc>=t.min).length?1:0;
       return {cur:c,goal:1,label:'A random mock exam in exam mode with '+t.min+'+',
         go:()=>roadMock(),btn:'Mock'}; }
-    case 'run': return {cur:roadRun(t.min),goal:t.n,label:t.n+' full exams in a row in exam mode, each '+t.min+'+ (a practice-mode sitting or a lower score starts the count again)',
-        go:()=>roadMock(),btn:'Mock'};
+    case 'run': return {cur:roadRun(t.min,!!t.distinct),goal:t.n,label:t.n+(t.distinct?' different':'')+' full exams in a row in exam mode, each '+t.min+'+ (a practice-mode sitting or a lower score starts the count again)',
+        go:()=>$('paperOpen').click(),btn:'Exam'};
     case 'known': return {cur:(P.known||[]).length,goal:t.n,label:'Mark '+t.n+' flashcard terms as known',
         go:()=>openFlash(),btn:'Cards'};
     case 'review': return {cur:P.reviewCleared||0,goal:t.n,label:'Clear '+t.n+' missed questions in Review',
@@ -5747,12 +5758,12 @@ function roadEval(){
   ROAD.forEach((lv,li)=>{
     const tasks=lv.tasks.map((t,ti)=>{ const r=roadTask(t), id=roadId(li,ti);
       r.done=!!R.t[id]||r.cur>=r.goal; r.id=id; return r; });
-    out.push({lv,li,tasks,done:!!R.done[li],met:tasks.every(x=>x.done)});
+    out.push({lv,li,tasks,done:!!R.done[roadLvKey(li)],met:tasks.every(x=>x.done)});
   });
   return out;
 }
 function roadLevel(){       // index of the level being worked on; ROAD.length once all are done
-  const R=roadState(); for(let i=0;i<ROAD.length;i++) if(!R.done[i]) return i; return ROAD.length;
+  const R=roadState(); for(let i=0;i<ROAD.length;i++) if(!R.done[roadLvKey(i)]) return i; return ROAD.length;
 }
 let roadBusy=false;
 function roadCheck(){
@@ -5763,9 +5774,9 @@ function roadCheck(){
     ev.forEach(L=>L.tasks.forEach(x=>{ if(x.cur>=x.goal&&!R.t[x.id]) R.t[x.id]=dayKey(); }));
     if(sim&&sim.running) return;          // no fanfare in the middle of an exam
     for(let li=0;li<ev.length;li++){
-      if(R.done[li]) continue;
+      if(R.done[roadLvKey(li)]) continue;
       if(!ev[li].tasks.every(x=>!!R.t[x.id])) break;
-      R.done[li]=dayKey();
+      R.done[roadLvKey(li)]=dayKey();
       const last=li===ROAD.length-1;
       toast(last?'🏆 Roadmap complete — you are ready to book '+(PX.code||'the exam'):'🗺️ Level '+(li+1)+' done: '+ROAD[li].nm);
       celebrate(); if(sfx&&sfx.rank) sfx.rank();
@@ -5807,7 +5818,7 @@ function renderRoad(){
     row.className='stage roadlv'+(isDone?' done':'')+(open?'':' locked')+(li===cur?' current':'');
     const body=document.createElement('div'); body.style.flex='1'; body.style.minWidth='0';
     const nm=document.createElement('div'); nm.className='snm';
-    nm.textContent='Level '+(li+1)+' · '+lv.nm+(isDone&&roadState().done[li]?'  ✓ '+roadState().done[li]:'');
+    nm.textContent='Level '+(li+1)+' · '+lv.nm+(isDone&&roadState().done[roadLvKey(li)]?'  ✓ '+roadState().done[roadLvKey(li)]:'');
     body.appendChild(nm);
     if(lv.he){ const he=document.createElement('div'); he.className='sds roadhe'; he.dir='rtl'; he.lang='he'; he.textContent=lv.he; body.appendChild(he); }
     tasks.forEach(x=>{

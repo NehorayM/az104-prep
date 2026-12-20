@@ -1,11 +1,11 @@
 {
  "title": "Exam roadmap",
- "sub": "Ten levels from first read to exam day. Finish every task in a level to open the next one. Clear level 10 and you are ready to book the exam.",
+ "sub": "Ten levels, built only from Study and Exam. Finish every task in a level to open the next one. Clear level 10 and you are ready to book the exam.",
  "levels": [
   {
    "em": "🧭",
    "nm": "Orientation",
-   "he": "מכירים את Azure דרך מה שכבר יודעים מ-AWS, וקובעים תאריך למבחן.",
+   "he": "מכירים את Azure דרך מה שכבר יודעים מ-AWS.",
    "tasks": [
     {
      "t": "read",
@@ -19,13 +19,6 @@
       0
      ],
      "min": 75
-    },
-    {
-     "t": "answered",
-     "n": 30
-    },
-    {
-     "t": "date"
     }
    ]
   },
@@ -50,11 +43,6 @@
       3
      ],
      "min": 75
-    },
-    {
-     "t": "sec",
-     "dom": 0,
-     "n": 30
     }
    ]
   },
@@ -79,11 +67,6 @@
       6
      ],
      "min": 75
-    },
-    {
-     "t": "sec",
-     "dom": 1,
-     "n": 25
     }
    ]
   },
@@ -108,11 +91,6 @@
       9
      ],
      "min": 75
-    },
-    {
-     "t": "sec",
-     "dom": 2,
-     "n": 30
     }
    ]
   },
@@ -137,11 +115,6 @@
       12
      ],
      "min": 75
-    },
-    {
-     "t": "sec",
-     "dom": 3,
-     "n": 25
     }
    ]
   },
@@ -166,11 +139,6 @@
      "min": 75
     },
     {
-     "t": "sec",
-     "dom": 4,
-     "n": 15
-    },
-    {
      "t": "sit",
      "n": 1,
      "min": 600
@@ -179,8 +147,8 @@
   },
   {
    "em": "🧪",
-   "nm": "Hands-on & vocabulary",
-   "he": "המעבדות בפורטל, אוצר המילים וסגירת הטעויות. אף דומיין לא נשאר מתחת ל-60 אחוז.",
+   "nm": "Hands-on labs",
+   "he": "המעבדות בפורטל, ואז שלושה מבחנים שונים עם ציון 650 ומעלה.",
    "tasks": [
     {
      "t": "read",
@@ -196,86 +164,62 @@
      "min": 75
     },
     {
-     "t": "known",
-     "n": 80
-    },
-    {
-     "t": "review",
-     "n": 20
-    },
-    {
-     "t": "dom",
-     "min": 60,
-     "a": 25
+     "t": "papers",
+     "n": 3,
+     "min": 650
     }
    ]
   },
   {
    "em": "⏱️",
    "nm": "Exam pace",
-   "he": "שלושה מבחנים שונים בתנאי מבחן, ומוכנות של 65 אחוז ומעלה.",
+   "he": "חמישה מבחנים שונים עם 650 ומעלה, וחזרה על כל הפרקים.",
    "tasks": [
     {
      "t": "papers",
-     "n": 3,
+     "n": 5,
      "min": 650
     },
     {
-     "t": "dom",
-     "min": 65,
-     "a": 40
-    },
-    {
-     "t": "ready",
-     "min": 65
+     "t": "quizAll",
+     "min": 75
     }
    ]
   },
   {
    "em": "📚",
    "nm": "The whole bank",
-   "he": "כל 10 המבחנים, 90 אחוז מהבנק, ומבחן אקראי עם ציון מעל 700.",
+   "he": "כל 10 המבחנים, ושבעה מהם עם ציון 700 ומעלה.",
    "tasks": [
     {
      "t": "allPapers"
     },
     {
-     "t": "seen",
-     "pct": 90
-    },
-    {
-     "t": "mock",
+     "t": "papers",
+     "n": 7,
      "min": 700
-    },
-    {
-     "t": "dom",
-     "min": 70,
-     "a": 60
     }
    ]
   },
   {
    "em": "🏆",
    "nm": "Exam ready",
-   "he": "שלושה מבחנים מלאים ברצף עם ציון מעל 700, בלי Practice באמצע. מכאן קובעים מבחן.",
+   "he": "כל 10 המבחנים מעל 700, ושלושה מבחנים שונים ברצף מעל 700. מכאן קובעים מבחן.",
    "tasks": [
     {
-     "t": "run",
-     "n": 3,
+     "t": "papers",
+     "n": 10,
      "min": 700
     },
     {
-     "t": "ready",
-     "min": 80
-    },
-    {
-     "t": "dom",
-     "min": 75,
-     "a": 80
+     "t": "run",
+     "n": 3,
+     "min": 700,
+     "distinct": true
     },
     {
      "t": "quizAll",
-     "min": 75
+     "min": 100
     }
    ]
   }
