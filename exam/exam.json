@@ -69,5 +69,5 @@
   {"name": "Azure Backup", "short": "Backup", "domain": 4, "emoji": "🗄️"},
   {"name": "Azure Site Recovery", "short": "Site Recovery", "domain": 4, "emoji": "🔁"}
  ],
- "cloud": {"url": "", "key": ""}
+ "cloud": {"url": "https://powzazhltwuadlejayen.supabase.co", "key": "sb_publishable_ylNz5unjuJXbmqVTleeEQA_2rupNGaK"}
 }
