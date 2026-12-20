@@ -134,3 +134,48 @@ Metrics to read:
    - [ ] A load-balancing rule for 50001
    - [ ] A health probe on 50001
    - [ ] An outbound rule
+4. You bought contoso.com from another registrar and host the zone in Azure DNS. What do you change at the registrar?
+   - [x] The NS records, to the Azure DNS name servers
+   - [ ] The A record
+   - [ ] The MX record
+   - [ ] Nothing
+5. The zone apex must point to a public IP resource and follow it if it changes. Which record?
+   - [ ] A CNAME at the apex
+   - [x] An alias record
+   - [ ] A TXT record
+   - [ ] An SRV record
+6. VMs in a VNet cannot resolve names in a private DNS zone. What is missing?
+   - [ ] A public DNS zone
+   - [ ] An NS record
+   - [x] A virtual network link
+   - [ ] A NAT gateway
+7. Backend VMs are running but get no traffic from a load balancer. What do you check first?
+   - [ ] The VM size
+   - [ ] The OS disk type
+   - [ ] The DNS zone
+   - [x] The health probe status
+8. A Standard load balancer is set up, yet clients cannot reach the backend. What else must allow the traffic?
+   - [x] An NSG on the backend subnet or NICs
+   - [ ] A resource lock
+   - [ ] A budget
+   - [ ] A NAT rule on each client
+9. You need layer 7 routing by URL path for one region. Which service?
+   - [ ] Azure Load Balancer
+   - [x] Application Gateway
+   - [ ] Traffic Manager
+   - [ ] NAT gateway
+10. You need global HTTP routing with a WAF and caching at the edge. Which service?
+   - [ ] Azure Load Balancer
+   - [ ] Application Gateway in one region
+   - [x] Azure Front Door
+   - [ ] Private DNS zone
+11. Admins must RDP to one specific backend VM through the load balancer's public IP. What do you add?
+   - [ ] A load balancing rule
+   - [ ] A health probe
+   - [ ] An outbound rule
+   - [x] An inbound NAT rule
+12. A client must keep reaching the same backend VM. Which load balancer setting?
+   - [x] Session persistence by client IP
+   - [ ] Floating IP
+   - [ ] TCP reset
+   - [ ] Idle timeout

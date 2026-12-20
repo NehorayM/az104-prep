@@ -171,3 +171,48 @@ Azure has **two vault types**. The Recovery Services vault protects Azure VMs, A
    - [ ] Global Administrators can see only resources they created
    - [ ] The subscription trusts more than one tenant
    - [ ] The user needs a Microsoft Entra ID P2 license
+4. In AWS you group accounts and apply service control policies. Which Azure feature enforces rules on what resources can be created?
+   - [x] Azure Policy
+   - [ ] A custom RBAC role
+   - [ ] A resource lock
+   - [ ] A management group tag
+5. Which Azure container is the closest match to an AWS account as a billing and quota boundary?
+   - [ ] Resource group
+   - [x] Subscription
+   - [ ] Tenant
+   - [ ] Management group
+6. Which Azure service is the identity directory that replaces AWS IAM users and IAM Identity Center?
+   - [ ] Azure Key Vault
+   - [ ] Azure Arc
+   - [x] Microsoft Entra ID
+   - [ ] Azure Policy
+7. An AWS subnet lives in one Availability Zone. How does an Azure subnet differ?
+   - [ ] It lives in one datacenter
+   - [ ] It can span two regions
+   - [ ] It must be pinned to a zone
+   - [x] It spans all availability zones in the region
+8. Which Azure resource is the closest match to an AWS security group?
+   - [x] Network security group
+   - [ ] Azure Firewall
+   - [ ] Route table
+   - [ ] Application Gateway
+9. Which Azure service stores objects the way Amazon S3 does?
+   - [ ] Azure Files
+   - [x] Blob storage in a storage account
+   - [ ] Managed disks
+   - [ ] Azure NetApp Files
+10. Which Azure service plays the role of Amazon CloudWatch for metrics, logs and alerts?
+   - [ ] Azure Advisor
+   - [ ] Microsoft Defender for Cloud
+   - [x] Azure Monitor
+   - [ ] Network Watcher
+11. Which Azure resource matches an Amazon EBS volume attached to an EC2 instance?
+   - [ ] Blob storage
+   - [ ] Azure Files
+   - [ ] Azure Backup
+   - [x] A managed disk
+12. Which Azure tools fill the role of AWS CloudFormation?
+   - [x] ARM templates and Bicep
+   - [ ] Azure Automation runbooks
+   - [ ] Azure Advisor
+   - [ ] Azure Policy initiatives

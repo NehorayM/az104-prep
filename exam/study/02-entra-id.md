@@ -144,3 +144,48 @@ User forgets password → SSPR portal → verify registered methods → new pass
    - [ ] The Guest Inviter role
    - [x] External collaboration settings, collaboration restrictions with an allow list
    - [ ] A dynamic group for the partner's users
+4. You invite a partner with Microsoft Entra B2B collaboration. What is the user type of the new account?
+   - [ ] Member
+   - [x] Guest
+   - [ ] External
+   - [ ] Partner
+5. You must license 400 users and have new hires licensed automatically. What do you use?
+   - [ ] Conditional Access
+   - [ ] An administrative unit
+   - [x] Group-based licensing on a group
+   - [ ] A custom directory role
+6. Assigning a license to a user fails. Which user property must be set first?
+   - [ ] Department
+   - [ ] Job title
+   - [ ] Manager
+   - [x] Usage location
+7. Which license does a dynamic membership group need?
+   - [x] Microsoft Entra ID P1 or P2
+   - [ ] Microsoft Entra ID Free
+   - [ ] No license at all
+   - [ ] An Azure subscription
+8. A group has a dynamic user membership rule. How do you add one extra user to it?
+   - [ ] Add the user on the Members page
+   - [x] Change the rule so the user matches it
+   - [ ] Assign the user the Owner role on the group
+   - [ ] Invite the user as a guest
+9. A team needs a group with a shared mailbox, a calendar and a SharePoint site. Which group type?
+   - [ ] Security
+   - [ ] Mail-enabled security
+   - [x] Microsoft 365
+   - [ ] Dynamic device
+10. You add the custom domain contoso.com to your tenant. Which DNS record proves you own it?
+   - [ ] An A record
+   - [ ] A CNAME to the tenant
+   - [ ] An SRV record
+   - [x] A TXT or MX record with the value Entra gives you
+11. Self-service password reset is set to Selected, with one group. Which non-admin users can use it?
+   - [x] Only members of that group
+   - [ ] Every user in the tenant
+   - [ ] Only guest users
+   - [ ] Only Global Administrators
+12. A user was deleted by mistake. How long can you restore it from Deleted users?
+   - [ ] 7 days
+   - [x] 30 days
+   - [ ] 90 days
+   - [ ] 180 days

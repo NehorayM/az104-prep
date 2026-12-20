@@ -155,3 +155,48 @@ The **default share-level permission** applies one of these roles to every authe
    - [ ] Microsoft Entra Domain Services
    - [x] Microsoft Entra Kerberos
    - [ ] The storage account key
+4. Which blob type backs virtual machine disks and supports random writes?
+   - [ ] Block blob
+   - [ ] Append blob
+   - [x] Page blob
+   - [ ] Archive blob
+5. How do you read a blob that sits in the archive tier?
+   - [ ] Open it directly
+   - [ ] Take a snapshot of it
+   - [ ] Turn on soft delete
+   - [x] Rehydrate it to an online tier first
+6. What is the early deletion period for the archive tier?
+   - [x] 180 days
+   - [ ] 30 days
+   - [ ] 90 days
+   - [ ] 7 days
+7. A lifecycle rule should move blobs to cool 30 days after they last changed. What condition does it use?
+   - [ ] Blob size
+   - [x] Days since last modification
+   - [ ] Blob type
+   - [ ] Container name
+8. What is the retention range for blob soft delete?
+   - [ ] 1 to 7 days
+   - [ ] 7 to 30 days
+   - [x] 1 to 365 days
+   - [ ] Always 14 days
+9. Records must not be changed or deleted for seven years. What do you use?
+   - [ ] Soft delete
+   - [ ] Blob versioning
+   - [ ] A ReadOnly lock on the account
+   - [x] An immutability policy with time-based retention
+10. A Windows PC cannot mount an Azure file share over SMB. Which port is usually blocked?
+   - [x] 445
+   - [ ] 443
+   - [ ] 3389
+   - [ ] 22
+11. A branch server should keep hot files locally and the rest in Azure Files. What do you use?
+   - [ ] AzCopy
+   - [x] Azure File Sync with cloud tiering
+   - [ ] Object replication
+   - [ ] A lifecycle rule
+12. Users sign in with AD DS accounts to an Azure file share. Which built-in role gives them read and write at share level?
+   - [ ] Storage Blob Data Contributor
+   - [ ] Contributor
+   - [x] Storage File Data SMB Share Contributor
+   - [ ] Reader

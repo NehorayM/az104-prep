@@ -165,3 +165,48 @@ Packet capture and connection tests from a VM need the **Network Watcher agent**
    - [ ] summarize
    - [ ] extend
    - [ ] where
+4. How long does Azure Monitor keep platform metrics?
+   - [ ] 30 days
+   - [x] 93 days
+   - [ ] 1 year
+   - [ ] Forever
+5. The activity log keeps 90 days. How do you keep it for two years and query it?
+   - [ ] Turn on soft delete
+   - [ ] Export it to CSV each week
+   - [x] Send it to a Log Analytics workspace with a diagnostic setting
+   - [ ] Add a lock
+6. Resource logs for a key vault are not showing anywhere. Why?
+   - [ ] Key vaults have no logs
+   - [ ] The vault needs a premium tier
+   - [ ] Logs need a budget
+   - [x] They are not collected until you create a diagnostic setting
+7. You need guest OS event logs and performance counters from VMs in a workspace. What do you use?
+   - [x] The Azure Monitor Agent with a data collection rule
+   - [ ] Platform metrics only
+   - [ ] The activity log
+   - [ ] Network Watcher
+8. Which KQL operator keeps only the rows that match a condition?
+   - [ ] project
+   - [x] where
+   - [ ] summarize
+   - [ ] render
+9. What does an action group define?
+   - [ ] Which resources to monitor
+   - [ ] How long to keep logs
+   - [x] Who is notified and what runs when an alert fires
+   - [ ] The alert's condition
+10. Alerts must not notify anyone during a planned maintenance window. What do you use?
+   - [ ] Delete the alert rules
+   - [ ] Lower the alert severity
+   - [ ] A resource lock
+   - [x] An alert processing rule
+11. You want a map of a VM's processes and its connections to other servers. Which feature?
+   - [x] VM insights
+   - [ ] Activity log
+   - [ ] Cost analysis
+   - [ ] Azure Advisor
+12. You need to track latency and packet loss between a VM and an endpoint over time. Which tool?
+   - [ ] IP flow verify
+   - [x] Connection monitor
+   - [ ] Next hop
+   - [ ] Effective security rules

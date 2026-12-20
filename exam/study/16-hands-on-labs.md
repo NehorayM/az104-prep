@@ -345,3 +345,48 @@ Get to know the newer Backup vault, and run a test failover all the way through.
    - [ ] Because resources cannot be created without a budget
    - [ ] Because budgets stop resources automatically
    - [ ] Because a budget is required for Owner rights
+4. You start a new lab subscription. What should you set up first to avoid a surprise bill?
+   - [ ] A resource lock
+   - [ ] A private endpoint
+   - [ ] A NAT gateway
+   - [x] A budget with an alert
+5. What is the quickest way to remove every resource a lab created?
+   - [x] Delete the lab's resource group
+   - [ ] Stop each VM
+   - [ ] Remove all tags
+   - [ ] Disable the subscription
+6. Deleting a lab resource group fails. A CanNotDelete lock is on one resource. What do you do?
+   - [ ] Wait 24 hours
+   - [x] Remove the lock, then delete the group
+   - [ ] Move the resource to another group
+   - [ ] Add a ReadOnly lock
+7. A Recovery Services vault will not delete. What usually blocks it?
+   - [ ] Its tags
+   - [ ] Its region
+   - [x] Backup items still in it; stop backup and delete the data first
+   - [ ] Its name
+8. You must RDP to a lab VM that has no public IP, from the portal only. What do you deploy?
+   - [ ] A NAT gateway
+   - [ ] A public load balancer
+   - [ ] A VPN gateway
+   - [x] Azure Bastion
+9. A lab VM cannot be reached on port 80. Which tool shows which NSG rule blocks it?
+   - [x] IP flow verify
+   - [ ] Cost analysis
+   - [ ] Activity log
+   - [ ] Azure Advisor
+10. After you add a private endpoint, how do you confirm it works from a VM in the VNet?
+   - [ ] Ping the storage account
+   - [x] Look up the account's name and check it returns a private IP
+   - [ ] Check the account's tags
+   - [ ] Open the activity log
+11. How do you test autoscale on a lab scale set?
+   - [ ] Delete an instance
+   - [ ] Change the VM size
+   - [x] Put CPU load on the instances and watch the instance count
+   - [ ] Restart the scale set
+12. You deploy the same template twice in incremental mode with no changes. What happens the second time?
+   - [ ] Every resource is recreated
+   - [ ] The deployment fails
+   - [ ] Resources not in the template are deleted
+   - [x] Nothing changes; the deployment is idempotent

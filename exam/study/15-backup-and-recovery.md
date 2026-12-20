@@ -126,3 +126,48 @@ Enable replication → Test failover and clean up → Failover → Commit → Re
    - [ ] A Standard backup policy
    - [ ] The MARS agent
    - [ ] A Backup vault
+4. You want to back up Azure managed disks with snapshot-based backups. Which vault?
+   - [ ] Recovery Services vault
+   - [ ] Azure Key Vault
+   - [x] Backup vault
+   - [ ] Any storage account
+5. A VM in West Europe must be backed up. Where must its Recovery Services vault be?
+   - [ ] In any region
+   - [ ] In the paired region
+   - [ ] In the same subscription only
+   - [x] In the same region as the VM
+6. With soft delete on, how long is deleted backup data kept by default?
+   - [x] 14 days
+   - [ ] 7 days
+   - [ ] 30 days
+   - [ ] 90 days
+7. A user needs a few files back from yesterday's VM backup. What do you use?
+   - [ ] Restore the whole VM
+   - [x] File Recovery from the recovery point
+   - [ ] Replace the existing disks
+   - [ ] Site Recovery failover
+8. What must be true to restore a VM in the paired region with Cross Region Restore?
+   - [ ] The vault uses LRS
+   - [ ] The VM has a public IP
+   - [x] The vault uses GRS and Cross Region Restore is on
+   - [ ] The VM is in a scale set
+9. When can you change a Recovery Services vault's storage redundancy?
+   - [ ] At any time
+   - [ ] Only after the first backup
+   - [ ] Only on weekends
+   - [x] Only before the first item is backed up
+10. You must prove that disaster recovery works without touching production. What do you run?
+   - [x] A test failover to an isolated network
+   - [ ] A planned failover
+   - [ ] An unplanned failover
+   - [ ] A commit
+11. You need VM backups every four hours. What do you use?
+   - [ ] A standard policy
+   - [x] An enhanced policy
+   - [ ] Two vaults
+   - [ ] A lifecycle rule
+12. Backup reports show no data. What do they need?
+   - [ ] A second vault
+   - [ ] A resource lock
+   - [x] Diagnostic settings that send vault data to a Log Analytics workspace
+   - [ ] Cross Region Restore

@@ -134,3 +134,48 @@ With Entra ID authorization, AzCopy needs a data role such as Storage Blob Data 
    - [ ] Soft delete on both accounts
    - [ ] Hierarchical namespace on both accounts
    - [ ] A private endpoint on the destination
+4. Data must survive a zone outage and a region outage, and the secondary copy must be readable. Which redundancy?
+   - [x] RA-GZRS
+   - [ ] ZRS
+   - [ ] GRS
+   - [ ] LRS
+5. How does LRS store your data?
+   - [ ] Three copies across zones
+   - [x] Three copies in one datacenter
+   - [ ] Six copies in two regions
+   - [ ] One copy with backups
+6. You need premium performance for an existing standard general-purpose v2 account. What do you do?
+   - [ ] Change the performance setting
+   - [ ] Turn on ZRS
+   - [x] Create a new premium account and copy the data
+   - [ ] Upgrade the access tier to Hot
+7. You need premium file shares. Which account kind?
+   - [ ] General-purpose v2
+   - [ ] BlockBlobStorage
+   - [ ] General-purpose v1
+   - [x] FileStorage
+8. What must be on before you can set up object replication?
+   - [x] Blob versioning on both accounts and change feed on the source
+   - [ ] Soft delete for containers only
+   - [ ] A private endpoint
+   - [ ] The archive tier
+9. Where are customer-managed keys for storage encryption kept?
+   - [ ] In the storage account itself
+   - [x] In Azure Key Vault or Managed HSM
+   - [ ] In Microsoft Entra ID
+   - [ ] In a blob container
+10. What is the default minimum TLS version for a new storage account?
+   - [ ] TLS 1.0
+   - [ ] TLS 1.1
+   - [x] TLS 1.2
+   - [ ] None
+11. You must copy 5 TB from an on-premises server to blob storage from a script, and resume if it stops. Which tool?
+   - [ ] Storage Explorer
+   - [ ] The portal upload button
+   - [ ] Azure Import/Export
+   - [x] AzCopy
+12. Which storage account name is valid?
+   - [x] contosodata01
+   - [ ] Contoso-Data
+   - [ ] contoso_data
+   - [ ] cd

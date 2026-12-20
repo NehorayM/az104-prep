@@ -143,3 +143,48 @@ A **managed identity** lets an Azure resource authenticate with no stored secret
    - [ ] Five, one per subscription
    - [ ] One per resource group
    - [ ] Ten, Reader and Billing Reader on each
+4. Which built-in role can manage every resource but cannot assign roles to others?
+   - [ ] Owner
+   - [ ] Reader
+   - [x] Contributor
+   - [ ] User Access Administrator
+5. A user has Reader on the subscription and Contributor on resource group RG1. What can they do to resources in RG1?
+   - [ ] Only read, because the higher scope wins
+   - [ ] Nothing, because the roles conflict
+   - [ ] Only read, because the more restrictive role wins
+   - [x] Manage them, because role assignments add up
+6. What blocks an action even when a role assignment allows it?
+   - [x] A deny assignment
+   - [ ] A Reader assignment at a higher scope
+   - [ ] A tag on the resource
+   - [ ] A Reader assignment at a lower scope
+7. Which property of a custom role lists where the role can be assigned?
+   - [ ] Actions
+   - [x] AssignableScopes
+   - [ ] NotActions
+   - [ ] DataActions
+8. A custom role has all actions except delete in NotActions. The same user also has Contributor on that scope. Can they delete?
+   - [ ] No, NotActions is a deny
+   - [ ] No, custom roles override built-in roles
+   - [x] Yes, NotActions only trims that role and is not a deny
+   - [ ] Only after an Owner approves it
+9. Which managed identity is deleted automatically when its virtual machine is deleted?
+   - [ ] User-assigned
+   - [ ] Service principal with a secret
+   - [ ] Workload identity federation
+   - [x] System-assigned
+10. Ten virtual machines must share one identity that survives when any VM is deleted. Which kind?
+   - [x] User-assigned managed identity
+   - [ ] System-assigned managed identity
+   - [ ] A guest user
+   - [ ] A storage access key
+11. Where in the portal do you see every role a user has on a resource, including inherited ones?
+   - [ ] Activity log
+   - [x] Access control (IAM), then Check access
+   - [ ] Azure Advisor
+   - [ ] Policy compliance
+12. What is the narrowest scope at which you can assign an Azure role?
+   - [ ] Management group
+   - [ ] Subscription
+   - [x] A single resource
+   - [ ] Resource group

@@ -156,3 +156,48 @@ Azure Firewall lives in a subnet named **AzureFirewallSubnet**. Spoke route tabl
    - [ ] Basic
    - [x] Standard
    - [ ] Any SKU
+4. Two NSG rules match the same traffic. Which one applies?
+   - [ ] The newest rule
+   - [ ] The deny rule
+   - [ ] The rule with the highest number
+   - [x] The rule with the lowest priority number
+5. A new NSG has no custom rules. What happens to inbound traffic from the internet?
+   - [x] It is denied by the default DenyAllInBound rule
+   - [ ] It is allowed
+   - [ ] Only port 443 is allowed
+   - [ ] Only port 22 is allowed
+6. A subnet NSG allows port 80, but the NIC NSG has no rule for it. Does inbound port 80 reach the VM?
+   - [ ] Yes, the subnet NSG wins
+   - [x] No, both NSGs must allow it
+   - [ ] Yes, NIC NSGs are ignored
+   - [ ] Only from the same VNet
+7. You want NSG rules that say web servers can reach database servers, without listing IPs. What do you use?
+   - [ ] Service tags only
+   - [ ] Route tables
+   - [x] Application security groups
+   - [ ] Resource locks
+8. What must the subnet for Azure Bastion be called?
+   - [ ] BastionSubnet
+   - [ ] GatewaySubnet
+   - [ ] AzureFirewallSubnet
+   - [x] AzureBastionSubnet
+9. What does a private endpoint give a storage account that a service endpoint does not?
+   - [x] A private IP address in your virtual network
+   - [ ] Faster disks
+   - [ ] Free egress
+   - [ ] A public IP
+10. After you add a private endpoint for a blob account, which DNS zone should resolve it to the private IP?
+   - [ ] blob.core.windows.net in a public zone
+   - [x] privatelink.blob.core.windows.net in a private DNS zone
+   - [ ] azurewebsites.net
+   - [ ] contoso.com
+11. Where can you run a web application firewall?
+   - [ ] On an NSG
+   - [ ] On a route table
+   - [x] On Application Gateway or Azure Front Door
+   - [ ] On a NAT gateway
+12. Which tool tells you which NSG rule allows or denies a packet to a VM?
+   - [ ] Connection monitor
+   - [ ] Azure Advisor
+   - [ ] Next hop
+   - [x] IP flow verify

@@ -306,6 +306,14 @@ h2.head{font-size:18px;font-weight:650;letter-spacing:.2px;margin-bottom:4px}
 .stuo.no{border-color:var(--red);background:color-mix(in srgb, var(--red) 11%, transparent)}
 .stuo:disabled{cursor:default}
 .stufeed{font-size:12px;margin-top:4px;color:var(--dim)}
+.stuqhead{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;margin-bottom:4px}
+.stuqinfo{font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.stuqlive{font-size:13px;font-weight:650;margin-bottom:6px}
+.stuqres{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;margin:6px 0 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.stuqres.pass{border-color:var(--lime);background:color-mix(in srgb, var(--lime) 9%, transparent)}
+.stuqres.fail{border-color:var(--red);background:color-mix(in srgb, var(--red) 9%, transparent)}
+.stuqscore{font-size:30px;font-weight:800}
+.stuqverdict{font-size:13.5px}
 .stuprog{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
 .stuw{margin-top:9px}
 .stuw .wbar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -1871,7 +1879,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
       <div class="statstrip" id="stuWeight" style="margin-bottom:14px"></div>
       <div class="stujump" id="stuJump"></div>
       <div class="mdx" id="stuBody"></div>
-      <div class="sechead">Quick check</div>
+      <div class="sechead">Check yourself</div>
       <div id="stuQuiz"></div>
       <div class="crsfoot">
         <div class="row" style="justify-content:center">
@@ -2662,6 +2670,7 @@ const PACK=(()=>{ try{ return JSON.parse($('pack').textContent)||{}; }catch(e){ 
 const PX=PACK.exam||{}, PW=PACK.words||{};
 // the exam roadmap (exam/roadmap.json); defined up here because the home screen reads it early
 const ROAD=(PACK.roadmap&&Array.isArray(PACK.roadmap.levels))?PACK.roadmap.levels:[];
+const STU_PASS=75;   // a chapter's check counts as passed from this score
 // Every localStorage key carries the exam's id. Two apps on one github.io site share one
 // localStorage, and without it a second exam would open on the first one's progress.
 const NS=(PACK.id||'exam')+'_';
@@ -2848,6 +2857,7 @@ function normaliseProfile(p){
     Object.keys(p.study).forEach(k=>{ const r=p.study[k];
       if(!r||typeof r!=='object'){ delete p.study[k]; return; }
       if(r.best!==undefined) r.best=Math.max(0,Math.min(100,Number(r.best)||0));
+      if(r.qn!==undefined){ r.qn=Math.max(0,Math.min(200,Number(r.qn)|0)); }
       r.read=r.read?1:0; });
   }
   // per-subject attempts and correct answers — counts, drawn raw on every subject card
@@ -5709,12 +5719,12 @@ function roadTask(t){
     case 'read': { const c=t.ch.filter(i=>stuRec(i)&&stuRec(i).read).length;
       return {cur:c,goal:t.ch.length,label:'Read: '+roadChList(t.ch),
         go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&stuRec(i).read)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Read'}; }
-    case 'quiz': { const c=t.ch.filter(i=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+    case 'quiz': { const c=t.ch.filter(i=>stuBest(i)>=t.min).length;
       return {cur:c,goal:t.ch.length,label:'Score '+t.min+'%+ on "Check yourself" in '+(t.ch.length>1?'each of these chapters':'this chapter'),
-        go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Quiz'}; }
-    case 'quizAll': { const c=STU_CH.filter((x,i)=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+        go:()=>{ const i=t.ch.find(i=>!(stuBest(i)>=t.min)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Quiz'}; }
+    case 'quizAll': { const c=STU_CH.filter((x,i)=>stuBest(i)>=t.min).length;
       return {cur:c,goal:STU_CH.length,label:'"Check yourself" at '+t.min+'%+ in all '+STU_CH.length+' chapters',
-        go:()=>{ const i=STU_CH.findIndex((x,i)=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i<0?0:i); },btn:'Quiz'}; }
+        go:()=>{ const i=STU_CH.findIndex((x,i)=>!(stuBest(i)>=t.min)); stuOpen(i<0?0:i); },btn:'Quiz'}; }
     case 'answered': return {cur:P.answered||0,goal:t.n,label:'Answer '+t.n+' practice questions',
         go:()=>$('practiceTile').click(),btn:'Practice'};
     case 'date': return {cur:P.examDate?1:0,goal:1,label:'Set your exam date (Readiness screen)',
@@ -9759,7 +9769,10 @@ function mergeProfiles(a,b,opts){
     new Set([...Object.keys(a.study||{}),...Object.keys(b.study||{})]).forEach(k=>{
       const x=(a.study||{})[k], y=(b.study||{})[k];
       if(!x||!y){ st[k]=x||y; return; }
-      st[k]=Object.assign({},x,y,{read:(x.read||y.read)?1:0, best:Math.max(x.best||0,y.best||0),
+      // a score only compares with one from the same quiz size; the bigger (newer) quiz wins
+      const xq=x.qn||0, yq=y.qn||0;
+      const best=xq===yq?Math.max(x.best||0,y.best||0):(xq>yq?(x.best||0):(y.best||0));
+      st[k]=Object.assign({},x,y,{read:(x.read||y.read)?1:0, best, qn:Math.max(xq,yq),
                                   at:(dayNorm(x.at)>dayNorm(y.at))?x.at:y.at});
     });
     out.study=st;
@@ -11822,6 +11835,8 @@ function stuMastery(i){
 let stuIdx=-1;
 
 function stuRec(i){ return (P.study||{})[i]||null; }
+// the best check score on the chapter's current quiz (a score from an older, shorter quiz is 0)
+function stuBest(i){ const r=stuRec(i); return r&&STU_CH[i]&&r.qn===STU_CH[i].quiz.length?(Number(r.best)||0):0; }
 function stuMarkRead(i){
   P.study=P.study||{};
   const r=P.study[i]||{read:0,best:0};
@@ -11830,6 +11845,8 @@ function stuMarkRead(i){
 function stuMarkQuiz(i,pct){
   P.study=P.study||{};
   const r=P.study[i]||{read:0,best:0};
+  const n=(STU_CH[i]&&STU_CH[i].quiz.length)||0;
+  if(r.qn!==n){ r.best=0; r.qn=n; }          // the chapter's quiz changed size: old scores no longer count
   r.read=1; r.best=Math.max(r.best||0,pct); r.at=dayKey(); P.study[i]=r; saveProfile();
 }
 function renderStudyPick(){
@@ -11852,7 +11869,7 @@ function renderStudyPick(){
       '<span style="flex:1;min-width:0"><span class="snm">'+esc(c.nm)+'</span>'+
       '<div class="ssub">'+esc(c.sub)+'</div>'+
       '<div class="smeta">'+c.topics.length+' topics · '+c.min+' min read · '+
-      c.quiz.length+' checks'+(rec&&rec.best?' · check '+(Number(rec.best)|0)+'%':'')+'</div>'+
+      c.quiz.length+' checks'+(stuBest(i)?' · check '+(stuBest(i)|0)+'%'+(stuBest(i)>=STU_PASS?' ✓':''):'')+'</div>'+
       stuWeightHTML(i)+'</span>'+
       (rec&&rec.read?'<span class="studone">✓ read</span>':'');
     b.onclick=()=>stuOpen(i);
@@ -11918,12 +11935,21 @@ function stuJumpSync(){
     bar.scrollTo({left:Math.max(0,want),behavior:'smooth'});
   }
 }
+function stuShuffle(n){ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function stuRenderQuiz(c){
   const box=$('stuQuiz'); box.innerHTML='';
-  const state={done:0,right:0};
-  c.quiz.forEach((q,qi)=>{
+  const N=c.quiz.length, state={done:0,right:0};
+  const best=stuBest(stuIdx)|0;
+  const head=document.createElement('div'); head.className='stuqhead';
+  head.innerHTML='<div class="stuqinfo">'+N+' questions · pass mark '+STU_PASS+'%'+
+    (best?' · your best '+best+'%'+(best>=STU_PASS?' ✓':''):'')+'</div>'+
+    '<div class="stuqlive" id="stuQLive">0 / '+N+' answered</div>'+
+    '<div class="track"><i id="stuQFill" style="width:0%"></i></div>';
+  box.appendChild(head);
+  stuShuffle(N).forEach(qi=>{
+    const q=c.quiz[qi], order=stuShuffle(q.o.length);
     const card=document.createElement('div'); card.className='stuq';
-    const opts=q.o.map((o,oi)=>'<button class="stuo" data-i="'+oi+'">'+esc(o)+'</button>').join('');
+    const opts=order.map(oi=>'<button class="stuo" data-i="'+oi+'">'+esc(q.o[oi])+'</button>').join('');
     card.innerHTML='<div class="qq">'+esc(q.q)+'</div>'+opts+'<div class="stufeed"></div>';
     const feed=card.querySelector('.stufeed');
     [...card.querySelectorAll('.stuo')].forEach(btn=>{
@@ -11931,25 +11957,44 @@ function stuRenderQuiz(c){
         if(card.dataset.done) return;
         card.dataset.done='1';
         const picked=+btn.dataset.i, ok=picked===q.a;
-        [...card.querySelectorAll('.stuo')].forEach((b2,i2)=>{
-          b2.disabled=true;
+        [...card.querySelectorAll('.stuo')].forEach(b2=>{
+          b2.disabled=true; const i2=+b2.dataset.i;
           if(i2===q.a) b2.classList.add('ok');
           else if(i2===picked) b2.classList.add('no');
         });
         feed.innerHTML=(ok?'✓ Correct. ':'✗ The answer is '+esc(q.o[q.a])+'. ')+
           hebHTML(ok?'right':'wrong');
         state.done++; if(ok){ state.right++; sfx.right(); } else sfx.wrong();
-        if(state.done===c.quiz.length){
-          const pct=Math.round(state.right/c.quiz.length*100);
-          stuMarkQuiz(stuIdx,pct);
-          addXP(state.right*8); addCoins(state.right*2);
-          toast('Quick check — '+state.right+' / '+c.quiz.length);
-          checkBadges();
-        }
+        $('stuQLive').textContent=state.done+' / '+N+' answered · '+state.right+' correct';
+        $('stuQFill').style.width=Math.round(state.done/N*100)+'%';
+        if(state.done===N) stuQuizDone(c,state);
       };
     });
     box.appendChild(card);
   });
+  const foot=document.createElement('div'); foot.className='stuqres'; foot.id='stuQRes';
+  foot.innerHTML='<button class="btn ghost sm" id="stuQReset">↻ Reset and start again</button>';
+  box.appendChild(foot);
+  $('stuQReset').onclick=()=>stuQuizReset(c);
+}
+function stuQuizReset(c){
+  stuRenderQuiz(c);
+  const h=$('stuQuiz'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function stuQuizDone(c,state){
+  const N=c.quiz.length, pct=Math.round(state.right/N*100), pass=pct>=STU_PASS;
+  stuMarkQuiz(stuIdx,pct);
+  addXP(state.right*8); addCoins(state.right*2);
+  if(pass) sfx.rank&&sfx.rank();
+  checkBadges();
+  const res=$('stuQRes');
+  res.className='stuqres '+(pass?'pass':'fail');
+  res.innerHTML='<div class="stuqscore">'+pct+'%</div>'+
+    '<div class="stuqverdict">'+(pass?'Passed: '+state.right+' of '+N+' correct.':'Not passed: '+state.right+' of '+N+' correct. You need '+STU_PASS+'%.')+'</div>'+
+    '<div dir="rtl" class="roadhe">'+(pass?'עברת! '+state.right+' מתוך '+N+' נכונות.':'לא עברת: '+state.right+' מתוך '+N+'. צריך '+STU_PASS+'% ומעלה. אפשר לאפס ולנסות שוב.')+'</div>'+
+    '<button class="btn'+(pass?' ghost sm':'')+'" id="stuQReset">↻ Reset and retake</button>';
+  $('stuQReset').onclick=()=>stuQuizReset(c);
+  toast((pass?'Passed — ':'Not passed — ')+pct+'%');
 }
 function stuNext(){
   if(stuIdx<STU_CH.length-1) stuOpen(stuIdx+1);
@@ -12060,7 +12105,7 @@ if(TEST){
       const el=[...$('qOpts').children].find(e=>e.dataset.ltr===l); if(el) el.onclick();
     },
     launchGame, gStep, endGame, checkBadges, renderShop, renderBadges, rankFor,
-    ROAD, roadEval, roadCheck, roadLevel, roadRun, renderRoad, renderRoadCard,
+    ROAD, roadEval, roadCheck, roadLevel, roadRun, renderRoad, renderRoadCard, STU_CH, stuOpen, stuMarkQuiz, STU_PASS,
     openStudy, closeStudy, conceptsFor, CODEX,
     STORE_PERM, STORE_CONS, applyTheme, invCount, renderInv, renderDaily, bumpDaily,
     buyCons, usePotion, useFreeze, THEME_LIST, themeOwned, renderThemes,

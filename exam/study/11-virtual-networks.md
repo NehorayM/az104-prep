@@ -164,3 +164,48 @@ The April 2026 outline no longer lists VPN Gateway, but study guides still repor
    - [x] Peer A and C directly
    - [ ] Add a public IP to the VM in C
    - [ ] Enable forwarded traffic on B only
+4. How many IP addresses does Azure reserve in every subnet?
+   - [ ] 2
+   - [ ] 3
+   - [x] 5
+   - [ ] None
+5. VNet A is peered with B, and B with C. Can VMs in A reach C through B by default?
+   - [ ] Yes, peering is transitive
+   - [ ] Yes, if all are in one region
+   - [ ] Only over IPv6
+   - [x] No, peering is not transitive
+6. Spoke VNets must use the hub's VPN gateway. What do you set on the peerings?
+   - [x] Allow gateway transit on the hub, use remote gateways on the spoke
+   - [ ] Use remote gateways on the hub
+   - [ ] Allow forwarded traffic only
+   - [ ] A NAT gateway on each spoke
+7. Which is true of a Standard SKU public IP address?
+   - [ ] It is open to all inbound traffic by default
+   - [x] It is static and closed to inbound traffic unless an NSG allows it
+   - [ ] It can be dynamic
+   - [ ] It cannot be zone-redundant
+8. VMs without public IPs need outbound internet access from one fixed IP. What do you use?
+   - [ ] A public load balancer with no rules
+   - [ ] A VPN gateway
+   - [x] A NAT gateway
+   - [ ] A private endpoint
+9. A route sends traffic to a firewall VM, but the VM drops it. What must be enabled on the VM's NIC?
+   - [ ] Accelerated networking
+   - [ ] A public IP
+   - [ ] A second NIC
+   - [x] IP forwarding
+10. What must the subnet for a VPN gateway be called?
+   - [x] GatewaySubnet
+   - [ ] VpnSubnet
+   - [ ] AzureGatewaySubnet
+   - [ ] Any name
+11. Where do you see the routes actually applied to a VM?
+   - [ ] The VNet's Overview page
+   - [x] Effective routes on the VM's network interface
+   - [ ] The activity log
+   - [ ] The route table's tags
+12. You need a private connection from your datacenter to Azure that does not cross the public internet. What do you use?
+   - [ ] Site-to-site VPN
+   - [ ] Point-to-site VPN
+   - [x] ExpressRoute
+   - [ ] Virtual network peering

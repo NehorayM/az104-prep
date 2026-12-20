@@ -154,3 +154,48 @@ A **Virtual Machine Scale Set** runs identical (or, in Flexible mode, mixed) VMs
    - [x] Enabling encryption at host
    - [ ] Taking a snapshot
    - [ ] Adding a tag
+4. A VM is stopped from inside the guest OS. Are you still charged for compute?
+   - [x] Yes, until it is stopped (deallocated)
+   - [ ] No, the VM is off
+   - [ ] Only for the first hour
+   - [ ] Only if it has a public IP
+5. The size you want is not offered for a running VM. What usually makes it appear?
+   - [ ] Add a data disk
+   - [x] Deallocate the VM, then resize
+   - [ ] Move it to a new subscription
+   - [ ] Change the OS disk type
+6. Up to how many fault domains can an availability set have?
+   - [ ] 2
+   - [ ] 20
+   - [x] 3
+   - [ ] 5
+7. Which design gives the highest VM SLA?
+   - [ ] One VM with Premium SSD
+   - [ ] Two VMs in an availability set
+   - [ ] One VM in a scale set
+   - [x] Two or more VMs across availability zones
+8. Can you add an existing VM to an availability set?
+   - [x] No, only when the VM is created
+   - [ ] Yes, from the VM's Availability blade
+   - [ ] Yes, after a resize
+   - [ ] Yes, after a restart
+9. Which disk loses its data when a VM is deallocated or redeployed?
+   - [ ] The OS disk
+   - [x] The temporary disk
+   - [ ] A Premium SSD data disk
+   - [ ] A Standard HDD data disk
+10. Which disk type cannot be used as an OS disk?
+   - [ ] Premium SSD
+   - [ ] Standard SSD
+   - [x] Ultra Disk
+   - [ ] Standard HDD
+11. You must move a VM to another region with little downtime. Which service?
+   - [ ] Azure Backup cross-subscription restore
+   - [ ] Resource group move
+   - [ ] Storage Explorer
+   - [x] Azure Site Recovery or Azure Resource Mover
+12. A scale set must add instances when average CPU passes 70%. What do you configure?
+   - [x] An autoscale rule on the scale set
+   - [ ] A larger VM size
+   - [ ] An availability set
+   - [ ] An alert with an email

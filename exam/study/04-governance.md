@@ -144,3 +144,48 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
    - [x] Nothing, unless an action group linked to the budget runs automation
    - [ ] New deployments are blocked
    - [ ] The subscription is disabled
+4. Which Azure Policy effect stops a non-compliant resource from being created?
+   - [ ] Audit
+   - [ ] AuditIfNotExists
+   - [ ] Append
+   - [x] Deny
+5. You assign a DeployIfNotExists policy. What happens to resources that already existed and are non-compliant?
+   - [x] Nothing until you run a remediation task
+   - [ ] They are fixed at once
+   - [ ] They are deleted
+   - [ ] They are locked
+6. What does a policy assignment need before a remediation task can change resources?
+   - [ ] A resource lock
+   - [x] A managed identity with the right role
+   - [ ] A budget
+   - [ ] A tag on the subscription
+7. What is a policy initiative?
+   - [ ] A policy that runs once
+   - [ ] A remediation task
+   - [x] A group of policy definitions assigned as one
+   - [ ] A policy effect
+8. A storage account has a ReadOnly lock. A Contributor tries a task in the portal. Which one fails?
+   - [ ] Reading the account's properties
+   - [ ] Viewing its metrics
+   - [ ] Opening its overview page
+   - [x] Listing the access keys
+9. Which built-in role can delete a resource lock?
+   - [x] Owner
+   - [ ] Contributor
+   - [ ] Reader
+   - [ ] Storage Account Contributor
+10. A resource group has the tag Dept=Sales. Do new resources inside it get the tag?
+   - [ ] Yes, tags always inherit
+   - [x] No, unless a policy such as inherit a tag from the resource group adds it
+   - [ ] Only for virtual machines
+   - [ ] Only if the group has a lock
+11. How many levels of management groups can sit under the root management group?
+   - [ ] Two
+   - [ ] Four
+   - [x] Six
+   - [ ] Ten
+12. A subscription budget reaches 100%. What happens by default?
+   - [ ] All resources stop
+   - [ ] The subscription is disabled
+   - [ ] New deployments are blocked
+   - [x] Alerts are sent; resources keep running

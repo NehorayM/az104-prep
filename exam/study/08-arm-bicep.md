@@ -142,3 +142,48 @@ The portal's export can also produce Bicep directly. An exported template is a s
    - [ ] Bicep decompile
    - [ ] Export template
    - [ ] What-if
+4. Which deployment mode is used when you do not choose one?
+   - [ ] Complete
+   - [ ] What-if
+   - [ ] Validate
+   - [x] Incremental
+5. A resource group holds a VM that is not in the template. You deploy in complete mode. What happens to the VM?
+   - [x] It is deleted
+   - [ ] It is kept
+   - [ ] It is stopped
+   - [ ] It is moved
+6. How do you preview what a deployment will change before you run it?
+   - [ ] Export the template
+   - [x] Run a what-if operation
+   - [ ] Deploy in complete mode
+   - [ ] Add a lock
+7. Which template section takes values from the person who deploys it?
+   - [ ] Variables
+   - [ ] Outputs
+   - [x] Parameters
+   - [ ] Resources
+8. Which template property makes one resource deploy only after another exists?
+   - [ ] condition
+   - [ ] copy
+   - [ ] outputs
+   - [x] dependsOn
+9. What happens to a Bicep file when you deploy it?
+   - [x] It is converted to an ARM JSON template
+   - [ ] It runs as a script on a VM
+   - [ ] It is stored in Key Vault
+   - [ ] It becomes an Azure Policy
+10. You have an ARM JSON template and want a Bicep file. Which Bicep command?
+   - [ ] build
+   - [x] decompile
+   - [ ] lint
+   - [ ] publish
+11. A template must create resource groups. At which scope do you deploy it?
+   - [ ] Resource group
+   - [ ] Management group only
+   - [x] Subscription
+   - [ ] Tenant only
+12. A template needs an admin password without putting it in the parameter file as text. What do you use?
+   - [ ] A string parameter with a default value
+   - [ ] A variable
+   - [ ] An output
+   - [x] A secure string parameter that references a Key Vault secret

@@ -128,3 +128,48 @@ Management roles such as Owner, Contributor and Reader have no data actions; dat
    - [x] It does not work: IP rules accept public addresses only; use a virtual network rule or a private endpoint
    - [ ] The VMs get access only over HTTPS
    - [ ] The IPs are converted to a virtual network rule automatically
+4. A storage firewall allows a subnet through a virtual network rule. What must that subnet have?
+   - [ ] A NAT gateway
+   - [x] A Microsoft.Storage service endpoint
+   - [ ] A public IP address
+   - [ ] A route to the internet
+5. You must rotate storage keys without downtime. What is the right order?
+   - [ ] Regenerate both keys, then update apps
+   - [ ] Regenerate key1 while apps use key1
+   - [x] Move apps to key2, regenerate key1, then move apps back if needed
+   - [ ] Delete the account and create a new one
+6. What signs a user delegation SAS?
+   - [ ] An account access key
+   - [ ] A stored access policy
+   - [ ] A connection string
+   - [x] Microsoft Entra credentials
+7. A service SAS is tied to a stored access policy. How do you revoke it early?
+   - [x] Change or delete the stored access policy
+   - [ ] Delete the container
+   - [ ] Turn on soft delete
+   - [ ] Add a lock
+8. An ad hoc account SAS leaked. How do you revoke it?
+   - [ ] Edit its expiry time
+   - [x] Regenerate the access key that signed it
+   - [ ] Add a stored access policy
+   - [ ] Turn off blob versioning
+9. How many stored access policies can one container have at the same time?
+   - [ ] One
+   - [ ] Three
+   - [x] Five
+   - [ ] Ten
+10. Which of these can a SAS itself restrict?
+   - [ ] The virtual network of the caller
+   - [ ] The caller's user name
+   - [ ] The caller's device
+   - [x] An allowed IP range and HTTPS only
+11. An app's managed identity must only read blobs. Which role?
+   - [x] Storage Blob Data Reader
+   - [ ] Reader
+   - [ ] Storage Account Contributor
+   - [ ] Storage Blob Data Owner
+12. You disable shared key authorization on an account. Which SAS still works?
+   - [ ] An account SAS
+   - [x] A user delegation SAS
+   - [ ] A service SAS
+   - [ ] None

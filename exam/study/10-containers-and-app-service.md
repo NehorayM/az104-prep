@@ -156,3 +156,48 @@ Basic plan → scale up to Standard → create a staging slot → deploy and tes
    - [x] Multiple revision mode with traffic weights
    - [ ] A container group with both images
    - [ ] An HTTP scale rule
+4. Which Azure Container Registry tier supports geo-replication?
+   - [ ] Basic
+   - [x] Premium
+   - [ ] Standard
+   - [ ] Every tier
+5. In Azure Container Instances, what do containers that share a lifecycle, network and storage form?
+   - [ ] A scale set
+   - [ ] A pod in AKS
+   - [x] A container group
+   - [ ] A revision
+6. A job in Azure Container Instances should run once and never restart. Which restart policy?
+   - [ ] Always
+   - [ ] OnFailure
+   - [ ] Hourly
+   - [x] Never
+7. You need serverless containers that scale to zero on HTTP traffic and keep revisions. Which service?
+   - [x] Azure Container Apps
+   - [ ] Azure Container Instances
+   - [ ] Azure Container Registry
+   - [ ] Virtual Machine Scale Sets
+8. An App Service plan is on Basic. You need autoscale and deployment slots. What do you do?
+   - [ ] Add instances manually
+   - [x] Scale up to Standard or higher
+   - [ ] Move the app to a new region
+   - [ ] Turn on Always On
+9. A connection string must stay with the production slot after a swap. What do you do?
+   - [ ] Put it in the code
+   - [ ] Use a Free plan
+   - [x] Mark it as a deployment slot setting
+   - [ ] Store it in a tag
+10. Which App Service tier does not support custom domains?
+   - [ ] Basic
+   - [ ] Standard
+   - [ ] Premium
+   - [x] Free
+11. A web app must reach a database VM inside a virtual network. What do you set up?
+   - [x] Virtual network integration on the app
+   - [ ] A private endpoint on the database VM
+   - [ ] A custom domain
+   - [ ] A deployment slot
+12. You map www.contoso.com to a web app. Which DNS record do you add?
+   - [ ] An MX record
+   - [x] A CNAME to the app's default host name
+   - [ ] An NS record
+   - [ ] A PTR record
