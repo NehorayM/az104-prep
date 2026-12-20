@@ -585,6 +585,52 @@ def check_re(src, where):
             P.err(where, "pattern %r does not compile: %s" % (src, e))
 
 
+# ====================================================================== roadmap
+# exam/roadmap.json: levels of tasks the page checks against the learner's own record.
+ROAD_TASKS = {
+    "read": ["ch"], "quiz": ["ch", "min"], "answered": ["n"], "date": [], "sec": ["dom", "n"],
+    "sit": ["n", "min"], "known": ["n"], "review": ["n"], "dom": ["min", "a"], "papers": ["n", "min"],
+    "ready": ["min"], "allPapers": [], "seen": ["pct"], "mock": ["min"], "run": ["n", "min"],
+    "quizAll": ["min"],
+}
+
+
+def check_roadmap(rm, exam, questions, study):
+    where = "roadmap.json"
+    levels = rm.get("levels") if isinstance(rm, dict) else None
+    if not isinstance(levels, list) or not levels:
+        P.err(where, "needs a non-empty \"levels\" list")
+        return None
+    n_ch = len(study.get("chapters", []))
+    n_dom = len(exam["domains"])
+    per = int(exam["exam"]["questionsPerExam"])
+    n_pap = len(questions) // per if per else 0
+    sc = exam["exam"].get("scale") or {}
+    lo, hi = sc.get("min", 0), sc.get("max", 100)
+    for li, lv in enumerate(levels, 1):
+        if not lv.get("nm") or not isinstance(lv.get("tasks"), list) or not lv["tasks"]:
+            P.err(where, "level %d needs a name (nm) and a tasks list" % li)
+            continue
+        for t in lv["tasks"]:
+            kind = t.get("t")
+            if kind not in ROAD_TASKS:
+                P.err(where, "level %d: unknown task type %r" % (li, kind))
+                continue
+            for k in ROAD_TASKS[kind]:
+                if k not in t:
+                    P.err(where, "level %d: task %r needs %r" % (li, kind, k))
+            for c in t.get("ch", []):
+                if not isinstance(c, int) or not 0 <= c < n_ch:
+                    P.err(where, "level %d: chapter %r does not exist (0..%d)" % (li, c, n_ch - 1))
+            if "dom" in t and not 0 <= t["dom"] < n_dom:
+                P.err(where, "level %d: domain %r does not exist" % (li, t["dom"]))
+            if kind in ("sit", "papers", "mock", "run") and not lo <= t.get("min", lo) <= hi:
+                P.err(where, "level %d: score %r is outside the scale %s-%s" % (li, t.get("min"), lo, hi))
+            if kind == "papers" and t.get("n", 0) > n_pap:
+                P.err(where, "level %d: there are only %d papers" % (li, n_pap))
+    return rm
+
+
 # ====================================================================== icons
 def make_icons(exam, out):
     try:
@@ -675,6 +721,7 @@ def main():
     questions = read_questions(d, exam) if exam else []
     study = read_study(d, exam) if exam else {"chapters": []}
     extras = load_json(d / "extras.json") if (d / "extras.json").exists() else {}
+    roadmap = load_json(d / "roadmap.json") if (d / "roadmap.json").exists() else None
     if a.id:
         exam["id"] = a.id
     pack = None
@@ -683,6 +730,8 @@ def main():
                               ensure_ascii=False, separators=(",", ":"))
         bankv = exam.get("bankVersion") or hashlib.sha1(identity.encode("utf-8")).hexdigest()[:10]
         pack = make_pack(exam, questions, extras, bankv)
+        if roadmap:
+            pack["roadmap"] = check_roadmap(roadmap, exam, questions, study)
 
     for w in P.warnings:
         print("  note:  " + w)
@@ -705,7 +754,8 @@ def main():
         "onboardLine": "Answer %ss from %d sectors." % (W.get("question") or ex["code"] + " question", len(exam["sections"])),
         "readySub": "%s is scored across %s domain%s. This is where you stand in %s." % (
             ex["code"], words_n(n_dom), "" if n_dom == 1 else "s", "it" if n_dom == 1 else "each"),
-        "pathSub": W.get("pathSub") or "%s stages to exam day. Each unlocks the next." % words_n(len(pack["path"])).capitalize(),
+        "pathSub": (pack.get("roadmap") or {}).get("sub") or W.get("pathSub") or "%s stages to exam day. Each unlocks the next." % words_n(len(pack["path"])).capitalize(),
+        "pathTitle": "🗺️ " + ((pack.get("roadmap") or {}).get("title") or "Learning Path"),
         "namePlaceholder": W.get("namePlaceholder") or "exam_ace",
         "scalePass": str(ex["scale"]["pass"]),
         "paperLen": str(ex["questionsPerExam"]),

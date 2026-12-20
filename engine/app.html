@@ -780,6 +780,19 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 .stage.done{border-color:color-mix(in srgb, var(--lime) 40%, transparent)}
 .stage.locked{opacity:.45}
 .sem{font-size:21px;flex:none}
+.roadcard{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.roadcard .track{margin-top:8px}
+.roadtop{margin-bottom:10px}
+.roadlv{margin-bottom:10px}
+.roadhe{text-align:right;direction:rtl}
+.roadtask{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.roadtask .rti{flex:none;font-size:14px;line-height:1.3}
+.roadtask .rtx{flex:1;min-width:0}
+.roadtask .rtl{font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.roadtask.ok .rtl{color:var(--dim)}
+.roadtask .gt{height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+.roadtask .gt i{display:block;height:100%;background:var(--cyan)}
+.roadtask .gv{font-size:11px;color:var(--dim);margin-top:3px}
 .snm{font-size:13.5px;font-weight:600}
 .sds{font-size:11.5px;color:var(--dim);line-height:1.45;margin:2px 0 7px}
 .minichip.on{background:color-mix(in srgb, var(--cyan) 16%, transparent);border-color:var(--cyan);color:var(--cyan)}
@@ -1506,6 +1519,12 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
         <div class="rd" id="readyDays">Set your exam date for a daily target</div>
       </div>
       <span class="rchev">›</span>
+    </button>
+
+    <button class="card accent-cyan roadcard hidden" id="roadCard" aria-label="Open the exam roadmap">
+      <div class="cardhead"><span class="ch-t"><b id="roadHead">Exam roadmap</b></span><span class="ch-s" id="roadSub"></span></div>
+      <div class="track"><i id="roadFill"></i></div>
+      <div class="ch-note" id="roadNext"></div>
     </button>
 
     <div class="card accent-gold hidden" id="timerNow">
@@ -2356,7 +2375,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
   <div id="pathScreen" class="screen hidden">
     <button class="backbtn" id="pathBack" aria-label="Back from the study path">‹</button>
     <div style="text-align:center;margin-bottom:12px">
-      <h2 class="head">🧭 Learning Path</h2>
+      <h2 class="head">{{pathTitle}}</h2>
       <p class="sub">{{pathSub}}</p>
     </div>
     <div class="list" id="pathList"></div>
@@ -2641,6 +2660,8 @@ const $=id=>document.getElementById(id);
 // folder. Nothing below names an exam.
 const PACK=(()=>{ try{ return JSON.parse($('pack').textContent)||{}; }catch(e){ return {}; } })();
 const PX=PACK.exam||{}, PW=PACK.words||{};
+// the exam roadmap (exam/roadmap.json); defined up here because the home screen reads it early
+const ROAD=(PACK.roadmap&&Array.isArray(PACK.roadmap.levels))?PACK.roadmap.levels:[];
 // Every localStorage key carries the exam's id. Two apps on one github.io site share one
 // localStorage, and without it a second exam would open on the first one's progress.
 const NS=(PACK.id||'exam')+'_';
@@ -2801,8 +2822,8 @@ let loaded=false;
 // records with a date in them.
 const P_COLLECTIONS={
   obj:['seen','secStats','upgrades','highs','inv','sr','study','papers','courses',
-       'login','day','quests','simSave','runs','examHist'],
-  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone']
+       'login','day','quests','simSave','runs','examHist','road'],
+  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog']
 };
 const P_NUMBERS=['xp','coins','answered','correct','streak','bestStreak','gamesPlayed',
                  'charge','bossesBeaten','gamesSinceBoss','skill','playMs','mocks',
@@ -2897,6 +2918,15 @@ function normaliseProfile(p){
     d:dstr(m.d), p:n0(m.p), sc:m.sc!==undefined?Math.max(SC.min,Math.min(SC.max,n0(m.sc))):undefined,
     pass:m.pass?1:0, mins:n0(m.mins), pr:m.pr?1:0, ct:m.ct?1:0,
     dom:(Array.isArray(m.dom)?m.dom:[]).slice(0,8).map(n0)}));
+  // every full sitting, for the roadmap: when, the scaled score, and under which conditions
+  if(Array.isArray(p.sitLog)) p.sitLog=p.sitLog.filter(m=>m&&typeof m==='object').slice(0,40).map(m=>({
+    t:n0(m.t), d:dstr(m.d), sc:Math.max(SC.min,Math.min(SC.max,n0(m.sc))), pr:m.pr?1:0, ct:m.ct?1:0,
+    pp:Math.max(-1,n0(m.pp)|0), k:m.k==='m'?'m':'', n:Math.max(0,n0(m.n)|0)}));
+  if(p.road&&typeof p.road==='object'){
+    const day=o=>{ const r={}; if(o&&typeof o==='object') Object.keys(o).forEach(k=>{
+      if(/^[a-z0-9_.-]{1,24}$/i.test(k)&&dstr(o[k])) r[k]=dstr(o[k]); }); return r; };
+    p.road={t:day(p.road.t), done:day(p.road.done)};
+  }
   if(Array.isArray(p.examLog)) p.examLog=p.examLog.filter(e=>e&&typeof e==='object').slice(0,20).map(e=>
     Object.assign({},e,{d:dstr(e.d)||String(e.d||'').replace(/[<>&"']/g,'').slice(0,40),
                         c:n0(e.c), t:n0(e.t), p:e.p?1:0}));
@@ -2954,6 +2984,7 @@ function saveProfile(){
   if(saveTimer) clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     saveTimer=null;
+    if(typeof roadCheck==='function') roadCheck();
     writeProfile();
     if(typeof cloudTouch==='function') cloudTouch();
   },250);
@@ -3080,6 +3111,7 @@ function go(id){
 // ---------- home ----------
 function secPct(i){ const st=P.secStats[i]; if(!st||!st.a) return 0; return Math.round(st.c/st.a*100); }
 function renderHome(){
+  if(typeof renderRoadCard==='function') renderRoadCard();
   if(typeof renderGoals==='function'){ renderGoals(); renderWeek(); renderTomorrow(); }
   if(typeof renderLeaderboard==='function') renderLeaderboard(true);
   const mb=$('motivBox');
@@ -5600,6 +5632,7 @@ function pathCurrent(){
   return PATH.length-1;
 }
 function renderPath(){
+  if(ROAD.length){ renderRoad(); renderRoadCard(); return; }
   const L=$('pathList'); if(!L) return;
   L.innerHTML='';
   const cur=pathCurrent();
@@ -5625,12 +5658,179 @@ function renderPath(){
   if(head) head.textContent='Stage '+(cur+1)+' of '+PATH.length+' — '+PATH[cur].nm.split('· ')[1];
 }
 function checkStageUp(){
+  if(ROAD.length){ roadCheck(); return; }
   const done=PATH.filter(stageDone).length;
   if((P.stagesDone||0)<done){
     P.stagesDone=done; saveProfile();
     toast('🏁 '+PATH[done-1].nm+' complete'); celebrate(); sfx.rank();
     addCoins(60); addXP(120);
   }
+}
+
+// ================= FEATURE: EXAM ROADMAP =================
+// exam/roadmap.json: ten levels of tasks, each checked against the learner's own record.
+// A task met once stays met (road.t), and a level counts only once the one before it is done.
+const roadId=(li,ti)=>'L'+li+'.'+ti;
+function roadState(){ P.road=P.road&&typeof P.road==='object'?P.road:{}; P.road.t=P.road.t||{}; P.road.done=P.road.done||{}; return P.road; }
+// full, timed sittings: not practice, not a finish-later, not a mistakes exam
+function roadSits(){
+  return (P.sitLog||[]).filter(m=>m&&!m.pr&&!m.ct&&m.k!=='m'&&(Number(m.n)||0)>=PAPER_LEN);
+}
+function roadRun(min){       // the longest run of back-to-back full sittings at or above min
+  const all=(P.sitLog||[]).filter(m=>m&&m.k!=='m'&&!m.ct&&(Number(m.n)||0)>=PAPER_LEN)
+    .slice().sort((a,b)=>(Number(a.t)||0)-(Number(b.t)||0));
+  let best=0,cur=0;
+  all.forEach(m=>{ if(!m.pr&&m.sc>=min){ cur++; best=Math.max(best,cur); } else cur=0; });
+  return best;
+}
+// The mock tile asks first when another exam is open, on the home screen; show it there.
+function roadMock(){ go('homeScreen'); const b=$('simOpen'); if(!b) return;
+  b.scrollIntoView({block:'center'}); b.click(); }
+function roadChName(i){ const c=STU_CH[i]; return c?c.nm:('Chapter '+(i+1)); }
+function roadChList(ch){ return ch.map(i=>(i+1)+'. '+roadChName(i)).join(' · '); }
+function roadSeenPct(){
+  const s=new Set(Object.keys(P.seen||{}).map(Number).filter(i=>i>=0&&i<QS.length));
+  return QS.length?Math.floor(s.size/QS.length*100):0;
+}
+function roadTask(t){
+  const dom=Number.isInteger(t.dom)?DOMAINS[t.dom]:null;
+  switch(t.t){
+    case 'read': { const c=t.ch.filter(i=>stuRec(i)&&stuRec(i).read).length;
+      return {cur:c,goal:t.ch.length,label:'Read: '+roadChList(t.ch),
+        go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&stuRec(i).read)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Read'}; }
+    case 'quiz': { const c=t.ch.filter(i=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+      return {cur:c,goal:t.ch.length,label:'Score '+t.min+'%+ on "Check yourself" in '+(t.ch.length>1?'each of these chapters':'this chapter'),
+        go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Quiz'}; }
+    case 'quizAll': { const c=STU_CH.filter((x,i)=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+      return {cur:c,goal:STU_CH.length,label:'"Check yourself" at '+t.min+'%+ in all '+STU_CH.length+' chapters',
+        go:()=>{ const i=STU_CH.findIndex((x,i)=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i<0?0:i); },btn:'Quiz'}; }
+    case 'answered': return {cur:P.answered||0,goal:t.n,label:'Answer '+t.n+' practice questions',
+        go:()=>$('practiceTile').click(),btn:'Practice'};
+    case 'date': return {cur:P.examDate?1:0,goal:1,label:'Set your exam date (Readiness screen)',
+        go:()=>openReadiness(),btn:'Set'};
+    case 'sec': { let c=0; (dom?dom.secs:[]).forEach(s=>{ const x=(P.secStats||{})[s]; if(x) c+=x.c; });
+      return {cur:c,goal:t.n,label:'Get '+t.n+' questions right in '+(dom?dom.nm:'this domain'),
+        go:()=>{ const secs=dom.secs.slice().sort((a,b)=>(((P.secStats||{})[a]||{}).c||0)-(((P.secStats||{})[b]||{}).c||0)); startSession(secs[0]); },btn:'Drill'}; }
+    case 'sit': { const c=roadSits().filter(m=>m.sc>=t.min).length;
+      return {cur:c,goal:t.n,label:'Finish '+(t.n>1?t.n+' full exams':'a full '+PAPER_LEN+'-question exam')+' in exam mode with '+t.min+'+',
+        go:()=>$('paperOpen').click(),btn:'Exam'}; }
+    case 'papers': { const c=new Set(roadSits().filter(m=>m.pp>0&&m.sc>=t.min).map(m=>m.pp)).size;
+      return {cur:c,goal:t.n,label:t.n+' different numbered exams in exam mode, each '+t.min+'+',
+        go:()=>$('paperOpen').click(),btn:'Exam'}; }
+    case 'allPapers': { const s=new Set(Object.keys(P.papers||{}).map(Number).filter(n=>n>=1&&n<=PAPER_COUNT));
+      (P.sitLog||[]).forEach(m=>{ if(m.pp>0) s.add(m.pp); });
+      return {cur:s.size,goal:PAPER_COUNT,label:'Finish all '+PAPER_COUNT+' numbered practice exams',
+        go:()=>$('paperOpen').click(),btn:'Exams'}; }
+    case 'mock': { const c=roadSits().filter(m=>m.pp===0&&m.sc>=t.min).length?1:0;
+      return {cur:c,goal:1,label:'A random mock exam in exam mode with '+t.min+'+',
+        go:()=>roadMock(),btn:'Mock'}; }
+    case 'run': return {cur:roadRun(t.min),goal:t.n,label:t.n+' full exams in a row in exam mode, each '+t.min+'+ (a practice-mode sitting or a lower score starts the count again)',
+        go:()=>roadMock(),btn:'Mock'};
+    case 'known': return {cur:(P.known||[]).length,goal:t.n,label:'Mark '+t.n+' flashcard terms as known',
+        go:()=>openFlash(),btn:'Cards'};
+    case 'review': return {cur:P.reviewCleared||0,goal:t.n,label:'Clear '+t.n+' missed questions in Review',
+        go:()=>startReview(),btn:'Review'};
+    case 'seen': return {cur:roadSeenPct(),goal:t.pct,unit:'%',label:'See '+t.pct+'% of the question bank',
+        go:()=>$('practiceTile').click(),btn:'Practice'};
+    case 'ready': return {cur:readiness().pct,goal:t.min,unit:'%',label:'Exam readiness at '+t.min+'%+',
+        go:()=>openReadiness(),btn:'View'};
+    case 'dom': { const ds=domainStats(), ok=ds.filter(d=>d.a>=t.a&&d.acc*100>=t.min);
+      const weak=ds.filter(d=>!(d.a>=t.a&&d.acc*100>=t.min)).sort((a,b)=>a.acc-b.acc)[0];
+      return {cur:ok.length,goal:ds.length,label:'Every domain at '+t.min+'%+ accuracy, '+t.a+'+ answers each'+
+        (weak?' — weakest now: '+weak.nm+' '+Math.round(weak.acc*100)+'% ('+weak.a+' answered)':''),
+        go:()=>startWeakDrill(),btn:'Weak spots'}; }
+  }
+  return {cur:0,goal:1,label:String(t.t)};
+}
+function roadEval(){
+  const R=roadState(), out=[];
+  ROAD.forEach((lv,li)=>{
+    const tasks=lv.tasks.map((t,ti)=>{ const r=roadTask(t), id=roadId(li,ti);
+      r.done=!!R.t[id]||r.cur>=r.goal; r.id=id; return r; });
+    out.push({lv,li,tasks,done:!!R.done[li],met:tasks.every(x=>x.done)});
+  });
+  return out;
+}
+function roadLevel(){       // index of the level being worked on; ROAD.length once all are done
+  const R=roadState(); for(let i=0;i<ROAD.length;i++) if(!R.done[i]) return i; return ROAD.length;
+}
+let roadBusy=false;
+function roadCheck(){
+  if(!ROAD.length||roadBusy) return;
+  roadBusy=true;
+  try{
+    const R=roadState(), ev=roadEval();
+    ev.forEach(L=>L.tasks.forEach(x=>{ if(x.cur>=x.goal&&!R.t[x.id]) R.t[x.id]=dayKey(); }));
+    if(sim&&sim.running) return;          // no fanfare in the middle of an exam
+    for(let li=0;li<ev.length;li++){
+      if(R.done[li]) continue;
+      if(!ev[li].tasks.every(x=>!!R.t[x.id])) break;
+      R.done[li]=dayKey();
+      const last=li===ROAD.length-1;
+      toast(last?'🏆 Roadmap complete — you are ready to book '+(PX.code||'the exam'):'🗺️ Level '+(li+1)+' done: '+ROAD[li].nm);
+      celebrate(); if(sfx&&sfx.rank) sfx.rank();
+      addXP(100+li*40); addCoins(50+li*20);
+    }
+  }finally{ roadBusy=false; }
+  renderRoadCard();
+}
+function renderRoadCard(){
+  const card=$('roadCard'); if(!card) return;
+  if(!ROAD.length){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  const ev=roadEval(), li=roadLevel();
+  const head=$('roadHead'), next=$('roadNext'), fill=$('roadFill'), sub=$('roadSub');
+  if(li>=ROAD.length){
+    head.textContent='🏆 All '+ROAD.length+' levels done — exam ready';
+    sub.textContent=ROAD.length+' / '+ROAD.length; fill.style.width='100%';
+    next.textContent='Keep your score up with a random mock exam every few days until exam day.'; return;
+  }
+  const L=ev[li], d=L.tasks.filter(x=>x.done).length;
+  head.textContent=L.lv.em+' Level '+(li+1)+' of '+ROAD.length+' · '+L.lv.nm;
+  sub.textContent=d+' / '+L.tasks.length+' tasks';
+  fill.style.width=pctW(Math.round(d/L.tasks.length*100));
+  const nx=L.tasks.find(x=>!x.done);
+  next.textContent=nx?'Next: '+nx.label:'';
+}
+function renderRoad(){
+  const L=$('pathList'); if(!L) return;
+  L.innerHTML='';
+  const ev=roadEval(), cur=roadLevel();
+  const total=ev.reduce((a,x)=>a+x.tasks.length,0), done=ev.reduce((a,x)=>a+x.tasks.filter(t=>t.done).length,0);
+  const top=document.createElement('div'); top.className='card accent-cyan roadtop';
+  top.innerHTML='<div class="minirow"><span class="ch-t">'+(cur>=ROAD.length?'🏆 Exam ready':'Level '+(cur+1)+' of '+ROAD.length)+
+    '</span><span class="ch-s">'+done+' / '+total+' tasks</span></div><div class="track"><i style="width:'+pctW(Math.round(done/Math.max(1,total)*100))+'"></i></div>';
+  L.appendChild(top);
+  ev.forEach(({lv,li,tasks})=>{
+    const isDone=li<cur, open=li<=cur;
+    const row=document.createElement('div');
+    row.className='stage roadlv'+(isDone?' done':'')+(open?'':' locked')+(li===cur?' current':'');
+    const body=document.createElement('div'); body.style.flex='1'; body.style.minWidth='0';
+    const nm=document.createElement('div'); nm.className='snm';
+    nm.textContent='Level '+(li+1)+' · '+lv.nm+(isDone&&roadState().done[li]?'  ✓ '+roadState().done[li]:'');
+    body.appendChild(nm);
+    if(lv.he){ const he=document.createElement('div'); he.className='sds roadhe'; he.dir='rtl'; he.lang='he'; he.textContent=lv.he; body.appendChild(he); }
+    tasks.forEach(x=>{
+      const tr=document.createElement('div'); tr.className='roadtask'+(x.done?' ok':'');
+      const ic=document.createElement('span'); ic.className='rti'; ic.textContent=x.done?'✅':open?'⬜':'🔒';
+      const tx=document.createElement('div'); tx.className='rtx';
+      const lb=document.createElement('div'); lb.className='rtl'; lb.textContent=x.label; tx.appendChild(lb);
+      if(!x.done){
+        const pr=Math.min(x.cur,x.goal), pct=Math.round(pr/Math.max(1,x.goal)*100);
+        const g=document.createElement('div'); g.className='gt'; g.innerHTML='<i style="width:'+pctW(pct)+'"></i>'; tx.appendChild(g);
+        const v=document.createElement('div'); v.className='gv'; v.textContent=pr+(x.unit||'')+' / '+x.goal+(x.unit||''); tx.appendChild(v);
+      }
+      tr.appendChild(ic); tr.appendChild(tx);
+      if(open&&!x.done&&x.go){ const b=document.createElement('button'); b.className='buy'; b.textContent=x.btn||'Go';
+        b.onclick=()=>{ try{ x.go(); }catch(e){} }; tr.appendChild(b); }
+      body.appendChild(tr);
+    });
+    const em=document.createElement('div'); em.className='sem'; em.textContent=isDone?'✅':open?lv.em:'🔒';
+    row.appendChild(em); row.appendChild(body);
+    L.appendChild(row);
+  });
+  const head=$('pathHead');
+  if(head) head.textContent=cur>=ROAD.length?'Exam ready':'Level '+(cur+1)+' of '+ROAD.length+' — '+ROAD[cur].nm;
 }
 
 // ================= PLAY CLOCK =================
@@ -6590,6 +6790,9 @@ function simSubmit(auto){
   P.simLog.unshift({d:dayKey(),p:pct,sc:S.scaled,pass:passed?1:0,mins,pr:isPractice()?1:0,ct:cont?1:0,k:real?'':'m',
     dom:DOMAINS.map(x=>byDom[x.id][1]?Math.round(byDom[x.id][0]/byDom[x.id][1]*100):0)});
   P.simLog=P.simLog.slice(0,12);
+  P.sitLog=(P.sitLog||[]);
+  P.sitLog.unshift({t:Date.now(),d:dayKey(),sc:S.scaled,pr:isPractice()?1:0,ct:cont?1:0,pp:paper,k:real?'':'m',n:len});
+  P.sitLog=P.sitLog.slice(0,40);
   if(cont){ P.correct+=gain; wkBump(gain); }
   else { P.answered+=len; P.correct+=correct; wkBump(correct); checkChest(); renderChest(); }
   // the papers are the exams now, so the exam badges, quest and history track them
@@ -8511,6 +8714,7 @@ $('voicePitch').oninput=e=>{ P.ttsPitch=clamp01(Number(e.target.value)/100,0.4,2
 $('voicePitch').onchange=()=>{ saveProfile(); voiceSay(); };
 $('themeOpen').onclick=()=>{ renderThemes(); go('themeScreen'); };
 $('pathOpen').onclick=()=>{ renderPath(); go('pathScreen'); };
+{ const rc=$('roadCard'); if(rc) rc.onclick=()=>{ renderPath(); go('pathScreen'); }; }
 $('pathBack').onclick=()=>{ go('homeScreen'); renderHome(); };
 $('bankOpen').onclick=()=>{ renderBank(); go('bankScreen'); };
 $('bankBack').onclick=()=>{ go('homeScreen'); renderHome(); };
@@ -9512,6 +9716,18 @@ function mergeProfiles(a,b,opts){
     out[k]=desc?all.slice(0,cap):all.slice(-cap);
   };
   uniteLog('simLog',12,true);
+  { // full sittings: every one from either device, newest first by the moment it ended
+    const seen=new Set(), all=[];
+    [...(Array.isArray(newer.sitLog)?newer.sitLog:[]),...(Array.isArray(older.sitLog)?older.sitLog:[])].forEach(e=>{
+      if(!e||typeof e!=='object') return; const key=JSON.stringify(e); if(seen.has(key)) return; seen.add(key); all.push(e); });
+    all.sort((x,y)=>(Number(y.t)||0)-(Number(x.t)||0));
+    out.sitLog=all.slice(0,40);
+  }
+  { // roadmap: a task or level done on either device stays done, from the earlier day
+    const ra=a.road||{}, rb=b.road||{}, both=(x,y)=>{ const r=Object.assign({},x||{});
+      Object.entries(y||{}).forEach(([k,v])=>{ if(!r[k]||dayNorm(v)<dayNorm(r[k])) r[k]=v; }); return r; };
+    out.road={t:both(ra.t,rb.t), done:both(ra.done,rb.done)};
+  }
   uniteLog('examLog',20,true);
   uniteLog('mockLog',15,true);
   { // readiness history: one point per day, ascending
@@ -11833,6 +12049,7 @@ if(TEST){
       const el=[...$('qOpts').children].find(e=>e.dataset.ltr===l); if(el) el.onclick();
     },
     launchGame, gStep, endGame, checkBadges, renderShop, renderBadges, rankFor,
+    ROAD, roadEval, roadCheck, roadLevel, roadRun, renderRoad, renderRoadCard,
     openStudy, closeStudy, conceptsFor, CODEX,
     STORE_PERM, STORE_CONS, applyTheme, invCount, renderInv, renderDaily, bumpDaily,
     buyCons, usePotion, useFreeze, THEME_LIST, themeOwned, renderThemes,

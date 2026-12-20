@@ -120,3 +120,15 @@ managed certificates (Basic+, no wildcard, not exportable), encryption at host (
   SQL Editor.
 - GitHub: the SSH key "NEHORAY-LAP (az104-prep)" was added to your account. The old HTTPS token
   saved in git's credential store has expired; you may want to remove it.
+
+## Exam roadmap (2026-12-20)
+- New: exam/roadmap.json, 10 levels of tasks (chapters, "Check yourself" scores, domain
+  drills, flashcards, review, full exams, readiness, 3 exams in a row at 700+). The home screen
+  has a roadmap card; the Learning Path screen now shows the roadmap.
+- Engine: profile fields `sitLog` (every full sitting: time, scaled score, practice or exam mode,
+  paper number) and `road` (day each task and level was done), with normalising and two-device
+  merge. A task met once stays met. Levels close in order, with a toast, XP and coins.
+- Check: do the thresholds feel right? Level 10 asks for 3 exam-mode sittings in a row at 700+,
+  readiness 80%+, every domain at 75%+ accuracy (80+ answers each) and every chapter quiz at 75%+.
+- "Read" counts once a chapter is opened (the engine marks it read on open); the quiz task is
+  what proves it was read.

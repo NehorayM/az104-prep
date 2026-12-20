@@ -59,6 +59,9 @@ paper | Identit | Storage | Compute | Network | Monitor | multi | yn | lvl1/2/3 
       Not done by Claude: a real sign-up (it needs a password typed on a public site), left to
       the user (see REVIEW.md).
 
+- [x] Exam roadmap (2026-12-20): 10 levels in exam/roadmap.json, home card and roadmap screen,
+      sitLog/road profile fields with merge. smoke.js 292/0, mobile 375 px no overflow.
+
 **Work without agents or workflows** — the user asked for this on 2026-12-19.
 
 ## Next step (old)

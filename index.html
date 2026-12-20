@@ -780,6 +780,19 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 .stage.done{border-color:color-mix(in srgb, var(--lime) 40%, transparent)}
 .stage.locked{opacity:.45}
 .sem{font-size:21px;flex:none}
+.roadcard{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.roadcard .track{margin-top:8px}
+.roadtop{margin-bottom:10px}
+.roadlv{margin-bottom:10px}
+.roadhe{text-align:right;direction:rtl}
+.roadtask{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.roadtask .rti{flex:none;font-size:14px;line-height:1.3}
+.roadtask .rtx{flex:1;min-width:0}
+.roadtask .rtl{font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.roadtask.ok .rtl{color:var(--dim)}
+.roadtask .gt{height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+.roadtask .gt i{display:block;height:100%;background:var(--cyan)}
+.roadtask .gv{font-size:11px;color:var(--dim);margin-top:3px}
 .snm{font-size:13.5px;font-weight:600}
 .sds{font-size:11.5px;color:var(--dim);line-height:1.45;margin:2px 0 7px}
 .minichip.on{background:color-mix(in srgb, var(--cyan) 16%, transparent);border-color:var(--cyan);color:var(--cyan)}
@@ -1506,6 +1519,12 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
         <div class="rd" id="readyDays">Set your exam date for a daily target</div>
       </div>
       <span class="rchev">›</span>
+    </button>
+
+    <button class="card accent-cyan roadcard hidden" id="roadCard" aria-label="Open the exam roadmap">
+      <div class="cardhead"><span class="ch-t"><b id="roadHead">Exam roadmap</b></span><span class="ch-s" id="roadSub"></span></div>
+      <div class="track"><i id="roadFill"></i></div>
+      <div class="ch-note" id="roadNext"></div>
     </button>
 
     <div class="card accent-gold hidden" id="timerNow">
@@ -2356,8 +2375,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
   <div id="pathScreen" class="screen hidden">
     <button class="backbtn" id="pathBack" aria-label="Back from the study path">‹</button>
     <div style="text-align:center;margin-bottom:12px">
-      <h2 class="head">🧭 Learning Path</h2>
-      <p class="sub">Six stages from Entra ID to exam day. Each unlocks the next.</p>
+      <h2 class="head">🗺️ Exam roadmap</h2>
+      <p class="sub">Ten levels from first read to exam day. Finish every task in a level to open the next one. Clear level 10 and you are ready to book the exam.</p>
     </div>
     <div class="list" id="pathList"></div>
   </div>
@@ -2608,7 +2627,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 </div>
 
 <!-- The exam this page is for. build.py writes all of these; the engine never names an exam. -->
-<script id="pack" type="application/json">{"id":"az104","slug":"azureforge","build":"2026-12-20 06:04 UTC","bankVersion":"5f91beffc2","exam":{"code":"AZ-104","name":"Microsoft Azure Administrator","vendor":["Microsoft","Azure"],"paperLen":50,"qsec":120,"passPct":70,"scale":{"min":1,"max":1000,"pass":700}},"words":{"term":"service","terms":"Azure terms","skillTop":"Administrator","ranks":["Cloud Initiate","Portal Cadet","Resource Apprentice","Tenant Operator","Subscription Keeper","Policy Warden","Grid Master","Neon Legend","Principal Administrator","Distinguished Administrator","Neon Ascendant"]},"domains":[{"nm":"Manage Azure identities and governance","short":"Identity","w":24,"col":"#9691cc","secs":[0,1,2,3]},{"nm":"Implement and manage storage","short":"Storage","w":19,"col":"#85c49b","secs":[4,5,6,7]},{"nm":"Deploy and manage Azure compute resources","short":"Compute","w":24,"col":"#7ab6d6","secs":[8,9,10,11,12]},{"nm":"Implement and manage virtual networking","short":"Networking","w":19,"col":"#e0a96d","secs":[13,14,15,16,17,18]},{"nm":"Monitor and maintain Azure resources","short":"Monitor","w":14,"col":"#d68a9e","secs":[19,20,21,22,23]}],"secEm":["🔑","🛡️","📜","💳","💾","🔐","🪣","📁","📐","🖥️","🏗️","🐳","🌐","🕸️","🧭","🧱","🔌","📛","🔀","📈","🔔","🔭","🗄️","🔁"],"cloud":{"url":"https://powzazhltwuadlejayen.supabase.co","key":"sb_publishable_ylNz5unjuJXbmqVTleeEQA_2rupNGaK"},"glossary":{"entra id":"שירות הזהויות של Microsoft בענן: משתמשים, קבוצות, התחברות ו-MFA. אין בו OU ו-GPO כמו ב-AD DS.","tenant":"מופע Entra ID של ארגון אחד, עם דומיין onmicrosoft.com. כל Subscription סומך על Tenant אחד בלבד.","guest":"משתמש חיצוני שהוזמן ב-B2B. מתחבר עם החשבון של הארגון שלו או עם קוד חד-פעמי במייל.","dynamic group":"קבוצה שהחברות בה נקבעת לפי Rule על מאפיינים, למשל department. דורשת Entra ID P1.","microsoft 365 group":"קבוצה לשיתוף פעולה: תיבת דואר, יומן ואתר SharePoint משותפים. Dynamic רק למשתמשים, לא למכשירים.","security group":"קבוצה למתן גישה למשאבים, Roles ו-Licenses. רק בה אפשר Dynamic Device membership.","administrative unit":"מגביל Entra role לחלק מה-Tenant, למשל Helpdesk Administrator רק למשתמשי סניף אחד.","self-service password reset":"SSPR: משתמשים מאפסים סיסמה לבד. Scope של None, Selected או All. מנהלים תמיד מופעלים.","password writeback":"כותב סיסמה שאופסה בענן חזרה ל-AD DS המקומי. חובה כדי ש-SSPR יעבוד למשתמשים מסונכרנים.","usage location":"מאפיין משתמש שחובה לפני הקצאת License, כי השירותים שונים לפי מדינה.","group-based licensing":"הקצאת License לקבוצה. חל רק על חברים ישירים, לא על קבוצות מקוננות.","conditional access":"מדיניות התחברות: מי, מאיפה ובאילו תנאים (למשל MFA). דורשת Entra ID P1.","role assignment":"חיבור של Security principal, Role definition ו-Scope. ההרשאות מצטברות ויורשות כלפי מטה.","owner":"Role מלא: ניהול כל המשאבים וגם מתן גישה לאחרים. כמעט אף פעם לא תשובת Least privilege.","contributor":"מנהל את כל המשאבים, אבל בלי Role assignments, Locks והקצאות Policy (Microsoft.Authorization).","reader":"צפייה במשאבים ובהגדרות בלבד. לא רואה Access keys ולא קורא נתונים.","user access administrator":"מנהל Role assignments בלבד, בלי ניהול משאבים.","virtual machine contributor":"מנהל VMs בלי לשנות את הרשת ובלי לתת גישה לאחרים.","storage blob data reader":"Data role לקריאת Blobs עם זהות Entra. Owner ו-Contributor לא נותנים את זה בלי Keys.","storage blob data contributor":"Data role לקריאה, כתיבה ומחיקה של Blobs עם זהות Entra.","custom role":"Role שאתה מגדיר: Actions, NotActions, DataActions ו-AssignableScopes.","deny assignment":"חוסם פעולות גם ל-Owner. נוצר רק על ידי Azure, למשל Deployment stacks ו-Managed apps.","managed identity":"זהות למשאב Azure בלי סוד שמור. System-assigned נמחקת עם המשאב, User-assigned עצמאית.","management group":"מקבץ Subscriptions ל-Policy ול-RBAC. עד שש רמות מתחת ל-Root.","subscription":"גבול חיוב, Quotas וגישה. סומך על Tenant אחד ומכיל Resource groups.","resource group":"מכל למשאבים עם מחזור חיים משותף. ה-Region שלו רק למטא-דאטה. מחיקה מוחקת הכול.","azure policy":"כללים על מה מותר להתקיים. Deny, Audit, Modify, DeployIfNotExists ועוד. חל גם על Owner.","initiative":"אוסף Policy definitions שמוקצה כיחידה אחת עם ציון Compliance אחד.","remediation task":"מתקן משאבים קיימים עבור Modify ו-DeployIfNotExists. רץ עם ה-Managed identity של ההקצאה.","deployifnotexists":"Effect שפורס משאב קשור חסר, למשל Diagnostic setting. משאבים קיימים מתוקנים ב-Remediation task.","exemption":"פוטר Scope או משאב מהקצאת Policy, עם סיבה ותאריך תפוגה אופציונלי.","cannotdelete":"Lock שחוסם מחיקה אבל מאפשר שינויים. חל גם על Owner ונורש כלפי מטה.","readonly":"Lock שחוסם מחיקה וגם כל שינוי ב-Control plane, כולל List keys. לא משפיע על Data plane.","budget":"מעקב הוצאות מול סכום, עם התראות. לא עוצר משאבים לבד, אלא דרך Action group.","action group":"מה קורה כשהתראה יורה: Email, SMS, Webhook, Logic App, Function או Runbook.","azure advisor":"המלצות לחיסכון, ביטחון, אמינות וביצועים, למשל VMs שלא בשימוש.","cost analysis":"ניתוח הוצאות לפי שירות, Resource group או Tag.","storage account":"המכל ל-Blobs, Files, Queues ו-Tables. שם ייחודי גלובלית, 3–24 אותיות קטנות וספרות.","lrs":"שלושה עותקים במרכז נתונים אחד. הכי זול, לא שורד תקלה של Zone.","zrs":"שלושה עותקים ב-Availability zones שונים באותו Region. שורד תקלה של Zone.","grs":"LRS ב-Region הראשי ועוד LRS ב-Region המצומד. קריאה מהמשני רק אחרי Failover.","ra-grs":"כמו GRS, ואפשר לקרוא מה-Endpoint המשני בכל זמן.","gzrs":"ZRS בראשי ו-LRS ב-Region המצומד. שורד Zone וגם Region.","ra-gzrs":"כמו GZRS, עם קריאה מה-Region המשני בכל זמן.","object replication":"העתקה אסינכרונית של Blobs בין חשבונות. דורש Versioning בשניהם ו-Change feed במקור.","customer-managed key":"מפתח הצפנה שלך ב-Key Vault. ה-Vault צריך Soft delete ו-Purge protection.","encryption scope":"הצפנת Containers או Blobs שונים במפתחות שונים בתוך חשבון אחד.","azcopy":"כלי שורת פקודה להעתקה, כולל שרת לשרת ו-sync. הרשאה עם Entra ID או SAS.","storage explorer":"אפליקציה גרפית חינמית לניהול Blobs, Files, Queues ו-Tables.","sas":"Token ב-URL שנותן גישה מוגבלת בזמן ובהרשאות: Account, Service או User delegation.","user delegation sas":"SAS שנחתם עם Entra ID, רק ל-Blobs, עד 7 ימים. עובד גם כש-Shared key כבוי.","stored access policy":"מדיניות על Container שמחזיקה תוקף והרשאות ל-Service SAS. משנים או מוחקים כדי לבטל.","access key":"אחד משני מפתחות החשבון: גישה מלאה לנתונים. Regenerate מבטל כל SAS שנחתם בו.","service endpoint":"הגדרה על Subnet: תעבורה ל-PaaS עם זהות ה-VNet. ה-Endpoint נשאר ציבורי. חינם.","private endpoint":"NIC עם IP פרטי מה-Subnet שלך ל-PaaS אחד דרך Private Link. עובד גם מ-On-premises.","archive":"Tier לא מקוון, הכי זול לאחסון. מינימום 180 יום וצריך Rehydration לפני קריאה.","rehydration":"החזרת Blob מ-Archive ל-Tier מקוון. Standard עד כ-15 שעות, High לרוב פחות משעה.","lifecycle management":"חוקים שמזיזים Blobs בין Tiers או מוחקים אותם לפי ימים מאז שינוי, יצירה או גישה.","soft delete":"שומר נתונים שנמחקו לתקופה מוגדרת: Blobs, Containers, File shares או גיבויים.","versioning":"שומר גרסה קודמת של Blob בכל כתיבה ומחיקה, אוטומטית.","legal hold":"Immutability בלי תאריך סיום: אי אפשר לשנות או למחוק עד שמסירים את ה-Hold.","file share":"שיתוף קבצים ב-Azure Files דרך SMB (פורט 445) או NFS.","azure file sync":"מטמון של File share על Windows Server מקומי, עם Cloud tiering. Sync group עם Cloud endpoint אחד.","snapshot":"עותק לנקודת זמן לקריאה בלבד: של דיסק, של Blob או של File share שלם.","arm template":"קובץ JSON שמתאר משאבים: parameters, variables, resources ו-outputs.","bicep":"שפה קצרה שמתורגמת ל-ARM JSON. param, var, resource, module, output.","what-if":"תצוגה מקדימה של מה ייווצר, ישתנה או יימחק לפני Deployment.","complete mode":"מצב Deployment שמוחק מה-Resource group משאבים שלא מופיעים בתבנית. ברירת המחדל היא Incremental.","availability set":"פיזור VMs בין Fault domains ו-Update domains במרכז נתונים אחד. 99.95%.","availability zone":"מרכז נתונים נפרד באותו Region. שתי VMs או יותר ב-Zones שונים: 99.99%.","scale set":"VMs שגדלות וקטנות אוטומטית לפי Autoscale. Flexible או Uniform.","spot":"VM בהנחה גדולה על קיבולת פנויה, שאפשר לפנות בכל רגע. לעבודות שאפשר לעצור.","deallocate":"עצירה שמשחררת את ה-Compute ועוצרת חיוב עליו. כיבוי מתוך מערכת ההפעלה ממשיך לחייב.","encryption at host":"מצפין גם Temp disk ו-Caches על ה-Host. דורש Feature רשום ו-VM ב-Deallocated.","premium ssd v2":"דיסק שבו קיבולת, IOPS ו-Throughput נקבעים בנפרד. לא יכול להיות OS disk.","resource mover":"הכלי להעברת משאבים, כולל VMs, ל-Region אחר.","container registry":"ACR: מאגר Container images. Premium מוסיף Geo-replication ו-Private endpoints.","container instances":"ACI: הרצת Container group בלי שרתים. אין Autoscale.","container apps":"פלטפורמה ל-Microservices עם Revisions, Ingress ו-Scale rules עד אפס.","app service plan":"ה-Compute של App Service. ה-Tier קובע Slots, Autoscale, Backups ומספר מופעים.","deployment slot":"סביבה חיה נוספת של אותה אפליקציה. Swap בלי Downtime. מ-Standard ומעלה.","autoscale":"הוספה והסרה של מופעים לפי מדדים או לוח זמנים. Scale out, לא Scale up.","vnet integration":"תעבורה יוצאת מ-App Service לתוך VNet. לכניסה פרטית צריך Private endpoint.","virtual network":"VNet: רשת פרטית ב-Region אחד. Subnets שלה פרושים על כל ה-Zones.","subnet":"חלק מה-VNet. Azure שומר בו 5 כתובות. /29 הוא הקטן ביותר.","peering":"חיבור VNets בכתובות פרטיות. לא טרנזיטיבי, ובלי חפיפה בטווחים.","gateway transit":"מאפשר ל-VNet מחובר להשתמש ב-VPN gateway של ה-Hub. לא הופך Peering לטרנזיטיבי.","forwarded traffic":"הגדרת Peering שמקבלת תעבורה שלא התחילה ב-VNet השכן, למשל דרך NVA.","nat gateway":"יציאה לאינטרנט לכל ה-Subnet עם IP קבוע והרבה SNAT ports.","route table":"UDRs על Subnet. Subnet אחד מקבל טבלה אחת, טבלה יכולה לשרת הרבה Subnets.","virtual appliance":"Next hop לכתובת IP של Firewall או NVA. צריך IP forwarding על ה-NIC שלו.","network security group":"NSG: חוקי Allow ו-Deny לפי Priority (100–4096), Stateful, על Subnet או NIC.","application security group":"קיבוץ NICs לפי תפקיד לשימוש בחוקי NSG במקום כתובות IP. באותה VNet.","service tag":"שם לקבוצת כתובות של Microsoft, כמו Internet, Storage או AzureLoadBalancer.","bastion":"RDP ו-SSH ב-TLS מהפורטל לכתובות פרטיות. AzureBastionSubnet בגודל /26 לפחות.","private dns zone":"אזור DNS שנפתר רק ב-VNets מקושרים. Auto-registration לאזור אחד לכל VNet.","alias record":"רשומה שמצביעה על משאב Azure ומתעדכנת כשכתובתו משתנה. עובדת גם ב-Apex.","load balancer":"איזון עומסים בשכבה 4. Public או Internal. Standard סגור עד ש-NSG פותח.","health probe":"בדיקת תקינות ל-Backend. HTTP דורש תשובת 200, Redirect נחשב כישלון.","ha ports":"חוק ב-Internal Load Balancer לכל הפורטים והפרוטוקולים, לפני NVAs.","inbound nat rule":"מעביר פורט ב-Frontend ל-VM אחד ספציפי, למשל RDP בפורט 50001.","log analytics workspace":"מאגר הלוגים של Azure Monitor. שואלים בו עם KQL. ברירת מחדל 30 יום.","kql":"שפת השאילתות של Log Analytics: where, summarize, project, extend, top, render.","diagnostic setting":"שולח Resource logs ו-Metrics ל-Workspace, Storage או Event Hubs. בלעדיו הם לא נאספים.","data collection rule":"DCR: מה לאסוף מ-VMs ולאן לשלוח. עובד עם Azure Monitor Agent, וצריך לשייך אליו כל VM.","activity log":"רישום פעולות Control plane, נשמר 90 יום. לשמירה ארוכה צריך Diagnostic setting.","alert processing rule":"משתיק התראות בחלון תחזוקה או מוסיף Action group לכל ההתראות ב-Scope.","vm insights":"ניטור VMs: Performance בין הרבה מכונות. דורש Azure Monitor Agent, DCR ו-Workspace.","network watcher":"כלי אבחון רשת: IP flow verify, Next hop, Connection troubleshoot, Packet capture ו-Flow logs.","ip flow verify":"בודק אם חבילה מותרת ואיזה חוק NSG מכריע.","next hop":"מראה לאן תעבורה נשלחת ואיזה Route קובע.","connection monitor":"בדיקות זמינות וזמן תגובה רציפות לאורך זמן, עם התראות.","recovery services vault":"Vault ל-VMs, Azure Files, SQL ב-VM, MARS ו-Site Recovery. לגיבוי VM: באותו Region.","backup vault":"Vault ל-Blobs, Managed disks, PostgreSQL ו-AKS.","backup policy":"לוח זמנים ושמירה: יומי, שבועי, חודשי ושנתי. Enhanced מאפשר כל 4 שעות.","cross region restore":"שחזור גיבוי ב-Region המשני בכל זמן. דורש Vault עם GRS.","site recovery":"שכפול רציף של VMs ל-Region אחר. ה-Vault ב-Region היעד.","test failover":"תרגיל התאוששות ברשת מבודדת, בלי השפעה על Production והשכפול."},"scenarios":[["Let only the support team reset their own passwords","self-service password reset"],["Make a cloud password reset work on premises for synced users","password writeback"],["Grant Entra roles for one branch office only","administrative unit"],["Manage role assignments without managing resources","user access administrator"],["Manage VMs but not the virtual network","virtual machine contributor"],["Read blobs with an Entra identity, least privilege","storage blob data reader"],["Give a VM access to Key Vault with no stored secret","managed identity"],["Apply one policy to every subscription with one assignment","management group"],["Copy a tag to existing resources","remediation task"],["Stop deletion but allow changes, even for Owners","cannotdelete"],["Get an email when spending reaches 80% of a limit","budget"],["Find idle VMs to resize or shut down","azure advisor"],["Survive a zone outage at the lowest storage cost","zrs"],["Read storage data from the secondary region during an outage","ra-grs"],["Copy new blobs to an account in another region, chosen by you","object replication"],["Revoke many partner SAS tokens at once without rotating keys","stored access policy"],["Time-limited blob links that work with shared keys disabled","user delegation sas"],["Reach a storage account on a private IP from on-premises","private endpoint"],["Limit a SQL database to one subnet at no extra cost","service endpoint"],["Move blobs not read for 180 days to a cheaper tier","lifecycle management"],["Keep the previous blob every time it is overwritten","versioning"],["Keep documents unchangeable until a lawsuit ends","legal hold"],["Fast local access to a cloud file share at branch offices","azure file sync"],["Preview changes before deploying a template","what-if"],["Stop paying for a VM's compute","deallocate"],["99.99% SLA for two VMs and survive a datacenter loss","availability zone"],["Add VMs automatically when CPU is high","scale set"],["Run an interruptible batch job at the lowest price","spot"],["Encrypt the temporary disk and caches of a VM","encryption at host"],["Move a VM to another region","resource mover"],["Microservices that scale to zero","container apps"],["Swap a new web app version into production with no downtime","deployment slot"],["A web app calls a database VM on a private IP","vnet integration"],["Give a whole subnet outbound internet with a fixed IP","nat gateway"],["Force subnet traffic through a firewall VM","route table"],["Write NSG rules by workload role instead of IPs","application security group"],["RDP to VMs that have no public IP","bastion"],["Point the root domain at an Azure public IP that may change","alias record"],["Load-balance all ports to a pair of firewall VMs","ha ports"],["RDP to one VM behind a public load balancer","inbound nat rule"],["Keep resource logs for querying with KQL","diagnostic setting"],["Silence alerts during a weekly maintenance window","alert processing rule"],["Find which NSG rule blocks port 443","ip flow verify"],["Measure latency to an on-premises server continuously","connection monitor"],["Back up blobs and managed disks","backup vault"],["Restore a VM backup in the paired region at any time","cross region restore"],["Disaster recovery for VMs with minutes of data loss","site recovery"],["Test disaster recovery without affecting production","test failover"]],"triggers":[["\"least privilege\"","The narrowest built-in role at the narrowest scope that does the job."],["\"least administrative effort\"","One assignment at a higher scope, a built-in policy or a portal setting, rather than per-resource work."],["\"minimize cost\"","The cheapest tier, SKU or redundancy that still meets every stated requirement."],["\"including existing resources\"","Deny and Audit will not fix them: Modify or DeployIfNotExists plus a remediation task."],["\"survive a zone outage\"","ZRS, GZRS, or two or more VMs across availability zones."],["\"survive a regional outage\"","Geo-redundant storage (RA- to read during it), or Site Recovery for VMs."],["\"without a public IP\"","Azure Bastion for admin access; NAT gateway for outbound access."],["\"revoke at any time\"","A stored access policy behind a service SAS, not a raw key."],["\"from on-premises\"","Private endpoint plus DNS forwarding; service endpoints do not apply."],["\"no downtime\"","Deployment slots and swap (App Service Standard or higher), rolling upgrades for scale sets."],["\"Does this meet the goal?\"","Judge the one solution against every requirement; a partial fix is No."],["\"Select TWO.\"","Each correct answer is part of the solution; check every option on its own."]],"hints":[["least privilege|minimum permissions|least privileged","ניסוח של Least privilege ← ה-Role המובנה הצר ביותר, ב-Scope הצר ביותר. Owner כמעט אף פעם לא התשובה."],["least (administrative )?effort|minimi[sz]e administrative|fewest","ניסוח של מינימום מאמץ ← הקצאה אחת ב-Scope גבוה שנורשת, או הגדרה מובנית, ולא עבודה ידנית לכל משאב."],["minimi[sz]e cost|lowest cost|cheapest|least cost|reduce (the )?cost","ניסוח של עלות ← ה-Tier או ה-SKU הזול ביותר שעדיין עומד בדרישה. לא יותר."],["existing resources|including existing|already exist","משאבים קיימים ← Deny ו-Audit לא מתקנים אותם. צריך Modify או DeployIfNotExists עם Remediation task."],["zone (outage|failure)|availability zone|datacenter fail","תקלת Zone ← ZRS, GZRS או שתי VMs ב-Zones שונים. Availability set לא מספיק."],["region(al)? outage|secondary region|another region|paired region","תקלת Region ← GRS או GZRS, ואם צריך לקרוא בזמן התקלה: RA-. ל-VMs: Site Recovery."],["no public ip|without a public ip|without public ip","בלי Public IP ← Azure Bastion לגישה, ו-NAT gateway ליציאה לאינטרנט."],["revoke","ביטול גישה ← Stored access policy ל-Service SAS, או Regenerate ל-Key (שמבטל הכול)."],["on-premises|on premises","On-premises ← Private endpoint עובד דרך VPN, Service endpoint לא. בדוק גם DNS forwarding."],["deallocat|compute (charges|billing)|billed","חיוב על VM ← רק Stopped (deallocated) עוצר את חיוב ה-Compute. כיבוי מתוך ה-OS ממשיך לחייב."],["no downtime|zero[- ]downtime|without downtime","בלי Downtime ← ב-App Service: Deployment slot ו-Swap (Standard ומעלה)."],["not read|last access","לפי קריאה אחרונה ← Last access time tracking ואז Lifecycle rule."],["their own identit|existing identit|without a key","גישה עם זהות ← Data role (Blob) או Identity-based access ל-Azure Files, לא Access key ולא SAS."],["(select|choose) (two|three)","שאלה עם כמה תשובות ← כל תשובה נכונה היא חלק מהפתרון. בדוק כל אפשרות לחוד."],["does this meet the goal","סדרת Yes/No ← שפוט כל פתרון לבד מול כל הדרישות. פתרון חלקי הוא No."]],"sort":{"bins":["entra role","azure role"],"items":[["Global Administrator","entra role"],["User Administrator","entra role"],["Helpdesk Administrator","entra role"],["Groups Administrator","entra role"],["Guest Inviter","entra role"],["License Administrator","entra role"],["Security Administrator","entra role"],["Password Administrator","entra role"],["Owner","azure role"],["Contributor","azure role"],["Reader","azure role"],["User Access Administrator","azure role"],["Virtual Machine Contributor","azure role"],["Network Contributor","azure role"],["Storage Blob Data Reader","azure role"],["Tag Contributor","azure role"],["Cost Management Reader","azure role"],["AcrPull","azure role"]]},"path":[{"id":"d0","nm":"Stage 1 · Manage Azure identities and governance","em":"🔑","desc":"Entra ID, RBAC, Policy & locks, Subs & cost.","secs":[0,1,2,3],"need":30},{"id":"d1","nm":"Stage 2 · Implement and manage storage","em":"💾","desc":"Storage accounts, Storage access, Blob Storage, Azure Files.","secs":[4,5,6,7],"need":24},{"id":"d2","nm":"Stage 3 · Deploy and manage Azure compute resources","em":"📐","desc":"ARM & Bicep, VMs, Availability & VMSS, Containers and more.","secs":[8,9,10,11,12],"need":30},{"id":"d3","nm":"Stage 4 · Implement and manage virtual networking","em":"🕸️","desc":"VNets & peering, Routing (UDR), NSG & Bastion, Endpoints and more.","secs":[13,14,15,16,17,18],"need":24},{"id":"d4","nm":"Stage 5 · Monitor and maintain Azure resources","em":"📈","desc":"Metrics & logs, Alerts, Network Watcher, Backup and more.","secs":[19,20,21,22,23],"need":18},{"id":"final","nm":"Stage 6 · Exam Prep","em":"🎓","desc":"Mock exams until you clear 70% twice.","secs":[],"need":0,"mocks":2}]}</script>
+<script id="pack" type="application/json">{"id":"az104","slug":"azureforge","build":"2026-12-20 06:22 UTC","bankVersion":"5f91beffc2","exam":{"code":"AZ-104","name":"Microsoft Azure Administrator","vendor":["Microsoft","Azure"],"paperLen":50,"qsec":120,"passPct":70,"scale":{"min":1,"max":1000,"pass":700}},"words":{"term":"service","terms":"Azure terms","skillTop":"Administrator","ranks":["Cloud Initiate","Portal Cadet","Resource Apprentice","Tenant Operator","Subscription Keeper","Policy Warden","Grid Master","Neon Legend","Principal Administrator","Distinguished Administrator","Neon Ascendant"]},"domains":[{"nm":"Manage Azure identities and governance","short":"Identity","w":24,"col":"#9691cc","secs":[0,1,2,3]},{"nm":"Implement and manage storage","short":"Storage","w":19,"col":"#85c49b","secs":[4,5,6,7]},{"nm":"Deploy and manage Azure compute resources","short":"Compute","w":24,"col":"#7ab6d6","secs":[8,9,10,11,12]},{"nm":"Implement and manage virtual networking","short":"Networking","w":19,"col":"#e0a96d","secs":[13,14,15,16,17,18]},{"nm":"Monitor and maintain Azure resources","short":"Monitor","w":14,"col":"#d68a9e","secs":[19,20,21,22,23]}],"secEm":["🔑","🛡️","📜","💳","💾","🔐","🪣","📁","📐","🖥️","🏗️","🐳","🌐","🕸️","🧭","🧱","🔌","📛","🔀","📈","🔔","🔭","🗄️","🔁"],"cloud":{"url":"https://powzazhltwuadlejayen.supabase.co","key":"sb_publishable_ylNz5unjuJXbmqVTleeEQA_2rupNGaK"},"glossary":{"entra id":"שירות הזהויות של Microsoft בענן: משתמשים, קבוצות, התחברות ו-MFA. אין בו OU ו-GPO כמו ב-AD DS.","tenant":"מופע Entra ID של ארגון אחד, עם דומיין onmicrosoft.com. כל Subscription סומך על Tenant אחד בלבד.","guest":"משתמש חיצוני שהוזמן ב-B2B. מתחבר עם החשבון של הארגון שלו או עם קוד חד-פעמי במייל.","dynamic group":"קבוצה שהחברות בה נקבעת לפי Rule על מאפיינים, למשל department. דורשת Entra ID P1.","microsoft 365 group":"קבוצה לשיתוף פעולה: תיבת דואר, יומן ואתר SharePoint משותפים. Dynamic רק למשתמשים, לא למכשירים.","security group":"קבוצה למתן גישה למשאבים, Roles ו-Licenses. רק בה אפשר Dynamic Device membership.","administrative unit":"מגביל Entra role לחלק מה-Tenant, למשל Helpdesk Administrator רק למשתמשי סניף אחד.","self-service password reset":"SSPR: משתמשים מאפסים סיסמה לבד. Scope של None, Selected או All. מנהלים תמיד מופעלים.","password writeback":"כותב סיסמה שאופסה בענן חזרה ל-AD DS המקומי. חובה כדי ש-SSPR יעבוד למשתמשים מסונכרנים.","usage location":"מאפיין משתמש שחובה לפני הקצאת License, כי השירותים שונים לפי מדינה.","group-based licensing":"הקצאת License לקבוצה. חל רק על חברים ישירים, לא על קבוצות מקוננות.","conditional access":"מדיניות התחברות: מי, מאיפה ובאילו תנאים (למשל MFA). דורשת Entra ID P1.","role assignment":"חיבור של Security principal, Role definition ו-Scope. ההרשאות מצטברות ויורשות כלפי מטה.","owner":"Role מלא: ניהול כל המשאבים וגם מתן גישה לאחרים. כמעט אף פעם לא תשובת Least privilege.","contributor":"מנהל את כל המשאבים, אבל בלי Role assignments, Locks והקצאות Policy (Microsoft.Authorization).","reader":"צפייה במשאבים ובהגדרות בלבד. לא רואה Access keys ולא קורא נתונים.","user access administrator":"מנהל Role assignments בלבד, בלי ניהול משאבים.","virtual machine contributor":"מנהל VMs בלי לשנות את הרשת ובלי לתת גישה לאחרים.","storage blob data reader":"Data role לקריאת Blobs עם זהות Entra. Owner ו-Contributor לא נותנים את זה בלי Keys.","storage blob data contributor":"Data role לקריאה, כתיבה ומחיקה של Blobs עם זהות Entra.","custom role":"Role שאתה מגדיר: Actions, NotActions, DataActions ו-AssignableScopes.","deny assignment":"חוסם פעולות גם ל-Owner. נוצר רק על ידי Azure, למשל Deployment stacks ו-Managed apps.","managed identity":"זהות למשאב Azure בלי סוד שמור. System-assigned נמחקת עם המשאב, User-assigned עצמאית.","management group":"מקבץ Subscriptions ל-Policy ול-RBAC. עד שש רמות מתחת ל-Root.","subscription":"גבול חיוב, Quotas וגישה. סומך על Tenant אחד ומכיל Resource groups.","resource group":"מכל למשאבים עם מחזור חיים משותף. ה-Region שלו רק למטא-דאטה. מחיקה מוחקת הכול.","azure policy":"כללים על מה מותר להתקיים. Deny, Audit, Modify, DeployIfNotExists ועוד. חל גם על Owner.","initiative":"אוסף Policy definitions שמוקצה כיחידה אחת עם ציון Compliance אחד.","remediation task":"מתקן משאבים קיימים עבור Modify ו-DeployIfNotExists. רץ עם ה-Managed identity של ההקצאה.","deployifnotexists":"Effect שפורס משאב קשור חסר, למשל Diagnostic setting. משאבים קיימים מתוקנים ב-Remediation task.","exemption":"פוטר Scope או משאב מהקצאת Policy, עם סיבה ותאריך תפוגה אופציונלי.","cannotdelete":"Lock שחוסם מחיקה אבל מאפשר שינויים. חל גם על Owner ונורש כלפי מטה.","readonly":"Lock שחוסם מחיקה וגם כל שינוי ב-Control plane, כולל List keys. לא משפיע על Data plane.","budget":"מעקב הוצאות מול סכום, עם התראות. לא עוצר משאבים לבד, אלא דרך Action group.","action group":"מה קורה כשהתראה יורה: Email, SMS, Webhook, Logic App, Function או Runbook.","azure advisor":"המלצות לחיסכון, ביטחון, אמינות וביצועים, למשל VMs שלא בשימוש.","cost analysis":"ניתוח הוצאות לפי שירות, Resource group או Tag.","storage account":"המכל ל-Blobs, Files, Queues ו-Tables. שם ייחודי גלובלית, 3–24 אותיות קטנות וספרות.","lrs":"שלושה עותקים במרכז נתונים אחד. הכי זול, לא שורד תקלה של Zone.","zrs":"שלושה עותקים ב-Availability zones שונים באותו Region. שורד תקלה של Zone.","grs":"LRS ב-Region הראשי ועוד LRS ב-Region המצומד. קריאה מהמשני רק אחרי Failover.","ra-grs":"כמו GRS, ואפשר לקרוא מה-Endpoint המשני בכל זמן.","gzrs":"ZRS בראשי ו-LRS ב-Region המצומד. שורד Zone וגם Region.","ra-gzrs":"כמו GZRS, עם קריאה מה-Region המשני בכל זמן.","object replication":"העתקה אסינכרונית של Blobs בין חשבונות. דורש Versioning בשניהם ו-Change feed במקור.","customer-managed key":"מפתח הצפנה שלך ב-Key Vault. ה-Vault צריך Soft delete ו-Purge protection.","encryption scope":"הצפנת Containers או Blobs שונים במפתחות שונים בתוך חשבון אחד.","azcopy":"כלי שורת פקודה להעתקה, כולל שרת לשרת ו-sync. הרשאה עם Entra ID או SAS.","storage explorer":"אפליקציה גרפית חינמית לניהול Blobs, Files, Queues ו-Tables.","sas":"Token ב-URL שנותן גישה מוגבלת בזמן ובהרשאות: Account, Service או User delegation.","user delegation sas":"SAS שנחתם עם Entra ID, רק ל-Blobs, עד 7 ימים. עובד גם כש-Shared key כבוי.","stored access policy":"מדיניות על Container שמחזיקה תוקף והרשאות ל-Service SAS. משנים או מוחקים כדי לבטל.","access key":"אחד משני מפתחות החשבון: גישה מלאה לנתונים. Regenerate מבטל כל SAS שנחתם בו.","service endpoint":"הגדרה על Subnet: תעבורה ל-PaaS עם זהות ה-VNet. ה-Endpoint נשאר ציבורי. חינם.","private endpoint":"NIC עם IP פרטי מה-Subnet שלך ל-PaaS אחד דרך Private Link. עובד גם מ-On-premises.","archive":"Tier לא מקוון, הכי זול לאחסון. מינימום 180 יום וצריך Rehydration לפני קריאה.","rehydration":"החזרת Blob מ-Archive ל-Tier מקוון. Standard עד כ-15 שעות, High לרוב פחות משעה.","lifecycle management":"חוקים שמזיזים Blobs בין Tiers או מוחקים אותם לפי ימים מאז שינוי, יצירה או גישה.","soft delete":"שומר נתונים שנמחקו לתקופה מוגדרת: Blobs, Containers, File shares או גיבויים.","versioning":"שומר גרסה קודמת של Blob בכל כתיבה ומחיקה, אוטומטית.","legal hold":"Immutability בלי תאריך סיום: אי אפשר לשנות או למחוק עד שמסירים את ה-Hold.","file share":"שיתוף קבצים ב-Azure Files דרך SMB (פורט 445) או NFS.","azure file sync":"מטמון של File share על Windows Server מקומי, עם Cloud tiering. Sync group עם Cloud endpoint אחד.","snapshot":"עותק לנקודת זמן לקריאה בלבד: של דיסק, של Blob או של File share שלם.","arm template":"קובץ JSON שמתאר משאבים: parameters, variables, resources ו-outputs.","bicep":"שפה קצרה שמתורגמת ל-ARM JSON. param, var, resource, module, output.","what-if":"תצוגה מקדימה של מה ייווצר, ישתנה או יימחק לפני Deployment.","complete mode":"מצב Deployment שמוחק מה-Resource group משאבים שלא מופיעים בתבנית. ברירת המחדל היא Incremental.","availability set":"פיזור VMs בין Fault domains ו-Update domains במרכז נתונים אחד. 99.95%.","availability zone":"מרכז נתונים נפרד באותו Region. שתי VMs או יותר ב-Zones שונים: 99.99%.","scale set":"VMs שגדלות וקטנות אוטומטית לפי Autoscale. Flexible או Uniform.","spot":"VM בהנחה גדולה על קיבולת פנויה, שאפשר לפנות בכל רגע. לעבודות שאפשר לעצור.","deallocate":"עצירה שמשחררת את ה-Compute ועוצרת חיוב עליו. כיבוי מתוך מערכת ההפעלה ממשיך לחייב.","encryption at host":"מצפין גם Temp disk ו-Caches על ה-Host. דורש Feature רשום ו-VM ב-Deallocated.","premium ssd v2":"דיסק שבו קיבולת, IOPS ו-Throughput נקבעים בנפרד. לא יכול להיות OS disk.","resource mover":"הכלי להעברת משאבים, כולל VMs, ל-Region אחר.","container registry":"ACR: מאגר Container images. Premium מוסיף Geo-replication ו-Private endpoints.","container instances":"ACI: הרצת Container group בלי שרתים. אין Autoscale.","container apps":"פלטפורמה ל-Microservices עם Revisions, Ingress ו-Scale rules עד אפס.","app service plan":"ה-Compute של App Service. ה-Tier קובע Slots, Autoscale, Backups ומספר מופעים.","deployment slot":"סביבה חיה נוספת של אותה אפליקציה. Swap בלי Downtime. מ-Standard ומעלה.","autoscale":"הוספה והסרה של מופעים לפי מדדים או לוח זמנים. Scale out, לא Scale up.","vnet integration":"תעבורה יוצאת מ-App Service לתוך VNet. לכניסה פרטית צריך Private endpoint.","virtual network":"VNet: רשת פרטית ב-Region אחד. Subnets שלה פרושים על כל ה-Zones.","subnet":"חלק מה-VNet. Azure שומר בו 5 כתובות. /29 הוא הקטן ביותר.","peering":"חיבור VNets בכתובות פרטיות. לא טרנזיטיבי, ובלי חפיפה בטווחים.","gateway transit":"מאפשר ל-VNet מחובר להשתמש ב-VPN gateway של ה-Hub. לא הופך Peering לטרנזיטיבי.","forwarded traffic":"הגדרת Peering שמקבלת תעבורה שלא התחילה ב-VNet השכן, למשל דרך NVA.","nat gateway":"יציאה לאינטרנט לכל ה-Subnet עם IP קבוע והרבה SNAT ports.","route table":"UDRs על Subnet. Subnet אחד מקבל טבלה אחת, טבלה יכולה לשרת הרבה Subnets.","virtual appliance":"Next hop לכתובת IP של Firewall או NVA. צריך IP forwarding על ה-NIC שלו.","network security group":"NSG: חוקי Allow ו-Deny לפי Priority (100–4096), Stateful, על Subnet או NIC.","application security group":"קיבוץ NICs לפי תפקיד לשימוש בחוקי NSG במקום כתובות IP. באותה VNet.","service tag":"שם לקבוצת כתובות של Microsoft, כמו Internet, Storage או AzureLoadBalancer.","bastion":"RDP ו-SSH ב-TLS מהפורטל לכתובות פרטיות. AzureBastionSubnet בגודל /26 לפחות.","private dns zone":"אזור DNS שנפתר רק ב-VNets מקושרים. Auto-registration לאזור אחד לכל VNet.","alias record":"רשומה שמצביעה על משאב Azure ומתעדכנת כשכתובתו משתנה. עובדת גם ב-Apex.","load balancer":"איזון עומסים בשכבה 4. Public או Internal. Standard סגור עד ש-NSG פותח.","health probe":"בדיקת תקינות ל-Backend. HTTP דורש תשובת 200, Redirect נחשב כישלון.","ha ports":"חוק ב-Internal Load Balancer לכל הפורטים והפרוטוקולים, לפני NVAs.","inbound nat rule":"מעביר פורט ב-Frontend ל-VM אחד ספציפי, למשל RDP בפורט 50001.","log analytics workspace":"מאגר הלוגים של Azure Monitor. שואלים בו עם KQL. ברירת מחדל 30 יום.","kql":"שפת השאילתות של Log Analytics: where, summarize, project, extend, top, render.","diagnostic setting":"שולח Resource logs ו-Metrics ל-Workspace, Storage או Event Hubs. בלעדיו הם לא נאספים.","data collection rule":"DCR: מה לאסוף מ-VMs ולאן לשלוח. עובד עם Azure Monitor Agent, וצריך לשייך אליו כל VM.","activity log":"רישום פעולות Control plane, נשמר 90 יום. לשמירה ארוכה צריך Diagnostic setting.","alert processing rule":"משתיק התראות בחלון תחזוקה או מוסיף Action group לכל ההתראות ב-Scope.","vm insights":"ניטור VMs: Performance בין הרבה מכונות. דורש Azure Monitor Agent, DCR ו-Workspace.","network watcher":"כלי אבחון רשת: IP flow verify, Next hop, Connection troubleshoot, Packet capture ו-Flow logs.","ip flow verify":"בודק אם חבילה מותרת ואיזה חוק NSG מכריע.","next hop":"מראה לאן תעבורה נשלחת ואיזה Route קובע.","connection monitor":"בדיקות זמינות וזמן תגובה רציפות לאורך זמן, עם התראות.","recovery services vault":"Vault ל-VMs, Azure Files, SQL ב-VM, MARS ו-Site Recovery. לגיבוי VM: באותו Region.","backup vault":"Vault ל-Blobs, Managed disks, PostgreSQL ו-AKS.","backup policy":"לוח זמנים ושמירה: יומי, שבועי, חודשי ושנתי. Enhanced מאפשר כל 4 שעות.","cross region restore":"שחזור גיבוי ב-Region המשני בכל זמן. דורש Vault עם GRS.","site recovery":"שכפול רציף של VMs ל-Region אחר. ה-Vault ב-Region היעד.","test failover":"תרגיל התאוששות ברשת מבודדת, בלי השפעה על Production והשכפול."},"scenarios":[["Let only the support team reset their own passwords","self-service password reset"],["Make a cloud password reset work on premises for synced users","password writeback"],["Grant Entra roles for one branch office only","administrative unit"],["Manage role assignments without managing resources","user access administrator"],["Manage VMs but not the virtual network","virtual machine contributor"],["Read blobs with an Entra identity, least privilege","storage blob data reader"],["Give a VM access to Key Vault with no stored secret","managed identity"],["Apply one policy to every subscription with one assignment","management group"],["Copy a tag to existing resources","remediation task"],["Stop deletion but allow changes, even for Owners","cannotdelete"],["Get an email when spending reaches 80% of a limit","budget"],["Find idle VMs to resize or shut down","azure advisor"],["Survive a zone outage at the lowest storage cost","zrs"],["Read storage data from the secondary region during an outage","ra-grs"],["Copy new blobs to an account in another region, chosen by you","object replication"],["Revoke many partner SAS tokens at once without rotating keys","stored access policy"],["Time-limited blob links that work with shared keys disabled","user delegation sas"],["Reach a storage account on a private IP from on-premises","private endpoint"],["Limit a SQL database to one subnet at no extra cost","service endpoint"],["Move blobs not read for 180 days to a cheaper tier","lifecycle management"],["Keep the previous blob every time it is overwritten","versioning"],["Keep documents unchangeable until a lawsuit ends","legal hold"],["Fast local access to a cloud file share at branch offices","azure file sync"],["Preview changes before deploying a template","what-if"],["Stop paying for a VM's compute","deallocate"],["99.99% SLA for two VMs and survive a datacenter loss","availability zone"],["Add VMs automatically when CPU is high","scale set"],["Run an interruptible batch job at the lowest price","spot"],["Encrypt the temporary disk and caches of a VM","encryption at host"],["Move a VM to another region","resource mover"],["Microservices that scale to zero","container apps"],["Swap a new web app version into production with no downtime","deployment slot"],["A web app calls a database VM on a private IP","vnet integration"],["Give a whole subnet outbound internet with a fixed IP","nat gateway"],["Force subnet traffic through a firewall VM","route table"],["Write NSG rules by workload role instead of IPs","application security group"],["RDP to VMs that have no public IP","bastion"],["Point the root domain at an Azure public IP that may change","alias record"],["Load-balance all ports to a pair of firewall VMs","ha ports"],["RDP to one VM behind a public load balancer","inbound nat rule"],["Keep resource logs for querying with KQL","diagnostic setting"],["Silence alerts during a weekly maintenance window","alert processing rule"],["Find which NSG rule blocks port 443","ip flow verify"],["Measure latency to an on-premises server continuously","connection monitor"],["Back up blobs and managed disks","backup vault"],["Restore a VM backup in the paired region at any time","cross region restore"],["Disaster recovery for VMs with minutes of data loss","site recovery"],["Test disaster recovery without affecting production","test failover"]],"triggers":[["\"least privilege\"","The narrowest built-in role at the narrowest scope that does the job."],["\"least administrative effort\"","One assignment at a higher scope, a built-in policy or a portal setting, rather than per-resource work."],["\"minimize cost\"","The cheapest tier, SKU or redundancy that still meets every stated requirement."],["\"including existing resources\"","Deny and Audit will not fix them: Modify or DeployIfNotExists plus a remediation task."],["\"survive a zone outage\"","ZRS, GZRS, or two or more VMs across availability zones."],["\"survive a regional outage\"","Geo-redundant storage (RA- to read during it), or Site Recovery for VMs."],["\"without a public IP\"","Azure Bastion for admin access; NAT gateway for outbound access."],["\"revoke at any time\"","A stored access policy behind a service SAS, not a raw key."],["\"from on-premises\"","Private endpoint plus DNS forwarding; service endpoints do not apply."],["\"no downtime\"","Deployment slots and swap (App Service Standard or higher), rolling upgrades for scale sets."],["\"Does this meet the goal?\"","Judge the one solution against every requirement; a partial fix is No."],["\"Select TWO.\"","Each correct answer is part of the solution; check every option on its own."]],"hints":[["least privilege|minimum permissions|least privileged","ניסוח של Least privilege ← ה-Role המובנה הצר ביותר, ב-Scope הצר ביותר. Owner כמעט אף פעם לא התשובה."],["least (administrative )?effort|minimi[sz]e administrative|fewest","ניסוח של מינימום מאמץ ← הקצאה אחת ב-Scope גבוה שנורשת, או הגדרה מובנית, ולא עבודה ידנית לכל משאב."],["minimi[sz]e cost|lowest cost|cheapest|least cost|reduce (the )?cost","ניסוח של עלות ← ה-Tier או ה-SKU הזול ביותר שעדיין עומד בדרישה. לא יותר."],["existing resources|including existing|already exist","משאבים קיימים ← Deny ו-Audit לא מתקנים אותם. צריך Modify או DeployIfNotExists עם Remediation task."],["zone (outage|failure)|availability zone|datacenter fail","תקלת Zone ← ZRS, GZRS או שתי VMs ב-Zones שונים. Availability set לא מספיק."],["region(al)? outage|secondary region|another region|paired region","תקלת Region ← GRS או GZRS, ואם צריך לקרוא בזמן התקלה: RA-. ל-VMs: Site Recovery."],["no public ip|without a public ip|without public ip","בלי Public IP ← Azure Bastion לגישה, ו-NAT gateway ליציאה לאינטרנט."],["revoke","ביטול גישה ← Stored access policy ל-Service SAS, או Regenerate ל-Key (שמבטל הכול)."],["on-premises|on premises","On-premises ← Private endpoint עובד דרך VPN, Service endpoint לא. בדוק גם DNS forwarding."],["deallocat|compute (charges|billing)|billed","חיוב על VM ← רק Stopped (deallocated) עוצר את חיוב ה-Compute. כיבוי מתוך ה-OS ממשיך לחייב."],["no downtime|zero[- ]downtime|without downtime","בלי Downtime ← ב-App Service: Deployment slot ו-Swap (Standard ומעלה)."],["not read|last access","לפי קריאה אחרונה ← Last access time tracking ואז Lifecycle rule."],["their own identit|existing identit|without a key","גישה עם זהות ← Data role (Blob) או Identity-based access ל-Azure Files, לא Access key ולא SAS."],["(select|choose) (two|three)","שאלה עם כמה תשובות ← כל תשובה נכונה היא חלק מהפתרון. בדוק כל אפשרות לחוד."],["does this meet the goal","סדרת Yes/No ← שפוט כל פתרון לבד מול כל הדרישות. פתרון חלקי הוא No."]],"sort":{"bins":["entra role","azure role"],"items":[["Global Administrator","entra role"],["User Administrator","entra role"],["Helpdesk Administrator","entra role"],["Groups Administrator","entra role"],["Guest Inviter","entra role"],["License Administrator","entra role"],["Security Administrator","entra role"],["Password Administrator","entra role"],["Owner","azure role"],["Contributor","azure role"],["Reader","azure role"],["User Access Administrator","azure role"],["Virtual Machine Contributor","azure role"],["Network Contributor","azure role"],["Storage Blob Data Reader","azure role"],["Tag Contributor","azure role"],["Cost Management Reader","azure role"],["AcrPull","azure role"]]},"path":[{"id":"d0","nm":"Stage 1 · Manage Azure identities and governance","em":"🔑","desc":"Entra ID, RBAC, Policy & locks, Subs & cost.","secs":[0,1,2,3],"need":30},{"id":"d1","nm":"Stage 2 · Implement and manage storage","em":"💾","desc":"Storage accounts, Storage access, Blob Storage, Azure Files.","secs":[4,5,6,7],"need":24},{"id":"d2","nm":"Stage 3 · Deploy and manage Azure compute resources","em":"📐","desc":"ARM & Bicep, VMs, Availability & VMSS, Containers and more.","secs":[8,9,10,11,12],"need":30},{"id":"d3","nm":"Stage 4 · Implement and manage virtual networking","em":"🕸️","desc":"VNets & peering, Routing (UDR), NSG & Bastion, Endpoints and more.","secs":[13,14,15,16,17,18],"need":24},{"id":"d4","nm":"Stage 5 · Monitor and maintain Azure resources","em":"📈","desc":"Metrics & logs, Alerts, Network Watcher, Backup and more.","secs":[19,20,21,22,23],"need":18},{"id":"final","nm":"Stage 6 · Exam Prep","em":"🎓","desc":"Mock exams until you clear 70% twice.","secs":[],"need":0,"mocks":2}],"roadmap":{"title":"Exam roadmap","sub":"Ten levels from first read to exam day. Finish every task in a level to open the next one. Clear level 10 and you are ready to book the exam.","levels":[{"em":"🧭","nm":"Orientation","he":"מכירים את Azure דרך מה שכבר יודעים מ-AWS, וקובעים תאריך למבחן.","tasks":[{"t":"read","ch":[0]},{"t":"quiz","ch":[0],"min":75},{"t":"answered","n":30},{"t":"date"}]},{"em":"🪪","nm":"Identity & governance","he":"Entra ID, RBAC, Policy, Locks ועלויות. זה הדומיין הכבד במבחן, 20 עד 25 אחוז מהשאלות.","tasks":[{"t":"read","ch":[1,2,3]},{"t":"quiz","ch":[1,2,3],"min":75},{"t":"sec","dom":0,"n":30}]},{"em":"🗄️","nm":"Storage","he":"Storage accounts, Redundancy, SAS, Blob ו-Azure Files. בין 15 ל-20 אחוז מהשאלות.","tasks":[{"t":"read","ch":[4,5,6]},{"t":"quiz","ch":[4,5,6],"min":75},{"t":"sec","dom":1,"n":25}]},{"em":"🖥️","nm":"Compute","he":"ARM ו-Bicep, VMs, VMSS, Containers ו-App Service. בין 20 ל-25 אחוז מהשאלות.","tasks":[{"t":"read","ch":[7,8,9]},{"t":"quiz","ch":[7,8,9],"min":75},{"t":"sec","dom":2,"n":30}]},{"em":"🌐","nm":"Networking","he":"VNets, Peering, UDR, NSG, Bastion, Endpoints, DNS ו-Load Balancer. בין 15 ל-20 אחוז מהשאלות.","tasks":[{"t":"read","ch":[10,11,12]},{"t":"quiz","ch":[10,11,12],"min":75},{"t":"sec","dom":3,"n":25}]},{"em":"📈","nm":"Monitor, backup & first exam","he":"Azure Monitor, Backup ו-Site Recovery, ואז מבחן מלא ראשון בתנאי מבחן אמיתיים.","tasks":[{"t":"read","ch":[13,14]},{"t":"quiz","ch":[13,14],"min":75},{"t":"sec","dom":4,"n":15},{"t":"sit","n":1,"min":600}]},{"em":"🧪","nm":"Hands-on & vocabulary","he":"המעבדות בפורטל, אוצר המילים וסגירת הטעויות. אף דומיין לא נשאר מתחת ל-60 אחוז.","tasks":[{"t":"read","ch":[15]},{"t":"quiz","ch":[15],"min":75},{"t":"known","n":80},{"t":"review","n":20},{"t":"dom","min":60,"a":25}]},{"em":"⏱️","nm":"Exam pace","he":"שלושה מבחנים שונים בתנאי מבחן, ומוכנות של 65 אחוז ומעלה.","tasks":[{"t":"papers","n":3,"min":650},{"t":"dom","min":65,"a":40},{"t":"ready","min":65}]},{"em":"📚","nm":"The whole bank","he":"כל 10 המבחנים, 90 אחוז מהבנק, ומבחן אקראי עם ציון מעל 700.","tasks":[{"t":"allPapers"},{"t":"seen","pct":90},{"t":"mock","min":700},{"t":"dom","min":70,"a":60}]},{"em":"🏆","nm":"Exam ready","he":"שלושה מבחנים מלאים ברצף עם ציון מעל 700, בלי Practice באמצע. מכאן קובעים מבחן.","tasks":[{"t":"run","n":3,"min":700},{"t":"ready","min":80},{"t":"dom","min":75,"a":80},{"t":"quizAll","min":75}]}]}}</script>
 <script id="rationaledata" type="application/json">{}</script>
 <script id="subjectdata" type="application/json">{"subjects":{}}</script>
 <script id="explaindata" type="application/json">{"glossary":[],"cues":[]}</script>
@@ -2641,6 +2660,8 @@ const $=id=>document.getElementById(id);
 // folder. Nothing below names an exam.
 const PACK=(()=>{ try{ return JSON.parse($('pack').textContent)||{}; }catch(e){ return {}; } })();
 const PX=PACK.exam||{}, PW=PACK.words||{};
+// the exam roadmap (exam/roadmap.json); defined up here because the home screen reads it early
+const ROAD=(PACK.roadmap&&Array.isArray(PACK.roadmap.levels))?PACK.roadmap.levels:[];
 // Every localStorage key carries the exam's id. Two apps on one github.io site share one
 // localStorage, and without it a second exam would open on the first one's progress.
 const NS=(PACK.id||'exam')+'_';
@@ -2801,8 +2822,8 @@ let loaded=false;
 // records with a date in them.
 const P_COLLECTIONS={
   obj:['seen','secStats','upgrades','highs','inv','sr','study','papers','courses',
-       'login','day','quests','simSave','runs','examHist'],
-  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone']
+       'login','day','quests','simSave','runs','examHist','road'],
+  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog']
 };
 const P_NUMBERS=['xp','coins','answered','correct','streak','bestStreak','gamesPlayed',
                  'charge','bossesBeaten','gamesSinceBoss','skill','playMs','mocks',
@@ -2897,6 +2918,15 @@ function normaliseProfile(p){
     d:dstr(m.d), p:n0(m.p), sc:m.sc!==undefined?Math.max(SC.min,Math.min(SC.max,n0(m.sc))):undefined,
     pass:m.pass?1:0, mins:n0(m.mins), pr:m.pr?1:0, ct:m.ct?1:0,
     dom:(Array.isArray(m.dom)?m.dom:[]).slice(0,8).map(n0)}));
+  // every full sitting, for the roadmap: when, the scaled score, and under which conditions
+  if(Array.isArray(p.sitLog)) p.sitLog=p.sitLog.filter(m=>m&&typeof m==='object').slice(0,40).map(m=>({
+    t:n0(m.t), d:dstr(m.d), sc:Math.max(SC.min,Math.min(SC.max,n0(m.sc))), pr:m.pr?1:0, ct:m.ct?1:0,
+    pp:Math.max(-1,n0(m.pp)|0), k:m.k==='m'?'m':'', n:Math.max(0,n0(m.n)|0)}));
+  if(p.road&&typeof p.road==='object'){
+    const day=o=>{ const r={}; if(o&&typeof o==='object') Object.keys(o).forEach(k=>{
+      if(/^[a-z0-9_.-]{1,24}$/i.test(k)&&dstr(o[k])) r[k]=dstr(o[k]); }); return r; };
+    p.road={t:day(p.road.t), done:day(p.road.done)};
+  }
   if(Array.isArray(p.examLog)) p.examLog=p.examLog.filter(e=>e&&typeof e==='object').slice(0,20).map(e=>
     Object.assign({},e,{d:dstr(e.d)||String(e.d||'').replace(/[<>&"']/g,'').slice(0,40),
                         c:n0(e.c), t:n0(e.t), p:e.p?1:0}));
@@ -2954,6 +2984,7 @@ function saveProfile(){
   if(saveTimer) clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     saveTimer=null;
+    if(typeof roadCheck==='function') roadCheck();
     writeProfile();
     if(typeof cloudTouch==='function') cloudTouch();
   },250);
@@ -3080,6 +3111,7 @@ function go(id){
 // ---------- home ----------
 function secPct(i){ const st=P.secStats[i]; if(!st||!st.a) return 0; return Math.round(st.c/st.a*100); }
 function renderHome(){
+  if(typeof renderRoadCard==='function') renderRoadCard();
   if(typeof renderGoals==='function'){ renderGoals(); renderWeek(); renderTomorrow(); }
   if(typeof renderLeaderboard==='function') renderLeaderboard(true);
   const mb=$('motivBox');
@@ -5600,6 +5632,7 @@ function pathCurrent(){
   return PATH.length-1;
 }
 function renderPath(){
+  if(ROAD.length){ renderRoad(); renderRoadCard(); return; }
   const L=$('pathList'); if(!L) return;
   L.innerHTML='';
   const cur=pathCurrent();
@@ -5625,12 +5658,179 @@ function renderPath(){
   if(head) head.textContent='Stage '+(cur+1)+' of '+PATH.length+' — '+PATH[cur].nm.split('· ')[1];
 }
 function checkStageUp(){
+  if(ROAD.length){ roadCheck(); return; }
   const done=PATH.filter(stageDone).length;
   if((P.stagesDone||0)<done){
     P.stagesDone=done; saveProfile();
     toast('🏁 '+PATH[done-1].nm+' complete'); celebrate(); sfx.rank();
     addCoins(60); addXP(120);
   }
+}
+
+// ================= FEATURE: EXAM ROADMAP =================
+// exam/roadmap.json: ten levels of tasks, each checked against the learner's own record.
+// A task met once stays met (road.t), and a level counts only once the one before it is done.
+const roadId=(li,ti)=>'L'+li+'.'+ti;
+function roadState(){ P.road=P.road&&typeof P.road==='object'?P.road:{}; P.road.t=P.road.t||{}; P.road.done=P.road.done||{}; return P.road; }
+// full, timed sittings: not practice, not a finish-later, not a mistakes exam
+function roadSits(){
+  return (P.sitLog||[]).filter(m=>m&&!m.pr&&!m.ct&&m.k!=='m'&&(Number(m.n)||0)>=PAPER_LEN);
+}
+function roadRun(min){       // the longest run of back-to-back full sittings at or above min
+  const all=(P.sitLog||[]).filter(m=>m&&m.k!=='m'&&!m.ct&&(Number(m.n)||0)>=PAPER_LEN)
+    .slice().sort((a,b)=>(Number(a.t)||0)-(Number(b.t)||0));
+  let best=0,cur=0;
+  all.forEach(m=>{ if(!m.pr&&m.sc>=min){ cur++; best=Math.max(best,cur); } else cur=0; });
+  return best;
+}
+// The mock tile asks first when another exam is open, on the home screen; show it there.
+function roadMock(){ go('homeScreen'); const b=$('simOpen'); if(!b) return;
+  b.scrollIntoView({block:'center'}); b.click(); }
+function roadChName(i){ const c=STU_CH[i]; return c?c.nm:('Chapter '+(i+1)); }
+function roadChList(ch){ return ch.map(i=>(i+1)+'. '+roadChName(i)).join(' · '); }
+function roadSeenPct(){
+  const s=new Set(Object.keys(P.seen||{}).map(Number).filter(i=>i>=0&&i<QS.length));
+  return QS.length?Math.floor(s.size/QS.length*100):0;
+}
+function roadTask(t){
+  const dom=Number.isInteger(t.dom)?DOMAINS[t.dom]:null;
+  switch(t.t){
+    case 'read': { const c=t.ch.filter(i=>stuRec(i)&&stuRec(i).read).length;
+      return {cur:c,goal:t.ch.length,label:'Read: '+roadChList(t.ch),
+        go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&stuRec(i).read)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Read'}; }
+    case 'quiz': { const c=t.ch.filter(i=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+      return {cur:c,goal:t.ch.length,label:'Score '+t.min+'%+ on "Check yourself" in '+(t.ch.length>1?'each of these chapters':'this chapter'),
+        go:()=>{ const i=t.ch.find(i=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i===undefined?t.ch[0]:i); },btn:'Quiz'}; }
+    case 'quizAll': { const c=STU_CH.filter((x,i)=>stuRec(i)&&(stuRec(i).best||0)>=t.min).length;
+      return {cur:c,goal:STU_CH.length,label:'"Check yourself" at '+t.min+'%+ in all '+STU_CH.length+' chapters',
+        go:()=>{ const i=STU_CH.findIndex((x,i)=>!(stuRec(i)&&(stuRec(i).best||0)>=t.min)); stuOpen(i<0?0:i); },btn:'Quiz'}; }
+    case 'answered': return {cur:P.answered||0,goal:t.n,label:'Answer '+t.n+' practice questions',
+        go:()=>$('practiceTile').click(),btn:'Practice'};
+    case 'date': return {cur:P.examDate?1:0,goal:1,label:'Set your exam date (Readiness screen)',
+        go:()=>openReadiness(),btn:'Set'};
+    case 'sec': { let c=0; (dom?dom.secs:[]).forEach(s=>{ const x=(P.secStats||{})[s]; if(x) c+=x.c; });
+      return {cur:c,goal:t.n,label:'Get '+t.n+' questions right in '+(dom?dom.nm:'this domain'),
+        go:()=>{ const secs=dom.secs.slice().sort((a,b)=>(((P.secStats||{})[a]||{}).c||0)-(((P.secStats||{})[b]||{}).c||0)); startSession(secs[0]); },btn:'Drill'}; }
+    case 'sit': { const c=roadSits().filter(m=>m.sc>=t.min).length;
+      return {cur:c,goal:t.n,label:'Finish '+(t.n>1?t.n+' full exams':'a full '+PAPER_LEN+'-question exam')+' in exam mode with '+t.min+'+',
+        go:()=>$('paperOpen').click(),btn:'Exam'}; }
+    case 'papers': { const c=new Set(roadSits().filter(m=>m.pp>0&&m.sc>=t.min).map(m=>m.pp)).size;
+      return {cur:c,goal:t.n,label:t.n+' different numbered exams in exam mode, each '+t.min+'+',
+        go:()=>$('paperOpen').click(),btn:'Exam'}; }
+    case 'allPapers': { const s=new Set(Object.keys(P.papers||{}).map(Number).filter(n=>n>=1&&n<=PAPER_COUNT));
+      (P.sitLog||[]).forEach(m=>{ if(m.pp>0) s.add(m.pp); });
+      return {cur:s.size,goal:PAPER_COUNT,label:'Finish all '+PAPER_COUNT+' numbered practice exams',
+        go:()=>$('paperOpen').click(),btn:'Exams'}; }
+    case 'mock': { const c=roadSits().filter(m=>m.pp===0&&m.sc>=t.min).length?1:0;
+      return {cur:c,goal:1,label:'A random mock exam in exam mode with '+t.min+'+',
+        go:()=>roadMock(),btn:'Mock'}; }
+    case 'run': return {cur:roadRun(t.min),goal:t.n,label:t.n+' full exams in a row in exam mode, each '+t.min+'+ (a practice-mode sitting or a lower score starts the count again)',
+        go:()=>roadMock(),btn:'Mock'};
+    case 'known': return {cur:(P.known||[]).length,goal:t.n,label:'Mark '+t.n+' flashcard terms as known',
+        go:()=>openFlash(),btn:'Cards'};
+    case 'review': return {cur:P.reviewCleared||0,goal:t.n,label:'Clear '+t.n+' missed questions in Review',
+        go:()=>startReview(),btn:'Review'};
+    case 'seen': return {cur:roadSeenPct(),goal:t.pct,unit:'%',label:'See '+t.pct+'% of the question bank',
+        go:()=>$('practiceTile').click(),btn:'Practice'};
+    case 'ready': return {cur:readiness().pct,goal:t.min,unit:'%',label:'Exam readiness at '+t.min+'%+',
+        go:()=>openReadiness(),btn:'View'};
+    case 'dom': { const ds=domainStats(), ok=ds.filter(d=>d.a>=t.a&&d.acc*100>=t.min);
+      const weak=ds.filter(d=>!(d.a>=t.a&&d.acc*100>=t.min)).sort((a,b)=>a.acc-b.acc)[0];
+      return {cur:ok.length,goal:ds.length,label:'Every domain at '+t.min+'%+ accuracy, '+t.a+'+ answers each'+
+        (weak?' — weakest now: '+weak.nm+' '+Math.round(weak.acc*100)+'% ('+weak.a+' answered)':''),
+        go:()=>startWeakDrill(),btn:'Weak spots'}; }
+  }
+  return {cur:0,goal:1,label:String(t.t)};
+}
+function roadEval(){
+  const R=roadState(), out=[];
+  ROAD.forEach((lv,li)=>{
+    const tasks=lv.tasks.map((t,ti)=>{ const r=roadTask(t), id=roadId(li,ti);
+      r.done=!!R.t[id]||r.cur>=r.goal; r.id=id; return r; });
+    out.push({lv,li,tasks,done:!!R.done[li],met:tasks.every(x=>x.done)});
+  });
+  return out;
+}
+function roadLevel(){       // index of the level being worked on; ROAD.length once all are done
+  const R=roadState(); for(let i=0;i<ROAD.length;i++) if(!R.done[i]) return i; return ROAD.length;
+}
+let roadBusy=false;
+function roadCheck(){
+  if(!ROAD.length||roadBusy) return;
+  roadBusy=true;
+  try{
+    const R=roadState(), ev=roadEval();
+    ev.forEach(L=>L.tasks.forEach(x=>{ if(x.cur>=x.goal&&!R.t[x.id]) R.t[x.id]=dayKey(); }));
+    if(sim&&sim.running) return;          // no fanfare in the middle of an exam
+    for(let li=0;li<ev.length;li++){
+      if(R.done[li]) continue;
+      if(!ev[li].tasks.every(x=>!!R.t[x.id])) break;
+      R.done[li]=dayKey();
+      const last=li===ROAD.length-1;
+      toast(last?'🏆 Roadmap complete — you are ready to book '+(PX.code||'the exam'):'🗺️ Level '+(li+1)+' done: '+ROAD[li].nm);
+      celebrate(); if(sfx&&sfx.rank) sfx.rank();
+      addXP(100+li*40); addCoins(50+li*20);
+    }
+  }finally{ roadBusy=false; }
+  renderRoadCard();
+}
+function renderRoadCard(){
+  const card=$('roadCard'); if(!card) return;
+  if(!ROAD.length){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  const ev=roadEval(), li=roadLevel();
+  const head=$('roadHead'), next=$('roadNext'), fill=$('roadFill'), sub=$('roadSub');
+  if(li>=ROAD.length){
+    head.textContent='🏆 All '+ROAD.length+' levels done — exam ready';
+    sub.textContent=ROAD.length+' / '+ROAD.length; fill.style.width='100%';
+    next.textContent='Keep your score up with a random mock exam every few days until exam day.'; return;
+  }
+  const L=ev[li], d=L.tasks.filter(x=>x.done).length;
+  head.textContent=L.lv.em+' Level '+(li+1)+' of '+ROAD.length+' · '+L.lv.nm;
+  sub.textContent=d+' / '+L.tasks.length+' tasks';
+  fill.style.width=pctW(Math.round(d/L.tasks.length*100));
+  const nx=L.tasks.find(x=>!x.done);
+  next.textContent=nx?'Next: '+nx.label:'';
+}
+function renderRoad(){
+  const L=$('pathList'); if(!L) return;
+  L.innerHTML='';
+  const ev=roadEval(), cur=roadLevel();
+  const total=ev.reduce((a,x)=>a+x.tasks.length,0), done=ev.reduce((a,x)=>a+x.tasks.filter(t=>t.done).length,0);
+  const top=document.createElement('div'); top.className='card accent-cyan roadtop';
+  top.innerHTML='<div class="minirow"><span class="ch-t">'+(cur>=ROAD.length?'🏆 Exam ready':'Level '+(cur+1)+' of '+ROAD.length)+
+    '</span><span class="ch-s">'+done+' / '+total+' tasks</span></div><div class="track"><i style="width:'+pctW(Math.round(done/Math.max(1,total)*100))+'"></i></div>';
+  L.appendChild(top);
+  ev.forEach(({lv,li,tasks})=>{
+    const isDone=li<cur, open=li<=cur;
+    const row=document.createElement('div');
+    row.className='stage roadlv'+(isDone?' done':'')+(open?'':' locked')+(li===cur?' current':'');
+    const body=document.createElement('div'); body.style.flex='1'; body.style.minWidth='0';
+    const nm=document.createElement('div'); nm.className='snm';
+    nm.textContent='Level '+(li+1)+' · '+lv.nm+(isDone&&roadState().done[li]?'  ✓ '+roadState().done[li]:'');
+    body.appendChild(nm);
+    if(lv.he){ const he=document.createElement('div'); he.className='sds roadhe'; he.dir='rtl'; he.lang='he'; he.textContent=lv.he; body.appendChild(he); }
+    tasks.forEach(x=>{
+      const tr=document.createElement('div'); tr.className='roadtask'+(x.done?' ok':'');
+      const ic=document.createElement('span'); ic.className='rti'; ic.textContent=x.done?'✅':open?'⬜':'🔒';
+      const tx=document.createElement('div'); tx.className='rtx';
+      const lb=document.createElement('div'); lb.className='rtl'; lb.textContent=x.label; tx.appendChild(lb);
+      if(!x.done){
+        const pr=Math.min(x.cur,x.goal), pct=Math.round(pr/Math.max(1,x.goal)*100);
+        const g=document.createElement('div'); g.className='gt'; g.innerHTML='<i style="width:'+pctW(pct)+'"></i>'; tx.appendChild(g);
+        const v=document.createElement('div'); v.className='gv'; v.textContent=pr+(x.unit||'')+' / '+x.goal+(x.unit||''); tx.appendChild(v);
+      }
+      tr.appendChild(ic); tr.appendChild(tx);
+      if(open&&!x.done&&x.go){ const b=document.createElement('button'); b.className='buy'; b.textContent=x.btn||'Go';
+        b.onclick=()=>{ try{ x.go(); }catch(e){} }; tr.appendChild(b); }
+      body.appendChild(tr);
+    });
+    const em=document.createElement('div'); em.className='sem'; em.textContent=isDone?'✅':open?lv.em:'🔒';
+    row.appendChild(em); row.appendChild(body);
+    L.appendChild(row);
+  });
+  const head=$('pathHead');
+  if(head) head.textContent=cur>=ROAD.length?'Exam ready':'Level '+(cur+1)+' of '+ROAD.length+' — '+ROAD[cur].nm;
 }
 
 // ================= PLAY CLOCK =================
@@ -6590,6 +6790,9 @@ function simSubmit(auto){
   P.simLog.unshift({d:dayKey(),p:pct,sc:S.scaled,pass:passed?1:0,mins,pr:isPractice()?1:0,ct:cont?1:0,k:real?'':'m',
     dom:DOMAINS.map(x=>byDom[x.id][1]?Math.round(byDom[x.id][0]/byDom[x.id][1]*100):0)});
   P.simLog=P.simLog.slice(0,12);
+  P.sitLog=(P.sitLog||[]);
+  P.sitLog.unshift({t:Date.now(),d:dayKey(),sc:S.scaled,pr:isPractice()?1:0,ct:cont?1:0,pp:paper,k:real?'':'m',n:len});
+  P.sitLog=P.sitLog.slice(0,40);
   if(cont){ P.correct+=gain; wkBump(gain); }
   else { P.answered+=len; P.correct+=correct; wkBump(correct); checkChest(); renderChest(); }
   // the papers are the exams now, so the exam badges, quest and history track them
@@ -8511,6 +8714,7 @@ $('voicePitch').oninput=e=>{ P.ttsPitch=clamp01(Number(e.target.value)/100,0.4,2
 $('voicePitch').onchange=()=>{ saveProfile(); voiceSay(); };
 $('themeOpen').onclick=()=>{ renderThemes(); go('themeScreen'); };
 $('pathOpen').onclick=()=>{ renderPath(); go('pathScreen'); };
+{ const rc=$('roadCard'); if(rc) rc.onclick=()=>{ renderPath(); go('pathScreen'); }; }
 $('pathBack').onclick=()=>{ go('homeScreen'); renderHome(); };
 $('bankOpen').onclick=()=>{ renderBank(); go('bankScreen'); };
 $('bankBack').onclick=()=>{ go('homeScreen'); renderHome(); };
@@ -9512,6 +9716,18 @@ function mergeProfiles(a,b,opts){
     out[k]=desc?all.slice(0,cap):all.slice(-cap);
   };
   uniteLog('simLog',12,true);
+  { // full sittings: every one from either device, newest first by the moment it ended
+    const seen=new Set(), all=[];
+    [...(Array.isArray(newer.sitLog)?newer.sitLog:[]),...(Array.isArray(older.sitLog)?older.sitLog:[])].forEach(e=>{
+      if(!e||typeof e!=='object') return; const key=JSON.stringify(e); if(seen.has(key)) return; seen.add(key); all.push(e); });
+    all.sort((x,y)=>(Number(y.t)||0)-(Number(x.t)||0));
+    out.sitLog=all.slice(0,40);
+  }
+  { // roadmap: a task or level done on either device stays done, from the earlier day
+    const ra=a.road||{}, rb=b.road||{}, both=(x,y)=>{ const r=Object.assign({},x||{});
+      Object.entries(y||{}).forEach(([k,v])=>{ if(!r[k]||dayNorm(v)<dayNorm(r[k])) r[k]=v; }); return r; };
+    out.road={t:both(ra.t,rb.t), done:both(ra.done,rb.done)};
+  }
   uniteLog('examLog',20,true);
   uniteLog('mockLog',15,true);
   { // readiness history: one point per day, ascending
@@ -11833,6 +12049,7 @@ if(TEST){
       const el=[...$('qOpts').children].find(e=>e.dataset.ltr===l); if(el) el.onclick();
     },
     launchGame, gStep, endGame, checkBadges, renderShop, renderBadges, rankFor,
+    ROAD, roadEval, roadCheck, roadLevel, roadRun, renderRoad, renderRoadCard,
     openStudy, closeStudy, conceptsFor, CODEX,
     STORE_PERM, STORE_CONS, applyTheme, invCount, renderInv, renderDaily, bumpDaily,
     buyCons, usePotion, useFreeze, THEME_LIST, themeOwned, renderThemes,
