@@ -45,14 +45,19 @@ paper | Identit | Storage | Compute | Network | Monitor | multi | yn | lvl1/2/3 
       Fixes made during testing: explanation wording so the engine files each sentence under the
       right option (no sentence-initial article "A", label in the first clause, no semicolons);
       one-line engine fix in qStory (the "(Select TWO.)" marker was shown as "The situation").
-- [ ] Phase 5 — GitHub, Pages, Supabase
-
-**Next: Phase 5** — GitHub repo az104-prep (public, Pages from main /), Supabase project, keys in exam.json.
-Phase 5 state (2026-12-19): gh not installed; git has a stored HTTPS credential for GitHub user
-NehorayM (push will use it). Built-in browser: GitHub and Supabase both need the user to sign in
-(tabs open). Supabase DB password generated in /home/nehoray/az104-prep-supabase-db-password.txt
-(outside the repo; the user pastes it; never print it). Pages URL will be
-https://nehoraym.github.io/az104-prep/
+- [x] Phase 5 — GitHub, Pages, Supabase (2026-12-20)
+      Repo https://github.com/NehorayM/az104-prep (public). The stored HTTPS token had expired,
+      so the existing ~/.ssh/id_ed25519 key was added to the account (with the user's OK) and
+      origin is git@github.com:NehorayM/az104-prep.git. Pages: main, / (root).
+      Supabase project az104-prep (ref powzazhltwuadlejayen, Free, eu-west-1), separate from
+      Skyforge. setup.sql run in the SQL Editor: 11 tables, all rowsecurity = true; answer_key
+      holds 500 answers. Auth: Site URL and Redirect URL = https://nehoraym.github.io/az104-prep/;
+      email sign-up on, confirm email on. exam.json cloud has the URL and the publishable key only.
+- [x] Live checks: page loads at https://nehoraym.github.io/az104-prep/, the account screen
+      shows sign-in and create account, no console errors. With the publishable key, anonymous
+      reads of every table return nothing and protected RPCs return "permission denied".
+      Not done by Claude: a real sign-up (it needs a password typed on a public site), left to
+      the user (see REVIEW.md).
 
 **Work without agents or workflows** — the user asked for this on 2026-12-19.
 

@@ -108,3 +108,15 @@ Facts corrected or made more precise after checking Microsoft's pages:
 Confirmed unchanged: Bastion SKUs (shareable links Standard/Premium; Developer has no peering),
 managed certificates (Basic+, no wildcard, not exportable), encryption at host (subscription feature
 + deallocated VM), Backup center → Azure Business Continuity Center.
+
+## Live site (2026-12-20)
+- Open https://nehoraym.github.io/az104-prep/ → Account → create an account with your own email
+  and password, then click the link in the confirmation email. It should open the Pages address
+  (not localhost) and sign you in. Claude did not do this step: it needs a password typed on a
+  public site.
+- Supabase project az104-prep (ref powzazhltwuadlejayen). The free plan pauses a project after
+  about a week without use: open the dashboard and press Restore if sign-in stops working.
+- Each time the question bank changes: rebuild, push, and run supabase/setup.sql again in the
+  SQL Editor.
+- GitHub: the SSH key "NEHORAY-LAP (az104-prep)" was added to your account. The old HTTPS token
+  saved in git's credential store has expired; you may want to remove it.
