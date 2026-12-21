@@ -1,5 +1,6 @@
 {
  "id": "az104",
+ "bankVersion": "5f91beffc2",
  "brand": {
   "name": "Azureforge",
   "logo": ["AZURE", "FORGE"],

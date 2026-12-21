@@ -292,7 +292,7 @@
   },
   {
    "s": 0,
-   "q": "A guest user from a partner company has become a full-time employee of your organization. They must keep the same account, its group memberships and its resource access, but be treated as an internal user. What should you do?",
+   "q": "A partner's employee is a B2B guest in your tenant. They now work closely with your team and need the default directory permissions of a member. They will keep signing in with their own organization's account. What should you do?",
    "o": [
     [
      "A",
@@ -314,8 +314,8 @@
    "a": [
     "B"
    ],
-   "w": "The user type property can be changed from Guest to Member (B), so the same object keeps its memberships and access while gaining member defaults. The new account (D) loses every assignment the guest account had. The new invitation (C) creates or reuses a guest object and does not convert it. Adding the account to groups (A) gives access but leaves it treated as a guest.",
-   "x": "Guest → employee: change User type to Member on the same account.",
+   "w": "Changing the user type from Guest to Member (B) gives the account the default permissions of a member and keeps its memberships and access. It does not change how the person signs in: authentication stays with their own organization. The new account (D) loses every assignment and gives them a second sign-in. The new invitation (C) does not change the existing object. Adding the account to groups (A) gives resource access but leaves the guest directory permissions.",
+   "x": "User type sets default permissions, not where the user signs in. To move sign-in to your tenant, use Convert to internal user.",
    "id": "au-115",
    "src": "authored",
    "obj": "1.1.4",
@@ -751,7 +751,7 @@
   },
   {
    "s": 0,
-   "q": "You assigned a license to a group, and assignment failed for some users. What is the most likely cause?",
+   "q": "You assign a license to a group. For some members the assignment fails with the error \"Usage location isn't allowed\". What is the most likely cause?",
    "o": [
     [
      "A",
@@ -763,7 +763,7 @@
     ],
     [
      "C",
-     "They have no usage location"
+     "A service in the license is not available in their location"
     ],
     [
      "D",
@@ -773,7 +773,7 @@
    "a": [
     "C"
    ],
-   "w": "Services in a license depend on country (C), so usage location is the property behind license failures for only some users: direct assignment requires it, and with group-based licensing the 'Usage location isn't allowed' error appears when a user's location is missing or not supported for a service in the license. Group-based licensing works with dynamic groups (A) just as it does with assigned groups. MFA (B) has nothing to do with license assignment. Administrative units (D) scope administration and are not needed for group-based licensing.",
+   "w": "Some services in a license are not offered in every country (C), so the assignment fails for members whose usage location does not allow them. A member with no usage location inherits the tenant's location in group-based licensing, so an empty value is not always the problem; for a direct assignment you must set it first. Group-based licensing works with dynamic groups (A). MFA (B) has nothing to do with licenses. Administrative units (D) scope administration and are not needed.",
    "x": "Licenses depend on usage location. With group licensing, a user with no usage location inherits the tenant's location.",
    "id": "wb-032",
    "src": "workbook #32",
@@ -11255,11 +11255,11 @@
   },
   {
    "s": 7,
-   "q": "A standard general-purpose v2 account hosts a file share that must grow beyond 5 TiB, up to 100 TiB. What should you do?",
+   "q": "A pay-as-you-go file share in a standard general-purpose v2 account has a quota of 5 TiB and is full. It must be able to grow to 20 TiB. What should you do?",
    "o": [
     [
      "A",
-     "Enable large file shares on the storage account, then increase the share's quota"
+     "Increase the share's quota"
     ],
     [
      "B",
@@ -11277,8 +11277,8 @@
    "a": [
     "A"
    ],
-   "w": "Standard file shares are limited to 5 TiB until large file shares is enabled on the account (A), after which a share can be set up to 100 TiB. Page blob accounts (D) do not host file shares. Containers (C) belong to Blob Storage, not Azure Files. The hierarchical namespace (B) is a Data Lake Storage feature for blobs.",
-   "x": "Standard share > 5 TiB → enable large file shares (up to 100 TiB).",
+   "w": "A pay-as-you-go share can grow to 100 TiB, and its quota sets the current limit, so you raise the quota (A). Page blob accounts (D) do not host file shares. Containers (C) belong to Blob Storage, not Azure Files. The hierarchical namespace (B) is a Data Lake Storage feature for blobs.",
+   "x": "Pay-as-you-go file shares: up to 100 TiB, limited by the share's quota.",
    "id": "au-602",
    "src": "authored",
    "obj": "2.3.1",

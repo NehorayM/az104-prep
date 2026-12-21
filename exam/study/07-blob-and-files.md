@@ -91,7 +91,7 @@ Azure Files provides managed file shares over **SMB** (Windows, Linux, macOS) an
 | Cool | Standard | Online archive scenarios |
 | Premium | Premium file shares (SSD) | Low latency, databases, high IOPS |
 
-Standard shares are limited to 5 TiB unless **large file shares** is enabled on the account, which allows up to 100 TiB. A share's quota sets its maximum size.
+Pay-as-you-go shares can grow to 100 TiB. The old **large file shares** switch that was needed to pass 5 TiB is no longer a separate step for new accounts. A share's quota sets its maximum size, so an older share may still need a higher quota.
 
 **Azure File Sync** caches a share on Windows Servers on premises. A Storage Sync Service holds sync groups; each sync group has one cloud endpoint (the share) and server endpoints (folders on registered servers). Cloud tiering keeps hot files local and the rest in Azure.
 

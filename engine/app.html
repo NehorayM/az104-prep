@@ -775,7 +775,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 .qtop .qtool{min-height:32px;min-width:34px}
 .simstrip{display:grid;grid-template-columns:repeat(22,1fr);gap:3px;margin:9px 0 7px}
 .simstrip .sq{display:block;height:9px;border-radius:2px;background:rgba(255,255,255,.13);cursor:pointer}
-.simstrip .sq.done{background:var(--cyan)}
+.simstrip .sq.part{outline:1px dashed var(--gold)}
+.sq.done{background:var(--cyan)}
 .simstrip .sq.flag{background:var(--gold)}
 .simstrip .sq.cur{outline:1.5px solid var(--txt);outline-offset:1px}
 .simfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2577,8 +2578,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
         <span class="mem">⏱</span>
         <span class="mbody">
           <b>Simulation</b>
-          <i>Exam conditions. Two breaks, six minutes each, and the paper waits for
-             them — after that, leaving is not offered and the clock keeps running.</i>
+          <i>Exam conditions. One clock for the whole paper. Answers, hints and the score stay hidden until you submit, and you can change answers. A break costs exam time.</i>
         </span>
       </button>
       <button class="modepick" id="modeAskPractice">
@@ -2661,6 +2661,7 @@ window.storage = {
 <script>
 (function(){
 'use strict';
+/*{src}*/
 const $=id=>document.getElementById(id);
 // ---------- the exam this build is for ----------
 // Everything about one exam rather than about studying — its name, domains, timing, scoring,
@@ -2929,7 +2930,7 @@ function normaliseProfile(p){
     pass:m.pass?1:0, mins:n0(m.mins), pr:m.pr?1:0, ct:m.ct?1:0,
     dom:(Array.isArray(m.dom)?m.dom:[]).slice(0,8).map(n0)}));
   // every full sitting, for the roadmap: when, the scaled score, and under which conditions
-  if(Array.isArray(p.sitLog)) p.sitLog=p.sitLog.filter(m=>m&&typeof m==='object').slice(0,40).map(m=>({
+  if(Array.isArray(p.sitLog)) p.sitLog=p.sitLog.filter(m=>m&&typeof m==='object').slice(0,400).map(m=>({
     t:n0(m.t), d:dstr(m.d), sc:Math.max(SC.min,Math.min(SC.max,n0(m.sc))), pr:m.pr?1:0, ct:m.ct?1:0,
     pp:Math.max(-1,n0(m.pp)|0), k:m.k==='m'?'m':'', n:Math.max(0,n0(m.n)|0)}));
   if(p.road&&typeof p.road==='object'){
@@ -4120,12 +4121,13 @@ function showToast_boss(spec){ toast('⚔ '+spec.nm+' — "'+spec.quip+'"'); }
 // Detected from the question + correct answers to build an instant study card.
 const CODEX=PACK.glossary||{};   // term -> one-line definition; the study cards, flashcards and games
 const CODEX_KEYS=Object.keys(CODEX).sort((a,b)=>b.length-a.length);
+const termIn=(hay,k)=>new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(s|es)?($|[^a-z0-9])').test(hay);
 function conceptsFor(q){
   const hay=(q.q+' '+q.o.filter(o=>q.a.includes(o[0])).map(o=>o[1]).join(' ')).toLowerCase();
   const found=[];
   for(const k of CODEX_KEYS){
     if(found.length>=5) break;
-    if(hay.indexOf(k)>=0 && !found.some(f=>f.indexOf(k)>=0 || k.indexOf(f)>=0)) found.push(k);
+    if(termIn(hay,k) && !found.some(f=>f.indexOf(k)>=0 || k.indexOf(f)>=0)) found.push(k);
   }
   return found;
 }
@@ -5642,7 +5644,7 @@ function pathCurrent(){
   return PATH.length-1;
 }
 function renderPath(){
-  if(ROAD.length){ renderRoad(); renderRoadCard(); return; }
+  if(ROAD.length){ roadCheck(); renderRoad(); renderRoadCard(); return; }
   const L=$('pathList'); if(!L) return;
   L.innerHTML='';
   const cur=pathCurrent();
@@ -5788,7 +5790,7 @@ function roadCheck(){
       if(!ev[li].tasks.every(x=>!!R.t[x.id])) break;
       R.done[roadLvKey(li)]=dayKey();
       const last=li===ROAD.length-1;
-      toast(last?'🏆 Roadmap complete — you are ready to book '+(PX.code||'the exam'):'🗺️ Level '+(li+1)+' done: '+ROAD[li].nm);
+      toast(last?'🏆 Roadmap complete — now confirm it with an official practice assessment'+'':'🗺️ Level '+(li+1)+' done: '+ROAD[li].nm);
       celebrate(); if(sfx&&sfx.rank) sfx.rank();
       addXP(100+li*40); addCoins(50+li*20);
     }
@@ -5802,7 +5804,7 @@ function renderRoadCard(){
   const ev=roadEval(), li=roadLevel();
   const head=$('roadHead'), next=$('roadNext'), fill=$('roadFill'), sub=$('roadSub');
   if(li>=ROAD.length){
-    head.textContent='🏆 All '+ROAD.length+' levels done — exam ready';
+    head.textContent='🏆 All '+ROAD.length+' levels done';
     sub.textContent=ROAD.length+' / '+ROAD.length; fill.style.width='100%';
     next.textContent='Keep your score up with a random mock exam every few days until exam day.'; return;
   }
@@ -5923,17 +5925,17 @@ function renderClock(){
     if(typeof brkOn==='function'&&brkOn()){
       el.textContent='☕ '+fmtClock(brkRemain()*1000);
       el.classList.remove('warn','crit');
-      const sb=$('clockSub'); if(sb) sb.textContent='break · paper paused';
+      const sb=$('clockSub'); if(sb) sb.textContent=simShared()?'break · exam time runs':'break · paper paused';
       return;
     }
     // the question's own SIM_QSEC seconds is what governs now, so that is what the clock shows;
     // the paper's remaining budget is on the review screen, where it is actually useful
-    const left=simQLeft*1000;
-    el.textContent='⏳ '+fmtClock(left);
-    el.classList.toggle('warn',simQLeft<=30);
-    el.classList.toggle('crit',simQLeft<=10);
+    const secs=simShared()?simTotalLeft():simQLeft, k=simShared()?10:1;
+    el.textContent='⏳ '+fmtClock(secs*1000);
+    el.classList.toggle('warn',secs<=30*k);
+    el.classList.toggle('crit',secs<=10*k);
     const sub0=$('clockSub');
-    if(sub0) sub0.textContent=(typeof simTotalLeft==='function')
+    if(sub0) sub0.textContent=simShared()?'exam time left':(typeof simTotalLeft==='function')
       ? (fmtClock(simTotalLeft()*1000)+' left')
       : 'this question';
     return;
@@ -5984,7 +5986,7 @@ function brkStart(){
   simPersist();
   renderBrk(); renderClock();
   toast(isPractice()?'\u2615 Paper paused \u2014 come back whenever you are ready'
-                    :'\u2615 Break started \u2014 6 minutes, the paper is paused');
+                    :'\u2615 Break started \u2014 6 minutes, and exam time is running');
   return true;
 }
 // Both clocks are deadlines, so a break is paid for by pushing them out by its full length.
@@ -5995,6 +5997,11 @@ function brkEnd(quiet){
   const over=brkOpen()?brkElapsed():BREAK_SECS*1000;
   const wasOpen=brkOpen();
   sim.brkUntil=0; sim.brkOpen=0; sim.brkFrom=0;
+  if(sim.running&&simShared()){
+    simChargeEnd(Math.round(over/1000),-1); simQLeft=simQLeftFor(sim.i);
+    sim.locked=sim.locked||{}; for(let i=0;i<=sim.i;i++) sim.locked[i]=1;
+    if(sim.i<simLen()-1) sim.i++;
+  }
   if(sim.running){
     if(sim.endAt) sim.endAt+=over;                 // the paper's budget
     if(sim.qEndAt) sim.qEndAt+=over;               // and this question's
@@ -6016,7 +6023,7 @@ function renderBrk(){
   bar.classList.remove('hidden');
   const txt=bar.querySelector('.btxt');
   if(txt) txt.textContent=brkOpen()?'Paused — tap to pick the paper back up'
-                                   :'Paper paused — it comes back on its own';
+                                   :'On a break — the paper comes back on its own';
   // A timed break is a status line; an open one is the way back in.
   bar.classList.toggle('tappable',brkOpen());
   bar.setAttribute('role',brkOpen()?'button':'status');
@@ -6043,9 +6050,8 @@ function brkAsk(go2){
     return false;
   }
   brkPending=go2||null;
-  $('brkAskSub').textContent='Leaving the paper pauses it. This is one of your '+
-    BREAK_MAX+' breaks, and it runs for the full six minutes \u2014 the paper waits and comes '+
-    'back to this question when it ends.';
+  $('brkAskSub').textContent='As on the real exam, the clock keeps running: this break costs six minutes. Questions up to this one '+
+    'close when it starts, so finish them first.';
   $('brkAskLen').textContent=fmtClock(BREAK_SECS*1000);
   $('brkAskLeft').textContent=brkLeft();
   $('brkAskNote').textContent=brkLeft()===1
@@ -6061,8 +6067,8 @@ let modePending=null;
 function modeAsk(label,then,sub){
   modePending=then||null;
   $('modeAskTitle').textContent='How do you want to sit '+label+'?';
-  $('modeAskSub').textContent=sub||('Same '+PAPER_LEN+' questions and the same clock either way. What changes '+
-    'is whether you can stop.');
+  $('modeAskSub').textContent=sub||('Same '+PAPER_LEN+' questions and the same clock. Simulation hides answers, hints and the score until you submit, '+
+    'and you can change answers. Practice explains each answer and can be paused.');
   $('modeAsk').classList.remove('hidden');
   if(document.body) document.body.classList.add('asking');
 }
@@ -6327,16 +6333,7 @@ const capFirst=t=>String(t).charAt(0).toUpperCase()+String(t).slice(1);
 const simLen=()=>sim?sim.qs.length:SIM_LEN;
 const simMins=()=>sim&&sim.mins?sim.mins:SIM_MIN;
 function simBuild(){
-  const per={}, tot=DOMAINS.reduce((s,d)=>s+d.w,0);
-  DOMAINS.forEach(d=>per[d.id]=Math.round(SIM_LEN*d.w/tot));
-  const qs=[];
-  DOMAINS.forEach(d=>{
-    const pool=[]; d.secs.forEach(s=>pool.push(...(bySec[s]||[])));
-    for(let i=0;i<per[d.id]&&pool.length;i++)
-      qs.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  });
-  while(qs.length<SIM_LEN){ const i=Math.floor(Math.random()*QS.length); if(qs.indexOf(i)<0) qs.push(i); }
-  return qs.slice(0,SIM_LEN);
+  return scoDraw(SIM_LEN,DOMAINS,d=>d.secs.flatMap(x=>bySec[x]||[]),i=>QS[i].g||null,Math.random,Math.floor(Math.random()*DOMAINS.length));
 }
 function startSim(mode){
   ensureAudio(); exitStudyMode();
@@ -6378,6 +6375,7 @@ function simQStart(){
   simQStop();
   if(!sim||!sim.running) return;
   if(isRedo()){ simQLeft=SIM_QSEC; sim.qEndAt=0; renderSimQ(); return; }   // no timer in a redo
+  if(simShared()&&simQLeftFor(sim.i)<=0) simBorrow();
   simQLeft=simQLeftFor(sim.i);
   sim.qEndAt=Date.now()+simQLeft*1000;    // the clock is a deadline, not a count of ticks
   renderSimQ();
@@ -6450,9 +6448,17 @@ if(typeof window!=='undefined'){
   window.addEventListener('blur',simAway);
   window.addEventListener('focus',simBack);
 }
+const simShared=()=>!!sim&&sim.mode==='exam';
+function simBorrow(){
+  if(!simShared()) return false;
+  const got=simChargeEnd(SIM_QSEC,sim.i);
+  if(got<=0) return false;
+  sim.qt[sim.i]=got; return true;
+}
 function simQTimeUp(){
   simQStop();
   if(!sim||!sim.running) return;
+  if(simShared()){ if(simBorrow()) simQStart(); else { toast('⏳ Time expired — submitting'); simSubmit(true); } return; }
   ttsStop();
   // 150 seconds covers reading it, answering it and reading the feedback. When they
   // are gone the paper moves on regardless — a blank question simply scores as wrong,
@@ -6461,7 +6467,7 @@ function simQTimeUp(){
   // Unanswered when the time ran out: stay, and show the answer and why, instead of moving on
   // past a question you would otherwise learn nothing from. Answered ones move on as before.
   const q=QS[sim.qs[sim.i]], picked=sim.ans[sim.i]||[];
-  if(picked.length<q.a.length&&!simRevealed()){
+  if(simTeaches()&&picked.length<q.a.length&&!simRevealed()){
     sim.rev=sim.rev||{}; sim.rev[sim.i]=1;
     sim.tout=sim.tout||{}; sim.tout[sim.i]=1;
     simPersist();
@@ -6514,7 +6520,7 @@ function renderSimTotal(){
   // One clock. This number is the one the paper ends on.
   $('simTotalVal').textContent=fmtClock(left*1000);
   $('simTotalFill').style.width=pctW(left/Math.max(1,full)*100);
-  $('simTotalSub').textContent=plural(qs,'question')+' still open \u00b7 '+SIM_QSEC+'s each \u00b7 '+
+  $('simTotalSub').textContent=(simShared()?'one clock for the whole paper':plural(qs,'question')+' still open \u00b7 '+SIM_QSEC+'s each')+' \u00b7 '+
        fmtClock(full*1000)+' for the paper';
   // ticked once per question, capped so the ticks do not turn into a solid block
   const tick=Math.max(1.6,100/Math.max(1,simLen()));
@@ -6552,7 +6558,7 @@ function renderSimQ(){
   const wrap=$('qTimerWrap'), fill=$('qTimerFill');
   if(!wrap||!fill) return;
   if(!sim||!sim.running){ wrap.classList.add('hidden'); return; }
-  if(isRedo()){ wrap.classList.add('hidden'); renderSimTotal(); renderClock(); return; }
+  if(isRedo()||simShared()){ wrap.classList.add('hidden'); renderSimTotal(); renderClock(); return; }
   wrap.classList.remove('hidden');
   const f=Math.max(0,Math.min(1,simQLeft/SIM_QSEC));
   fill.style.width=pctW(f*100);
@@ -6617,7 +6623,7 @@ function simPick(ltr){
   if(!sim) return;
   if(brkOn()) return;                        // a paused paper is paused for answering too
   if(sim.rev&&sim.rev[sim.i]) return;        // a revealed question is settled
-  if(sim.locked&&sim.locked[sim.i]){ toast('Answered in the first sitting \u2014 locked'); return; }
+  if(sim.locked&&sim.locked[sim.i]){ toast(simShared()?'Seen before the break \u2014 closed':'Answered in the first sitting \u2014 locked'); return; }
   // Out of time is out of time. Going back from the review grid used to let you answer a
   // question whose clock had already run out — the limit, sidestepped.
   if(simQLeft<=0&&!brkOn()){ toast('\u23f1 Time ran out on this question \u2014 it can be read, not answered'); return; }
@@ -6690,13 +6696,16 @@ function simFlagToggle(){
   $('simFlag').classList.toggle('on',!!sim.flag[sim.i]);
   renderSimStrip();
 }
-function simAnsweredCount(){ return Object.keys(sim.ans).filter(k=>(sim.ans[k]||[]).length).length; }
+const simNeed=i=>QS[sim.qs[i]].a.length;
+const simFull=i=>(sim.ans[i]||[]).length>=simNeed(i);
+const simPart=i=>(sim.ans[i]||[]).length>0&&!simFull(i);
+function simAnsweredCount(){ let n=0; for(let i=0;i<simLen();i++) if(simFull(i)) n++; return n; }
 function renderSimStrip(){
   const s=$('simStrip'); if(!s||!sim) return;
   s.innerHTML='';
   for(let i=0;i<simLen();i++){
     const d=document.createElement('i');
-    d.className='sq'+(i===sim.i?' cur':'')+((sim.ans[i]||[]).length?' done':'')+(sim.flag[i]?' flag':'');
+    d.className='sq'+(i===sim.i?' cur':'')+(simFull(i)?' done':simPart(i)?' part':'')+(sim.flag[i]?' flag':'');
     d.onclick=()=>simJump(i);
     s.appendChild(d);
   }
@@ -6710,13 +6719,13 @@ function renderSimStrip(){
 }
 function simReview(){
   if(!sim) return;
-  const unanswered=[]; const flagged=[];
+  const unanswered=[], flagged=[], partial=[];
   for(let i=0;i<simLen();i++){
-    if(!(sim.ans[i]||[]).length) unanswered.push(i);
+    if(simPart(i)) partial.push(i); else if(!simFull(i)) unanswered.push(i);
     if(sim.flag[i]) flagged.push(i);
   }
   $('simRevSub').textContent=simAnsweredCount()+' of '+simLen()+' answered · '+
-    unanswered.length+' blank · '+flagged.length+' flagged · '+fmtClock(simTimeLeft())+' left';
+    unanswered.length+' blank · '+(partial.length?partial.length+' partly answered · ':'')+flagged.length+' flagged · '+fmtClock(simTimeLeft())+' left';
   const L=$('simRevList'); L.innerHTML='';
   const group=(label,arr,cls)=>{
     if(!arr.length) return;
@@ -6730,6 +6739,7 @@ function simReview(){
     L.appendChild(wrap);
   };
   group('Unanswered',unanswered,'');
+  group('Partly answered',partial,'');
   group('Flagged for review',flagged,'on');
   go('simRevScreen');
 }
@@ -6740,7 +6750,7 @@ function simSubmit(auto){
   if(!auto && simAnsweredCount()<simLen() &&
      !$('simSubmit').dataset.armed){
     $('simSubmit').dataset.armed='1';
-    $('simSubmit').textContent='Submit with '+(simLen()-simAnsweredCount())+' blank?';
+    $('simSubmit').textContent='Submit with '+(simLen()-simAnsweredCount())+' unfinished?';
     setTimeout(()=>{ const b=$('simSubmit'); if(b){ b.dataset.armed=''; b.textContent='Submit exam'; } },4000);
     return;
   }
@@ -6754,7 +6764,7 @@ function simSubmit(auto){
   ttsStop(); hideExplain(); simClearSave();
   const paper=sim.paper||0, kind=sim.kind||'';
   const cont=!!sim.cont, base=sim.base||{blank:{},pct:0,passed:0};
-  let correct=0, gain=0; const byDom=Object.fromEntries(DOMAINS.map(d=>[d.id,[0,0]])); const missed=[], scored=[];
+  let correct=0, gain=0, full=0; const byDom=Object.fromEntries(DOMAINS.map(d=>[d.id,[0,0]])); const missed=[], scored=[];
   const csv=[];
   sim.qs.forEach((qi,i)=>{
     const q=QS[qi], picked=new Set(sim.ans[i]||[]);
@@ -6777,7 +6787,8 @@ function simSubmit(auto){
       }
       return;
     }
-    P.seen[qi]=1;
+    if(picked.size<q.a.length) return;       // blank or partial: not an answer, so no progress
+    full++; P.seen[qi]=1;
     st.a++; if(ok) st.c++; else if((P.wrong||[]).indexOf(qi)<0) (P.wrong=P.wrong||[]).push(qi);
     srSchedule(qi,ok);
   });
@@ -6813,15 +6824,15 @@ function simSubmit(auto){
   P.simLog=P.simLog.slice(0,12);
   P.sitLog=(P.sitLog||[]);
   P.sitLog.unshift({t:Date.now(),d:dayKey(),sc:S.scaled,pr:isPractice()?1:0,ct:cont?1:0,pp:paper,k:real?'':'m',n:len});
-  P.sitLog=P.sitLog.slice(0,40);
+  P.sitLog=P.sitLog.slice(0,400);
   if(cont){ P.correct+=gain; wkBump(gain); }
-  else { P.answered+=len; P.correct+=correct; wkBump(correct); checkChest(); renderChest(); }
+  else { P.answered+=full; P.correct+=correct; wkBump(correct); checkChest(); renderChest(); }
   // the papers are the exams now, so the exam badges, quest and history track them
   if(!cont&&real) P.exams=(P.exams||0)+1;
   if(newPass) P.examsPassed=(P.examsPassed||0)+1;
   if(real) logExam(correct,len,passed);
   if(newPass) questProgress('exam',1);
-  if(paper) recordPaper(paper,pct,isPractice(),cont);
+  if(paper) recordPaper(paper,pct,isPractice(),cont,S.scaled);
   lastExamCsv={paper,kind,name:(kind==='mistakes'?SLUG+'-mistakes':paper?SLUG+'-exam-'+paper:SLUG+'-sim')+'-'+dayKey()+'.csv',list:csv};
   const earned=cont?gain:correct;
   const coins=earned+(newPass?90:0);
@@ -7958,11 +7969,11 @@ function cheerHTML(i,total){
 const BRIEF_PAPERS=10;
 const EXPLAIN_PAPERS=10;
 // Every exam gives feedback after each answer now — it used to be papers 1-10 only.
-const simTeaches=()=>!!sim&&!isRedo();   // a redo lets you change answers, so it does not lock them
+const simTeaches=()=>!!sim&&sim.mode==='practice';   // a redo lets you change answers, so it does not lock them
 function renderExamBrief(qi){
   const box=$('exBrief');
   if(!box) return;
-  if(!sim||!sim.paper||sim.paper>BRIEF_PAPERS){ box.classList.add('hidden'); return; }
+  if(!sim||!simTeaches()||!sim.paper||sim.paper>BRIEF_PAPERS){ box.classList.add('hidden'); return; }
   const b=buildBriefing(qi);
   box.classList.remove('hidden');
   // Closed on every question: it is a thousand pixels when open, and remembering "open" put
@@ -8006,7 +8017,8 @@ function renderPapers(){
   const done=Object.keys(P.papers||{}).length;
   const recs=Object.values(P.papers||{});
   const best=recs.length?Math.max(...recs.map(r=>r.best)):0;
-  const passedN=recs.filter(r=>r.best>=SIM_PASS).length;
+  const passedN=Object.keys(P.papers||{}).filter(k=>paperSc(k,'best')>=SAA_PASS).length;
+  const bestSc=Math.max(0,...Object.keys(P.papers||{}).map(k=>paperSc(k,'best')));
   $('paperSub').textContent=PAPER_COUNT+' exams \u00b7 '+PAPER_LEN+' questions \u00b7 '+SIM_QSEC+' s a question';
   const sv=simSaved(), rbtn=$('exResume');
   // sv.left is what was left when the save was written; a running paper has been spending
@@ -8032,21 +8044,21 @@ function renderPapers(){
   $('paperStats').innerHTML=
     '<div class="stat"><b>'+done+' / '+PAPER_COUNT+'</b><span>Attempted</span></div>'+
     '<div class="stat"><b>'+passedN+'</b><span>Passed</span></div>'+
-    '<div class="stat"><b>'+(best?saaScaled(best/100):'—')+'</b><span>Best / '+SC.max+'</span></div>';
+    '<div class="stat"><b>'+(best?bestSc:'—')+'</b><span>Best / '+SC.max+'</span></div>';
   for(let n=1;n<=PAPER_COUNT;n++){
     const qs=paperQs(n), rec=paperRec(n);
     const row=document.createElement('div'); row.className='item paperrow';
-    const em=(sv&&(sv.paper||0)===n)?'⏸':rec?(rec.best>=SIM_PASS?'🎓':'📝'):'📄';
+    const em=(sv&&(sv.paper||0)===n)?'⏸':rec?(paperSc(n,'best')>=SAA_PASS?'🎓':'📝'):'📄';
     const len=qs.length;
     const here=sv&&(sv.paper||0)===n;
     const meta=here
       ? ('question '+((sv.i||0)+1)+' of '+sv.qs.length+' \u00b7 '+
          plural(simAnsweredIn(sv),'answer')+' \u00b7 '+fmtClock(svLeft)+' left')
       : rec
-      ? rec.tries+' attempt'+(rec.tries>1?'s':'')+' \u00b7 last '+saaScaled((parseInt(rec.last,10)||0)/100)
+      ? rec.tries+' attempt'+(rec.tries>1?'s':'')+' \u00b7 last '+paperSc(n,'last')
       : (len<PAPER_LEN?plural(len,'question')+' \u00b7 ':'')+'Not started';
     const col=(sv&&(sv.paper||0)===n)?'var(--cyan)'
-      :rec?(rec.best>=SIM_PASS?'var(--lime)':'var(--gold)'):'var(--line2)';
+      :rec?(paperSc(n,'best')>=SAA_PASS?'var(--lime)':'var(--gold)'):'var(--line2)';
     row.style.setProperty('--dcol',col);
     if(sv&&(sv.paper||0)===n) row.classList.add('resuming');
     row.innerHTML='<div class="em">'+em+'</div><div style="flex:1;min-width:0">'+
@@ -8054,7 +8066,7 @@ function renderPapers(){
       '<div class="ds">'+esc(meta)+'</div>'+
       (rec?'<div class="pbar"><i style="width:'+pctW(rec.best)+';background:'+col+'"></i></div>':'')+
       '</div>'+
-      ((rec&&!here)?'<div class="pscore" style="color:'+col+'">'+saaScaled((Number(rec.best)||0)/100)+
+      ((rec&&!here)?'<div class="pscore" style="color:'+col+'">'+paperSc(n,'best')+
         (rec.bestMode==='practice'?'<i class="pmode">practice</i>':'')+'</div>':'');
     // The row for the paper you are part way through offers to continue it, rather than
     // making you find the bar at the top — and rather than saying "Retake" over a run you
@@ -8129,9 +8141,22 @@ function simResumeHere(sv){
     simResume(); simClaim();
   });
 }
-function recordPaper(n,pct,practice,continued){
+// The scaled score of a paper's best and last sitting. Records from before it was saved are
+// looked up in the kept sittings; only when none is left is the old rounded % used, held just
+// under the pass mark when it sits exactly on it, because it cannot prove a pass.
+function paperSc(n,which){
+  const r=(P.papers||{})[n]; if(!r) return 0;
+  const own=Number(which==='last'?r.lsc:r.bsc); if(own>0) return own;
+  const sits=(P.sitLog||[]).filter(m=>m&&m.pp===Number(n)&&m.k!=='m'), pct=which==='last'?(parseInt(r.last,10)||0):(Number(r.best)||0);
+  const hit=(which==='last'?sits.slice(0,1):sits.slice().sort((a,b)=>b.sc-a.sc)).find(m=>Math.abs(saaScaled(pct/100)-m.sc)<=8);
+  if(hit) return hit.sc;
+  const v=saaScaled(pct/100); return pct===SIM_PASS?Math.min(v,SAA_PASS-1):v;
+}
+function recordPaper(n,pct,practice,continued,sc){
   P.papers=P.papers||{};
   const r=P.papers[n]||{best:0,tries:0,last:''};
+  sc=Number(sc)||saaScaled(pct/100);
+  r.bsc=Math.max(paperSc(n,'best'),sc); r.lsc=sc;
   // Finishing a paper later is the same attempt, and it happened after the answers were shown.
   if(continued){
     if(pct>=r.best){ r.best=pct; r.bestMode='practice'; }
@@ -9544,7 +9569,7 @@ function renderExplain(q,picked,ok,timedOut){
 
   if(simTeaches()){
     if(sim) bits.push(cheerHTML(sim.i,sim.qs.length));
-    bits.push('<div class="exfoot">Every exam explains each answer as you go.</div>');
+    bits.push('<div class="exfoot">Practice mode explains each answer as you go.</div>');
   } else if(sim&&sim.running){
     // Inside an exam this panel only appears for a question whose time ran out. Its button has
     // to move the PAPER on — the practice one below was wired to the practice quiz and did
@@ -9742,7 +9767,7 @@ function mergeProfiles(a,b,opts){
     [...(Array.isArray(newer.sitLog)?newer.sitLog:[]),...(Array.isArray(older.sitLog)?older.sitLog:[])].forEach(e=>{
       if(!e||typeof e!=='object') return; const key=JSON.stringify(e); if(seen.has(key)) return; seen.add(key); all.push(e); });
     all.sort((x,y)=>(Number(y.t)||0)-(Number(x.t)||0));
-    out.sitLog=all.slice(0,40);
+    out.sitLog=all.slice(0,400);
   }
   { // roadmap: a task or level done on either device stays done, from the earlier day
     const ra=a.road||{}, rb=b.road||{}, both=(x,y)=>{ const r=Object.assign({},x||{});
@@ -9818,6 +9843,7 @@ function mergeProfiles(a,b,opts){
                    tries:Math.max(x.tries||0,y.tries||0),
                    last:nw.last||od.last,
                    d:nw.d||od.d};
+    ['bsc','lsc'].forEach(f=>{ const v=f==='bsc'?Math.max(x[f]||0,y[f]||0):(nw[f]||od[f]||0); if(v) out.papers[k][f]=v; });
     if(hi.bestMode) out.papers[k].bestMode=hi.bestMode;
     if(nw.lastMode||od.lastMode) out.papers[k].lastMode=nw.lastMode||od.lastMode;
     if(x.ptries||y.ptries) out.papers[k].ptries=Math.max(x.ptries||0,y.ptries||0);
@@ -11884,7 +11910,7 @@ function stuWeightHTML(i){
   const band=w.pct>=10?'heavy':w.pct>=5?'mid':'light';
   return '<div class="stuw '+band+'">'+
     '<div class="wbar"><i style="width:'+pctW(w.pct*6)+'"></i></div>'+
-    '<div class="wtxt"><b>'+w.pct+'%</b> of the exam · '+w.n+' questions'+
+    '<div class="wtxt"><b>'+w.pct+'%</b> of this app\'s question bank (chapters overlap) · '+w.n+' questions'+
     (m.a?' · you are '+m.acc+'% right on '+m.a+' of them':' · none attempted yet')+
     '</div></div>';
 }
@@ -11898,7 +11924,7 @@ function stuOpen(i){
   $('stuSub').textContent=c.sub;
   const w=stuWeight(i), m=stuMastery(i);
   $('stuWeight').innerHTML=w.n
-    ? '<div class="stat"><b>'+w.pct+'%</b><span>Of the exam</span></div>'+
+    ? '<div class="stat"><b>'+w.pct+'%</b><span>Of our bank</span></div>'+
       '<div class="stat"><b>'+w.n+'</b><span>Questions</span></div>'+
       '<div class="stat"><b>'+(m.a?m.acc+'%':'—')+'</b><span>You are right</span></div>'
     : '';
@@ -11915,8 +11941,10 @@ function stuOpen(i){
   ).join('');
   $('stuBody').querySelectorAll('.parread').forEach(b=>{ b.onclick=()=>paraRead(b); });
   stuRenderQuiz(c);
+  { let b=$('stuReadBtn'); if(!b){ b=document.createElement('button'); b.id='stuReadBtn'; b.className='btn ghost sm'; $('stuBody').after(b); }
+    const paint=()=>{ const d=stuRec(i)&&stuRec(i).read; b.textContent=d?'✓ Marked as read':'I finished reading this chapter'; b.disabled=!!d; };
+    b.onclick=()=>{ stuMarkRead(i); paint(); }; paint(); }
   $('stuNext').textContent=i<STU_CH.length-1?('Next: '+STU_CH[i+1].nm+' ▸'):'Back to chapters';
-  stuMarkRead(i);
   go('stuReadScreen');
   const sc=$('stuReadScreen'); if(sc) sc.scrollTop=0;
 }
@@ -12056,7 +12084,7 @@ renderGoals(); renderWeek(); renderTomorrow(); renderReadiness(); renderSkill();
 startClock(); renderClock(); renderTimer();
 loadProfile().then(()=>{ syncLifeCosts(); applyTheme(P.theme||'neon'); renderDaily(); renderInv();
   applyFS(); syncNav(); renderDiff(); renderCharge(); renderQuests(); renderChest(); renderResume();
-renderGoals(); renderWeek(); renderTomorrow();
+renderGoals(); renderWeek(); renderTomorrow(); renderReadiness(); renderPath();
   // A refresh should put you back where you were. Everything was already being saved — the
   // question, the answers, the flags, the breaks, both clocks — but nothing ever restored it,
   // so a reload dropped you on the home screen and the paper only came back if you went
@@ -12138,7 +12166,7 @@ if(TEST){
     clockEnsure, get clockIv(){return clockIv;},
     get simQIv(){return simQIv;},
     get simQLeft(){return simQLeft;},
-    SIM_LEN, SIM_MIN, SIM_PASS, get sim(){return sim;},
+    SIM_LEN, SIM_MIN, SIM_PASS, simBuild, paperSc, get sim(){return sim;},
     PAPER_LEN, PAPER_MIN, PAPER_COUNT, paperQs, startPaper, renderPapers, paperRec,
     EXAM_CHEER, examCheer, BANK_STATS, renderBankStats,
     EXPLAIN_PAPERS, simTeaches, simReveal, simRevealed, simScore, simPaintRevealed,

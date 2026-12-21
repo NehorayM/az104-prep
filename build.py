@@ -235,6 +235,8 @@ def read_questions(d, exam):
                 item["d"] = dm
             else:
                 P.err(where, "\"d\" (its domain) must be a domain number")
+        if q.get("series") or q.get("case"):
+            item["g"] = str(q.get("series") or "case-" + str(q["case"]))
         out.append(item)
     if out:
         no_why = sum(1 for q in out if "w" not in q)
@@ -767,6 +769,7 @@ def main():
         return
 
     page = ENGINE.read_text(encoding="utf-8")
+    page = page.replace("/*{src}*/", (ENGINE.parent / "src" / "scoring.js").read_text(encoding="utf-8"))
     for k, v in fills.items():
         page = page.replace("{{%s}}" % k, html.escape(str(v), quote=True))
     left = re.findall(r"\{\{[a-zA-Z]+\}\}", page)

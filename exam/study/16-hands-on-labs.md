@@ -27,12 +27,12 @@ Get to know Entra ID from the admin side. You need the Global Administrator role
 |---|---|---|
 | Start the P2 trial | Portal › Microsoft Entra ID › Licenses › All products › + Try / Buy | Choose Microsoft Entra ID P2, open Free trial and click Activate. Refresh after a few minutes, and check that the license shows in All products. |
 | Create the first user | Microsoft Entra ID › Users › + New user › Create new user | User principal name: dana; Display name: Dana Sales; Password: Auto-generate password; Account enabled: ✓; Properties › Department: Sales; Properties › Usage location: Israel |
-| Bulk create | Users › Bulk operations › Bulk create | Click Download and get the CSV file. Open it in a spreadsheet. Do not delete the two header rows. Fill three rows: name, user name with your domain, initial password, and Yes in the account enabled column. Save as CSV, u |
+| Bulk create | Users › Bulk operations › Bulk create | Click Download and get the CSV file. Open it in a spreadsheet. Do not delete the two header rows. Fill three rows: name, user name with your domain, initial password, and Yes in the account enabled column. Save as CSV, upload it and click Submit. Then open Bulk operation results and check for errors. |
 | Invite a guest | Users › + New user › Invite external user | Email: A private email of yours; Display name: Guest Test; Send invite message: ✓ |
 | Limit invitations to a domain | Microsoft Entra ID › External Identities › External collaboration settings | Collaboration restrictions: Allow invitations only to the specified domains (most restrictive); Target domains: partner.com |
 | Dynamic group | Microsoft Entra ID › Groups › + New group | Group type: Security; Group name: sales-dynamic; Membership type: Dynamic User; Dynamic user members › Add dynamic query: Property: department · Operator: Equals · Value: Sales |
 | Administrative unit | Microsoft Entra ID › Administrative units › + Add | Name: au-sales; Assign roles: Skip. You do it after creation |
-| SSPR for a group | Microsoft Entra ID › Password reset › Properties | Self service password reset enabled: Selected; Select group: sales-dynamic; Authentication methods › Number of methods required to reset: 1; Authentication methods › Methods available to users: Email |
+| SSPR for a group | Microsoft Entra ID › Password reset › Properties | Self service password reset enabled: Selected; Select group: sales-dynamic; Authentication methods › Number of methods required to reset: 1. The methods themselves are managed in Microsoft Entra ID › Authentication methods › Policies: enable Email OTP for the group there |
 | Delete and restore | Users › (user) › Delete · Users › Deleted users | Delete a user from the bulk create. Open Deleted users, select them and click Restore users. |
 
 > **Must know:** None, Selected or All. The exam asks how to enable SSPR for only some users, and the answer is Selected with a group.
@@ -46,10 +46,10 @@ Understand permission inheritance and the difference between roles. You need the
 | Two resource groups | Portal › Resource groups › + Create | Subscription: Yours; Resource group: rg-az104-lab3a; Region: West Europe |
 | Reader on the subscription | Subscriptions › (your subscription) › Access control (IAM) › + Add › Add role assignment | Role › Job function roles: Reader; Members › Assign access to: User, group, or service principal; Members › + Select members: yossi |
 | Contributor on one group | rg-az104-lab3a › Access control (IAM) › + Add › Add role assignment | Role › Privileged administrator roles: Contributor; Members: yossi |
-| Test as the user | InPrivate window › portal.azure.com › yossi | Sign in as yossi in a private window. Create a storage account in rg-az104-lab3a. Name: 3 to 24 lowercase letters and numbers, unique in all of Azure. Try to create a resource in rg-az104-lab3b. In rg-az104-lab3a › Acces |
+| Test as the user | InPrivate window › portal.azure.com › yossi | Sign in as yossi in a private window. Create a storage account in rg-az104-lab3a. Name: 3 to 24 lowercase letters and numbers, unique in all of Azure. Try to create a resource in rg-az104-lab3b. In rg-az104-lab3a › Access control (IAM), try + Add › Add role assignment. |
 | Check access | rg-az104-lab3b › Access control (IAM) › Check access › Check access | Go back to the admin window. Search for yossi and select him. |
 | Custom role | Subscription › Access control (IAM) › + Add › Add custom role | Custom role name: VM Operator Lab; Baseline permissions: Clone a role; Role to clone: Reader; Permissions › + Add permissions: Microsoft.Compute › Virtual Machines › start, deallocate; Assignable scopes: Your subscription |
-| Data plane versus management plane | Storage account › Containers › + Container › open container | As admin, create a container named data and upload a file. As yossi, open the container. Next to Authentication method, click Switch to Microsoft Entra user account. As admin, give yossi Storage Blob Data Reader on the s |
+| Data plane versus management plane | Storage account › Containers › + Container › open container | As admin, create a container named data and upload a file. As yossi, open the container. Next to Authentication method, click Switch to Microsoft Entra user account. As admin, give yossi Storage Blob Data Reader on the storage account, wait a few minutes and try again. |
 
 > **Must know:** Contributor controls the resource, not the data in it. For data you need a data role, like Storage Blob Data Reader.
 
@@ -80,7 +80,7 @@ Practice redundancy, tiers, lifecycle, data protection and SAS. Very small cost.
 | Change redundancy | Storage account › Data management › Redundancy | Redundancy: Geo-redundant storage (GRS) |
 | Container and upload | Data storage › Containers › + Container | Name: docs; Anonymous access level: Private (no anonymous access) |
 | Data protection | Data management › Data protection | Enable soft delete for blobs: ✓ · 7 days; Enable soft delete for containers: ✓ · 7 days; Enable versioning for blobs: ✓ |
-| Previous version and undelete | docs › Upload (Overwrite) › blob › Versions | Edit one file locally, and upload it again with the same name. Tick Overwrite if files already exist. Open the blob › Versions, choose the previous version and click Make current version. Delete another file. Turn on Sho |
+| Previous version and undelete | docs › Upload (Overwrite) › blob › Versions | Edit one file locally, and upload it again with the same name. Tick Overwrite if files already exist. Open the blob › Versions, choose the previous version and click Make current version. Delete another file. Turn on Show deleted blobs, and in the file's menu choose Undelete. |
 | Archive and rehydrate | docs › blob › Change tier | Access tier: Archive |
 | Lifecycle management | Data management › Lifecycle management › Add a rule | Rule name: cool-then-delete; Rule scope: Apply rule to all blobs in your storage account; Blob type / subtype: Block blobs · Base blobs; Base blobs › If: Last modified · More than 30 days ago; Then: Move to cool storage; + Add conditions: More than 365 days ago › Delete the blob |
 | Stored access policy and SAS | docs › Settings › Access policy › + Add policy | Identifier: read-2h; Permissions: Read; Start / Expiry time: Now / in two hours |
@@ -98,7 +98,7 @@ Get to know file shares, snapshots and soft delete. There is a Windows VM here, 
 | A Windows VM | Virtual machines › + Create › Azure virtual machine | Resource group: rg-az104-lab6; Virtual machine name: vm-files; Image: Windows Server 2022 Datacenter: Azure Edition; Size: Standard_B2s; Username / Password: Your own name and a strong password; Public inbound ports: Allow selected ports · RDP (3389) |
 | Connect the share | share1 › Connect › Windows | Drive letter: Z; Authentication method: Storage account key |
 | A file and a snapshot | share1 › Operations › Snapshots › + Add snapshot | On Z, create a text file named notes with one line. In the portal, create a snapshot. You can add a comment. |
-| Restore from the snapshot | share1 › Snapshots › snapshot › notes › Restore | Delete notes from Z. In the portal, open the snapshot, choose the file and click Restore. Choose a new name or overwrite the original. Delete it again, and this time on the VM: right-click Z › Properties › Previous Versi |
+| Restore from the snapshot | share1 › Snapshots › snapshot › notes › Restore | Delete notes from Z. In the portal, open the snapshot, choose the file and click Restore. Choose a new name or overwrite the original. Delete it again, and this time on the VM: right-click Z › Properties › Previous Versions › Restore. |
 | Share soft delete | Storage account › Data management › Data protection | Enable soft delete for file shares: ✓ · 7 days |
 | Identity-based access: read | Storage account › Data storage › File shares › Identity-based access | Open the screen and go over the three sources: AD DS, Microsoft Entra Domain Services and Microsoft Entra Kerberos. In share1 › Access control (IAM), search for the roles that start with Storage File Data SMB Share. |
 
