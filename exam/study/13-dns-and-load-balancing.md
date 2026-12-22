@@ -122,12 +122,12 @@ Metrics to read:
 1. The root domain contoso.com must point to an Azure public IP and follow it if the address changes. What do you create?
    - [x] An alias A record to the public IP resource
    - [ ] A CNAME at the apex
-   - [ ] A TXT record with the address
+   - [ ] A TXT record at the apex that stores the current address of the IP resource
    - [ ] An NS record to the resource
 2. A private zone is linked with auto-registration to VNet A. VMs in peered VNet B cannot resolve the names. What do you do?
    - [x] Link the zone to VNet B without auto-registration
    - [ ] Wait for peering to share resolution
-   - [ ] Create a public zone with the same name
+   - [ ] Create a public DNS zone with the same name and add the same records
    - [ ] Enable gateway transit
 3. You need to RDP to one specific VM behind a public load balancer on port 50001. What do you configure?
    - [x] An inbound NAT rule
@@ -137,7 +137,7 @@ Metrics to read:
 4. You bought contoso.com from another registrar and host the zone in Azure DNS. What do you change at the registrar?
    - [x] The NS records, to the Azure DNS name servers
    - [ ] The A record
-   - [ ] The MX record
+   - [ ] The MX record, so that it points to the Azure DNS name servers
    - [ ] Nothing
 5. The zone apex must point to a public IP resource and follow it if it changes. Which record?
    - [ ] A CNAME at the apex
@@ -158,7 +158,7 @@ Metrics to read:
    - [x] An NSG on the backend subnet or NICs
    - [ ] A resource lock
    - [ ] A budget
-   - [ ] A NAT rule on each client
+   - [ ] A separate inbound NAT rule for each client's public IP address
 9. You need layer 7 routing by URL path for one region. Which service?
    - [ ] Azure Load Balancer
    - [x] Application Gateway

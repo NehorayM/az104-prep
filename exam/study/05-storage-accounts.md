@@ -132,7 +132,7 @@ With Entra ID authorization, AzCopy needs a data role such as Storage Blob Data 
 3. What must be enabled before configuring object replication between two accounts?
    - [x] Versioning on both accounts and change feed on the source
    - [ ] Soft delete on both accounts
-   - [ ] Hierarchical namespace on both accounts
+   - [ ] Hierarchical namespace enabled on both the source and destination accounts
    - [ ] A private endpoint on the destination
 4. Data must survive a zone outage and a region outage, and the secondary copy must be readable. Which redundancy?
    - [x] RA-GZRS
@@ -142,11 +142,11 @@ With Entra ID authorization, AzCopy needs a data role such as Storage Blob Data 
 5. How does LRS store your data?
    - [ ] Three copies across zones
    - [x] Three copies in one datacenter
-   - [ ] Six copies in two regions
+   - [ ] Six copies spread across a primary region and its paired secondary region
    - [ ] One copy with backups
 6. You need premium performance for an existing standard general-purpose v2 account. What do you do?
    - [ ] Change the performance setting
-   - [ ] Turn on ZRS
+   - [ ] Turn on zone-redundant storage and then select the premium tier for the account
    - [x] Create a new premium account and copy the data
    - [ ] Upgrade the access tier to Hot
 7. You need premium file shares. Which account kind?
@@ -156,14 +156,14 @@ With Entra ID authorization, AzCopy needs a data role such as Storage Blob Data 
    - [x] FileStorage
 8. What must be on before you can set up object replication?
    - [x] Blob versioning on both accounts and change feed on the source
-   - [ ] Soft delete for containers only
+   - [ ] Soft delete for containers on both the source and the destination storage accounts
    - [ ] A private endpoint
    - [ ] The archive tier
 9. Where are customer-managed keys for storage encryption kept?
    - [ ] In the storage account itself
    - [x] In Azure Key Vault or Managed HSM
    - [ ] In Microsoft Entra ID
-   - [ ] In a blob container
+   - [ ] In a locked blob container inside the same storage account
 10. What is the default minimum TLS version for a new storage account?
    - [ ] TLS 1.0
    - [ ] TLS 1.1

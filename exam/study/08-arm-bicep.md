@@ -131,7 +131,7 @@ The portal's export can also produce Bicep directly. An exported template is a s
    - [ ] All three VMs stay
    - [x] The VM that is not in the template is deleted
    - [ ] Validation fails
-   - [ ] The third VM is deallocated
+   - [ ] The third VM is stopped and deallocated but kept in the group
 2. A template uses copyIndex() in a copy loop with count 3 to name network interfaces nic-N. Which names are created?
    - [ ] nic-1, nic-2, nic-3
    - [x] nic-0, nic-1, nic-2
@@ -171,7 +171,7 @@ The portal's export can also produce Bicep directly. An exported template is a s
    - [x] It is converted to an ARM JSON template
    - [ ] It runs as a script on a VM
    - [ ] It is stored in Key Vault
-   - [ ] It becomes an Azure Policy
+   - [ ] It is compiled into an Azure Policy definition assigned to the group
 10. You have an ARM JSON template and want a Bicep file. Which Bicep command?
    - [ ] build
    - [x] decompile
@@ -183,7 +183,7 @@ The portal's export can also produce Bicep directly. An exported template is a s
    - [x] Subscription
    - [ ] Tenant only
 12. A template needs an admin password without putting it in the parameter file as text. What do you use?
-   - [ ] A string parameter with a default value
+   - [ ] A string parameter whose default value holds the password, with the parameter file left empty
    - [ ] A variable
    - [ ] An output
    - [x] A secure string parameter that references a Key Vault secret

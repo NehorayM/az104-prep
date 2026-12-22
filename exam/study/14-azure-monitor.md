@@ -152,7 +152,7 @@ Packet capture and connection tests from a VM need the **Network Watcher agent**
 
 1. You must keep the activity log for two years. What do you do?
    - [x] Send it with a diagnostic setting to a Log Analytics workspace or storage account
-   - [ ] Nothing, it is kept for two years
+   - [ ] Change the activity log retention setting to two years in the portal
    - [ ] Change the activity log retention
    - [ ] Lock the subscription
 2. Every Saturday night you want to silence alerts without deleting them. What do you use?
@@ -172,19 +172,19 @@ Packet capture and connection tests from a VM need the **Network Watcher agent**
    - [ ] Forever
 5. The activity log keeps 90 days. How do you keep it for two years and query it?
    - [ ] Turn on soft delete
-   - [ ] Export it to CSV each week
+   - [ ] Export the activity log to a CSV file every week and keep the files in a shared folder
    - [x] Send it to a Log Analytics workspace with a diagnostic setting
    - [ ] Add a lock
 6. Resource logs for a key vault are not showing anywhere. Why?
    - [ ] Key vaults have no logs
    - [ ] The vault needs a premium tier
-   - [ ] Logs need a budget
+   - [ ] A budget must exist on the subscription before any resource logs are collected
    - [x] They are not collected until you create a diagnostic setting
 7. You need guest OS event logs and performance counters from VMs in a workspace. What do you use?
    - [x] The Azure Monitor Agent with a data collection rule
    - [ ] Platform metrics only
    - [ ] The activity log
-   - [ ] Network Watcher
+   - [ ] Network Watcher with a connection monitor that targets each machine
 8. Which KQL operator keeps only the rows that match a condition?
    - [ ] project
    - [x] where
@@ -192,7 +192,7 @@ Packet capture and connection tests from a VM need the **Network Watcher agent**
    - [ ] render
 9. What does an action group define?
    - [ ] Which resources to monitor
-   - [ ] How long to keep logs
+   - [ ] How long the collected logs are kept in the Log Analytics workspace
    - [x] Who is notified and what runs when an alert fires
    - [ ] The alert's condition
 10. Alerts must not notify anyone during a planned maintenance window. What do you use?

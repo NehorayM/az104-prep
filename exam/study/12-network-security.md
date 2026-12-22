@@ -149,7 +149,7 @@ Azure Firewall lives in a subnet named **AzureFirewallSubnet**. Spoke route tabl
 2. On-premises servers must reach a storage account over a private IP, and public access must be disabled. What do you deploy?
    - [ ] A service endpoint
    - [x] A private endpoint with private DNS for on-premises resolution
-   - [ ] A storage firewall IP rule
+   - [ ] A storage account firewall rule that lists the public IP ranges of your on-premises network
    - [ ] A NAT gateway
 3. Admins want to use the native RDP client through Bastion. What is the minimum SKU?
    - [ ] Developer
@@ -165,7 +165,7 @@ Azure Firewall lives in a subnet named **AzureFirewallSubnet**. Spoke route tabl
    - [x] It is denied by the default DenyAllInBound rule
    - [ ] It is allowed
    - [ ] Only port 443 is allowed
-   - [ ] Only port 22 is allowed
+   - [ ] Only port 22 is allowed, so that an administrator can sign in
 6. A subnet NSG allows port 80, but the NIC NSG has no rule for it. Does inbound port 80 reach the VM?
    - [ ] Yes, the subnet NSG wins
    - [x] No, both NSGs must allow it
@@ -184,16 +184,16 @@ Azure Firewall lives in a subnet named **AzureFirewallSubnet**. Spoke route tabl
 9. What does a private endpoint give a storage account that a service endpoint does not?
    - [x] A private IP address in your virtual network
    - [ ] Faster disks
-   - [ ] Free egress
+   - [ ] Free outbound data transfer for all traffic to the account
    - [ ] A public IP
 10. After you add a private endpoint for a blob account, which DNS zone should resolve it to the private IP?
    - [ ] blob.core.windows.net in a public zone
    - [x] privatelink.blob.core.windows.net in a private DNS zone
    - [ ] azurewebsites.net
-   - [ ] contoso.com
+   - [ ] A public DNS zone named blob.core.windows.net that holds the private address
 11. Where can you run a web application firewall?
    - [ ] On an NSG
-   - [ ] On a route table
+   - [ ] On a route table that sends web traffic to the internet
    - [x] On Application Gateway or Azure Front Door
    - [ ] On a NAT gateway
 12. Which tool tells you which NSG rule allows or denies a packet to a VM?

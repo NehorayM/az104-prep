@@ -132,7 +132,7 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
 1. Existing resources must get the resource group's CostCenter tag. Which combination works?
    - [ ] A Deny policy that requires the tag
    - [x] A Modify policy that inherits the tag, plus a remediation task
-   - [ ] A tag on the resource group
+   - [ ] An Audit policy that records resources without the tag and sends a weekly compliance report
    - [ ] An Audit policy with a weekly report
 2. Nobody, including Owners, may delete a storage account, but its settings must stay editable. What do you apply?
    - [x] A CanNotDelete lock
@@ -143,7 +143,7 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
    - [ ] They stop until the next month
    - [x] Nothing, unless an action group linked to the budget runs automation
    - [ ] New deployments are blocked
-   - [ ] The subscription is disabled
+   - [ ] The subscription is disabled until an administrator raises the budget amount and reactivates it
 4. Which Azure Policy effect stops a non-compliant resource from being created?
    - [ ] Audit
    - [ ] AuditIfNotExists
@@ -151,17 +151,17 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
    - [x] Deny
 5. You assign a DeployIfNotExists policy. What happens to resources that already existed and are non-compliant?
    - [x] Nothing until you run a remediation task
-   - [ ] They are fixed at once
+   - [ ] They are corrected automatically as soon as the assignment is saved
    - [ ] They are deleted
    - [ ] They are locked
 6. What does a policy assignment need before a remediation task can change resources?
    - [ ] A resource lock
    - [x] A managed identity with the right role
-   - [ ] A budget
+   - [ ] A budget on the scope with an action group attached to it
    - [ ] A tag on the subscription
 7. What is a policy initiative?
    - [ ] A policy that runs once
-   - [ ] A remediation task
+   - [ ] A remediation task that runs one policy on existing resources
    - [x] A group of policy definitions assigned as one
    - [ ] A policy effect
 8. A storage account has a ReadOnly lock. A Contributor tries a task in the portal. Which one fails?
@@ -178,7 +178,7 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
    - [ ] Yes, tags always inherit
    - [x] No, unless a policy such as inherit a tag from the resource group adds it
    - [ ] Only for virtual machines
-   - [ ] Only if the group has a lock
+   - [ ] Only if the resource group has a CanNotDelete lock, which copies its tags to every new resource
 11. How many levels of management groups can sit under the root management group?
    - [ ] Two
    - [ ] Four
@@ -187,5 +187,5 @@ A budget **never stops resources** by itself. To act, link its threshold to an a
 12. A subscription budget reaches 100%. What happens by default?
    - [ ] All resources stop
    - [ ] The subscription is disabled
-   - [ ] New deployments are blocked
+   - [ ] New deployments are blocked until the next billing period
    - [x] Alerts are sent; resources keep running

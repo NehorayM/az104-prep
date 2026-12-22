@@ -130,20 +130,20 @@ User forgets password → SSPR portal → verify registered methods → new pass
 ## Check yourself
 
 1. Only the support team should be able to use self-service password reset. What do you configure?
-   - [ ] A Conditional Access policy for the support group
+   - [ ] A Conditional Access policy that requires MFA for members of the support group
    - [x] SSPR with the Selected scope, set to the support group
    - [ ] An administrative unit for the support team
    - [ ] Password writeback for the support team
 2. A license assigned to group Sales does not reach members of group Sales-EU, which is a member of Sales. Why?
    - [x] Group-based licensing does not apply to nested groups
    - [ ] Sales-EU must be a Microsoft 365 group
-   - [ ] The users need the License Administrator role
+   - [ ] Every user in Sales-EU must also hold the License Administrator role
    - [ ] Licenses reach nested groups after 24 hours
 3. Guests must only be invited from one partner's domain. Where do you set this?
    - [ ] Cross-tenant access settings, outbound
    - [ ] The Guest Inviter role
    - [x] External collaboration settings, collaboration restrictions with an allow list
-   - [ ] A dynamic group for the partner's users
+   - [ ] A dynamic membership group that matches users by the partner's mail domain and grants them access
 4. You invite a partner with Microsoft Entra B2B collaboration. What is the user type of the new account?
    - [ ] Member
    - [x] Guest
@@ -153,7 +153,7 @@ User forgets password → SSPR portal → verify registered methods → new pass
    - [ ] Conditional Access
    - [ ] An administrative unit
    - [x] Group-based licensing on a group
-   - [ ] A custom directory role
+   - [ ] A custom directory role that includes the license assignment permission
 6. Assigning a license to a user fails. Which user property must be set first?
    - [ ] Department
    - [ ] Job title
@@ -163,7 +163,7 @@ User forgets password → SSPR portal → verify registered methods → new pass
    - [x] Microsoft Entra ID P1 or P2
    - [ ] Microsoft Entra ID Free
    - [ ] No license at all
-   - [ ] An Azure subscription
+   - [ ] Only an active Azure subscription with an owner
 8. A group has a dynamic user membership rule. How do you add one extra user to it?
    - [ ] Add the user on the Members page
    - [x] Change the rule so the user matches it
@@ -177,7 +177,7 @@ User forgets password → SSPR portal → verify registered methods → new pass
 10. You add the custom domain contoso.com to your tenant. Which DNS record proves you own it?
    - [ ] An A record
    - [ ] A CNAME to the tenant
-   - [ ] An SRV record
+   - [ ] An SRV record that points to the tenant's sign-in endpoint
    - [x] A TXT or MX record with the value Entra gives you
 11. Self-service password reset is set to Selected, with one group. Which non-admin users can use it?
    - [x] Only members of that group

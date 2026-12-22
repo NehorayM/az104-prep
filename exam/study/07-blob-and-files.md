@@ -143,7 +143,7 @@ The **default share-level permission** applies one of these roles to every authe
 1. Images not read for 180 days must move to a cheaper tier automatically. What do you configure?
    - [x] Last access time tracking and a lifecycle rule based on last access
    - [ ] A lifecycle rule based on creation date
-   - [ ] An Azure Policy with the Modify effect
+   - [ ] Object replication of every blob to a second account whose default access tier is Cool
    - [ ] Object replication to a Cool account
 2. Users must restore earlier versions of files on an Azure file share from Windows File Explorer. What do you use?
    - [ ] Blob versioning
@@ -162,7 +162,7 @@ The **default share-level permission** applies one of these roles to every authe
    - [ ] Archive blob
 5. How do you read a blob that sits in the archive tier?
    - [ ] Open it directly
-   - [ ] Take a snapshot of it
+   - [ ] Take a snapshot of the blob and read the snapshot instead
    - [ ] Turn on soft delete
    - [x] Rehydrate it to an online tier first
 6. What is the early deletion period for the archive tier?
@@ -183,7 +183,7 @@ The **default share-level permission** applies one of these roles to every authe
 9. Records must not be changed or deleted for seven years. What do you use?
    - [ ] Soft delete
    - [ ] Blob versioning
-   - [ ] A ReadOnly lock on the account
+   - [ ] A ReadOnly resource lock on the storage account and its resource group
    - [x] An immutability policy with time-based retention
 10. A Windows PC cannot mount an Azure file share over SMB. Which port is usually blocked?
    - [x] 445
@@ -197,6 +197,6 @@ The **default share-level permission** applies one of these roles to every authe
    - [ ] A lifecycle rule
 12. Users sign in with AD DS accounts to an Azure file share. Which built-in role gives them read and write at share level?
    - [ ] Storage Blob Data Contributor
-   - [ ] Contributor
+   - [ ] Storage Blob Data Contributor assigned on the storage account
    - [x] Storage File Data SMB Share Contributor
    - [ ] Reader

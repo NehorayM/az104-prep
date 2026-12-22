@@ -148,7 +148,7 @@ A **Virtual Machine Scale Set** runs identical (or, in Flexible mode, mixed) VMs
    - [ ] Two VMs in one availability set
    - [x] Two or more VMs in different availability zones
    - [ ] One VM with Premium SSD
-   - [ ] One VM with daily backup
+   - [ ] One VM with Premium SSD, daily backup and an alert on availability
 3. Which change needs the VM deallocated?
    - [ ] Increasing a data disk's size in every case
    - [x] Enabling encryption at host
@@ -158,12 +158,12 @@ A **Virtual Machine Scale Set** runs identical (or, in Flexible mode, mixed) VMs
    - [x] Yes, until it is stopped (deallocated)
    - [ ] No, the VM is off
    - [ ] Only for the first hour
-   - [ ] Only if it has a public IP
+   - [ ] Only if a public IP address or a data disk is still attached to it
 5. The size you want is not offered for a running VM. What usually makes it appear?
    - [ ] Add a data disk
    - [x] Deallocate the VM, then resize
    - [ ] Move it to a new subscription
-   - [ ] Change the OS disk type
+   - [ ] Change the operating system disk type to Premium SSD first
 6. Up to how many fault domains can an availability set have?
    - [ ] 2
    - [ ] 20
@@ -171,7 +171,7 @@ A **Virtual Machine Scale Set** runs identical (or, in Flexible mode, mixed) VMs
    - [ ] 5
 7. Which design gives the highest VM SLA?
    - [ ] One VM with Premium SSD
-   - [ ] Two VMs in an availability set
+   - [ ] Two virtual machines placed together in one availability set
    - [ ] One VM in a scale set
    - [x] Two or more VMs across availability zones
 8. Can you add an existing VM to an availability set?
@@ -190,7 +190,7 @@ A **Virtual Machine Scale Set** runs identical (or, in Flexible mode, mixed) VMs
    - [x] Ultra Disk
    - [ ] Standard HDD
 11. You must move a VM to another region with little downtime. Which service?
-   - [ ] Azure Backup cross-subscription restore
+   - [ ] Azure Backup with a cross-subscription restore of the machine
    - [ ] Resource group move
    - [ ] Storage Explorer
    - [x] Azure Site Recovery or Azure Resource Mover

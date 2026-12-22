@@ -136,7 +136,7 @@ A **managed identity** lets an Azure resource authenticate with no stored secret
 2. A developer has Owner on a storage account whose shared key access is disabled, and cannot list blobs in the portal. What is missing?
    - [x] A data-plane role such as Storage Blob Data Reader
    - [ ] The Reader role on the subscription
-   - [ ] A CanNotDelete lock
+   - [ ] A CanNotDelete lock that protects the storage account
    - [ ] A stored access policy
 3. You need an auditors group to view five subscriptions under one management group with the fewest assignments. How many assignments?
    - [x] One, at the management group
@@ -165,7 +165,7 @@ A **managed identity** lets an Azure resource authenticate with no stored secret
    - [ ] DataActions
 8. A custom role has all actions except delete in NotActions. The same user also has Contributor on that scope. Can they delete?
    - [ ] No, NotActions is a deny
-   - [ ] No, custom roles override built-in roles
+   - [ ] No, a custom role always takes priority over any built-in role at that scope
    - [x] Yes, NotActions only trims that role and is not a deny
    - [ ] Only after an Owner approves it
 9. Which managed identity is deleted automatically when its virtual machine is deleted?
@@ -182,7 +182,7 @@ A **managed identity** lets an Azure resource authenticate with no stored secret
    - [ ] Activity log
    - [x] Access control (IAM), then Check access
    - [ ] Azure Advisor
-   - [ ] Policy compliance
+   - [ ] Azure Policy, then the compliance state of the resource
 12. What is the narrowest scope at which you can assign an Azure role?
    - [ ] Management group
    - [ ] Subscription

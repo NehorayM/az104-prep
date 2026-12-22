@@ -159,18 +159,18 @@ Azure has **two vault types**. The Recovery Services vault protects Azure VMs, A
 1. In AWS each subnet lives in one Availability Zone. How does a subnet in an Azure virtual network relate to availability zones?
    - [ ] It belongs to the zone chosen when the subnet is created
    - [x] It spans every availability zone in the region, and you choose the zone per VM
-   - [ ] Azure subnets do not support availability zones
+   - [ ] It is tied to one zone, and you create a matching subnet in every other zone
    - [ ] It spans zones only when it is delegated to a service
 2. A VM was shut down from inside Windows, and compute charges continue. What should the administrator do?
    - [ ] Remove the VM's public IP
    - [x] Stop the VM from Azure so that it is deallocated
-   - [ ] Detach the VM's data disks
+   - [ ] Detach the data disks from the VM and leave the machine running
    - [ ] Move the VM to another resource group
 3. A user has the Global Administrator role in Microsoft Entra ID but cannot see any resources in a subscription. Why?
    - [x] Microsoft Entra roles and Azure roles are separate systems, so the user needs an Azure role or must elevate access
    - [ ] Global Administrators can see only resources they created
    - [ ] The subscription trusts more than one tenant
-   - [ ] The user needs a Microsoft Entra ID P2 license
+   - [ ] The user must be given a Microsoft Entra ID P2 license before the portal lists any resources
 4. In AWS you group accounts and apply service control policies. Which Azure feature enforces rules on what resources can be created?
    - [x] Azure Policy
    - [ ] A custom RBAC role
@@ -185,22 +185,22 @@ Azure has **two vault types**. The Recovery Services vault protects Azure VMs, A
    - [ ] Azure Key Vault
    - [ ] Azure Arc
    - [x] Microsoft Entra ID
-   - [ ] Azure Policy
+   - [ ] Azure Policy with built-in identity initiatives
 7. An AWS subnet lives in one Availability Zone. How does an Azure subnet differ?
    - [ ] It lives in one datacenter
    - [ ] It can span two regions
-   - [ ] It must be pinned to a zone
+   - [ ] It must be pinned to one zone when you create it
    - [x] It spans all availability zones in the region
 8. Which Azure resource is the closest match to an AWS security group?
    - [x] Network security group
    - [ ] Azure Firewall
    - [ ] Route table
-   - [ ] Application Gateway
+   - [ ] Application Gateway with a web application firewall policy
 9. Which Azure service stores objects the way Amazon S3 does?
    - [ ] Azure Files
    - [x] Blob storage in a storage account
    - [ ] Managed disks
-   - [ ] Azure NetApp Files
+   - [ ] Azure NetApp Files volumes exposed over NFS
 10. Which Azure service plays the role of Amazon CloudWatch for metrics, logs and alerts?
    - [ ] Azure Advisor
    - [ ] Microsoft Defender for Cloud

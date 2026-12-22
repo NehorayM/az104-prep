@@ -152,7 +152,7 @@ Basic plan → scale up to Standard → create a staging slot → deploy and tes
    - [ ] Access restrictions
    - [ ] HTTPS Only
 3. A container app must send 20% of traffic to a new version. What do you configure?
-   - [ ] Two environments and a load balancer
+   - [ ] Two separate Container Apps environments with a load balancer in front of them
    - [x] Multiple revision mode with traffic weights
    - [ ] A container group with both images
    - [ ] An HTTP scale rule
@@ -180,9 +180,9 @@ Basic plan → scale up to Standard → create a staging slot → deploy and tes
    - [ ] Add instances manually
    - [x] Scale up to Standard or higher
    - [ ] Move the app to a new region
-   - [ ] Turn on Always On
+   - [ ] Turn on Always On and then add instances by hand
 9. A connection string must stay with the production slot after a swap. What do you do?
-   - [ ] Put it in the code
+   - [ ] Hard-code the string in the application before each swap
    - [ ] Use a Free plan
    - [x] Mark it as a deployment slot setting
    - [ ] Store it in a tag
@@ -193,7 +193,7 @@ Basic plan → scale up to Standard → create a staging slot → deploy and tes
    - [x] Free
 11. A web app must reach a database VM inside a virtual network. What do you set up?
    - [x] Virtual network integration on the app
-   - [ ] A private endpoint on the database VM
+   - [ ] A private endpoint placed on the network interface of the database VM
    - [ ] A custom domain
    - [ ] A deployment slot
 12. You map www.contoso.com to a web app. Which DNS record do you add?

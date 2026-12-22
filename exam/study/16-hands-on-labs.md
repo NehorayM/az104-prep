@@ -48,7 +48,7 @@ Understand permission inheritance and the difference between roles. You need the
 | Contributor on one group | rg-az104-lab3a › Access control (IAM) › + Add › Add role assignment | Role › Privileged administrator roles: Contributor; Members: yossi |
 | Test as the user | InPrivate window › portal.azure.com › yossi | Sign in as yossi in a private window. Create a storage account in rg-az104-lab3a. Name: 3 to 24 lowercase letters and numbers, unique in all of Azure. Try to create a resource in rg-az104-lab3b. In rg-az104-lab3a › Access control (IAM), try + Add › Add role assignment. |
 | Check access | rg-az104-lab3b › Access control (IAM) › Check access › Check access | Go back to the admin window. Search for yossi and select him. |
-| Custom role | Subscription › Access control (IAM) › + Add › Add custom role | Custom role name: VM Operator Lab; Baseline permissions: Clone a role; Role to clone: Reader; Permissions › + Add permissions: Microsoft.Compute › Virtual Machines › start, deallocate; Assignable scopes: Your subscription |
+| Custom role | Subscription › Access control (IAM) › + Add › Add custom role | Custom role name: VM Operator Lab; Baseline permissions: Clone a role; Role to clone: Reader; Permissions › + Add permissions: Microsoft.Compute › Virtual Machines › start, deallocate; Assignable scopes: Your subscription. |
 | Data plane versus management plane | Storage account › Containers › + Container › open container | As admin, create a container named data and upload a file. As yossi, open the container. Next to Authentication method, click Switch to Microsoft Entra user account. As admin, give yossi Storage Blob Data Reader on the storage account, wait a few minutes and try again. |
 
 > **Must know:** Contributor controls the resource, not the data in it. For data you need a data role, like Storage Blob Data Reader.
@@ -178,7 +178,7 @@ Practice tiers, deployment slots, scaling and access. Standard tier costs money 
 | Settings that stay and settings that move | app › Settings › Environment variables › App settings › + Add | Name / Value (production): GREETING · prod; Name / Value (production): VERSION · v1; Name / Value (staging): GREETING · staging; Name / Value (staging): VERSION · v2 |
 | Swap | Deployment slots › Swap | Source: staging; Target: production |
 | Autoscale | App Service plan › Settings › Scale out (App Service plan) | Scale out method: Rule Based; Instance limits: Minimum 1 · Maximum 3 · Default 1; Rule: CPU Percentage > 70 · Increase by 1 |
-| Access restriction | app › Settings › Networking › Public network access | Public network access: Enabled from select virtual networks and IP addresses; Unmatched rule action: Deny; + Add › Name: allow-me; Action / Priority: Allow · 100; Type / IP address block: IPv4 · your address with /32 |
+| Access restriction | app › Settings › Networking › Public network access | Public network access: Enabled from select virtual networks and IP addresses; Unmatched rule action: Deny; + Add › Name: allow-me; Action / Priority: Allow · 100; Type / IP address block: IPv4 · your address with /32. |
 | HTTPS, TLS and custom domain | app › Settings › Configuration › General settings · Settings › Custom domains | HTTPS Only: On; Minimum Inbound TLS Version: 1.2 |
 
 > **Must know:** A swap moves the code and normal settings. Ticked settings stay put, like a connection string to a test database.
@@ -236,7 +236,7 @@ Build a load balancer, and see what happens when a health probe fails. Two VMs a
 | Step | Where in the portal | What to set |
 |---|---|---|
 | Two VMs with a web server | Virtual machines › + Create | Resource group: rg-az104-lab15; Names: vm-web1 · vm-web2; Availability: Zone 1 · Zone 2; Public IP: None; Virtual network: vnet-lab15 |
-| Create the load balancer | Load balancers › + Create › Basics | Name: lb-lab15; SKU: Standard; Type: Public; Tier: Regional; Frontend IP configuration › Name: fe1; Frontend › Public IP address: Create new: pip-lb; Backend pools › Name: pool1; Backend pools › + Add: vm-web1 · vm-web2 |
+| Create the load balancer | Load balancers › + Create › Basics | Name: lb-lab15; SKU: Standard; Type: Public; Tier: Regional; Frontend IP configuration › Name: fe1; Frontend › Public IP address: Create new: pip-lb; Backend pools › Name: pool1; Backend pools › + Add: vm-web1 · vm-web2. |
 | Balancing rule and health probe | Inbound rules › + Add a load balancing rule | Name: http; Frontend IP / Backend pool: fe1 · pool1; Protocol / Port / Backend port: TCP · 80 · 80; Health probe: Create new: HTTP · 80 · /; Session persistence: None |
 | Open port 80 and test | NSG of the VMs › Inbound security rules › + Add | Service / Action / Priority: HTTP · Allow · 300 |
 | One VM goes down | vm-web1 › Run command · lb-lab15 › Monitoring › Metrics | On vm-web1, stop the nginx service with Run command. In Metrics choose Health Probe Status, and Apply splitting by Backend IP Address. Refresh the site a few times. |
@@ -332,7 +332,7 @@ Get to know the newer Backup vault, and run a test failover all the way through.
 
 1. Where do you create a monthly budget with alert conditions for a subscription?
    - [x] Cost Management > Budgets, with the scope set to the subscription
-   - [ ] Subscription > Usage + quotas
+   - [ ] Azure Advisor > Cost, then apply every recommendation that lowers the monthly estimate
    - [ ] Azure Advisor > Cost
    - [ ] Monitor > Alerts > Action groups only
 2. In the lab that tests NSGs, which Network Watcher tool shows the rule that allows or denies one packet?
@@ -353,18 +353,18 @@ Get to know the newer Backup vault, and run a test failover all the way through.
 5. What is the quickest way to remove every resource a lab created?
    - [x] Delete the lab's resource group
    - [ ] Stop each VM
-   - [ ] Remove all tags
+   - [ ] Remove every tag from the resources so that billing no longer counts them
    - [ ] Disable the subscription
 6. Deleting a lab resource group fails. A CanNotDelete lock is on one resource. What do you do?
    - [ ] Wait 24 hours
    - [x] Remove the lock, then delete the group
-   - [ ] Move the resource to another group
+   - [ ] Move the locked resource into another resource group and delete that one
    - [ ] Add a ReadOnly lock
 7. A Recovery Services vault will not delete. What usually blocks it?
    - [ ] Its tags
    - [ ] Its region
    - [x] Backup items still in it; stop backup and delete the data first
-   - [ ] Its name
+   - [ ] Its name, because a vault name can't be released while the subscription exists
 8. You must RDP to a lab VM that has no public IP, from the portal only. What do you deploy?
    - [ ] A NAT gateway
    - [ ] A public load balancer
@@ -378,13 +378,13 @@ Get to know the newer Backup vault, and run a test failover all the way through.
 10. After you add a private endpoint, how do you confirm it works from a VM in the VNet?
    - [ ] Ping the storage account
    - [x] Look up the account's name and check it returns a private IP
-   - [ ] Check the account's tags
+   - [ ] Check the account's tags and confirm that the private endpoint is listed there
    - [ ] Open the activity log
 11. How do you test autoscale on a lab scale set?
    - [ ] Delete an instance
    - [ ] Change the VM size
    - [x] Put CPU load on the instances and watch the instance count
-   - [ ] Restart the scale set
+   - [ ] Restart the whole scale set and watch whether the instances come back one by one
 12. You deploy the same template twice in incremental mode with no changes. What happens the second time?
    - [ ] Every resource is recreated
    - [ ] The deployment fails

@@ -119,7 +119,7 @@ Enable replication → Test failover and clean up → Failover → Commit → Re
 2. VMs in West Europe replicate to North Europe with Site Recovery. Where do you create the vault?
    - [x] In a region other than the source, usually North Europe
    - [ ] In West Europe, like a backup vault
-   - [ ] In any region of the subscription
+   - [ ] In any region, as long as it belongs to the same subscription
    - [ ] No vault is needed
 3. A VM must be backed up every 4 hours. What do you need?
    - [x] An Enhanced backup policy
@@ -150,10 +150,10 @@ Enable replication → Test failover and clean up → Failover → Commit → Re
    - [ ] The vault uses LRS
    - [ ] The VM has a public IP
    - [x] The vault uses GRS and Cross Region Restore is on
-   - [ ] The VM is in a scale set
+   - [ ] The VM belongs to a scale set that spans all availability zones
 9. When can you change a Recovery Services vault's storage redundancy?
    - [ ] At any time
-   - [ ] Only after the first backup
+   - [ ] Only after the first successful backup of a protected item has completed
    - [ ] Only on weekends
    - [x] Only before the first item is backed up
 10. You must prove that disaster recovery works without touching production. What do you run?
@@ -167,7 +167,7 @@ Enable replication → Test failover and clean up → Failover → Commit → Re
    - [ ] Two vaults
    - [ ] A lifecycle rule
 12. Backup reports show no data. What do they need?
-   - [ ] A second vault
+   - [ ] A second Recovery Services vault in the paired region that receives a copy of the report data
    - [ ] A resource lock
    - [x] Diagnostic settings that send vault data to a Log Analytics workspace
    - [ ] Cross Region Restore

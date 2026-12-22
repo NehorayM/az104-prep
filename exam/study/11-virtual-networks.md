@@ -157,7 +157,7 @@ The April 2026 outline no longer lists VPN Gateway, but study guides still repor
 2. A route table sends 0.0.0.0/0 to a firewall VM, yet traffic between two subnets of the same VNet does not pass through it. Why?
    - [x] The system route for the VNet's range is more specific, so it wins
    - [ ] UDRs never apply between subnets
-   - [ ] IP forwarding is missing
+   - [ ] The firewall NIC is missing IP forwarding and the subnet needs a public IP address
    - [ ] The route table must be on the firewall's subnet
 3. VNet A peers with B, and B with C. What is the simplest way for A to reach C?
    - [ ] Enable gateway transit on B
@@ -177,13 +177,13 @@ The April 2026 outline no longer lists VPN Gateway, but study guides still repor
 6. Spoke VNets must use the hub's VPN gateway. What do you set on the peerings?
    - [x] Allow gateway transit on the hub, use remote gateways on the spoke
    - [ ] Use remote gateways on the hub
-   - [ ] Allow forwarded traffic only
+   - [ ] Allow forwarded traffic on both peerings and leave the gateway settings at their default values
    - [ ] A NAT gateway on each spoke
 7. Which is true of a Standard SKU public IP address?
    - [ ] It is open to all inbound traffic by default
    - [x] It is static and closed to inbound traffic unless an NSG allows it
    - [ ] It can be dynamic
-   - [ ] It cannot be zone-redundant
+   - [ ] It can only be created as a regional address and cannot be made zone-redundant in any region
 8. VMs without public IPs need outbound internet access from one fixed IP. What do you use?
    - [ ] A public load balancer with no rules
    - [ ] A VPN gateway
@@ -203,7 +203,7 @@ The April 2026 outline no longer lists VPN Gateway, but study guides still repor
    - [ ] The VNet's Overview page
    - [x] Effective routes on the VM's network interface
    - [ ] The activity log
-   - [ ] The route table's tags
+   - [ ] The tags and overview page of the route table that is linked to the subnet
 12. You need a private connection from your datacenter to Azure that does not cross the public internet. What do you use?
    - [ ] Site-to-site VPN
    - [ ] Point-to-site VPN

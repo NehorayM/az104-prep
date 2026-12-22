@@ -114,7 +114,7 @@ Management roles such as Owner, Contributor and Reader have no data actions; dat
 ## Check yourself
 
 1. A partner needs read access to one container for 30 days, and you must be able to revoke it at once without rotating keys. What do you give them?
-   - [ ] An account SAS valid for 30 days
+   - [ ] An account SAS with read permission that is valid for thirty days
    - [x] A service SAS tied to a stored access policy
    - [ ] The second access key
    - [ ] Public read access on the container
@@ -127,7 +127,7 @@ Management roles such as Owner, Contributor and Reader have no data actions; dat
    - [ ] The VMs get access through their private addresses
    - [x] It does not work: IP rules accept public addresses only; use a virtual network rule or a private endpoint
    - [ ] The VMs get access only over HTTPS
-   - [ ] The IPs are converted to a virtual network rule automatically
+   - [ ] The listed addresses are converted into virtual network rules for the subnets that contain those VMs automatically
 4. A storage firewall allows a subnet through a virtual network rule. What must that subnet have?
    - [ ] A NAT gateway
    - [x] A Microsoft.Storage service endpoint
@@ -135,7 +135,7 @@ Management roles such as Owner, Contributor and Reader have no data actions; dat
    - [ ] A route to the internet
 5. You must rotate storage keys without downtime. What is the right order?
    - [ ] Regenerate both keys, then update apps
-   - [ ] Regenerate key1 while apps use key1
+   - [ ] Regenerate key1 while every application is still using key1, then restart the applications afterwards
    - [x] Move apps to key2, regenerate key1, then move apps back if needed
    - [ ] Delete the account and create a new one
 6. What signs a user delegation SAS?
@@ -147,11 +147,11 @@ Management roles such as Owner, Contributor and Reader have no data actions; dat
    - [x] Change or delete the stored access policy
    - [ ] Delete the container
    - [ ] Turn on soft delete
-   - [ ] Add a lock
+   - [ ] Add a CanNotDelete lock to the storage account that holds the data
 8. An ad hoc account SAS leaked. How do you revoke it?
    - [ ] Edit its expiry time
    - [x] Regenerate the access key that signed it
-   - [ ] Add a stored access policy
+   - [ ] Create a stored access policy with the same permissions and link it to the token
    - [ ] Turn off blob versioning
 9. How many stored access policies can one container have at the same time?
    - [ ] One
