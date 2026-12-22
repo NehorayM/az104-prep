@@ -1,0 +1,193 @@
+{
+ "items": [
+  {
+   "id": "ex-id-01",
+   "kind": "rbac",
+   "ch": 20,
+   "obj": "1.2.3",
+   "title": "Effective access with groups",
+   "task": "Decide whether each action is allowed.",
+   "model": {
+    "scopes": {
+     "sub": {},
+     "rg-web": {
+      "in": "sub"
+     },
+     "rg-data": {
+      "in": "sub"
+     },
+     "vm1": {
+      "in": "rg-web"
+     },
+     "st1": {
+      "in": "rg-data"
+     }
+    },
+    "groups": {
+     "ops": [
+      "dana",
+      "omer"
+     ]
+    },
+    "assign": [
+     {
+      "who": "ops",
+      "role": "Reader",
+      "at": "sub"
+     },
+     {
+      "who": "dana",
+      "role": "Virtual Machine Contributor",
+      "at": "rg-web"
+     },
+     {
+      "who": "omer",
+      "role": "Contributor",
+      "at": "rg-data"
+     },
+     {
+      "who": "lior",
+      "role": "User Access Administrator",
+      "at": "sub"
+     }
+    ],
+    "deny": [],
+    "locks": [
+     {
+      "at": "rg-data",
+      "kind": "CanNotDelete"
+     }
+    ]
+   },
+   "asks": [
+    {
+     "who": "dana",
+     "act": "Start a VM",
+     "at": "vm1",
+     "ok": true
+    },
+    {
+     "who": "omer",
+     "act": "Start a VM",
+     "at": "vm1",
+     "ok": false
+    },
+    {
+     "who": "omer",
+     "act": "View a VM",
+     "at": "vm1",
+     "ok": true
+    },
+    {
+     "who": "dana",
+     "act": "Delete a storage account",
+     "at": "st1",
+     "ok": false
+    },
+    {
+     "who": "omer",
+     "act": "Delete a storage account",
+     "at": "st1",
+     "ok": false
+    }
+   ],
+   "why": "Assignments add up and are inherited downward. omer only reads vm1 through the ops group. On st1 omer is Contributor, but the CanNotDelete lock stops deletion.",
+   "hint": "Add up every role from every scope above, then check locks."
+  },
+  {
+   "id": "ex-id-02",
+   "kind": "rbac",
+   "ch": 20,
+   "obj": "1.2.3",
+   "title": "Management and data planes",
+   "task": "Decide whether each action is allowed.",
+   "model": {
+    "scopes": {
+     "sub": {},
+     "rg-web": {
+      "in": "sub"
+     },
+     "rg-data": {
+      "in": "sub"
+     },
+     "vm1": {
+      "in": "rg-web"
+     },
+     "st1": {
+      "in": "rg-data"
+     }
+    },
+    "groups": {
+     "ops": [
+      "dana",
+      "omer"
+     ]
+    },
+    "assign": [
+     {
+      "who": "ops",
+      "role": "Reader",
+      "at": "sub"
+     },
+     {
+      "who": "dana",
+      "role": "Virtual Machine Contributor",
+      "at": "rg-web"
+     },
+     {
+      "who": "omer",
+      "role": "Contributor",
+      "at": "rg-data"
+     },
+     {
+      "who": "lior",
+      "role": "User Access Administrator",
+      "at": "sub"
+     }
+    ],
+    "deny": [],
+    "locks": [
+     {
+      "at": "rg-data",
+      "kind": "CanNotDelete"
+     }
+    ]
+   },
+   "asks": [
+    {
+     "who": "omer",
+     "act": "List storage account keys",
+     "at": "st1",
+     "ok": true
+    },
+    {
+     "who": "omer",
+     "act": "Read a blob with Entra sign-in",
+     "at": "st1",
+     "ok": false
+    },
+    {
+     "who": "lior",
+     "act": "Assign a role",
+     "at": "rg-web",
+     "ok": true
+    },
+    {
+     "who": "omer",
+     "act": "Assign a role",
+     "at": "rg-data",
+     "ok": false
+    },
+    {
+     "who": "lior",
+     "act": "Start a VM",
+     "at": "vm1",
+     "ok": false
+    }
+   ],
+   "why": "Contributor manages the account, including its keys, but has no data role. User Access Administrator manages access, not resources.",
+   "hint": "Contributor cannot grant access; reading data with Entra ID needs a data role.",
+   "trouble": true
+  }
+ ]
+}

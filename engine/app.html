@@ -1475,6 +1475,16 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
   .lb-tree .q,.lb-tree .v{font-size:13.4px}
 }
 /* LEARN:CSS:END */
+.exz{display:flex;flex-direction:column;gap:10px;padding-bottom:24px}
+.exz .card{display:block;text-align:left}
+.exz textarea,.exz input.exin{width:100%;background:var(--bg2);color:inherit;border:1px solid var(--line2);border-radius:8px;padding:9px;font:13px/1.5 ui-monospace,monospace;direction:ltr}
+.exz textarea{min-height:92px}
+.exz pre{white-space:pre-wrap;background:var(--bg2);border-radius:8px;padding:9px;font-size:12px;overflow-x:auto}
+.exz .tbl{overflow-x:auto}.exz table{border-collapse:collapse;font-size:11.5px;width:100%}.exz td,.exz th{border:1px solid var(--line);padding:3px 6px;text-align:left;white-space:nowrap}
+.exz select{background:var(--bg2);color:inherit;border:1px solid var(--line2);border-radius:8px;padding:6px;max-width:100%}
+.exz .exq{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.exz .good{color:var(--lime)}.exz .bad{color:var(--red)}
+.exz .meta{font-size:12px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -1590,6 +1600,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
       <button class="tile hero-tile" id="simOpen"><span class="ic">🧪</span><b>Random mock exam</b><span id="simOpenSub">{{paperLen}} drawn fresh to the real domain weights</span></button>
       <button class="tile hero-tile" id="paperOpen"><span class="ic">📄</span><b>Practice Exams</b><span id="paperOpenSub">The whole bank as numbered papers · {{paperLen}} questions</span></button>
       <button class="tile hero-tile" id="courseOpen"><span class="ic">🎓</span><b>Learn a Subject</b><span>Module by module · read a part, prove you got it, then a 10-question exam on what you learned</span></button>
+      <button class="tile hero-tile" id="exOpen"><span class="ic">🛠️</span><b>Hands-on exercises</b><span>CLI, PowerShell, KQL, network faults, access puzzles</span></button>
+      <button class="tile hero-tile" id="sylOpen"><span class="ic">✅</span><b>Syllabus tracker</b><span>Every official objective and where you stand</span></button>
       <button class="tile" id="studyModeOpen"><span class="ic">🧠</span><b>Briefed drill</b><span>A briefing before each question</span></button>
       <button class="tile" id="mockOpen"><span class="ic">📝</span><b>Mock exam</b><span>20 Q · by domain</span></button>
       <button class="tile" id="weakOpen"><span class="ic">🎯</span><b>Weak spots</b><span>Your worst sector</span></button>
@@ -1795,6 +1807,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
   </div>
 
   <!-- STUDY TIMER -->
+  <div id="exScreen" class="screen hidden"><button class="backbtn" id="exBack" aria-label="Back">‹</button><h2 id="exHead">Hands-on exercises</h2><div id="exBody" class="exz"></div></div>
+  <div id="sylScreen" class="screen hidden"><button class="backbtn" id="sylBack" aria-label="Back">‹</button><h2>Syllabus tracker</h2><div id="sylBody" class="exz"></div></div>
   <div id="timerScreen" class="screen hidden">
     <button class="backbtn" id="timerBack" aria-label="Back from the study timer">‹</button>
     <div style="text-align:center;margin-bottom:12px">
@@ -2832,7 +2846,7 @@ let loaded=false;
 // records with a date in them.
 const P_COLLECTIONS={
   obj:['seen','secStats','upgrades','highs','inv','sr','study','papers','courses',
-       'login','day','quests','simSave','runs','examHist','road'],
+       'login','day','quests','simSave','runs','examHist','road','ex'],
   arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog']
 };
 const P_NUMBERS=['xp','coins','answered','correct','streak','bestStreak','gamesPlayed',
@@ -3069,7 +3083,7 @@ const sfx={
 };
 
 // ---------- routing ----------
-const SCREENS=['mistakeScreen','redoScreen','homeScreen','quizScreen','reelScreen','gameScreen','gresScreen','shopScreen','achScreen','flashScreen','recScreen','sumScreen','pickScreen','logScreen','briefScreen','studyPickScreen','readyScreen','themeScreen','voiceScreen','pathScreen','bankScreen','simRevScreen','simDoneScreen','paperScreen','stuPickScreen','stuReadScreen','timerScreen',
+const SCREENS=['mistakeScreen','redoScreen','homeScreen','quizScreen','reelScreen','gameScreen','gresScreen','shopScreen','achScreen','flashScreen','recScreen','sumScreen','pickScreen','logScreen','briefScreen','studyPickScreen','readyScreen','themeScreen','voiceScreen','pathScreen','bankScreen','simRevScreen','simDoneScreen','paperScreen','stuPickScreen','stuReadScreen','exScreen','sylScreen','timerScreen',
   'learnPickScreen','learnMapScreen','learnReadScreen','learnQuizScreen','learnRecapScreen','learnSimScreen','learnDoneScreen','authScreen','casinoScreen'];
 let route='homeScreen';
 // Walking away from a mini-game used to leave its animation loop running: still stepping
@@ -9774,6 +9788,8 @@ function mergeProfiles(a,b,opts){
       Object.entries(y||{}).forEach(([k,v])=>{ if(!r[k]||dayNorm(v)<dayNorm(r[k])) r[k]=v; }); return r; };
     out.road={t:both(ra.t,rb.t), done:both(ra.done,rb.done)};
   }
+  out.ex=Object.assign({},b.ex||{},a.ex||{});
+  Object.entries(b.ex||{}).forEach(([k,v])=>{ if(v&&!v.h) out.ex[k]=v; });
   uniteLog('examLog',20,true);
   uniteLog('mockLog',15,true);
   { // readiness history: one point per day, ascending
@@ -12054,6 +12070,103 @@ const LEARN_T={
     lrnGate=0; b.disabled=false; b.dataset.ready='1'; b.textContent=b.dataset.label||'Continue'; return true; }
 };
 // LEARN:JS:END 
+// ================= HANDS-ON EXERCISES & SYLLABUS =================
+const EXS=PACK.exercises||[], KQD=PACK.kql||null, SYL=PACK.syllabus||[];
+const EX_KIND={cmd:'Command line',kql:'KQL',net:'Network faults',rbac:'Effective access'};
+const NET_WHY={ok:'Arrives',nsg:'Blocked by an NSG rule',route:'Dropped by routing',peering:'No peering path',dns:'Name resolution fails',app:'Nothing listens on the port',egress:'No outbound path',publicip:'No public IP'};
+const exRec=id=>(P.ex||{})[id]||null;
+function exMark(id,helped){ P.ex=P.ex||{}; const o=P.ex[id]; if(o&&!o.h) return; P.ex[id]={d:dayKey(),h:helped?1:0}; saveProfile(); }
+const el=(tag,html,cls)=>{ const d=document.createElement(tag); if(cls) d.className=cls; if(html!=null) d.innerHTML=html; return d; };
+function exList(){
+  const b=$('exBody'); b.innerHTML=''; $('exHead').textContent='Hands-on exercises';
+  b.appendChild(el('div',Object.keys(P.ex||{}).filter(k=>EXS.some(x=>x.id===k)).length+' of '+EXS.length+' solved. Simulations only: nothing is created in Azure.','meta'));
+  Object.keys(EX_KIND).forEach(k=>{
+    const list=EXS.filter(x=>x.kind===k); if(!list.length) return;
+    b.appendChild(el('div',EX_KIND[k],'sechead'));
+    list.forEach(x=>{ const r=exRec(x.id), t=el('button',(r?'✅ ':'⬜ ')+esc(x.title)+(x.trouble?' <span class="meta">· troubleshoot</span>':'')+(r&&r.h?' <span class="meta">· with help</span>':''),'card'); t.onclick=()=>exShow(x); b.appendChild(t); });
+  });
+  go('exScreen');
+}
+const exTable=(cols,rows)=>'<div class="tbl"><table><tr>'+cols.map(c=>'<th>'+esc(String(c))+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(String(v))+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function exShow(x){
+  const b=$('exBody'); b.innerHTML=''; $('exHead').textContent=x.title;
+  let helped=false, solved=false;
+  b.appendChild(el('div',esc(x.task),'card'));
+  if(x.dia){ b.appendChild(el('div',esc(x.dia.alt),'meta')); }
+  if(x.topo){ const t=x.topo, rows=[];
+    t.vnets.forEach(v=>v.subnets.forEach(sn=>rows.push([v.n,sn.n,sn.p,sn.nsg||'-',sn.rt||'-',(t.nics||[]).filter(n=>cidrHas(sn.p,n.ip)).map(n=>n.vm+' '+n.ip+(n.listens?' listens '+n.listens.join(','):'')).join('; ')])));
+    b.appendChild(el('div',exTable(['VNet','Subnet','Range','NSG','Route table','VMs'],rows)));
+    b.appendChild(el('div','Peerings: '+esc((t.peerings||[]).map(p=>p.from+' → '+p.to).join(', ')||'none'),'meta'));
+    Object.entries(t.nsgs||{}).forEach(([n,r])=>b.appendChild(el('div','<b>'+esc(n)+'</b>'+exTable(['Priority','Name','Dir','Action','Source','Port'],r.map(q=>[q.p,q.n,q.dir,q.act,q.src,q.port])))));
+    Object.entries(t.rts||{}).forEach(([n,r])=>b.appendChild(el('div','<b>'+esc(n)+'</b>'+exTable(['Prefix','Next hop'],r.map(q=>[q.p,q.hop+(q.ip?' '+q.ip:'')])))));
+  }
+  if(x.model){ const m=x.model;
+    b.appendChild(el('div',exTable(['Scope','Inside'],Object.entries(m.scopes).map(([k,v])=>[k,v.in||'-']))
+      +exTable(['Who','Role','Scope'],m.assign.map(a=>[a.who,a.role,a.at]))
+      +Object.entries(m.groups||{}).map(([g,u])=>'<div class="meta">Group '+esc(g)+': '+esc(u.join(', '))+'</div>').join('')
+      +(m.locks||[]).map(l=>'<div class="meta">Lock '+esc(l.kind)+' on '+esc(l.at)+'</div>').join(''))); }
+  const out=el('div'), why=el('div');
+  const done=(ok,msg)=>{ if(ok){ solved=true; exMark(x.id,helped); why.innerHTML='<div class="card good">✓ Solved. '+esc(x.why)+'</div>'; } else why.innerHTML='<div class="card bad">'+esc(msg)+'</div>'; };
+  let check=null;
+  if(x.kind==='cmd'){
+    const i=el('input',null,'exin'); i.spellcheck=false; i.autocapitalize='off'; i.value=x.start||''; i.setAttribute('aria-label','Command'); i.placeholder=x.shell==='ps'?'PowerShell command':'Azure CLI command'; b.appendChild(i);
+    check=()=>{ const r=cmdCheck(i.value,x.shell,x.accept); out.innerHTML=r.ok?'<pre>'+esc(x.out||'')+'</pre>':''; done(r.ok,r.msg); };
+    i.onkeydown=e=>{ if(e.key==='Enter') check(); };
+  } else if(x.kind==='kql'){
+    b.appendChild(el('div','Tables: '+Object.entries(KQD.tables).map(([n,t])=>'<b>'+n+'</b> ('+t.cols.join(', ')+')').join('<br>')+'<br>now() is '+KQD.now,'meta'));
+    const i=el('textarea'); i.spellcheck=false; i.value=x.start||''; i.setAttribute('aria-label','KQL query'); b.appendChild(i);
+    check=()=>{ try{ const r=kqlRun(i.value,KQD); out.innerHTML='<div class="meta">'+r.rows.length+' rows'+(r.rows.length>12?' (first 12)':'')+'</div>'+exTable(r.cols,r.rows.slice(0,12));
+        done(kqlSame(r,kqlRun(x.sol,KQD),x.ordered),'The query runs, but the result differs from what was asked.'); }
+      catch(e){ out.innerHTML=''; done(false,e.message); } };
+  } else {
+    const asks=x.kind==='net'?x.flows:x.asks, sel=[];
+    asks.forEach(q=>{ const row=el('div',null,'exq'); const v=el('select');
+      const opts=x.kind==='net'?Object.entries(NET_WHY):[['1','Allowed'],['0','Denied']];
+      v.innerHTML='<option value="">choose…</option>'+opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+      const label=x.kind==='net'?q.from+' → '+q.to+' · TCP '+q.port:q.who+' · '+q.act+' · '+q.at;
+      v.setAttribute('aria-label',label); row.appendChild(el('span',esc(label))); row.appendChild(v); b.appendChild(row); sel.push(v); });
+    check=()=>{ if(sel.some(v=>!v.value)) return done(false,'Choose an answer for every line.');
+      const ok=asks.map((q,k)=>x.kind==='net'?sel[k].value===q.at:(sel[k].value==='1')===q.ok);
+      out.innerHTML=ok.map((o,k)=>{ const q=asks[k]; const why2=x.kind==='net'?netFlow(x.topo,q).why:rbCheck(x.model,q.who,q.act,q.at).why;
+        return '<div class="'+(o?'good':'bad')+'">'+(o?'✓':'✗')+' line '+(k+1)+(o?': '+esc(why2):'')+'</div>'; }).join('');
+      done(ok.every(Boolean),ok.filter(o=>!o).length+' line(s) are wrong. Try again, or use the hint.'); };
+  }
+  const bar=el('div',null,'row'); const c=el('button','Check','btn'), h=el('button','Hint','btn ghost sm'), sh=el('button','Show solution','btn ghost sm');
+  c.onclick=check; h.onclick=()=>{ if(!solved) helped=true; why.innerHTML='<div class="card">💡 '+esc(x.hint)+'</div>'; };
+  sh.onclick=()=>{ if(!solved) helped=true;
+    const sol=x.sol||(x.flows?x.flows.map((q,k)=>'line '+(k+1)+': '+NET_WHY[q.at]):x.asks.map((q,k)=>'line '+(k+1)+': '+(q.ok?'Allowed':'Denied'))).join('\n');
+    why.innerHTML='<div class="card"><pre>'+esc(sol)+'</pre>'+esc(x.why)+'</div>'; };
+  bar.appendChild(c); bar.appendChild(h); bar.appendChild(sh); b.appendChild(bar); b.appendChild(out); b.appendChild(why);
+  const back=el('button','All exercises','btn ghost sm'); back.onclick=exList; b.appendChild(back);
+  go('exScreen'); $('exScreen').scrollTop=0;
+}
+function sylState(o){
+  const seen=o.q.filter(i=>(P.seen||{})[i]), bad=seen.filter(i=>(P.wrong||[]).includes(i)).length;
+  return {seen:seen.length, right:seen.length-bad};
+}
+function sylOpen(){
+  const b=$('sylBody'); b.innerHTML='';
+  const full=SYL.filter(o=>o.ch>=0&&o.q.length&&o.ex.length).length;
+  b.appendChild(el('div',SYL.length+' objectives from the official skills outline ('+esc(PACK.syllabusDate||'')+'). '+full+' have a chapter, questions and an exercise; '+(SYL.length-full)+' have no interactive exercise yet. A chapter and questions do not prove full coverage.','meta'));
+  b.appendChild(el('a','Official study guide ›','meta')).href='https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104';
+  DOMAINS.forEach(d=>{
+    b.appendChild(el('div',d.nm,'sechead'));
+    SYL.filter(o=>o.dom===d.id).forEach(o=>{
+      const st=sylState(o), status=o.ch<0||!o.q.length?'MISSING':o.ex.length?'READY':'PARTIAL';
+      const you=!st.seen?'not started':st.seen>=3&&st.right/st.seen>=.8?'strong ('+st.right+'/'+st.seen+')':'practising ('+st.right+'/'+st.seen+')';
+      const c=el('div','<b>'+o.id+'</b> '+esc(o.nm)+'<div class="meta">'+status+' · '+o.q.length+' questions · '+o.ex.length+' exercises · you: '+you+'</div>','card');
+      const row=el('div',null,'row');
+      if(o.ch>=0){ const r=el('button','Read','buy'); r.onclick=()=>stuOpen(o.ch); row.appendChild(r); }
+      if(o.ex.length){ const r=el('button','Exercise','buy'); r.onclick=()=>exShow(EXS.find(x=>x.id===o.ex[0])); row.appendChild(r); }
+      c.appendChild(row); b.appendChild(c);
+    });
+  });
+  go('sylScreen');
+}
+$('exOpen').onclick=exList; $('sylOpen').onclick=sylOpen;
+$('exBack').onclick=()=>{ if($('exHead').textContent!=='Hands-on exercises') exList(); else { go('homeScreen'); renderHome(); } };
+$('sylBack').onclick=()=>{ go('homeScreen'); renderHome(); };
+
 // ================= BOOT =================
 // the tiles say what the clock actually is, from the one constant it reads
 (()=>{ const m=Math.floor(SIM_QSEC/60), sec=SIM_QSEC%60, per=m+':'+String(sec).padStart(2,'0');
@@ -12166,7 +12279,7 @@ if(TEST){
     clockEnsure, get clockIv(){return clockIv;},
     get simQIv(){return simQIv;},
     get simQLeft(){return simQLeft;},
-    SIM_LEN, SIM_MIN, SIM_PASS, simBuild, paperSc, get sim(){return sim;},
+    SIM_LEN, SIM_MIN, SIM_PASS, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
     PAPER_LEN, PAPER_MIN, PAPER_COUNT, paperQs, startPaper, renderPapers, paperRec,
     EXAM_CHEER, examCheer, BANK_STATS, renderBankStats,
     EXPLAIN_PAPERS, simTeaches, simReveal, simRevealed, simScore, simPaintRevealed,

@@ -1,0 +1,658 @@
+{
+ "items": [
+  {
+   "id": "ex-net-01",
+   "kind": "net",
+   "ch": 19,
+   "obj": "4.1.5",
+   "title": "Peering is not transitive",
+   "task": "Both spokes are peered with the hub. No NSG rules were added. Predict each flow.",
+   "topo": {
+    "vnets": [
+     {
+      "n": "vnet-hub",
+      "space": [
+       "10.0.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-fw",
+        "p": "10.0.1.0/24"
+       }
+      ]
+     },
+     {
+      "n": "vnet-web",
+      "space": [
+       "10.1.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-web",
+        "p": "10.1.1.0/24",
+        "nsg": "nsg-web"
+       }
+      ]
+     },
+     {
+      "n": "vnet-db",
+      "space": [
+       "10.2.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-db",
+        "p": "10.2.1.0/24",
+        "nsg": "nsg-db"
+       }
+      ]
+     }
+    ],
+    "nics": [
+     {
+      "vm": "vm-web",
+      "ip": "10.1.1.4",
+      "listens": [
+       80,
+       443
+      ]
+     },
+     {
+      "vm": "vm-db",
+      "ip": "10.2.1.4",
+      "listens": [
+       1433
+      ]
+     },
+     {
+      "vm": "vm-hub",
+      "ip": "10.0.1.4",
+      "listens": [
+       22
+      ]
+     }
+    ],
+    "peerings": [
+     {
+      "from": "vnet-hub",
+      "to": "vnet-web"
+     },
+     {
+      "from": "vnet-web",
+      "to": "vnet-hub"
+     },
+     {
+      "from": "vnet-hub",
+      "to": "vnet-db"
+     },
+     {
+      "from": "vnet-db",
+      "to": "vnet-hub"
+     }
+    ]
+   },
+   "flows": [
+    {
+     "from": "vm-web",
+     "to": "vm-db",
+     "port": 1433,
+     "at": "peering"
+    },
+    {
+     "from": "vm-web",
+     "to": "vm-hub",
+     "port": 22,
+     "at": "ok"
+    }
+   ],
+   "why": "Peering does not pass through a third network. Spoke to spoke needs its own peering, or a route through an appliance.",
+   "hint": "Is there a direct peering between the spokes?",
+   "dia": {
+    "alt": "Hub and two spoke networks; each spoke is peered to the hub only.",
+    "n": [
+     {
+      "id": "hub",
+      "t": "vm-hub",
+      "s": "10.0.1.4",
+      "c": 1,
+      "r": 0,
+      "g": "vnet-hub"
+     },
+     {
+      "id": "web",
+      "t": "vm-web",
+      "s": "10.1.1.4",
+      "c": 0,
+      "r": 1,
+      "g": "vnet-web"
+     },
+     {
+      "id": "db",
+      "t": "vm-db",
+      "s": "10.2.1.4",
+      "c": 2,
+      "r": 1,
+      "g": "vnet-db"
+     }
+    ],
+    "l": [
+     [
+      "web",
+      "hub",
+      "peered"
+     ],
+     [
+      "db",
+      "hub",
+      "peered"
+     ]
+    ]
+   },
+   "trouble": true
+  },
+  {
+   "id": "ex-net-02",
+   "kind": "net",
+   "ch": 19,
+   "obj": "4.1.5",
+   "title": "NSG priority",
+   "task": "The spokes are now also peered directly. nsg-db has two inbound rules: 100 Deny TCP 1433 from 10.1.0.0/16, and 200 Allow TCP 1433 from any.",
+   "topo": {
+    "vnets": [
+     {
+      "n": "vnet-hub",
+      "space": [
+       "10.0.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-fw",
+        "p": "10.0.1.0/24"
+       }
+      ]
+     },
+     {
+      "n": "vnet-web",
+      "space": [
+       "10.1.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-web",
+        "p": "10.1.1.0/24",
+        "nsg": "nsg-web"
+       }
+      ]
+     },
+     {
+      "n": "vnet-db",
+      "space": [
+       "10.2.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-db",
+        "p": "10.2.1.0/24",
+        "nsg": "nsg-db"
+       }
+      ]
+     }
+    ],
+    "nics": [
+     {
+      "vm": "vm-web",
+      "ip": "10.1.1.4",
+      "listens": [
+       80,
+       443
+      ]
+     },
+     {
+      "vm": "vm-db",
+      "ip": "10.2.1.4",
+      "listens": [
+       1433
+      ]
+     },
+     {
+      "vm": "vm-hub",
+      "ip": "10.0.1.4",
+      "listens": [
+       22
+      ]
+     }
+    ],
+    "peerings": [
+     {
+      "from": "vnet-hub",
+      "to": "vnet-web"
+     },
+     {
+      "from": "vnet-web",
+      "to": "vnet-hub"
+     },
+     {
+      "from": "vnet-hub",
+      "to": "vnet-db"
+     },
+     {
+      "from": "vnet-db",
+      "to": "vnet-hub"
+     },
+     {
+      "from": "vnet-web",
+      "to": "vnet-db"
+     },
+     {
+      "from": "vnet-db",
+      "to": "vnet-web"
+     }
+    ],
+    "nsgs": {
+     "nsg-db": [
+      {
+       "p": 100,
+       "n": "deny-web",
+       "dir": "in",
+       "act": "Deny",
+       "proto": "Tcp",
+       "src": "10.1.0.0/16",
+       "dst": "*",
+       "port": "1433"
+      },
+      {
+       "p": 200,
+       "n": "allow-sql",
+       "dir": "in",
+       "act": "Allow",
+       "proto": "Tcp",
+       "src": "*",
+       "dst": "*",
+       "port": "1433"
+      }
+     ]
+    }
+   },
+   "flows": [
+    {
+     "from": "vm-web",
+     "to": "vm-db",
+     "port": 1433,
+     "at": "nsg"
+    },
+    {
+     "from": "vm-hub",
+     "to": "vm-db",
+     "port": 1433,
+     "at": "ok"
+    }
+   ],
+   "why": "The lowest priority number that matches decides. Web traffic matches rule 100; hub traffic only matches rule 200.",
+   "hint": "Read the rules from the lowest number.",
+   "dia": {
+    "alt": "Hub and two spoke networks; each spoke is peered to the hub only.",
+    "n": [
+     {
+      "id": "hub",
+      "t": "vm-hub",
+      "s": "10.0.1.4",
+      "c": 1,
+      "r": 0,
+      "g": "vnet-hub"
+     },
+     {
+      "id": "web",
+      "t": "vm-web",
+      "s": "10.1.1.4",
+      "c": 0,
+      "r": 1,
+      "g": "vnet-web"
+     },
+     {
+      "id": "db",
+      "t": "vm-db",
+      "s": "10.2.1.4",
+      "c": 2,
+      "r": 1,
+      "g": "vnet-db"
+     }
+    ],
+    "l": [
+     [
+      "web",
+      "hub",
+      "peered"
+     ],
+     [
+      "db",
+      "hub",
+      "peered"
+     ]
+    ]
+   },
+   "trouble": true
+  },
+  {
+   "id": "ex-net-03",
+   "kind": "net",
+   "ch": 19,
+   "obj": "4.1.5",
+   "title": "Allowed by the network, refused by the VM",
+   "task": "nsg-web allows TCP 8080 inbound. vm-web listens on 80 and 443 only.",
+   "topo": {
+    "vnets": [
+     {
+      "n": "vnet-hub",
+      "space": [
+       "10.0.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-fw",
+        "p": "10.0.1.0/24"
+       }
+      ]
+     },
+     {
+      "n": "vnet-web",
+      "space": [
+       "10.1.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-web",
+        "p": "10.1.1.0/24",
+        "nsg": "nsg-web"
+       }
+      ]
+     },
+     {
+      "n": "vnet-db",
+      "space": [
+       "10.2.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-db",
+        "p": "10.2.1.0/24",
+        "nsg": "nsg-db"
+       }
+      ]
+     }
+    ],
+    "nics": [
+     {
+      "vm": "vm-web",
+      "ip": "10.1.1.4",
+      "listens": [
+       80,
+       443
+      ]
+     },
+     {
+      "vm": "vm-db",
+      "ip": "10.2.1.4",
+      "listens": [
+       1433
+      ]
+     },
+     {
+      "vm": "vm-hub",
+      "ip": "10.0.1.4",
+      "listens": [
+       22
+      ]
+     }
+    ],
+    "peerings": [
+     {
+      "from": "vnet-hub",
+      "to": "vnet-web"
+     },
+     {
+      "from": "vnet-web",
+      "to": "vnet-hub"
+     },
+     {
+      "from": "vnet-hub",
+      "to": "vnet-db"
+     },
+     {
+      "from": "vnet-db",
+      "to": "vnet-hub"
+     }
+    ],
+    "nsgs": {
+     "nsg-web": [
+      {
+       "p": 100,
+       "n": "allow-8080",
+       "dir": "in",
+       "act": "Allow",
+       "proto": "Tcp",
+       "src": "*",
+       "dst": "*",
+       "port": "8080"
+      }
+     ]
+    }
+   },
+   "flows": [
+    {
+     "from": "vm-hub",
+     "to": "vm-web",
+     "port": 8080,
+     "at": "app"
+    },
+    {
+     "from": "vm-hub",
+     "to": "vm-web",
+     "port": 443,
+     "at": "ok"
+    }
+   ],
+   "why": "An NSG rule opens a path; something must still listen on the port. Port 443 is covered by the default AllowVnetInBound rule, which includes peered networks.",
+   "hint": "Which ports does the VM listen on?",
+   "dia": {
+    "alt": "Hub and two spoke networks; each spoke is peered to the hub only.",
+    "n": [
+     {
+      "id": "hub",
+      "t": "vm-hub",
+      "s": "10.0.1.4",
+      "c": 1,
+      "r": 0,
+      "g": "vnet-hub"
+     },
+     {
+      "id": "web",
+      "t": "vm-web",
+      "s": "10.1.1.4",
+      "c": 0,
+      "r": 1,
+      "g": "vnet-web"
+     },
+     {
+      "id": "db",
+      "t": "vm-db",
+      "s": "10.2.1.4",
+      "c": 2,
+      "r": 1,
+      "g": "vnet-db"
+     }
+    ],
+    "l": [
+     [
+      "web",
+      "hub",
+      "peered"
+     ],
+     [
+      "db",
+      "hub",
+      "peered"
+     ]
+    ]
+   },
+   "trouble": true
+  },
+  {
+   "id": "ex-net-04",
+   "kind": "net",
+   "ch": 19,
+   "obj": "4.1.5",
+   "title": "A route to nowhere",
+   "task": "snet-web has a route table with 10.0.0.0/16 next hop None.",
+   "topo": {
+    "vnets": [
+     {
+      "n": "vnet-hub",
+      "space": [
+       "10.0.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-fw",
+        "p": "10.0.1.0/24"
+       }
+      ]
+     },
+     {
+      "n": "vnet-web",
+      "space": [
+       "10.1.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-web",
+        "p": "10.1.1.0/24",
+        "rt": "rt-web"
+       }
+      ]
+     },
+     {
+      "n": "vnet-db",
+      "space": [
+       "10.2.0.0/16"
+      ],
+      "subnets": [
+       {
+        "n": "snet-db",
+        "p": "10.2.1.0/24",
+        "nsg": "nsg-db"
+       }
+      ]
+     }
+    ],
+    "nics": [
+     {
+      "vm": "vm-web",
+      "ip": "10.1.1.4",
+      "listens": [
+       80,
+       443
+      ]
+     },
+     {
+      "vm": "vm-db",
+      "ip": "10.2.1.4",
+      "listens": [
+       1433
+      ]
+     },
+     {
+      "vm": "vm-hub",
+      "ip": "10.0.1.4",
+      "listens": [
+       22
+      ]
+     }
+    ],
+    "peerings": [
+     {
+      "from": "vnet-hub",
+      "to": "vnet-web"
+     },
+     {
+      "from": "vnet-web",
+      "to": "vnet-hub"
+     },
+     {
+      "from": "vnet-hub",
+      "to": "vnet-db"
+     },
+     {
+      "from": "vnet-db",
+      "to": "vnet-hub"
+     }
+    ],
+    "rts": {
+     "rt-web": [
+      {
+       "p": "10.0.0.0/16",
+       "hop": "None"
+      }
+     ]
+    }
+   },
+   "flows": [
+    {
+     "from": "vm-web",
+     "to": "vm-hub",
+     "port": 22,
+     "at": "route"
+    },
+    {
+     "from": "vm-db",
+     "to": "vm-hub",
+     "port": 22,
+     "at": "ok"
+    }
+   ],
+   "why": "A user-defined route beats the peering system route for the same prefix, so vm-web's packets are dropped. vm-db uses a different subnet.",
+   "hint": "Check the next hop for 10.0.0.0/16 on each subnet.",
+   "dia": {
+    "alt": "Hub and two spoke networks; each spoke is peered to the hub only.",
+    "n": [
+     {
+      "id": "hub",
+      "t": "vm-hub",
+      "s": "10.0.1.4",
+      "c": 1,
+      "r": 0,
+      "g": "vnet-hub"
+     },
+     {
+      "id": "web",
+      "t": "vm-web",
+      "s": "10.1.1.4",
+      "c": 0,
+      "r": 1,
+      "g": "vnet-web"
+     },
+     {
+      "id": "db",
+      "t": "vm-db",
+      "s": "10.2.1.4",
+      "c": 2,
+      "r": 1,
+      "g": "vnet-db"
+     }
+    ],
+    "l": [
+     [
+      "web",
+      "hub",
+      "peered"
+     ],
+     [
+      "db",
+      "hub",
+      "peered"
+     ]
+    ]
+   },
+   "trouble": true
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "items": [
+  {
+   "id": "ex-cli-01",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "3.2.4",
+   "title": "Deallocate a VM",
+   "task": "Stop VM vm1 in resource group rg-web so that compute billing stops.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az vm deallocate",
+     "req": {
+      "--resource-group|-g": "rg-web",
+      "--name|-n": "vm1"
+     },
+     "opt": [
+      "--no-wait"
+     ]
+    }
+   ],
+   "sol": "az vm deallocate -g rg-web -n vm1",
+   "out": "(no output; the VM state becomes 'VM deallocated')",
+   "why": "'az vm stop' powers the guest off but keeps the hardware allocated, so compute is still billed.",
+   "hint": "The verb is not 'stop'.",
+   "start": "az vm stop -g rg-web -n vm1",
+   "trouble": true
+  },
+  {
+   "id": "ex-cli-02",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "1.2.2",
+   "title": "Assign a role at a resource group",
+   "task": "Give dana@contoso.com the Reader role on resource group rg-data only. Use the resource group scope /subscriptions/SUB/resourceGroups/rg-data.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az role assignment create",
+     "req": {
+      "--assignee": "dana@contoso.com",
+      "--role": "Reader",
+      "--scope": "/subscriptions/SUB/resourceGroups/rg-data"
+     }
+    }
+   ],
+   "sol": "az role assignment create --assignee dana@contoso.com --role Reader --scope /subscriptions/SUB/resourceGroups/rg-data",
+   "out": "{ \"roleDefinitionName\": \"Reader\", \"scope\": \"/subscriptions/SUB/resourceGroups/rg-data\" }",
+   "why": "An assignment is a principal, a role and a scope. The scope limits it to rg-data.",
+   "hint": "az role assignment create needs three parameters."
+  },
+  {
+   "id": "ex-cli-03",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "2.2.1",
+   "title": "Create a storage account",
+   "task": "Create storage account stcontoso104 in rg-data, region westeurope, with geo-redundant replication.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az storage account create",
+     "req": {
+      "--name|-n": "stcontoso104",
+      "--resource-group|-g": "rg-data",
+      "--location|-l": "westeurope",
+      "--sku": "Standard_GRS"
+     },
+     "opt": [
+      "--kind"
+     ]
+    }
+   ],
+   "sol": "az storage account create -n stcontoso104 -g rg-data -l westeurope --sku Standard_GRS",
+   "out": "{ \"name\": \"stcontoso104\", \"sku\": { \"name\": \"Standard_GRS\" } }",
+   "why": "The redundancy is part of the SKU name.",
+   "hint": "Redundancy is set with --sku."
+  },
+  {
+   "id": "ex-cli-04",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "2.1.4",
+   "title": "Rotate a storage key",
+   "task": "Regenerate key1 of storage account stcontoso104 in rg-data.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az storage account keys renew",
+     "req": {
+      "--account-name|-n": "stcontoso104",
+      "--resource-group|-g": "rg-data",
+      "--key": "/primary|key1/"
+     }
+    }
+   ],
+   "sol": "az storage account keys renew -n stcontoso104 -g rg-data --key primary",
+   "out": "[ { \"keyName\": \"key1\", ... } ]",
+   "why": "Move applications to key2 first, then renew key1.",
+   "hint": "It is under 'az storage account keys'."
+  },
+  {
+   "id": "ex-cli-05",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "3.2.1",
+   "title": "List VMs with PowerShell",
+   "task": "List the virtual machines of resource group rg-web, including their power state.",
+   "shell": "ps",
+   "accept": [
+    {
+     "cmd": "Get-AzVM",
+     "req": {
+      "-ResourceGroupName": "rg-web",
+      "-Status": ""
+     }
+    }
+   ],
+   "sol": "Get-AzVM -ResourceGroupName rg-web -Status",
+   "out": "Name  PowerState\nvm1   VM running",
+   "why": "Without -Status the power state is not returned.",
+   "hint": "There is a switch for the runtime state."
+  },
+  {
+   "id": "ex-cli-06",
+   "kind": "cmd",
+   "ch": 17,
+   "obj": "1.3.2",
+   "title": "Lock a resource group",
+   "task": "Protect resource group rg-data from deletion with a lock named lock-data.",
+   "shell": "ps",
+   "accept": [
+    {
+     "cmd": "New-AzResourceLock",
+     "req": {
+      "-LockName": "lock-data",
+      "-LockLevel": "CanNotDelete",
+      "-ResourceGroupName": "rg-data"
+     },
+     "opt": [
+      "-LockNotes"
+     ]
+    }
+   ],
+   "sol": "New-AzResourceLock -LockName lock-data -LockLevel CanNotDelete -ResourceGroupName rg-data",
+   "out": "Name      : lock-data\nProperties: @{level=CanNotDelete}",
+   "why": "CanNotDelete still allows changes; ReadOnly would block them too.",
+   "hint": "The lock level names the action that is blocked."
+  }
+ ]
+}

@@ -587,6 +587,35 @@ def check_re(src, where):
             P.err(where, "pattern %r does not compile: %s" % (src, e))
 
 
+# ====================================================================== exercises and syllabus
+def add_practice(d, pack, questions, study):
+    items = []
+    for f in sorted((d / "exercises").glob("*.json")):
+        items += (load_json(f) or {}).get("items", [])
+    pack["exercises"] = items
+    if (d / "kql_data.json").exists():
+        pack["kql"] = load_json(d / "kql_data.json")
+    src = d / "exam.json"
+    raw = (ROOT / "inbox" / "objectives.md")
+    if not raw.exists():
+        return
+    text = raw.read_text(encoding="utf-8")
+    m = re.search(r"Skills measured as of ([A-Za-z]+ \d+, \d{4})", text)
+    pack["syllabusDate"] = "as of " + m.group(1) if m else ""
+    by = {}
+    for i, q in enumerate((load_json(d / "questions.json") or {}).get("questions", [])):
+        by.setdefault(q.get("obj"), []).append(i)
+    out = []
+    for oid, name in re.findall(r"^- (\d\.\d\.\d) (.+?)(?: → .*)?$", text, re.M):
+        idx = by.get(oid, [])
+        secs = [questions[i]["s"] for i in idx]
+        top = max(set(secs), key=secs.count) if secs else None
+        ch = next((n for n, c in enumerate(study.get("chapters", [])) if top in c.get("sections", [])), -1)
+        out.append({"id": oid, "nm": name, "dom": int(oid[0]) - 1, "q": idx, "ch": ch,
+                    "ex": [x["id"] for x in items if x.get("obj") == oid]})
+    pack["syllabus"] = out
+
+
 # ====================================================================== roadmap
 # exam/roadmap.json: levels of tasks the page checks against the learner's own record.
 ROAD_TASKS = {
@@ -732,6 +761,7 @@ def main():
                               ensure_ascii=False, separators=(",", ":"))
         bankv = exam.get("bankVersion") or hashlib.sha1(identity.encode("utf-8")).hexdigest()[:10]
         pack = make_pack(exam, questions, extras, bankv)
+        add_practice(d, pack, questions, study)
         if roadmap:
             pack["roadmap"] = check_roadmap(roadmap, exam, questions, study)
 
@@ -769,7 +799,7 @@ def main():
         return
 
     page = ENGINE.read_text(encoding="utf-8")
-    page = page.replace("/*{src}*/", (ENGINE.parent / "src" / "scoring.js").read_text(encoding="utf-8"))
+    page = page.replace("/*{src}*/", "\n".join((ENGINE.parent / "src" / f).read_text(encoding="utf-8") for f in ("scoring.js", "cond.js", "net.js", "rbac.js", "cmd.js", "kql.js")))
     for k, v in fills.items():
         page = page.replace("{{%s}}" % k, html.escape(str(v), quote=True))
     left = re.findall(r"\{\{[a-zA-Z]+\}\}", page)

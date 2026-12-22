@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "id": "ex-kql-01",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Which VM stopped reporting?",
+   "task": "Show each Computer and its last heartbeat (column LastSeen), only for computers silent for more than 15 minutes.",
+   "sol": "Heartbeat | summarize LastSeen=max(TimeGenerated) by Computer | where LastSeen < ago(15m)",
+   "why": "summarize finds the latest record per computer; the filter must come after it.",
+   "hint": "summarize max(), then where."
+  },
+  {
+   "id": "ex-kql-02",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Average CPU per computer",
+   "task": "Average the '% Processor Time' counter per Computer.",
+   "sol": "Perf | where CounterName == \"% Processor Time\" | summarize avg(CounterValue) by Computer",
+   "why": "Filter the counter first, or different units are averaged together.",
+   "hint": "where on CounterName, then summarize by Computer."
+  },
+  {
+   "id": "ex-kql-03",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Fix the query",
+   "task": "This query should count failed requests (status 400 or higher) by AuthenticationType. Fix it.",
+   "sol": "StorageBlobLogs | where StatusCode >= 400 | summarize count() by AuthenticationType",
+   "why": "Column names are case-sensitive, and '==' or '>=' compare; '=' only assigns.",
+   "hint": "Check the column name's capital letters.",
+   "start": "StorageBlobLogs | where statuscode >= 400 | summarize count() by AuthenticationType",
+   "trouble": true
+  },
+  {
+   "id": "ex-kql-04",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Low disk space",
+   "task": "From the last hour of LogicalDisk data, show computers whose minimum CounterValue (column Free) is below 10.",
+   "sol": "Perf | where TimeGenerated > ago(1h) and ObjectName == \"LogicalDisk\" | summarize Free=min(CounterValue) by Computer | where Free < 10",
+   "why": "Restrict by time and object, aggregate, then filter the result.",
+   "hint": "ago(1h), min(), then where."
+  },
+  {
+   "id": "ex-kql-05",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Failed operations",
+   "task": "Show TimeGenerated, Caller and Resource for failed operations in AzureActivity.",
+   "sol": "AzureActivity | where ActivityStatusValue == \"Failure\" | project TimeGenerated, Caller, Resource",
+   "why": "project keeps only the columns you name.",
+   "hint": "ActivityStatusValue holds the result."
+  },
+  {
+   "id": "ex-kql-06",
+   "kind": "kql",
+   "ch": 23,
+   "obj": "5.1.3",
+   "title": "Fix the missing pipe",
+   "task": "This query should count the heartbeat rows of vm-web-01. Fix it.",
+   "sol": "Heartbeat | where Computer == \"vm-web-01\" | count",
+   "why": "Every operator is separated by a pipe.",
+   "hint": "Look between the table name and the operator.",
+   "start": "Heartbeat where Computer == \"vm-web-01\" | count",
+   "trouble": true
+  }
+ ]
+}
