@@ -799,7 +799,7 @@ def main():
         return
 
     page = ENGINE.read_text(encoding="utf-8")
-    page = page.replace("/*{src}*/", "\n".join((ENGINE.parent / "src" / f).read_text(encoding="utf-8") for f in ("scoring.js", "cond.js", "net.js", "rbac.js", "cmd.js", "kql.js")))
+    page = page.replace("/*{src}*/", "\n".join((ENGINE.parent / "src" / f).read_text(encoding="utf-8") for f in ("scoring.js", "cond.js", "net.js", "rbac.js", "cmd.js", "kql.js", "readiness.js")))
     for k, v in fills.items():
         page = page.replace("{{%s}}" % k, html.escape(str(v), quote=True))
     left = re.findall(r"\{\{[a-zA-Z]+\}\}", page)

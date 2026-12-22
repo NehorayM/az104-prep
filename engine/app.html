@@ -2473,6 +2473,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
     </div>
     <div class="sechead">Domains</div>
     <div class="card" id="domList"></div>
+    <div class="sechead">How this number is built</div>
+    <div class="card" id="rdyWhy"></div>
     <div class="sechead">Today's plan</div>
     <div class="list" id="planList"></div>
     <div class="sechead">Mock exam</div>
@@ -2847,8 +2849,8 @@ let loaded=false;
 // records with a date in them.
 const P_COLLECTIONS={
   obj:['seen','secStats','upgrades','highs','inv','sr','study','papers','courses',
-       'login','day','quests','simSave','runs','examHist','road','ex'],
-  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog']
+       'login','day','quests','simSave','runs','examHist','road','ex','qa'],
+  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog','finals']
 };
 const P_NUMBERS=['xp','coins','answered','correct','streak','bestStreak','gamesPlayed',
                  'charge','bossesBeaten','gamesSinceBoss','skill','playMs','mocks',
@@ -3280,6 +3282,7 @@ function submitAnswer(){
   recordAnswer(q,ok);
 }
 function recordAnswer(q,ok){
+  qaNote(curQ,ok,studyMode||eliminated.size>0);
   P.answered++; P.seen[curQ]=1;
   const st=P.secStats[q.s]=P.secStats[q.s]||{a:0,c:0};
   const tierBefore=tierOf(q.s);
@@ -5166,21 +5169,38 @@ function domainStats(){
   });
 }
 
-// Readiness blends accuracy, coverage and how much of the bank you have seen.
-function readiness(){
-  const ds=domainStats();
-  let score=0, wsum=0;
-  ds.forEach(d=>{
-    const acc=d.a>=5?d.acc:0;
-    const dom=(acc*0.7+d.cov*0.3);
-    score+=dom*d.w; wsum+=d.w;
+// Readiness counts the FIRST unaided attempt at each question, practical work and unseen exams.
+// Repeats, XP, coins and opened chapters are not inputs. The sums are in engine/src/readiness.js.
+function qaNote(i,ok,assisted){ P.qa=P.qa||{}; P.qa[i]=qaAdd(P.qa[i],ok,assisted,Math.floor(Date.now()/864e5)); }
+// once: rebuild first attempts from the exams already kept, so earlier work is not lost
+function qaSeed(){
+  if(P.qaSeeded) return; P.qa=P.qa||{};
+  Object.values(P.examHist||{}).filter(e=>e&&Array.isArray(e.qs)).sort((a,b)=>(a.d0||a.at||0)-(b.d0||b.at||0)).forEach(e=>{
+    const day=Math.floor((Number(e.d0||e.at)||Date.now())/864e5);
+    e.qs.forEach((qi,i)=>{ const q=QS[qi], a=(e.ans||{})[i]; if(!q||!Array.isArray(a)||a.length<q.a.length||P.qa[qi]) return;
+      P.qa[qi]=qaAdd(null,qRight(q,a),e.mode==='practice',day); });
   });
-  let pct=Math.round((score/wsum)*100);
-  if(P.answered<40) pct=Math.round(pct*(P.answered/40));   // not enough evidence yet
-  pct=Math.max(0,Math.min(100,pct));
-  const band=pct>=80?'Exam ready':pct>=65?'Exam pace':pct>=45?'Getting there':pct>=20?'Building up':'Just starting';
-  const col=pct>=80?'var(--lime)':pct>=65?'var(--cyan)':pct>=45?'var(--gold)':'var(--red)';
-  return {pct,band,col,domains:ds};
+  P.qaSeeded=1;
+}
+function readiness(){
+  const exs=PACK.exercises||[], solved=x=>{ const r=(P.ex||{})[x.id]; return !!r&&!r.h; };
+  const core=exs.filter(x=>!x.trouble), tr=exs.filter(x=>x.trouble), need=Math.ceil(tr.length/2);
+  const rd=rdyCompute({doms:DOMAINS.map(d=>({id:d.id,w:d.w,short:d.short})), domOf:i=>QS[i]?qDom(i):null, lvlOf:i=>QD[i], qa:P.qa||{},
+    labs:{core:core.length,done:core.filter(solved).length}, trouble:{need,done:Math.min(need,tr.filter(solved).length)}, finals:P.finals||[]});
+  const pct=rd.pct;
+  const band=rd.ready?'Exam ready':pct>=65?'Exam pace':pct>=45?'Getting there':pct>=20?'Building up':'Just starting';
+  const col=rd.ready?'var(--lime)':pct>=65?'var(--cyan)':pct>=45?'var(--gold)':'var(--red)';
+  const domains=domainStats().map((d,k)=>{ const r=rd.domains[k]; return {...d, a:r.n, c:r.c, acc:r.acc, cov:r.cov}; });
+  return {pct,band,col,domains,rd};
+}
+function renderRdyWhy(){
+  const box=$('rdyWhy'); if(!box) return;
+  const rd=readiness().rd, P2=x=>Math.round(x*100)+'%';
+  box.innerHTML='<div class="ch-note">An internal estimate, not a Microsoft score and no promise of passing. It counts your <b>first</b> attempt at each question without help. Repeating a question does not raise it.</div>'+
+    rd.crit.map(c=>'<div class="minirow" style="margin-top:8px"><span class="ch-t" style="font-size:12.5px">'+(c.ok?'✅ ':'⬜ ')+esc(c.t)+'</span><span class="ch-s">'+esc(c.v)+'</span></div>').join('')+
+    '<div class="ch-note">Accuracy '+P2(rd.parts.accuracy)+' (45%) · coverage '+P2(rd.parts.coverage)+' (15%) · hands-on '+P2(rd.parts.labs)+' (15%) · unseen exams '+P2(rd.parts.finals)+' (25%)'+
+    (rd.cap?'<br>Held at '+rd.cap[0]+'% because '+esc(rd.cap[1])+'.':'')+'<br>Confidence: '+rd.confidence+' · first attempts '+rd.first.c+'/'+rd.first.n+' · repeats '+rd.repeat.c+'/'+rd.repeat.n+
+    '<br>An “unseen exam” is a numbered paper taken in Simulation when at least 8 of 10 questions were new to you.</div>';
 }
 function logReadiness(){
   const r=readiness();
@@ -6781,6 +6801,11 @@ function simSubmit(auto){
   const cont=!!sim.cont, base=sim.base||{blank:{},pct:0,passed:0};
   let correct=0, gain=0, full=0; const byDom=Object.fromEntries(DOMAINS.map(d=>[d.id,[0,0]])); const missed=[], scored=[];
   const csv=[];
+  const freshN=sim.qs.filter(qi=>!(P.qa||{})[qi]).length;
+  if(!cont&&paper&&kind!=='mistakes'&&!isPractice()&&freshN>=sim.qs.length*.8){
+    const right=sim.qs.filter((qi,i)=>qRight(QS[qi],sim.ans[i])).length;
+    (P.finals=P.finals||[]).unshift({id:paper,acc:Math.round(right/sim.qs.length*100),first:true,d:dayKey()}); P.finals=P.finals.slice(0,40);
+  }
   sim.qs.forEach((qi,i)=>{
     const q=QS[qi], picked=new Set(sim.ans[i]||[]);
     const ok=q.a.length===picked.size&&q.a.every(a=>picked.has(a));
@@ -6803,7 +6828,7 @@ function simSubmit(auto){
       return;
     }
     if(picked.size<q.a.length) return;       // blank or partial: not an answer, so no progress
-    full++; P.seen[qi]=1;
+    full++; P.seen[qi]=1; qaNote(qi,ok,isPractice());
     st.a++; if(ok) st.c++; else if((P.wrong||[]).indexOf(qi)<0) (P.wrong=P.wrong||[]).push(qi);
     srSchedule(qi,ok);
   });
@@ -8850,6 +8875,7 @@ function openReadiness(){
   const r=readiness();
   $('readyPct2').textContent=r.pct+'%';
   $('readyBand2').textContent=r.band;
+  renderRdyWhy();
   const d=examDaysLeft(), pace=dailyPace();
   $('readyDays2').textContent=d===null?('Pick your exam date below · '+plural(pace.remaining,'question')+' unseen')
     :d<0?'Your exam date has passed — pick a new one below'
@@ -9791,6 +9817,9 @@ function mergeProfiles(a,b,opts){
   }
   out.ex=Object.assign({},b.ex||{},a.ex||{});
   Object.entries(b.ex||{}).forEach(([k,v])=>{ if(v&&!v.h) out.ex[k]=v; });
+  out.qa={}; new Set([...Object.keys(a.qa||{}),...Object.keys(b.qa||{})]).forEach(k=>out.qa[k]=qaMerge((a.qa||{})[k],(b.qa||{})[k]));
+  if(a.qaSeeded||b.qaSeeded) out.qaSeeded=1;
+  uniteLog('finals',40,true);
   uniteLog('examLog',20,true);
   uniteLog('mockLog',15,true);
   { // readiness history: one point per day, ascending
@@ -12214,7 +12243,7 @@ sizeCanvas(); refreshTop(); renderHome(); syncLifeCosts(); renderDaily(); render
 renderDiff(); renderCharge(); renderQuests(); renderChest(); renderResume();
 renderGoals(); renderWeek(); renderTomorrow(); renderReadiness(); renderSkill(); renderPath();
 startClock(); renderClock(); renderTimer();
-loadProfile().then(()=>{ syncLifeCosts(); applyTheme(P.theme||'neon'); renderDaily(); renderInv();
+loadProfile().then(()=>{ qaSeed(); syncLifeCosts(); applyTheme(P.theme||'neon'); renderDaily(); renderInv();
   applyFS(); syncNav(); renderDiff(); renderCharge(); renderQuests(); renderChest(); renderResume();
 renderGoals(); renderWeek(); renderTomorrow(); renderReadiness(); renderPath();
   // A refresh should put you back where you were. Everything was already being saved — the
@@ -12298,7 +12327,7 @@ if(TEST){
     clockEnsure, get clockIv(){return clockIv;},
     get simQIv(){return simQIv;},
     get simQLeft(){return simQLeft;},
-    SIM_LEN, SIM_MIN, SIM_PASS, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
+    SIM_LEN, SIM_MIN, SIM_PASS, qaSeed, qaNote, renderRdyWhy, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
     PAPER_LEN, PAPER_MIN, PAPER_COUNT, paperQs, startPaper, renderPapers, paperRec,
     EXAM_CHEER, examCheer, BANK_STATS, renderBankStats,
     EXPLAIN_PAPERS, simTeaches, simReveal, simRevealed, simScore, simPaintRevealed,
