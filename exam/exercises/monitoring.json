@@ -1,0 +1,134 @@
+{
+ "items": [
+  {
+   "id": "ex-mon-01",
+   "kind": "cmd",
+   "ch": 23,
+   "obj": "5.1.2",
+   "title": "Create a Log Analytics workspace",
+   "task": "Create workspace law-prod in resource group rg-mon, region westeurope, with Azure PowerShell.",
+   "why": "Diagnostic settings and data collection rules need a workspace to send logs to.",
+   "hint": "The module calls it an operational insights workspace.",
+   "shell": "ps",
+   "accept": [
+    {
+     "cmd": "New-AzOperationalInsightsWorkspace",
+     "req": {
+      "-ResourceGroupName": "rg-mon",
+      "-Name": "law-prod",
+      "-Location": "westeurope"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "New-AzOperationalInsightsWorkspace -ResourceGroupName rg-mon -Name law-prod -Location westeurope",
+   "out": "Name              : law-prod\nProvisioningState : Succeeded"
+  },
+  {
+   "id": "ex-mon-02",
+   "kind": "cmd",
+   "ch": 23,
+   "obj": "5.1.4",
+   "title": "Create an action group",
+   "task": "Create action group ag-ops in rg-mon that emails ops@contoso.com. Name the email receiver ops.",
+   "why": "An action group says who is told and what runs. Alert rules point at it.",
+   "hint": "--action takes three values: type, name, address.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az monitor action-group create",
+     "req": {
+      "--name|-n": "ag-ops",
+      "--resource-group|-g": "rg-mon",
+      "--action|-a": "email ops ops@contoso.com"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az monitor action-group create -n ag-ops -g rg-mon --action email ops ops@contoso.com",
+   "out": "{ \"name\": \"ag-ops\", \"enabled\": true }"
+  },
+  {
+   "id": "ex-mon-03",
+   "kind": "mc",
+   "ch": 23,
+   "obj": "5.1.1",
+   "title": "Read the metric",
+   "task": "A VM's CPU chart shows Average 30% and Max 100% for the last hour. Users report short freezes. What do you conclude?",
+   "why": "An average hides short peaks. Max shows the CPU did reach 100%.",
+   "hint": "What does an average hide?",
+   "o": [
+    "Short CPU spikes are hidden by the average",
+    "The CPU was never busy during that hour",
+    "The metric is wrong and should be deleted",
+    "The VM has too much memory for its load"
+   ],
+   "a": 0,
+   "trouble": true
+  },
+  {
+   "id": "ex-mon-04",
+   "kind": "mc",
+   "ch": 23,
+   "obj": "5.1.4",
+   "title": "Silence a maintenance window",
+   "task": "Alerts fire as expected during Saturday maintenance, but nobody should be notified then. What do you use?",
+   "why": "An alert processing rule can remove action groups on a schedule. The alerts are still recorded.",
+   "hint": "Change what happens to fired alerts, not the alert rules.",
+   "o": [
+    "An alert processing rule with a schedule",
+    "Deleting every alert rule each Friday",
+    "A CanNotDelete lock on the action group",
+    "A higher severity on all alert rules"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-mon-05",
+   "kind": "mc",
+   "ch": 23,
+   "obj": "5.1.6",
+   "title": "Pick the tool",
+   "task": "You must see, over several days, when latency from a VM to a database endpoint gets worse. Which tool?",
+   "why": "Connection monitor tests continuously and keeps the history. The others are one-off checks.",
+   "hint": "One-off check or continuous test?",
+   "o": [
+    "Connection monitor in Network Watcher",
+    "IP flow verify in Network Watcher",
+    "Next hop in Network Watcher",
+    "Effective security rules on the NIC"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-mon-06",
+   "kind": "mc",
+   "ch": 23,
+   "obj": "5.1.5",
+   "title": "VM shows no guest data",
+   "task": "VM insights is empty for one VM, although its platform CPU metric is visible. What is most likely missing?",
+   "why": "Platform metrics come from the host. Guest data needs the Azure Monitor Agent and a data collection rule.",
+   "hint": "Which data comes from inside the guest?",
+   "o": [
+    "The Azure Monitor Agent and a data collection rule",
+    "A public IP address on the network interface card",
+    "A Recovery Services vault in the same region",
+    "A diagnostic setting on the subscription itself"
+   ],
+   "a": 0,
+   "trouble": true
+  },
+  {
+   "id": "ex-mon-07",
+   "kind": "num",
+   "ch": 23,
+   "obj": "5.1.1",
+   "title": "How long are metrics kept?",
+   "task": "For how many days does Azure Monitor keep platform metrics?",
+   "why": "Platform metrics are kept for 93 days.",
+   "hint": "A little over three months.",
+   "q": "Days",
+   "ans": 93
+  }
+ ]
+}

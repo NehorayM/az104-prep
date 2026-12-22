@@ -1,0 +1,136 @@
+{
+ "items": [
+  {
+   "id": "ex-iac-01",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.2",
+   "title": "ARM: change the redundancy",
+   "task": "Edit the template so the storage account is zone-redundant.",
+   "why": "Redundancy is the sku name.",
+   "hint": "Look at sku.name.",
+   "lang": "arm",
+   "start": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"westeurope\",\n      \"sku\": { \"name\": \"Standard_LRS\" },\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "sol": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"westeurope\",\n      \"sku\": { \"name\": \"Standard_ZRS\" },\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "checks": [
+    {
+     "re": "\"name\":\\s*\"Standard_ZRS\"",
+     "msg": "The account is not zone-redundant yet.",
+     "not": false
+    }
+   ]
+  },
+  {
+   "id": "ex-iac-02",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.2",
+   "title": "ARM: stop hard-coding the region",
+   "task": "Make the resource use the region of the resource group it is deployed to.",
+   "why": "A template function reads the group's region, so the same file works anywhere.",
+   "hint": "resourceGroup() has a property for this.",
+   "lang": "arm",
+   "start": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"westeurope\",\n      \"sku\": { \"name\": \"Standard_LRS\" },\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "sol": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"[resourceGroup().location]\",\n      \"sku\": { \"name\": \"Standard_LRS\" },\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "checks": [
+    {
+     "re": "\"location\":\\s*\"\\[resourceGroup\\(\\)\\.location\\]\"",
+     "msg": "The location is still not taken from the resource group.",
+     "not": false
+    }
+   ]
+  },
+  {
+   "id": "ex-iac-03",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.1",
+   "title": "ARM: repair the broken file",
+   "task": "The deployment fails before it starts. Fix the file.",
+   "why": "A missing comma made the JSON invalid.",
+   "hint": "Read the lines around sku.",
+   "lang": "arm",
+   "trouble": true,
+   "start": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"westeurope\",\n      \"sku\": { \"name\": \"Standard_LRS\" }\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "sol": "{\n  \"$schema\": \"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#\",\n  \"contentVersion\": \"1.0.0.0\",\n  \"resources\": [\n    {\n      \"type\": \"Microsoft.Storage/storageAccounts\",\n      \"apiVersion\": \"2023-01-01\",\n      \"name\": \"stcontoso104\",\n      \"location\": \"westeurope\",\n      \"sku\": { \"name\": \"Standard_LRS\" },\n      \"kind\": \"StorageV2\"\n    }\n  ]\n}",
+   "checks": [
+    {
+     "re": "\"sku\":\\s*\\{[^}]*\\},",
+     "msg": "The JSON is still broken.",
+     "not": false
+    }
+   ]
+  },
+  {
+   "id": "ex-iac-04",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.3",
+   "title": "Bicep: add a parameter",
+   "task": "The SKU must be chosen at deployment time: add a string parameter skuName (default Standard_LRS) and use it in the sku.",
+   "why": "A parameter with a default can be overridden per deployment.",
+   "hint": "param name type = default",
+   "lang": "bicep",
+   "start": "param location string = resourceGroup().location\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\n",
+   "sol": "param location string = resourceGroup().location\nparam skuName string = 'Standard_LRS'\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: location\n  sku: { name: skuName }\n  kind: 'StorageV2'\n}\n",
+   "checks": [
+    {
+     "re": "^param\\s+skuName\\s+string\\s*=\\s*'Standard_LRS'",
+     "msg": "There is no skuName parameter with that default.",
+     "not": false
+    },
+    {
+     "re": "sku:\\s*\\{\\s*name:\\s*skuName",
+     "msg": "The sku does not use the parameter.",
+     "not": false
+    }
+   ]
+  },
+  {
+   "id": "ex-iac-05",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.3",
+   "title": "Bicep: add an output",
+   "task": "Return the storage account's resource ID as an output called storageId.",
+   "why": "An output gives the caller a value from the deployment. st.id uses the symbolic name.",
+   "hint": "output name type = value",
+   "lang": "bicep",
+   "start": "param location string = resourceGroup().location\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\n",
+   "sol": "param location string = resourceGroup().location\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\noutput storageId string = st.id\n",
+   "checks": [
+    {
+     "re": "^output\\s+storageId\\s+string\\s*=\\s*st\\.id",
+     "msg": "The output is missing or wrong.",
+     "not": false
+    }
+   ]
+  },
+  {
+   "id": "ex-iac-06",
+   "kind": "tpl",
+   "ch": 18,
+   "obj": "3.1.1",
+   "title": "Bicep: fix the reference",
+   "task": "The build reports that 'locaton' does not exist. Fix it.",
+   "why": "The property used a name that was never declared.",
+   "hint": "Compare the parameter name with the one used.",
+   "lang": "bicep",
+   "trouble": true,
+   "start": "param location string = resourceGroup().location\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: locaton\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\n",
+   "sol": "param location string = resourceGroup().location\n\nresource st 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'stcontoso104'\n  location: location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\n",
+   "checks": [
+    {
+     "re": "locaton",
+     "msg": "The misspelled name is still there.",
+     "not": true
+    },
+    {
+     "re": "^\\s*location:\\s*location\\s*$",
+     "msg": "The resource does not use the parameter.",
+     "not": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "id": "ex-bk-01",
+   "kind": "cmd",
+   "ch": 24,
+   "obj": "5.2.1",
+   "title": "Create a Recovery Services vault",
+   "task": "Create vault rsv-prod in rg-backup, region westeurope.",
+   "why": "The vault must be in the same region as the VMs it protects.",
+   "hint": "az backup vault",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az backup vault create",
+     "req": {
+      "--name|-n": "rsv-prod",
+      "--resource-group|-g": "rg-backup",
+      "--location|-l": "westeurope"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az backup vault create -n rsv-prod -g rg-backup -l westeurope",
+   "out": "{ \"name\": \"rsv-prod\", \"location\": \"westeurope\" }"
+  },
+  {
+   "id": "ex-bk-02",
+   "kind": "cmd",
+   "ch": 24,
+   "obj": "5.2.4",
+   "title": "Protect a VM",
+   "task": "Enable backup for VM vm1 in vault rsv-prod (resource group rg-backup) using the policy DefaultPolicy.",
+   "why": "Enabling protection links the VM to a vault and a policy. The first backup still has to run.",
+   "hint": "az backup protection",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az backup protection enable-for-vm",
+     "req": {
+      "--resource-group|-g": "rg-backup",
+      "--vault-name|-v": "rsv-prod",
+      "--vm": "vm1",
+      "--policy-name|-p": "DefaultPolicy"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az backup protection enable-for-vm -g rg-backup -v rsv-prod --vm vm1 --policy-name DefaultPolicy",
+   "out": "ConfigureBackup  Completed"
+  },
+  {
+   "id": "ex-bk-03",
+   "kind": "mc",
+   "ch": 24,
+   "obj": "5.2.2",
+   "title": "Which vault?",
+   "task": "You must back up Azure managed disks with Azure Backup. Which vault do you create?",
+   "why": "Azure managed disks are a Backup vault workload. Azure VMs use a Recovery Services vault.",
+   "hint": "Disks and blobs use the newer vault type.",
+   "o": [
+    "A Backup vault",
+    "A Recovery Services vault",
+    "A Key Vault with soft delete",
+    "A storage account container"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-bk-04",
+   "kind": "mc",
+   "ch": 24,
+   "obj": "5.2.4",
+   "title": "Get one file back",
+   "task": "A user deleted one file on a VM yesterday. The VM itself is fine. What is the fastest restore?",
+   "why": "File Recovery mounts a recovery point so you copy just the files you need.",
+   "hint": "No need to build a new VM or replace disks.",
+   "o": [
+    "Use File Recovery from a recovery point",
+    "Restore the whole virtual machine again",
+    "Replace the VM's existing disks in place",
+    "Run a test failover to the paired region"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-bk-05",
+   "kind": "mc",
+   "ch": 24,
+   "obj": "5.2.6",
+   "title": "After the failover",
+   "task": "You failed over to the secondary region and checked that the VM works. You now want replication back toward the primary region. What do you do?",
+   "why": "Commit accepts the recovery point; re-protect starts replication in the opposite direction.",
+   "hint": "Two actions, in order.",
+   "o": [
+    "Commit the failover, then re-protect",
+    "Run a test failover, then clean it up",
+    "Delete replication, then start a backup",
+    "Restore the VM from the latest backup"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-bk-06",
+   "kind": "num",
+   "ch": 24,
+   "obj": "5.2.3",
+   "title": "Count recovery points",
+   "task": "A policy takes one backup a day and keeps daily points for 30 days. After running for 90 days, how many daily recovery points are kept? (No weekly, monthly or yearly retention.)",
+   "why": "Older points expire, so only the last 30 remain.",
+   "hint": "Retention, not total backups taken.",
+   "q": "Recovery points",
+   "ans": 30
+  }
+ ]
+}

@@ -305,6 +305,7 @@ h2.head{font-size:18px;font-weight:650;letter-spacing:.2px;margin-bottom:4px}
 .stuo.ok{border-color:var(--lime);background:color-mix(in srgb, var(--lime) 11%, transparent)}
 .stuo.no{border-color:var(--red);background:color-mix(in srgb, var(--red) 11%, transparent)}
 .stuo:disabled{cursor:default}
+.stuo.sel{border-color:var(--cyan);background:color-mix(in srgb, var(--cyan) 14%, transparent)}
 .stufeed{font-size:12px;margin-top:4px;color:var(--dim)}
 .stuqhead{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;margin-bottom:4px}
 .stuqinfo{font-size:12.5px;color:var(--dim);margin-bottom:4px}
@@ -12072,7 +12073,12 @@ const LEARN_T={
 // LEARN:JS:END 
 // ================= HANDS-ON EXERCISES & SYLLABUS =================
 const EXS=PACK.exercises||[], KQD=PACK.kql||null, SYL=PACK.syllabus||[];
-const EX_KIND={cmd:'Command line',kql:'KQL',net:'Network faults',rbac:'Effective access'};
+const EX_KIND={cmd:'Command line',kql:'KQL',net:'Network faults',rbac:'Effective access',tpl:'ARM and Bicep',num:'Calculations',mc:'Read and decide'};
+function tplCheck(x,src){
+  if(x.lang==='arm'){ try{ JSON.parse(src); }catch(e){ return 'This is not valid JSON: '+e.message; } }
+  const f=x.checks.find(c=>new RegExp(c.re,'im').test(src)===!!c.not);
+  return f?f.msg:'';
+}
 const NET_WHY={ok:'Arrives',nsg:'Blocked by an NSG rule',route:'Dropped by routing',peering:'No peering path',dns:'Name resolution fails',app:'Nothing listens on the port',egress:'No outbound path',publicip:'No public IP'};
 const exRec=id=>(P.ex||{})[id]||null;
 function exMark(id,helped){ P.ex=P.ex||{}; const o=P.ex[id]; if(o&&!o.h) return; P.ex[id]={d:dayKey(),h:helped?1:0}; saveProfile(); }
@@ -12118,6 +12124,19 @@ function exShow(x){
     check=()=>{ try{ const r=kqlRun(i.value,KQD); out.innerHTML='<div class="meta">'+r.rows.length+' rows'+(r.rows.length>12?' (first 12)':'')+'</div>'+exTable(r.cols,r.rows.slice(0,12));
         done(kqlSame(r,kqlRun(x.sol,KQD),x.ordered),'The query runs, but the result differs from what was asked.'); }
       catch(e){ out.innerHTML=''; done(false,e.message); } };
+  } else if(x.kind==='tpl'){
+    const i=el('textarea'); i.spellcheck=false; i.value=x.start; i.rows=Math.min(24,x.start.split('\n').length+2); i.setAttribute('aria-label',x.lang==='arm'?'ARM template':'Bicep file'); b.appendChild(i);
+    check=()=>{ const m=tplCheck(x,i.value); done(!m,m); };
+  } else if(x.kind==='num'){
+    const i=el('input',null,'exin'); i.inputMode='decimal'; i.setAttribute('aria-label',x.q); i.placeholder=x.q; b.appendChild(i);
+    check=()=>{ const v=Number(i.value.trim()); done(i.value.trim()!==''&&Math.abs(v-x.ans)<=(x.tol||0),'Not that number.'); };
+    i.onkeydown=e=>{ if(e.key==='Enter') check(); };
+  } else if(x.kind==='mc'){
+    if(x.code) b.appendChild(el('pre',esc(x.code)));
+    let pick=-1; const box=el('div',null,'exz');
+    stuShuffle(x.o.length).forEach(k=>{ const o=el('button',esc(x.o[k]),'stuo'); o.dataset.i=k;
+      o.onclick=()=>{ pick=k; [...box.children].forEach(c=>c.classList.toggle('sel',c===o)); why.innerHTML=''; }; box.appendChild(o); });
+    b.appendChild(box); check=()=>done(pick===x.a,pick<0?'Choose an answer.':'Not this one. Try again, or use the hint.');
   } else {
     const asks=x.kind==='net'?x.flows:x.asks, sel=[];
     asks.forEach(q=>{ const row=el('div',null,'exq'); const v=el('select');
@@ -12134,7 +12153,7 @@ function exShow(x){
   const bar=el('div',null,'row'); const c=el('button','Check','btn'), h=el('button','Hint','btn ghost sm'), sh=el('button','Show solution','btn ghost sm');
   c.onclick=check; h.onclick=()=>{ if(!solved) helped=true; why.innerHTML='<div class="card">💡 '+esc(x.hint)+'</div>'; };
   sh.onclick=()=>{ if(!solved) helped=true;
-    const sol=x.sol||(x.flows?x.flows.map((q,k)=>'line '+(k+1)+': '+NET_WHY[q.at]):x.asks.map((q,k)=>'line '+(k+1)+': '+(q.ok?'Allowed':'Denied'))).join('\n');
+    const sol=x.sol||(x.kind==='num'?String(x.ans):x.kind==='mc'?x.o[x.a]:(x.flows?x.flows.map((q,k)=>'line '+(k+1)+': '+NET_WHY[q.at]):x.asks.map((q,k)=>'line '+(k+1)+': '+(q.ok?'Allowed':'Denied'))).join('\n'));
     why.innerHTML='<div class="card"><pre>'+esc(sol)+'</pre>'+esc(x.why)+'</div>'; };
   bar.appendChild(c); bar.appendChild(h); bar.appendChild(sh); b.appendChild(bar); b.appendChild(out); b.appendChild(why);
   const back=el('button','All exercises','btn ghost sm'); back.onclick=exList; b.appendChild(back);

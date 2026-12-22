@@ -1,0 +1,164 @@
+{
+ "items": [
+  {
+   "id": "ex-st-01",
+   "kind": "cmd",
+   "ch": 21,
+   "obj": "2.3.3",
+   "title": "Archive one blob",
+   "task": "Move blob old.zip in container backups of account stcontoso104 to the Archive tier. Sign in with Entra ID (--auth-mode login).",
+   "why": "The tier is set per blob. Reading it later needs rehydration first.",
+   "hint": "Look under az storage blob.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az storage blob set-tier",
+     "req": {
+      "--account-name": "stcontoso104",
+      "--container-name|-c": "backups",
+      "--name|-n": "old.zip",
+      "--tier": "Archive",
+      "--auth-mode": "login"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az storage blob set-tier --account-name stcontoso104 -c backups -n old.zip --tier Archive --auth-mode login",
+   "out": "(no output)"
+  },
+  {
+   "id": "ex-st-02",
+   "kind": "cmd",
+   "ch": 21,
+   "obj": "2.3.1",
+   "title": "Create a file share",
+   "task": "Create file share docs with a 100 GiB quota in storage account stcontoso104, resource group rg-data. Use the management-plane command.",
+   "why": "share-rm goes through Azure Resource Manager, so it needs no account key.",
+   "hint": "az storage share-rm",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az storage share-rm create",
+     "req": {
+      "--storage-account": "stcontoso104",
+      "--name|-n": "docs",
+      "--quota|-q": "100",
+      "--resource-group|-g": "rg-data"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az storage share-rm create --storage-account stcontoso104 -g rg-data -n docs --quota 100",
+   "out": "{ \"name\": \"docs\", \"shareQuota\": 100 }"
+  },
+  {
+   "id": "ex-st-03",
+   "kind": "cmd",
+   "ch": 21,
+   "obj": "2.1.1",
+   "title": "Close the storage firewall",
+   "task": "Make account stcontoso104 in rg-data refuse traffic by default.",
+   "why": "With the default action Deny, only the listed networks, IPs and exceptions get through.",
+   "hint": "It is a setting of the account itself: --default-action.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "az storage account update",
+     "req": {
+      "--name|-n": "stcontoso104",
+      "--resource-group|-g": "rg-data",
+      "--default-action": "Deny"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "az storage account update -n stcontoso104 -g rg-data --default-action Deny",
+   "out": "{ \"networkRuleSet\": { \"defaultAction\": \"Deny\" } }",
+   "start": "az storage account update -n stcontoso104 -g rg-data --default-action Allow",
+   "trouble": true
+  },
+  {
+   "id": "ex-st-04",
+   "kind": "cmd",
+   "ch": 21,
+   "obj": "2.2.5",
+   "title": "Upload a folder with AzCopy",
+   "task": "Copy the local folder ./photos, with everything in it, to https://stcontoso104.blob.core.windows.net/pics (you are already signed in with azcopy login).",
+   "why": "Without --recursive the contents of subfolders are not copied.",
+   "hint": "azcopy copy source destination, plus one switch.",
+   "shell": "cli",
+   "accept": [
+    {
+     "cmd": "azcopy copy ./photos https://stcontoso104.blob.core.windows.net/pics",
+     "req": {
+      "--recursive": "/|true/"
+     },
+     "opt": []
+    }
+   ],
+   "sol": "azcopy copy ./photos https://stcontoso104.blob.core.windows.net/pics --recursive",
+   "out": "Final Job Status: Completed"
+  },
+  {
+   "id": "ex-st-05",
+   "kind": "mc",
+   "ch": 21,
+   "obj": "2.3.6",
+   "title": "Read a lifecycle rule",
+   "task": "A blob under logs/ was last changed 45 days ago. What does the rule do to it today?",
+   "why": "45 days is past 30 (cool) and not past 90 (archive) or 365 (delete).",
+   "hint": "Compare 45 with each threshold.",
+   "code": "{ \"filters\": { \"prefixMatch\": [\"logs/\"] },\n  \"actions\": { \"baseBlob\": {\n    \"tierToCool\":    { \"daysAfterModificationGreaterThan\": 30 },\n    \"tierToArchive\": { \"daysAfterModificationGreaterThan\": 90 },\n    \"delete\":        { \"daysAfterModificationGreaterThan\": 365 } } } }",
+   "o": [
+    "It is moved to the Cool tier",
+    "It is moved to the Archive tier",
+    "It is deleted from the account",
+    "It stays where it is until day 90"
+   ],
+   "a": 0
+  },
+  {
+   "id": "ex-st-06",
+   "kind": "mc",
+   "ch": 21,
+   "obj": "2.1.2",
+   "title": "Why does the SAS fail?",
+   "task": "A client uploads with this SAS and gets 403. The clock is correct and the date is within range. What is wrong?",
+   "why": "sp=rl grants read and list only. An upload needs create or write.",
+   "hint": "Look at the permissions field.",
+   "code": "?sv=2025-01-05&sr=c&sp=rl&st=2026-12-01T00:00Z&se=2026-12-31T00:00Z&spr=https&sig=...",
+   "o": [
+    "The token has no write or create permission",
+    "The token is limited to a single blob",
+    "The token requires plain HTTP to work",
+    "The signature must be sent as a header"
+   ],
+   "a": 0,
+   "trouble": true
+  },
+  {
+   "id": "ex-st-07",
+   "kind": "num",
+   "ch": 21,
+   "obj": "2.3.4",
+   "title": "Soft delete window",
+   "task": "Blob soft delete is set to 14 days. A blob was deleted on 3 March. What is the last day in March you can still undelete it?",
+   "why": "14 days after 3 March is 17 March.",
+   "hint": "Add the retention to the deletion date.",
+   "q": "Day of March",
+   "ans": 17
+  },
+  {
+   "id": "ex-st-08",
+   "kind": "num",
+   "ch": 21,
+   "obj": "2.2.2",
+   "title": "Count the copies",
+   "task": "How many copies of your data does geo-redundant storage (GRS) keep in total?",
+   "why": "Three in the primary region and three in the secondary region.",
+   "hint": "LRS in two regions.",
+   "q": "Copies",
+   "ans": 6
+  }
+ ]
+}
