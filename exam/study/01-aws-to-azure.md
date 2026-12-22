@@ -82,7 +82,7 @@ Filtering uses **network security groups**: one rule list with allow and deny ru
 | DNS | Route 53 | Azure DNS (public and private zones) |
 | Layer 4 load balancer | NLB | Azure Load Balancer |
 
-There is no internet gateway. Outbound traffic leaves through a public IP on the NIC, a NAT gateway on the subnet, or a load balancer's outbound rules. Microsoft is retiring default outbound access, and subnets can be created as private subnets, so explicit egress matters.
+There is no internet gateway. Outbound traffic leaves through a public IP on the NIC, a NAT gateway on the subnet, or a load balancer's outbound rules. New virtual networks now default to private subnets without default outbound access, so configure egress explicitly.
 
 > **Must know:** to send traffic through a firewall VM you need a route table (next hop: virtual appliance), IP forwarding on the appliance's NIC, and, across peerings, Allow forwarded traffic.
 
