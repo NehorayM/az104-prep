@@ -15804,6 +15804,1621 @@
    "lvl": 2,
    "type": "single",
    "case": "A"
+  },
+  {
+   "s": 12,
+   "q": "You create a web app that must run in an existing App Service plan. What must match the plan?",
+   "o": [
+    [
+     "A",
+     "The resource group name"
+    ],
+    [
+     "B",
+     "The region and the operating system"
+    ],
+    [
+     "C",
+     "The runtime stack of the other apps"
+    ],
+    [
+     "D",
+     "The custom domain suffix"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "An app runs on the plan's instances, so it shares their region and operating system (B). A plan can host apps from other resource groups in the same region (A). Apps in one plan can use different runtimes (C). Domains are bound to each app, not to the plan (D).",
+   "x": "An app runs on the plan's instances, so it shares their region and operating system.",
+   "id": "v2-001",
+   "src": "authored",
+   "obj": "3.4.3",
+   "lvl": 1,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "Three small web apps run in one App Service plan with two instances. How are the instances used?",
+   "o": [
+    [
+     "A",
+     "All three apps run on both instances"
+    ],
+    [
+     "B",
+     "Each app gets one dedicated instance"
+    ],
+    [
+     "C",
+     "The first app gets both instances"
+    ],
+    [
+     "D",
+     "Each app needs two more instances"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "A plan's instances are shared by every app in it (A). Instances are not assigned to single apps (B). There is no priority by creation order (C). Adding an app adds no instances (D).",
+   "x": "A plan's instances are shared by every app in it.",
+   "id": "v2-002",
+   "src": "authored",
+   "obj": "3.4.3",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "A plan must support autoscale and deployment slots at the lowest cost. Which tier do you choose?",
+   "o": [
+    [
+     "A",
+     "Basic"
+    ],
+    [
+     "B",
+     "Free"
+    ],
+    [
+     "C",
+     "Shared"
+    ],
+    [
+     "D",
+     "Standard"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Standard is the lowest tier with both autoscale and slots (D). Basic scales only manually and has no slots (A). Free has neither slots nor scale-out (B). Shared has neither slots nor autoscale (C).",
+   "x": "Standard is the lowest tier with both autoscale and slots.",
+   "id": "v2-003",
+   "src": "authored",
+   "obj": "3.4.1",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "You must chart backup job trends across many vaults over several months. What do you configure first?",
+   "o": [
+    [
+     "A",
+     "A resource lock on every Recovery Services vault"
+    ],
+    [
+     "B",
+     "A second backup policy with longer retention"
+    ],
+    [
+     "C",
+     "Vault diagnostic settings that send to Log Analytics"
+    ],
+    [
+     "D",
+     "Cross Region Restore on each of the vaults"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Backup reports read their data from a Log Analytics workspace (C). A lock protects against deletion and collects nothing (A). Retention keeps recovery points, not report data (B). It restores data elsewhere and produces no reports (D).",
+   "x": "Backup reports read their data from a Log Analytics workspace.",
+   "id": "v2-004",
+   "src": "authored",
+   "obj": "5.2.7",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "The backup team must be emailed when a backup job fails. What do you use with the built-in Azure Monitor alerts?",
+   "o": [
+    [
+     "A",
+     "A budget alert on the vault's resource group"
+    ],
+    [
+     "B",
+     "An alert processing rule with an action group"
+    ],
+    [
+     "C",
+     "A diagnostic setting that targets a storage account"
+    ],
+    [
+     "D",
+     "An Azure Policy assignment with the Audit effect"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The built-in alerts are routed to an action group by an alert processing rule (B). Budgets react to cost, not to job results (A). It stores logs and sends no mail (C). Audit reports compliance, not job failures (D).",
+   "x": "The built-in alerts are routed to an action group by an alert processing rule.",
+   "id": "v2-005",
+   "src": "authored",
+   "obj": "5.2.7",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 23,
+   "q": "Which extra resource does Site Recovery use in the source region when it replicates an Azure VM?",
+   "o": [
+    [
+     "A",
+     "A cache storage account"
+    ],
+    [
+     "B",
+     "A NAT gateway on the source subnet"
+    ],
+    [
+     "C",
+     "A second Recovery Services vault"
+    ],
+    [
+     "D",
+     "A load balancer with a health probe"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Changes are written to a cache account before they are sent to the target (A). Outbound access is needed, but a NAT gateway is not required for it (B). One vault, outside the source region, is enough (C). Replication does not use a load balancer (D).",
+   "x": "Changes are written to a cache account before they are sent to the target.",
+   "id": "v2-006",
+   "src": "authored",
+   "obj": "5.2.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 23,
+   "q": "You want a yearly disaster recovery drill that does not affect production or ongoing replication. What do you run?",
+   "o": [
+    [
+     "A",
+     "A planned failover followed by a commit"
+    ],
+    [
+     "B",
+     "A failover, then disable replication"
+    ],
+    [
+     "C",
+     "A restore of the latest backup to new disks"
+    ],
+    [
+     "D",
+     "A test failover into an isolated virtual network"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "A test failover builds test VMs while replication continues (D). It moves the workload and affects production (A). That ends protection for the VM (B). It tests backup, not Site Recovery (C).",
+   "x": "A test failover builds test VMs while replication continues.",
+   "id": "v2-007",
+   "src": "authored",
+   "obj": "5.2.5",
+   "lvl": 3,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "Which workload is protected with a Backup vault rather than a Recovery Services vault?",
+   "o": [
+    [
+     "A",
+     "Azure virtual machines"
+    ],
+    [
+     "B",
+     "SQL Server running in an Azure VM"
+    ],
+    [
+     "C",
+     "Azure Blob Storage"
+    ],
+    [
+     "D",
+     "Azure file shares"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Blobs, managed disks and similar newer workloads use a Backup vault (C). VM backup uses a Recovery Services vault (A). It uses a Recovery Services vault (B). File share backup uses a Recovery Services vault (D).",
+   "x": "Blobs, managed disks and similar newer workloads use a Backup vault.",
+   "id": "v2-008",
+   "src": "authored",
+   "obj": "5.2.2",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "A Backup vault must back up managed disks. What must you grant before protection can be configured?",
+   "o": [
+    [
+     "A",
+     "Owner on the subscription to each disk"
+    ],
+    [
+     "B",
+     "Roles to the vault's managed identity"
+    ],
+    [
+     "C",
+     "A shared access signature for every disk"
+    ],
+    [
+     "D",
+     "Contributor to every user of the virtual machine"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The vault acts with its own identity, which needs rights on the disk and snapshot group (B). Disks do not receive role assignments to back themselves up (A). SAS is not how Azure Backup gets access to disks (C). Users' rights are not used by the backup job (D).",
+   "x": "The vault acts with its own identity, which needs rights on the disk and snapshot group.",
+   "id": "v2-009",
+   "src": "authored",
+   "obj": "5.2.2",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "A policy keeps daily points 7 days and weekly points 4 weeks. What happens to a Monday point, when weekly points are taken on Sunday, after 8 days?",
+   "o": [
+    [
+     "A",
+     "It has been removed"
+    ],
+    [
+     "B",
+     "It is kept for 4 weeks"
+    ],
+    [
+     "C",
+     "It is moved to the archive tier"
+    ],
+    [
+     "D",
+     "It is kept until the next Sunday"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "A daily point that is not also a weekly point expires after 7 days (A). Only the Sunday point gets weekly retention (B). Nothing in this policy archives points (C). Retention counts days, not the next weekly point (D).",
+   "x": "A daily point that is not also a weekly point expires after 7 days.",
+   "id": "v2-010",
+   "src": "authored",
+   "obj": "5.2.3",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 22,
+   "q": "You want a new Recovery Services vault to keep its data only in one region. When must you set the redundancy?",
+   "o": [
+    [
+     "A",
+     "After the first successful backup job"
+    ],
+    [
+     "B",
+     "When you create the first restore"
+    ],
+    [
+     "C",
+     "At any time from the vault properties"
+    ],
+    [
+     "D",
+     "Before the first item is protected"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Vault redundancy cannot be changed once items are protected (D). It is locked by then (A). Restores do not change vault settings (B). It can be changed only while the vault has no protected items (C).",
+   "x": "Vault redundancy cannot be changed once items are protected.",
+   "id": "v2-011",
+   "src": "authored",
+   "obj": "5.2.1",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You configure a custom backup for a web app. Where is the backup stored?",
+   "o": [
+    [
+     "A",
+     "In a Recovery Services vault"
+    ],
+    [
+     "B",
+     "In a deployment slot of the app"
+    ],
+    [
+     "C",
+     "In a storage account container"
+    ],
+    [
+     "D",
+     "In the App Service plan itself"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "A custom backup writes a zip file to a container you choose (C). App Service custom backup does not use that vault (A). A slot is a running copy, not a backup store (B). The plan provides compute, not backup storage (D).",
+   "x": "A custom backup writes a zip file to a container you choose.",
+   "id": "v2-012",
+   "src": "authored",
+   "obj": "3.4.6",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You restore a web app backup and want to check it before users see it. Where do you restore it?",
+   "o": [
+    [
+     "A",
+     "Over the production app"
+    ],
+    [
+     "B",
+     "To a deployment slot"
+    ],
+    [
+     "C",
+     "To the App Service plan"
+    ],
+    [
+     "D",
+     "Into a new storage container"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A slot can be tested and then swapped into production (B). Users would see the restored content at once (A). A plan is not a restore target for app content (C). That holds files but does not run the app (D).",
+   "x": "A slot can be tested and then swapped into production.",
+   "id": "v2-013",
+   "src": "authored",
+   "obj": "3.4.6",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "A slot swap caused errors in production. What is the fastest way back?",
+   "o": [
+    [
+     "A",
+     "Swap the two slots again"
+    ],
+    [
+     "B",
+     "Redeploy the old version from source control"
+    ],
+    [
+     "C",
+     "Restore yesterday's backup of the app"
+    ],
+    [
+     "D",
+     "Delete the staging slot"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "The previous production code is now in the other slot (A). It works but is slower (B). It is slower and may lose newer content (C). That removes the previous version (D).",
+   "x": "The previous production code is now in the other slot.",
+   "id": "v2-014",
+   "src": "authored",
+   "obj": "3.4.8",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You want to send 10 percent of live visitors to a new version before the swap. What do you use?",
+   "o": [
+    [
+     "A",
+     "A second App Service plan"
+    ],
+    [
+     "B",
+     "A custom domain on the slot"
+    ],
+    [
+     "C",
+     "Autoscale on the plan"
+    ],
+    [
+     "D",
+     "The slot's traffic percentage"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "App Service can route part of production traffic to a slot (D). A plan does not split traffic (A). It gives the slot its own address and splits nothing (B). It adds instances and does not choose a version (C).",
+   "x": "App Service can route part of production traffic to a slot.",
+   "id": "v2-015",
+   "src": "authored",
+   "obj": "3.4.8",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 4,
+   "q": "Which blobs does object replication copy?",
+   "o": [
+    [
+     "A",
+     "Page blobs used as VM disks"
+    ],
+    [
+     "B",
+     "Append blobs that hold logs"
+    ],
+    [
+     "C",
+     "Block blobs"
+    ],
+    [
+     "D",
+     "Files stored in an Azure file share"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Object replication supports block blobs only (C). Page blobs are not replicated (A). Append blobs are not replicated (B). Object replication is a Blob Storage feature (D).",
+   "x": "Object replication supports block blobs only.",
+   "id": "v2-016",
+   "src": "authored",
+   "obj": "2.2.3",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 4,
+   "q": "An object replication rule is in place, but a blob uploaded a second ago is not yet in the destination. Why?",
+   "o": [
+    [
+     "A",
+     "The destination must be in the same region"
+    ],
+    [
+     "B",
+     "Replication is asynchronous"
+    ],
+    [
+     "C",
+     "The destination container must be public"
+    ],
+    [
+     "D",
+     "The blob must first move to the Cool tier"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The copy happens after the write, with no instant guarantee (B). The accounts can be in different regions (A). No public access is needed (C). Replication does not require a tier change (D).",
+   "x": "The copy happens after the write, with no instant guarantee.",
+   "id": "v2-017",
+   "src": "authored",
+   "obj": "2.2.3",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 6,
+   "q": "Versioning is on. Someone overwrote a file with wrong content. How do you get the old content back?",
+   "o": [
+    [
+     "A",
+     "Promote the previous version"
+    ],
+    [
+     "B",
+     "Undelete it from container soft delete"
+    ],
+    [
+     "C",
+     "Rehydrate it from the archive tier"
+    ],
+    [
+     "D",
+     "Regenerate the storage account key"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "The older content is kept as a previous version that can be made current (A). The container was not deleted (B). It was overwritten, not archived (C). Keys do not restore data (D).",
+   "x": "The older content is kept as a previous version that can be made current.",
+   "id": "v2-018",
+   "src": "authored",
+   "obj": "2.3.7",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 6,
+   "q": "Versioning is on and a blob is deleted without naming a version. What happens?",
+   "o": [
+    [
+     "A",
+     "All of its versions are removed at once"
+    ],
+    [
+     "B",
+     "It is moved to the archive tier"
+    ],
+    [
+     "C",
+     "The delete request is refused"
+    ],
+    [
+     "D",
+     "It becomes a previous version"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "The current blob is kept as a previous version and no current version remains (D). Earlier versions stay (A). Delete does not change tiers (B). The delete succeeds (C).",
+   "x": "The current blob is kept as a previous version and no current version remains.",
+   "id": "v2-019",
+   "src": "authored",
+   "obj": "2.3.7",
+   "lvl": 3,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You need a free certificate for www.contoso.com on a web app, with automatic renewal. What do you use?",
+   "o": [
+    [
+     "A",
+     "A certificate you buy and upload as a PFX"
+    ],
+    [
+     "B",
+     "A self-signed certificate from Cloud Shell"
+    ],
+    [
+     "C",
+     "An App Service managed certificate"
+    ],
+    [
+     "D",
+     "A key pair stored as an app setting"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "It is free and renewed by the platform (C). It is not free and you renew it (A). Browsers do not trust it (B). App settings are not a certificate binding (D).",
+   "x": "It is free and renewed by the platform.",
+   "id": "v2-020",
+   "src": "authored",
+   "obj": "3.4.4",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You need one certificate that covers every subdomain of contoso.com on a web app. Which option works?",
+   "o": [
+    [
+     "A",
+     "Create an App Service managed certificate"
+    ],
+    [
+     "B",
+     "Import a wildcard certificate"
+    ],
+    [
+     "C",
+     "Turn on HTTPS Only"
+    ],
+    [
+     "D",
+     "Set the minimum TLS version to 1.2"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A wildcard certificate comes from a certificate authority or Key Vault and is imported (B). Managed certificates do not cover wildcards (A). It redirects traffic and provides no certificate (C). It sets protocol versions, not names (D).",
+   "x": "A wildcard certificate comes from a certificate authority or Key Vault and is imported.",
+   "id": "v2-021",
+   "src": "authored",
+   "obj": "3.4.4",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "Only your office IP range may reach a web app's public address. What do you configure?",
+   "o": [
+    [
+     "A",
+     "Access restrictions"
+    ],
+    [
+     "B",
+     "VNet integration"
+    ],
+    [
+     "C",
+     "A service endpoint on the office router"
+    ],
+    [
+     "D",
+     "An application setting"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Access restrictions filter inbound requests by address (A). It affects outbound traffic from the app (B). Service endpoints belong to Azure subnets (C). Settings do not filter traffic (D).",
+   "x": "Access restrictions filter inbound requests by address.",
+   "id": "v2-022",
+   "src": "authored",
+   "obj": "3.4.7",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You turn on VNet integration for a web app. What is true about the subnet you pick?",
+   "o": [
+    [
+     "A",
+     "It can also hold your virtual machines"
+    ],
+    [
+     "B",
+     "It must be named GatewaySubnet"
+    ],
+    [
+     "C",
+     "It must have a public IP prefix"
+    ],
+    [
+     "D",
+     "It is delegated to App Service"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Regional VNet integration uses a subnet delegated to Microsoft.Web/serverFarms (D). A delegated subnet is for the delegated service (A). That name is for VPN and ExpressRoute gateways (B). No public address is required (C).",
+   "x": "Regional VNet integration uses a subnet delegated to Microsoft.Web/serverFarms.",
+   "id": "v2-023",
+   "src": "authored",
+   "obj": "3.4.7",
+   "lvl": 3,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "You map www.contoso.com to a web app. Besides the CNAME, which record proves that you own the domain?",
+   "o": [
+    [
+     "A",
+     "An MX record for www"
+    ],
+    [
+     "B",
+     "An NS record for the app"
+    ],
+    [
+     "C",
+     "A TXT record named asuid.www"
+    ],
+    [
+     "D",
+     "A PTR record for the app"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "App Service checks the domain verification ID in that TXT record (C). MX records route mail (A). NS records delegate a zone (B). PTR is used for reverse lookups (D).",
+   "x": "App Service checks the domain verification ID in that TXT record.",
+   "id": "v2-024",
+   "src": "authored",
+   "obj": "3.4.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 12,
+   "q": "Which records point the apex contoso.com to a web app and verify ownership?",
+   "o": [
+    [
+     "A",
+     "A CNAME record and an MX record"
+    ],
+    [
+     "B",
+     "An A record and a TXT record"
+    ],
+    [
+     "C",
+     "Two CNAME records"
+    ],
+    [
+     "D",
+     "An NS record and a PTR record"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The apex takes an A record to the app's IP, plus the asuid TXT record (B). A CNAME is not allowed at the apex (A). The apex cannot hold a CNAME (C). Neither maps a web app (D).",
+   "x": "The apex takes an A record to the app's IP, plus the asuid TXT record.",
+   "id": "v2-025",
+   "src": "authored",
+   "obj": "3.4.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 8,
+   "q": "You want an ARM template of everything currently in a resource group. Where do you get it?",
+   "o": [
+    [
+     "A",
+     "Export template on the resource group"
+    ],
+    [
+     "B",
+     "Access control on the resource group"
+    ],
+    [
+     "C",
+     "The activity log of the subscription"
+    ],
+    [
+     "D",
+     "Cost analysis for the group"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It builds a template from the current resources (A). It manages role assignments (B). It lists operations, not a template (C). It shows spending (D).",
+   "x": "It builds a template from the current resources.",
+   "id": "v2-026",
+   "src": "authored",
+   "obj": "3.1.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 8,
+   "q": "You have template.json and want a Bicep file. Which command do you run?",
+   "o": [
+    [
+     "A",
+     "az bicep build"
+    ],
+    [
+     "B",
+     "az group export"
+    ],
+    [
+     "C",
+     "az deployment group create"
+    ],
+    [
+     "D",
+     "az bicep decompile"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Decompile turns ARM JSON into Bicep (D). Build goes from Bicep to JSON (A). It produces an ARM template from resources (B). It deploys a template (C).",
+   "x": "Decompile turns ARM JSON into Bicep.",
+   "id": "v2-027",
+   "src": "authored",
+   "obj": "3.1.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 9,
+   "q": "Encryption at host is being enabled on an existing VM. What state must the VM be in?",
+   "o": [
+    [
+     "A",
+     "Running with no data disks"
+    ],
+    [
+     "B",
+     "Stopped from inside the guest"
+    ],
+    [
+     "C",
+     "Stopped and deallocated"
+    ],
+    [
+     "D",
+     "Running in safe mode"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The setting can be changed only while the VM is deallocated (C). It must not be running (A). The VM stays allocated (B). Guest modes do not matter (D).",
+   "x": "The setting can be changed only while the VM is deallocated.",
+   "id": "v2-028",
+   "src": "authored",
+   "obj": "3.2.2",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 11,
+   "q": "A container group in Azure Container Instances needs more memory. What do you do?",
+   "o": [
+    [
+     "A",
+     "Edit the running container's memory"
+    ],
+    [
+     "B",
+     "Redeploy it with the new size"
+    ],
+    [
+     "C",
+     "Add an autoscale rule to the group"
+    ],
+    [
+     "D",
+     "Restart the container group"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "CPU and memory of a group cannot be changed in place (B). Resources are fixed after creation (A). Container Instances has no autoscale (C). A restart keeps the same size (D).",
+   "x": "CPU and memory of a group cannot be changed in place.",
+   "id": "v2-029",
+   "src": "authored",
+   "obj": "3.3.4",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 11,
+   "q": "A Container App must scale from zero to ten replicas by HTTP load. What do you set?",
+   "o": [
+    [
+     "A",
+     "A scale rule with replica limits"
+    ],
+    [
+     "B",
+     "A virtual machine scale set"
+    ],
+    [
+     "C",
+     "A restart policy of Always"
+    ],
+    [
+     "D",
+     "An App Service autoscale rule"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Minimum 0, maximum 10 and an HTTP rule drive scaling (A). Container Apps manages its own replicas (B). That belongs to Container Instances (C). It applies to App Service plans (D).",
+   "x": "Minimum 0, maximum 10 and an HTTP rule drive scaling.",
+   "id": "v2-030",
+   "src": "authored",
+   "obj": "3.3.3",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 13,
+   "q": "A public IP must keep the same address while its VM is deallocated. What do you use?",
+   "o": [
+    [
+     "A",
+     "A private IP address"
+    ],
+    [
+     "B",
+     "A NAT rule on a load balancer"
+    ],
+    [
+     "C",
+     "A DNS alias record"
+    ],
+    [
+     "D",
+     "A Standard public IP"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Standard public IPs are statically allocated (D). It is not reachable from the internet (A). It forwards traffic and reserves no address by itself (B). It names a resource and does not hold an address (C).",
+   "x": "Standard public IPs are statically allocated.",
+   "id": "v2-031",
+   "src": "authored",
+   "obj": "4.1.3",
+   "lvl": 1,
+   "type": "single"
+  },
+  {
+   "s": 5,
+   "q": "An application uses key1. You must rotate keys without downtime. What is the first step?",
+   "o": [
+    [
+     "A",
+     "Regenerate key1 right away"
+    ],
+    [
+     "B",
+     "Regenerate both keys together"
+    ],
+    [
+     "C",
+     "Move the application to key2"
+    ],
+    [
+     "D",
+     "Turn off shared key access"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Once it uses key2, key1 can be regenerated safely (C). The application would fail (A). Every client would fail (B). That blocks the application (D).",
+   "x": "Once it uses key2, key1 can be regenerated safely.",
+   "id": "v2-032",
+   "src": "authored",
+   "obj": "2.1.4",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 4,
+   "q": "Company policy requires that you control and can revoke the key that encrypts a storage account. What do you use?",
+   "o": [
+    [
+     "A",
+     "The default Microsoft-managed key"
+    ],
+    [
+     "B",
+     "A customer-managed key"
+    ],
+    [
+     "C",
+     "A second access key"
+    ],
+    [
+     "D",
+     "A shared access signature"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A key in Key Vault or Managed HSM can be rotated or disabled by you (B). Microsoft controls it (A). Access keys authorize requests and do not encrypt data (C). It grants access and does not encrypt (D).",
+   "x": "A key in Key Vault or Managed HSM can be rotated or disabled by you.",
+   "id": "v2-033",
+   "src": "authored",
+   "obj": "2.2.4",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 3,
+   "q": "You move a subscription to another Microsoft Entra tenant. What happens to its Azure role assignments?",
+   "o": [
+    [
+     "A",
+     "They are removed"
+    ],
+    [
+     "B",
+     "They move with no change"
+    ],
+    [
+     "C",
+     "They become Reader assignments"
+    ],
+    [
+     "D",
+     "They are copied as guest accounts"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Assignments belong to the old directory and are deleted on transfer (A). The principals do not exist in the new tenant (B). No role is downgraded automatically (C). No guests are created (D).",
+   "x": "Assignments belong to the old directory and are deleted on transfer.",
+   "id": "v2-034",
+   "src": "authored",
+   "obj": "1.3.5",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 13,
+   "q": "VNet1 peers with VNet2 and VNet2 peers with VNet3. Can VMs in VNet1 reach VNet3 by default?",
+   "o": [
+    [
+     "A",
+     "Yes, through VNet2"
+    ],
+    [
+     "B",
+     "Yes, if all share a region"
+    ],
+    [
+     "C",
+     "Only over public IP addresses"
+    ],
+    [
+     "D",
+     "No, peering is not transitive"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Each pair needs its own peering or a routed appliance (D). Peering does not forward by default (A). Region does not change transitivity (B). The question concerns the peered network path (C).",
+   "x": "Each pair needs its own peering or a routed appliance.",
+   "id": "v2-035",
+   "src": "authored",
+   "obj": "4.1.2",
+   "lvl": 2,
+   "type": "single"
+  },
+  {
+   "s": 2,
+   "q": "Case study 5 (a consulting firm), question 1 of 5 — Contoso has one tenant, a root management group with the child groups Prod and Test, and two subscriptions in each. Requirements: • New resources in Prod may be created only in West Europe. • The audit team reads everything in all subscriptions. • Production resource groups must not be deleted by accident. • Spending in Test must raise a warning at 80 percent of the monthly amount. • Least administrative effort and least privilege. Question: How do you enforce the region rule for Prod?",
+   "o": [
+    [
+     "A",
+     "Assign Allowed locations on each resource group"
+    ],
+    [
+     "B",
+     "Assign Allowed locations at Prod"
+    ],
+    [
+     "C",
+     "Put a ReadOnly lock on both subscriptions"
+    ],
+    [
+     "D",
+     "Tag every resource with its region"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "One assignment at the management group is inherited by both subscriptions (B). It needs many assignments and misses new groups (A). It blocks changes and does not restrict regions (C). Tags enforce nothing (D).",
+   "x": "One assignment at the management group is inherited by both subscriptions.",
+   "id": "v2-036",
+   "src": "authored",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "type": "single",
+   "case": "E"
+  },
+  {
+   "s": 1,
+   "q": "Case study 5 (a consulting firm), question 2 of 5 — Contoso has one tenant, a root management group with the child groups Prod and Test, and two subscriptions in each. Requirements: • New resources in Prod may be created only in West Europe. • The audit team reads everything in all subscriptions. • Production resource groups must not be deleted by accident. • Spending in Test must raise a warning at 80 percent of the monthly amount. • Least administrative effort and least privilege. Question: How do you give the audit team read access?",
+   "o": [
+    [
+     "A",
+     "Reader at the root group"
+    ],
+    [
+     "B",
+     "Owner at the root group"
+    ],
+    [
+     "C",
+     "Reader on each resource group"
+    ],
+    [
+     "D",
+     "Global Reader in Microsoft Entra ID"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "One assignment at the top covers every subscription (A). It allows changes (B). It is many assignments and misses new groups (C). It reads the directory, not Azure resources (D).",
+   "x": "One assignment at the top covers every subscription.",
+   "id": "v2-037",
+   "src": "authored",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "type": "single",
+   "case": "E"
+  },
+  {
+   "s": 2,
+   "q": "Case study 5 (a consulting firm), question 3 of 5 — Contoso has one tenant, a root management group with the child groups Prod and Test, and two subscriptions in each. Requirements: • New resources in Prod may be created only in West Europe. • The audit team reads everything in all subscriptions. • Production resource groups must not be deleted by accident. • Spending in Test must raise a warning at 80 percent of the monthly amount. • Least administrative effort and least privilege. Question: What protects the production resource groups?",
+   "o": [
+    [
+     "A",
+     "A ReadOnly lock"
+    ],
+    [
+     "B",
+     "A Deny policy on creation"
+    ],
+    [
+     "C",
+     "A resource tag"
+    ],
+    [
+     "D",
+     "A CanNotDelete lock"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "It stops deletion while changes stay possible (D). It also blocks normal changes (A). Policy effects do not stop deletion of a group here (B). Tags protect nothing (C).",
+   "x": "It stops deletion while changes stay possible.",
+   "id": "v2-038",
+   "src": "authored",
+   "obj": "1.3.2",
+   "lvl": 2,
+   "type": "single",
+   "case": "E"
+  },
+  {
+   "s": 3,
+   "q": "Case study 5 (a consulting firm), question 4 of 5 — Contoso has one tenant, a root management group with the child groups Prod and Test, and two subscriptions in each. Requirements: • New resources in Prod may be created only in West Europe. • The audit team reads everything in all subscriptions. • Production resource groups must not be deleted by accident. • Spending in Test must raise a warning at 80 percent of the monthly amount. • Least administrative effort and least privilege. Question: How do you get the warning for Test spending?",
+   "o": [
+    [
+     "A",
+     "An Azure Advisor score"
+    ],
+    [
+     "B",
+     "A spending limit on each VM"
+    ],
+    [
+     "C",
+     "A budget with an 80 percent alert"
+    ],
+    [
+     "D",
+     "A metric alert on CPU"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "A budget sends alerts at the thresholds you set (C). Advisor recommends and does not track your threshold (A). There is no per-VM spending limit (B). CPU is not cost (D).",
+   "x": "A budget sends alerts at the thresholds you set.",
+   "id": "v2-039",
+   "src": "authored",
+   "obj": "1.3.6",
+   "lvl": 1,
+   "type": "single",
+   "case": "E"
+  },
+  {
+   "s": 3,
+   "q": "Case study 5 (a consulting firm), question 5 of 5 — Contoso has one tenant, a root management group with the child groups Prod and Test, and two subscriptions in each. Requirements: • New resources in Prod may be created only in West Europe. • The audit team reads everything in all subscriptions. • Production resource groups must not be deleted by accident. • Spending in Test must raise a warning at 80 percent of the monthly amount. • Least administrative effort and least privilege. Question: A new production subscription is added. How does it get the Prod rules?",
+   "o": [
+    [
+     "A",
+     "Recreate all assignments on it"
+    ],
+    [
+     "B",
+     "Move it into the Prod group"
+    ],
+    [
+     "C",
+     "Rename it to start with Prod"
+    ],
+    [
+     "D",
+     "Add the tag Environment=Prod"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It then inherits the group's policy and role assignments (B). That is the manual work the groups avoid (A). Names do not drive inheritance (C). Tags do not drive inheritance (D).",
+   "x": "It then inherits the group's policy and role assignments.",
+   "id": "v2-040",
+   "src": "authored",
+   "obj": "1.3.7",
+   "lvl": 2,
+   "type": "single",
+   "case": "E"
+  },
+  {
+   "s": 4,
+   "q": "Case study 6 (a media company), question 1 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: Which redundancy change meets the region requirement?",
+   "o": [
+    [
+     "A",
+     "Change to GRS"
+    ],
+    [
+     "B",
+     "Change to ZRS"
+    ],
+    [
+     "C",
+     "Keep LRS and add a lock"
+    ],
+    [
+     "D",
+     "Turn on the hierarchical namespace"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "GRS copies the data to a second region (A). Zones stay inside one region (B). A lock does not copy data (C). It adds directories, not copies (D).",
+   "x": "GRS copies the data to a second region.",
+   "id": "v2-041",
+   "src": "authored",
+   "obj": "2.2.2",
+   "lvl": 2,
+   "type": "single",
+   "case": "F"
+  },
+  {
+   "s": 6,
+   "q": "Case study 6 (a media company), question 2 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: How do older videos become cheaper automatically?",
+   "o": [
+    [
+     "A",
+     "An immutability policy"
+    ],
+    [
+     "B",
+     "A manual AzCopy job"
+    ],
+    [
+     "C",
+     "Object replication to a second account"
+    ],
+    [
+     "D",
+     "A lifecycle management rule"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "A rule moves blobs to a cooler tier by age (D). It stops changes and moves nothing (A). It is not automatic (B). It copies data and does not lower the tier (C).",
+   "x": "A rule moves blobs to a cooler tier by age.",
+   "id": "v2-042",
+   "src": "authored",
+   "obj": "2.3.6",
+   "lvl": 2,
+   "type": "single",
+   "case": "F"
+  },
+  {
+   "s": 6,
+   "q": "Case study 6 (a media company), question 3 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: What recovers a deleted video within 14 days?",
+   "o": [
+    [
+     "A",
+     "A CanNotDelete lock on the account"
+    ],
+    [
+     "B",
+     "A private endpoint for the account"
+    ],
+    [
+     "C",
+     "Blob soft delete for 14 days"
+    ],
+    [
+     "D",
+     "The Archive tier"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Deleted blobs can be undeleted during the retention period (C). It protects the account, not single blobs (A). It changes the network path only (B). It is cheaper storage, not recovery (D).",
+   "x": "Deleted blobs can be undeleted during the retention period.",
+   "id": "v2-043",
+   "src": "authored",
+   "obj": "2.3.4",
+   "lvl": 1,
+   "type": "single",
+   "case": "F"
+  },
+  {
+   "s": 5,
+   "q": "Case study 6 (a media company), question 4 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: How do you give the partner access?",
+   "o": [
+    [
+     "A",
+     "The second account key"
+    ],
+    [
+     "B",
+     "A short-lived SAS on the container"
+    ],
+    [
+     "C",
+     "A Contributor role on the subscription"
+    ],
+    [
+     "D",
+     "Anonymous access on the container"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A SAS limits the container, the rights and the end date (B). It grants the whole account (A). It is far too broad (C). Anyone could read it (D).",
+   "x": "A SAS limits the container, the rights and the end date.",
+   "id": "v2-044",
+   "src": "authored",
+   "obj": "2.1.2",
+   "lvl": 2,
+   "type": "single",
+   "case": "F"
+  },
+  {
+   "s": 22,
+   "q": "Case study 6 (a media company), question 5 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: How do you back up the editors' file share daily?",
+   "o": [
+    [
+     "A",
+     "Azure Backup with a daily policy"
+    ],
+    [
+     "B",
+     "An object replication rule"
+    ],
+    [
+     "C",
+     "A lifecycle rule"
+    ],
+    [
+     "D",
+     "Changing to premium shares"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Azure Files is backed up through a Recovery Services vault (A). It applies to block blobs, not file shares (B). It tiers blobs and does not back up files (C). It changes performance only (D).",
+   "x": "Azure Files is backed up through a Recovery Services vault.",
+   "id": "v2-045",
+   "src": "authored",
+   "obj": "5.2.4",
+   "lvl": 2,
+   "type": "single",
+   "case": "F"
+  },
+  {
+   "s": 12,
+   "q": "Case study 7 (an online shop), question 1 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: What do you change first for releases and scaling?",
+   "o": [
+    [
+     "A",
+     "Scale out on Basic"
+    ],
+    [
+     "B",
+     "Move to the Free tier"
+    ],
+    [
+     "C",
+     "Add a second Basic plan"
+    ],
+    [
+     "D",
+     "Scale up to Standard"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Standard is the lowest tier with slots and autoscale (D). Basic has no autoscale and no slots (A). It has neither feature (B). It gives no slots (C).",
+   "x": "Standard is the lowest tier with slots and autoscale.",
+   "id": "v2-046",
+   "src": "authored",
+   "obj": "3.4.2",
+   "lvl": 2,
+   "type": "single",
+   "case": "G"
+  },
+  {
+   "s": 12,
+   "q": "Case study 7 (an online shop), question 2 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How do you release with no downtime?",
+   "o": [
+    [
+     "A",
+     "Deploy straight to production"
+    ],
+    [
+     "B",
+     "Stop the app, deploy, start it"
+    ],
+    [
+     "C",
+     "Deploy to a slot, then swap"
+    ],
+    [
+     "D",
+     "Restore a backup over production"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The slot is warmed up and swapped into production (C). Users can see errors during the release (A). That causes downtime (B). It is not a release method (D).",
+   "x": "The slot is warmed up and swapped into production.",
+   "id": "v2-047",
+   "src": "authored",
+   "obj": "3.4.8",
+   "lvl": 2,
+   "type": "single",
+   "case": "G"
+  },
+  {
+   "s": 12,
+   "q": "Case study 7 (an online shop), question 3 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How does the app reach the database privately?",
+   "o": [
+    [
+     "A",
+     "A private endpoint for the app"
+    ],
+    [
+     "B",
+     "VNet integration"
+    ],
+    [
+     "C",
+     "A public IP on the database VM"
+    ],
+    [
+     "D",
+     "Access restrictions on the app"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It sends the app's outbound traffic into the network (B). It only changes inbound access to the app (A). It breaks the private address rule (C). They filter inbound requests (D).",
+   "x": "It sends the app's outbound traffic into the network.",
+   "id": "v2-048",
+   "src": "authored",
+   "obj": "3.4.7",
+   "lvl": 2,
+   "type": "single",
+   "case": "G"
+  },
+  {
+   "s": 12,
+   "q": "Case study 7 (an online shop), question 4 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How is the certificate requirement met at the lowest cost?",
+   "o": [
+    [
+     "A",
+     "A managed certificate"
+    ],
+    [
+     "B",
+     "A purchased wildcard certificate"
+    ],
+    [
+     "C",
+     "A self-signed certificate"
+    ],
+    [
+     "D",
+     "HTTPS Only without a certificate"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It is free and renews automatically (A). It costs money and is more than needed (B). Browsers reject it (C). A custom domain still needs a certificate (D).",
+   "x": "It is free and renews automatically.",
+   "id": "v2-049",
+   "src": "authored",
+   "obj": "3.4.4",
+   "lvl": 2,
+   "type": "single",
+   "case": "G"
+  },
+  {
+   "s": 20,
+   "q": "Case study 7 (an online shop), question 5 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How is the engineer told about errors?",
+   "o": [
+    [
+     "A",
+     "A resource lock"
+    ],
+    [
+     "B",
+     "A deployment slot"
+    ],
+    [
+     "C",
+     "A cost budget"
+    ],
+    [
+     "D",
+     "An alert rule with an action group"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "The rule watches the error metric and the group sends the notice (D). It reports nothing (A). It is for releases (B). It watches spending (C).",
+   "x": "The rule watches the error metric and the group sends the notice.",
+   "id": "v2-050",
+   "src": "authored",
+   "obj": "5.1.4",
+   "lvl": 2,
+   "type": "single",
+   "case": "G"
   }
  ]
 }
