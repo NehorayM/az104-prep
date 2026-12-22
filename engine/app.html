@@ -6368,7 +6368,9 @@ const capFirst=t=>String(t).charAt(0).toUpperCase()+String(t).slice(1);
 const simLen=()=>sim?sim.qs.length:SIM_LEN;
 const simMins=()=>sim&&sim.mins?sim.mins:SIM_MIN;
 function simBuild(){
-  return scoDraw(SIM_LEN,DOMAINS,d=>d.secs.flatMap(x=>bySec[x]||[]),i=>QS[i].g||null,Math.random,Math.floor(Math.random()*DOMAINS.length));
+  // a case that spans two domains cannot be drawn whole inside exact domain shares: it stays in the numbered papers
+  const dom={}, mixed=new Set(); QS.forEach(q=>{ if(!q.g) return; const d=domainOf(q.s); if(q.g in dom&&dom[q.g]!==d) mixed.add(q.g); dom[q.g]=d; });
+  return scoDraw(SIM_LEN,DOMAINS,d=>d.secs.flatMap(x=>bySec[x]||[]).filter(i=>!mixed.has(QS[i].g)),i=>QS[i].g||null,Math.random,Math.floor(Math.random()*DOMAINS.length));
 }
 function startSim(mode){
   ensureAudio(); exitStudyMode();
@@ -12102,7 +12104,7 @@ const LEARN_T={
 // LEARN:JS:END 
 // ================= HANDS-ON EXERCISES & SYLLABUS =================
 const EXS=PACK.exercises||[], KQD=PACK.kql||null, SYL=PACK.syllabus||[];
-const EX_KIND={cmd:'Command line',kql:'KQL',net:'Network faults',rbac:'Effective access',tpl:'ARM and Bicep',num:'Calculations',mc:'Read and decide'};
+const EX_KIND={cmd:'Command line',kql:'KQL',net:'Network faults',rbac:'Effective access',tpl:'ARM and Bicep',num:'Calculations',mc:'Read and decide',sim:'Simulated labs'};
 function tplCheck(x,src){
   if(x.lang==='arm'){ try{ JSON.parse(src); }catch(e){ return 'This is not valid JSON: '+e.message; } }
   const f=x.checks.find(c=>new RegExp(c.re,'im').test(src)===!!c.not);
@@ -12125,6 +12127,7 @@ function exList(){
 const exTable=(cols,rows)=>'<div class="tbl"><table><tr>'+cols.map(c=>'<th>'+esc(String(c))+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(String(v))+'</td>').join('')+'</tr>').join('')+'</table></div>';
 function exShow(x){
   const b=$('exBody'); b.innerHTML=''; $('exHead').textContent=x.title;
+  if(x.kind==='sim'){ simLabShow(x); return; }
   let helped=false, solved=false;
   b.appendChild(el('div',esc(x.task),'card'));
   if(x.dia){ b.appendChild(el('div',esc(x.dia.alt),'meta')); }
@@ -12187,6 +12190,38 @@ function exShow(x){
   bar.appendChild(c); bar.appendChild(h); bar.appendChild(sh); b.appendChild(bar); b.appendChild(out); b.appendChild(why);
   const back=el('button','All exercises','btn ghost sm'); back.onclick=exList; b.appendChild(back);
   go('exScreen'); $('exScreen').scrollTop=0;
+}
+// a simulated lab: stages of a portal-like form, checked by simStageCheck. Nothing reaches Azure.
+function simLabShow(x){
+  const b=$('exBody'), state={}; let k=0, helped=false;
+  x.stages.forEach(g=>g.fields.forEach(f=>state[f.id]=f.def));
+  function paint(){
+    b.innerHTML=''; const g=x.stages[k];
+    b.appendChild(el('div','Simulation — no Azure resources are created. '+esc(x.story),'card'));
+    b.appendChild(el('div','Stage '+(k+1)+' of '+x.stages.length+' · '+esc(g.t),'sechead'));
+    b.appendChild(el('div',esc(g.task),'card'));
+    g.fields.forEach(f=>{
+      const row=el('label',null,'exq'), id='sim_'+f.id; row.appendChild(el('span',esc(f.label)));
+      let i;
+      if(f.type==='select'){ i=el('select'); i.innerHTML='<option value="">choose…</option>'+f.opts.map(o=>'<option>'+esc(o)+'</option>').join(''); i.value=state[f.id]; }
+      else if(f.type==='check'){ i=el('input'); i.type='checkbox'; i.checked=!!state[f.id]; }
+      else { i=el('input',null,'exin'); i.value=state[f.id]; i.spellcheck=false; }
+      i.id=id; i.setAttribute('aria-label',f.label);
+      i.onchange=i.oninput=()=>{ state[f.id]=f.type==='check'?i.checked:i.value.trim(); };
+      row.appendChild(i); b.appendChild(row);
+    });
+    const res=el('div'), bar=el('div',null,'row'), c=el('button','Apply','btn'), sh=el('button','Show solution','btn ghost sm'), back=el('button','All exercises','btn ghost sm');
+    c.onclick=()=>{
+      const bad=simStageCheck(g,state);
+      if(bad.length){ res.innerHTML=bad.map(r=>'<div class="card bad">'+esc(r.msg)+'</div>').join(''); return; }
+      res.innerHTML='<div class="card good">✓ '+esc(g.ok)+'</div>'; c.disabled=true;
+      if(k<x.stages.length-1){ const n=el('button','Next stage ▸','btn'); n.onclick=()=>{ k++; paint(); $('exScreen').scrollTop=0; }; res.appendChild(n); }
+      else { exMark(x.id,helped); res.appendChild(el('div','Lab complete.','card good')); }
+    };
+    sh.onclick=()=>{ helped=true; res.innerHTML='<div class="card"><pre>'+esc(g.fields.map(f=>f.label+': '+(g.answer[f.id]===true?'on':g.answer[f.id]===false?'off':g.answer[f.id])).join('\n'))+'</pre></div>'; };
+    back.onclick=exList; bar.appendChild(c); bar.appendChild(sh); b.appendChild(bar); b.appendChild(res); b.appendChild(back);
+  }
+  paint(); go('exScreen'); $('exScreen').scrollTop=0;
 }
 function sylState(o){
   const seen=o.q.filter(i=>(P.seen||{})[i]), bad=seen.filter(i=>(P.wrong||[]).includes(i)).length;

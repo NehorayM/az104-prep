@@ -17223,8 +17223,8 @@
    "case": "F"
   },
   {
-   "s": 22,
-   "q": "Case study 6 (a media company), question 5 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: How do you back up the editors' file share daily?",
+   "s": 7,
+   "q": "Case study 6 (a media company), question 5 of 5 — A company stores video in a general-purpose v2 account in East US with LRS. Requirements: • Data must survive the loss of the region. • Videos not read or changed for 90 days must cost less to store automatically. • A deleted video must be recoverable for 14 days. • An external partner uploads files to one container for one week only, with no account keys shared. • The file share used by editors must be backed up daily. Question: How do you keep daily point-in-time copies of the editors' file share?",
    "o": [
     [
      "A",
@@ -17246,18 +17246,18 @@
    "a": [
     "A"
    ],
-   "w": "Azure Files is backed up through a Recovery Services vault (A). It applies to block blobs, not file shares (B). It tiers blobs and does not back up files (C). It changes performance only (D).",
-   "x": "Azure Files is backed up through a Recovery Services vault.",
+   "w": "It takes share snapshots on the schedule you set (A). It applies to block blobs, not file shares (B). It tiers blobs and does not back up files (C). It changes performance only (D).",
+   "x": "It takes share snapshots on the schedule you set.",
    "id": "v2-045",
    "src": "authored",
-   "obj": "5.2.4",
+   "obj": "2.3.5",
    "lvl": 2,
    "type": "single",
    "case": "F"
   },
   {
    "s": 12,
-   "q": "Case study 7 (an online shop), question 1 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: What do you change first for releases and scaling?",
+   "q": "Case study 7 (an online shop), question 1 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • The staging version uses a test database, also after a swap. • Minimal cost. Question: What do you change first for releases and scaling?",
    "o": [
     [
      "A",
@@ -17290,7 +17290,7 @@
   },
   {
    "s": 12,
-   "q": "Case study 7 (an online shop), question 2 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How do you release with no downtime?",
+   "q": "Case study 7 (an online shop), question 2 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • The staging version uses a test database, also after a swap. • Minimal cost. Question: How do you release with no downtime?",
    "o": [
     [
      "A",
@@ -17323,7 +17323,7 @@
   },
   {
    "s": 12,
-   "q": "Case study 7 (an online shop), question 3 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How does the app reach the database privately?",
+   "q": "Case study 7 (an online shop), question 3 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • The staging version uses a test database, also after a swap. • Minimal cost. Question: How does the app reach the database privately?",
    "o": [
     [
      "A",
@@ -17356,7 +17356,7 @@
   },
   {
    "s": 12,
-   "q": "Case study 7 (an online shop), question 4 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How is the certificate requirement met at the lowest cost?",
+   "q": "Case study 7 (an online shop), question 4 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • The staging version uses a test database, also after a swap. • Minimal cost. Question: How is the certificate requirement met at the lowest cost?",
    "o": [
     [
      "A",
@@ -17388,34 +17388,34 @@
    "case": "G"
   },
   {
-   "s": 20,
-   "q": "Case study 7 (an online shop), question 5 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • Errors must notify the on-call engineer. • Minimal cost. Question: How is the engineer told about errors?",
+   "s": 12,
+   "q": "Case study 7 (an online shop), question 5 of 5 — A shop runs a web app in a Basic App Service plan and a database on a VM in a virtual network. Requirements: • Releases must have no downtime and a quick rollback. • The app scales from 2 to 6 instances by CPU. • The app reaches the database on its private address. • The site uses www.shop.example with a certificate that renews itself. • The staging version uses a test database, also after a swap. • Minimal cost. Question: How does staging keep its test database after a swap?",
    "o": [
     [
      "A",
-     "A resource lock"
+     "A normal app setting"
     ],
     [
      "B",
-     "A deployment slot"
+     "A custom domain on staging"
     ],
     [
      "C",
-     "A cost budget"
+     "Access restrictions on staging"
     ],
     [
      "D",
-     "An alert rule with an action group"
+     "A deployment slot setting"
     ]
    ],
    "a": [
     "D"
    ],
-   "w": "The rule watches the error metric and the group sends the notice (D). It reports nothing (A). It is for releases (B). It watches spending (C).",
-   "x": "The rule watches the error metric and the group sends the notice.",
+   "w": "A setting marked as a slot setting stays with its slot (D). It moves with the app during the swap (A). It changes the address only (B). They filter requests (C).",
+   "x": "A setting marked as a slot setting stays with its slot.",
    "id": "v2-050",
    "src": "authored",
-   "obj": "5.1.4",
+   "obj": "3.4.8",
    "lvl": 2,
    "type": "single",
    "case": "G"

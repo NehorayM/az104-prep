@@ -1,0 +1,110 @@
+{
+ "id": "sim-11",
+ "obj": "3.4.8",
+ "title": "Release a web app",
+ "story": "A web app must be released with no downtime.",
+ "stages": [
+  {
+   "t": "Plan",
+   "task": "Pick the cheapest tier with deployment slots and autoscale.",
+   "fields": [
+    {
+     "id": "tier",
+     "label": "Plan tier",
+     "type": "select",
+     "opts": [
+      "Free",
+      "Basic",
+      "Standard",
+      "Isolated"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "tier",
+      "op": "in",
+      "v": [
+       "Free",
+       "Basic"
+      ]
+     },
+     "msg": "Add slot failed: this tier does not support it."
+    },
+    {
+     "when": {
+      "f": "tier",
+      "op": "nin",
+      "v": [
+       "Standard"
+      ]
+     },
+     "msg": "This works against the minimal cost requirement."
+    }
+   ],
+   "ok": "Standard has slots and autoscale.",
+   "answer": {
+    "tier": "Standard"
+   }
+  },
+  {
+   "t": "Settings",
+   "task": "The staging slot must keep its own database connection after a swap.",
+   "fields": [
+    {
+     "id": "sticky",
+     "label": "Mark the connection string as a deployment slot setting",
+     "type": "check",
+     "def": false
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "sticky",
+      "op": "eq",
+      "v": false
+     },
+     "msg": "After the swap, production talks to the staging database."
+    }
+   ],
+   "ok": "The setting stays with its slot.",
+   "answer": {
+    "sticky": true
+   }
+  },
+  {
+   "t": "Fix the release",
+   "task": "The new version in production is failing.",
+   "fields": [
+    {
+     "id": "fix",
+     "label": "What do you do?",
+     "type": "select",
+     "opts": [
+      "Swap the slots again",
+      "Delete the staging slot",
+      "Restart the plan"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "fix",
+      "op": "ne",
+      "v": "Swap the slots again"
+     },
+     "msg": "Users still see errors."
+    }
+   ],
+   "ok": "The previous version returns at once.",
+   "answer": {
+    "fix": "Swap the slots again"
+   }
+  }
+ ]
+}

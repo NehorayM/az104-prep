@@ -1,0 +1,157 @@
+{
+ "id": "sim-05",
+ "obj": "2.2.1",
+ "title": "Create a storage account",
+ "story": "The app needs cheap storage that survives the loss of a region and blocks anonymous reading.",
+ "stages": [
+  {
+   "t": "Account",
+   "task": "Choose a valid name and the redundancy.",
+   "fields": [
+    {
+     "id": "name",
+     "label": "Account name",
+     "type": "text",
+     "def": ""
+    },
+    {
+     "id": "red",
+     "label": "Redundancy",
+     "type": "select",
+     "opts": [
+      "LRS",
+      "ZRS",
+      "GRS"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "name",
+      "op": "nre",
+      "v": "^[a-z0-9]{3,24}$"
+     },
+     "msg": "StorageAccountNameInvalid: 3 to 24 lowercase letters and numbers."
+    },
+    {
+     "when": {
+      "f": "red",
+      "op": "ne",
+      "v": "GRS"
+     },
+     "msg": "A regional outage would still lose access to the only copy."
+    }
+   ],
+   "ok": "The account is created.",
+   "answer": {
+    "name": "stshop104",
+    "red": "GRS"
+   }
+  },
+  {
+   "t": "Data protection",
+   "task": "Deleted blobs must be recoverable for two weeks, and nobody may read anonymously.",
+   "fields": [
+    {
+     "id": "days",
+     "label": "Blob soft delete (days)",
+     "type": "num",
+     "def": ""
+    },
+    {
+     "id": "anon",
+     "label": "Allow blob anonymous access",
+     "type": "check",
+     "def": false
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "days",
+      "op": "lt",
+      "v": 14
+     },
+     "msg": "A blob deleted 10 days ago cannot be restored."
+    },
+    {
+     "when": {
+      "f": "days",
+      "op": "gt",
+      "v": 365
+     },
+     "msg": "The retention is above the allowed maximum."
+    },
+    {
+     "when": {
+      "f": "anon",
+      "op": "eq",
+      "v": true
+     },
+     "msg": "A security scan reports publicly readable data."
+    }
+   ],
+   "ok": "Soft delete and private access are set.",
+   "answer": {
+    "days": "14",
+    "anon": false
+   }
+  },
+  {
+   "t": "Fix the firewall",
+   "task": "The app's subnet gets 403 after the firewall was set to Selected networks. Repair it without opening the account to everyone.",
+   "fields": [
+    {
+     "id": "access",
+     "label": "Public network access",
+     "type": "select",
+     "opts": [
+      "Disabled",
+      "Selected networks",
+      "All networks"
+     ],
+     "def": ""
+    },
+    {
+     "id": "vnetrule",
+     "label": "Add the app subnet as a network rule",
+     "type": "check",
+     "def": false
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "access",
+      "op": "eq",
+      "v": "All networks"
+     },
+     "msg": "The account is now open to every network."
+    },
+    {
+     "when": {
+      "f": "access",
+      "op": "ne",
+      "v": "Selected networks"
+     },
+     "msg": "The app still cannot connect, or the account is too open."
+    },
+    {
+     "when": {
+      "f": "vnetrule",
+      "op": "eq",
+      "v": false
+     },
+     "msg": "403 AuthorizationFailure: the subnet is not allowed."
+    }
+   ],
+   "ok": "Only the listed subnet gets in.",
+   "answer": {
+    "access": "Selected networks",
+    "vnetrule": true
+   }
+  }
+ ]
+}

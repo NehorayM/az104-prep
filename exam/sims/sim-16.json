@@ -1,0 +1,131 @@
+{
+ "id": "sim-16",
+ "obj": "5.1.4",
+ "title": "Alerting",
+ "story": "The team must hear about high CPU, but not during maintenance.",
+ "stages": [
+  {
+   "t": "Action group",
+   "task": "Send email to the operations team.",
+   "fields": [
+    {
+     "id": "type",
+     "label": "Action type",
+     "type": "select",
+     "opts": [
+      "Email",
+      "Lock",
+      "Budget"
+     ],
+     "def": ""
+    },
+    {
+     "id": "mail",
+     "label": "Address",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "type",
+      "op": "ne",
+      "v": "Email"
+     },
+     "msg": "No message can be sent with that."
+    },
+    {
+     "when": {
+      "f": "mail",
+      "op": "nre",
+      "v": "^[^@ ]+@[^@ ]+\\.[^@ ]+$"
+     },
+     "msg": "Enter a valid email address."
+    }
+   ],
+   "ok": "The action group is ready.",
+   "answer": {
+    "type": "Email",
+    "mail": "ops@contoso.com"
+   }
+  },
+  {
+   "t": "Metric alert",
+   "task": "Alert when average CPU is above 80 percent.",
+   "fields": [
+    {
+     "id": "agg",
+     "label": "Aggregation",
+     "type": "select",
+     "opts": [
+      "Minimum",
+      "Average",
+      "Maximum"
+     ],
+     "def": ""
+    },
+    {
+     "id": "thr",
+     "label": "Threshold",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "agg",
+      "op": "ne",
+      "v": "Average"
+     },
+     "msg": "The alert does not measure what was asked."
+    },
+    {
+     "when": {
+      "f": "thr",
+      "op": "ne",
+      "v": 80
+     },
+     "msg": "The threshold does not match."
+    }
+   ],
+   "ok": "The rule fires at the right level.",
+   "answer": {
+    "agg": "Average",
+    "thr": "80"
+   }
+  },
+  {
+   "t": "Fix the noise",
+   "task": "Nightly maintenance sends alerts to everyone.",
+   "fields": [
+    {
+     "id": "sil",
+     "label": "What do you add?",
+     "type": "select",
+     "opts": [
+      "An alert processing rule",
+      "A delete lock",
+      "A second action group"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "sil",
+      "op": "ne",
+      "v": "An alert processing rule"
+     },
+     "msg": "People are still woken up."
+    }
+   ],
+   "ok": "Notifications are suppressed on schedule, and alerts are still recorded.",
+   "answer": {
+    "sil": "An alert processing rule"
+   }
+  }
+ ]
+}

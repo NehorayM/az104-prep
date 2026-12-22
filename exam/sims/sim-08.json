@@ -1,0 +1,116 @@
+{
+ "id": "sim-08",
+ "obj": "3.2.6",
+ "title": "Highly available VMs",
+ "story": "Two web VMs must survive the loss of a datacenter and keep their data.",
+ "stages": [
+  {
+   "t": "Placement",
+   "task": "Choose where the two VMs go.",
+   "fields": [
+    {
+     "id": "place",
+     "label": "Availability option",
+     "type": "select",
+     "opts": [
+      "No redundancy",
+      "Availability set",
+      "Availability zones"
+     ],
+     "def": ""
+    },
+    {
+     "id": "count",
+     "label": "Number of VMs",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "place",
+      "op": "ne",
+      "v": "Availability zones"
+     },
+     "msg": "The requirement is to survive a datacenter outage."
+    },
+    {
+     "when": {
+      "f": "count",
+      "op": "lt",
+      "v": 2
+     },
+     "msg": "A single VM has no redundancy."
+    }
+   ],
+   "ok": "The VMs are in separate zones.",
+   "answer": {
+    "place": "Availability zones",
+    "count": "2"
+   }
+  },
+  {
+   "t": "Data disk",
+   "task": "The database files must not be lost when the VM is deallocated.",
+   "fields": [
+    {
+     "id": "disk",
+     "label": "Where to store the data",
+     "type": "select",
+     "opts": [
+      "Temporary disk",
+      "OS disk",
+      "Managed data disk"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "disk",
+      "op": "ne",
+      "v": "Managed data disk"
+     },
+     "msg": "Think about what survives redeployment and what keeps data apart from the system."
+    }
+   ],
+   "ok": "A managed data disk keeps the data.",
+   "answer": {
+    "disk": "Managed data disk"
+   }
+  },
+  {
+   "t": "Fix the resize",
+   "task": "The wanted size is not listed for the running VM.",
+   "fields": [
+    {
+     "id": "act",
+     "label": "First action",
+     "type": "select",
+     "opts": [
+      "Restart the VM",
+      "Deallocate the VM",
+      "Add a data disk"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "act",
+      "op": "ne",
+      "v": "Deallocate the VM"
+     },
+     "msg": "The size is still not available."
+    }
+   ],
+   "ok": "Deallocating lets Azure place the VM on hardware that has the size.",
+   "answer": {
+    "act": "Deallocate the VM"
+   }
+  }
+ ]
+}

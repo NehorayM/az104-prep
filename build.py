@@ -592,6 +592,8 @@ def add_practice(d, pack, questions, study):
     items = []
     for f in sorted((d / "exercises").glob("*.json")):
         items += (load_json(f) or {}).get("items", [])
+    for f in sorted((d / "sims").glob("*.json")):
+        items.append(dict(load_json(f), kind="sim"))
     pack["exercises"] = items
     if (d / "kql_data.json").exists():
         pack["kql"] = load_json(d / "kql_data.json")

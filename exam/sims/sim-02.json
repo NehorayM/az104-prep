@@ -1,0 +1,134 @@
+{
+ "id": "sim-02",
+ "obj": "4.2.1",
+ "title": "Open only what is needed",
+ "story": "A web server on vm-web must be reachable on HTTPS from the internet and by SSH only from the office 203.0.113.0/24.",
+ "stages": [
+  {
+   "t": "Web rule",
+   "task": "Allow HTTPS from the internet.",
+   "fields": [
+    {
+     "id": "src1",
+     "label": "Source",
+     "type": "select",
+     "opts": [
+      "Internet",
+      "VirtualNetwork",
+      "Any"
+     ],
+     "def": ""
+    },
+    {
+     "id": "port1",
+     "label": "Destination port",
+     "type": "select",
+     "opts": [
+      "80",
+      "443",
+      "22"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "port1",
+      "op": "ne",
+      "v": "443"
+     },
+     "msg": "The browser cannot connect: that is not the HTTPS port."
+    },
+    {
+     "when": {
+      "f": "src1",
+      "op": "ne",
+      "v": "Internet"
+     },
+     "msg": "Review the source: it must be the internet and nothing broader."
+    }
+   ],
+   "ok": "HTTPS is open.",
+   "answer": {
+    "src1": "Internet",
+    "port1": "443"
+   }
+  },
+  {
+   "t": "Admin rule",
+   "task": "Allow SSH from the office only.",
+   "fields": [
+    {
+     "id": "src2",
+     "label": "Source address range",
+     "type": "text",
+     "def": ""
+    },
+    {
+     "id": "port2",
+     "label": "Destination port",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "src2",
+      "op": "ne",
+      "v": "203.0.113.0/24"
+     },
+     "msg": "The source does not match the office range."
+    },
+    {
+     "when": {
+      "f": "port2",
+      "op": "ne",
+      "v": 22
+     },
+     "msg": "SSH still times out."
+    }
+   ],
+   "ok": "Only the office can reach SSH.",
+   "answer": {
+    "src2": "203.0.113.0/24",
+    "port2": "22"
+   }
+  },
+  {
+   "t": "Fix the priority",
+   "task": "A Deny rule for port 443 from Any has priority 200 and users are blocked. Set the priority of your allow rule.",
+   "fields": [
+    {
+     "id": "prio",
+     "label": "Priority of the HTTPS allow rule",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "prio",
+      "op": "gte",
+      "v": 200
+     },
+     "msg": "Users are still blocked: the deny rule is evaluated first."
+    },
+    {
+     "when": {
+      "f": "prio",
+      "op": "lt",
+      "v": 100
+     },
+     "msg": "Priority must be from 100 to 4096."
+    }
+   ],
+   "ok": "A lower number is evaluated first. Custom priorities run from 100 to 4096.",
+   "answer": {
+    "prio": "150"
+   }
+  }
+ ]
+}

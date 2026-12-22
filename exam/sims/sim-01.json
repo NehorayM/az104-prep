@@ -1,0 +1,147 @@
+{
+ "id": "sim-01",
+ "obj": "4.1.1",
+ "title": "Build a network",
+ "story": "You are building the network for a new app.",
+ "stages": [
+  {
+   "t": "Virtual network",
+   "task": "Create a network that holds 65,536 addresses, starting at 10.20.0.0.",
+   "fields": [
+    {
+     "id": "space",
+     "label": "Address space",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "space",
+      "op": "ne",
+      "v": "10.20.0.0/16"
+     },
+     "msg": "ValidationFailed: the address space does not meet the requirement."
+    }
+   ],
+   "ok": "The network exists.",
+   "answer": {
+    "space": "10.20.0.0/16"
+   }
+  },
+  {
+   "t": "Web subnet",
+   "task": "Add a subnet for web servers with at least 200 usable addresses, inside the network.",
+   "fields": [
+    {
+     "id": "web",
+     "label": "Web subnet range",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "web",
+      "op": "ncidr",
+      "v": null
+     },
+     "msg": "InvalidCidr: enter a range such as 10.20.1.0/24 that starts on its boundary."
+    },
+    {
+     "when": {
+      "f": "web",
+      "op": "outside",
+      "v": {
+       "f": "space"
+      }
+     },
+     "msg": "NetcfgSubnetRangeNotInVnet: the subnet is outside the address space."
+    },
+    {
+     "when": {
+      "f": "web",
+      "op": "re",
+      "v": "/(2[5-9]|3\\d)$"
+     },
+     "msg": "The subnet is too small: Azure reserves five addresses."
+    }
+   ],
+   "ok": "Azure keeps five addresses, so a /24 gives 251.",
+   "answer": {
+    "web": "10.20.1.0/24"
+   }
+  },
+  {
+   "t": "Fix the Bastion subnet",
+   "task": "A colleague's deployment of Azure Bastion fails. Name and size the subnet correctly, without overlapping the web subnet.",
+   "fields": [
+    {
+     "id": "bname",
+     "label": "Subnet name",
+     "type": "text",
+     "def": ""
+    },
+    {
+     "id": "brange",
+     "label": "Subnet range",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "bname",
+      "op": "ne",
+      "v": "AzureBastionSubnet"
+     },
+     "msg": "Deployment failed: Bastion requires a subnet with its exact reserved name."
+    },
+    {
+     "when": {
+      "f": "brange",
+      "op": "ncidr",
+      "v": null
+     },
+     "msg": "InvalidCidr."
+    },
+    {
+     "when": {
+      "f": "brange",
+      "op": "outside",
+      "v": {
+       "f": "space"
+      }
+     },
+     "msg": "The range is outside the network."
+    },
+    {
+     "when": {
+      "f": "brange",
+      "op": "overlap",
+      "v": {
+       "f": "web"
+      }
+     },
+     "msg": "NetcfgSubnetRangesOverlap."
+    },
+    {
+     "when": {
+      "f": "brange",
+      "op": "re",
+      "v": "/(2[7-9]|3\\d)$"
+     },
+     "msg": "The subnet is too small for Bastion: it needs /26 or larger."
+    }
+   ],
+   "ok": "Bastion needs AzureBastionSubnet of /26 or larger.",
+   "answer": {
+    "bname": "AzureBastionSubnet",
+    "brange": "10.20.2.0/26"
+   }
+  }
+ ]
+}
