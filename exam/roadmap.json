@@ -1,236 +1,308 @@
 {
-  "title": "Exam roadmap",
-  "sub": "Ten levels, built only from Study and Exam. Finish every task in a level to open the next one. Clear level 10 and you are ready to book the exam.",
-  "levels": [
+ "title": "Exam roadmap",
+ "sub": "Ten levels from AWS to exam-ready. Each area is read, checked and practised before the next one opens. These are our own goals, not Microsoft requirements.",
+ "levels": [
+  {
+   "nm": "AWS to Azure",
+   "em": "🧭",
+   "he": "מתחילים מההבדלים בין AWS ל-Azure.",
+   "tasks": [
     {
-      "em": "🧭",
-      "nm": "Orientation",
-      "he": "מכירים את Azure דרך מה שכבר יודעים מ-AWS.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            0
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            0
-          ],
-          "min": 75,
-          "n": 12
-        }
-      ]
+     "t": "read",
+     "ch": [
+      0
+     ]
     },
     {
-      "em": "🪪",
-      "nm": "Identity & governance",
-      "he": "Entra ID, RBAC, Policy, Locks ועלויות. זה הדומיין הכבד במבחן, 20 עד 25 אחוז מהשאלות.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            1,
-            2,
-            3
-          ],
-          "min": 75,
-          "n": 12
-        }
-      ]
-    },
-    {
-      "em": "🗄️",
-      "nm": "Storage",
-      "he": "Storage accounts, Redundancy, SAS, Blob ו-Azure Files. בין 15 ל-20 אחוז מהשאלות.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            4,
-            5,
-            6
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            4,
-            5,
-            6
-          ],
-          "min": 75,
-          "n": 12
-        }
-      ]
-    },
-    {
-      "em": "🖥️",
-      "nm": "Compute",
-      "he": "ARM ו-Bicep, VMs, VMSS, Containers ו-App Service. בין 20 ל-25 אחוז מהשאלות.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            7,
-            8,
-            9
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            7,
-            8,
-            9
-          ],
-          "min": 75,
-          "n": 12
-        }
-      ]
-    },
-    {
-      "em": "🌐",
-      "nm": "Networking",
-      "he": "VNets, Peering, UDR, NSG, Bastion, Endpoints, DNS ו-Load Balancer. בין 15 ל-20 אחוז מהשאלות.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            10,
-            11,
-            12
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            10,
-            11,
-            12
-          ],
-          "min": 75,
-          "n": 12
-        }
-      ]
-    },
-    {
-      "em": "📈",
-      "nm": "Monitor, backup & first exam",
-      "he": "Azure Monitor, Backup ו-Site Recovery, ואז מבחן מלא ראשון בתנאי מבחן אמיתיים.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            13,
-            14
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            13,
-            14
-          ],
-          "min": 75,
-          "n": 12
-        },
-        {
-          "t": "sit",
-          "n": 1,
-          "min": 600
-        }
-      ]
-    },
-    {
-      "em": "🧪",
-      "nm": "Hands-on labs",
-      "he": "המעבדות בפורטל, ואז שלושה מבחנים שונים עם ציון 650 ומעלה.",
-      "tasks": [
-        {
-          "t": "read",
-          "ch": [
-            15
-          ]
-        },
-        {
-          "t": "quiz",
-          "ch": [
-            15
-          ],
-          "min": 75,
-          "n": 12
-        },
-        {
-          "t": "papers",
-          "n": 3,
-          "min": 650
-        }
-      ]
-    },
-    {
-      "em": "⏱️",
-      "nm": "Exam pace",
-      "he": "חמישה מבחנים שונים עם 650 ומעלה, וחזרה על כל הפרקים.",
-      "tasks": [
-        {
-          "t": "papers",
-          "n": 5,
-          "min": 650
-        },
-        {
-          "t": "quizAll",
-          "min": 75,
-          "n": 12
-        }
-      ]
-    },
-    {
-      "em": "📚",
-      "nm": "The whole bank",
-      "he": "כל המבחנים, ושבעה מהם עם ציון 700 ומעלה.",
-      "tasks": [
-        {
-          "t": "allPapers"
-        },
-        {
-          "t": "papers",
-          "n": 7,
-          "min": 700
-        }
-      ]
-    },
-    {
-      "em": "🏆",
-      "nm": "Exam ready",
-      "he": "10 מבחנים מעל 700, ושלושה מבחנים שונים ברצף מעל 700. מכאן קובעים מבחן.",
-      "tasks": [
-        {
-          "t": "papers",
-          "n": 10,
-          "min": 700
-        },
-        {
-          "t": "run",
-          "n": 3,
-          "min": 700,
-          "distinct": true
-        },
-        {
-          "t": "quizAll",
-          "min": 100,
-          "n": 12
-        }
-      ]
+     "t": "quiz",
+     "ch": [
+      0
+     ],
+     "min": 75,
+     "n": 12
     }
-  ]
+   ]
+  },
+  {
+   "nm": "Administration tools",
+   "em": "⌨️",
+   "he": "לומדים לקרוא ולתקן פקודות ב-CLI וב-PowerShell.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      16
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      16
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 5,
+     "nm": "command",
+     "kind": "cmd"
+    }
+   ]
+  },
+  {
+   "nm": "Identity & governance",
+   "em": "🪪",
+   "he": "משתמשים, הרשאות ומדיניות, עם חישוב הרשאות בפועל.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      1,
+      2,
+      3
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 3,
+     "nm": "identity",
+     "obj": [
+      "1."
+     ]
+    }
+   ]
+  },
+  {
+   "nm": "Storage",
+   "em": "🗄️",
+   "he": "חשבונות אחסון, גישה והגנה על נתונים, עם תרגול.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      4,
+      5,
+      6
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 6,
+     "nm": "storage",
+     "obj": [
+      "2."
+     ]
+    }
+   ]
+  },
+  {
+   "nm": "ARM, Bicep & deployment",
+   "em": "📐",
+   "he": "קוראים, עורכים ומתקנים תבניות.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      7
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      7
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 4,
+     "nm": "template",
+     "obj": [
+      "3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "nm": "Compute",
+   "em": "🖥️",
+   "he": "מכונות, קונטיינרים ו-App Service, עם תרגול.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      8,
+      9
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      8,
+      9
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 3,
+     "nm": "compute",
+     "obj": [
+      "3.2",
+      "3.3",
+      "3.4"
+     ]
+    }
+   ]
+  },
+  {
+   "nm": "Networking",
+   "em": "🌐",
+   "he": "רשתות, אבטחה ו-DNS, עם איתור תקלות.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      10,
+      11,
+      12
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 4,
+     "nm": "networking",
+     "obj": [
+      "4."
+     ]
+    }
+   ]
+  },
+  {
+   "nm": "Monitoring, recovery & first exam",
+   "em": "📈",
+   "he": "ניטור, KQL וגיבוי, ואז מבחן ראשון מעל 600.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      13,
+      14,
+      17
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      13,
+      14,
+      17
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 10,
+     "nm": "monitoring and backup",
+     "obj": [
+      "5."
+     ]
+    },
+    {
+     "t": "sit",
+     "n": 1,
+     "min": 600
+    }
+   ]
+  },
+  {
+   "nm": "Integrated troubleshooting",
+   "em": "🧩",
+   "he": "מעבדות, תקלות בלי רמזים וחמישה מבחנים מעל 650.",
+   "tasks": [
+    {
+     "t": "read",
+     "ch": [
+      15
+     ]
+    },
+    {
+     "t": "quiz",
+     "ch": [
+      15
+     ],
+     "min": 75,
+     "n": 12
+    },
+    {
+     "t": "hands",
+     "n": 10,
+     "nm": "troubleshooting",
+     "trouble": true
+    },
+    {
+     "t": "papers",
+     "n": 5,
+     "min": 650
+    }
+   ]
+  },
+  {
+   "nm": "Independent exam readiness",
+   "em": "🏆",
+   "he": "10 מבחנים מעל 700, מהם שלושה שונים ברצף, וכל הבחנים ב-100%.",
+   "tasks": [
+    {
+     "t": "papers",
+     "n": 10,
+     "min": 700
+    },
+    {
+     "t": "run",
+     "n": 3,
+     "min": 700,
+     "distinct": true
+    },
+    {
+     "t": "quizAll",
+     "min": 100,
+     "n": 12
+    }
+   ]
+  }
+ ]
 }

@@ -237,6 +237,8 @@ def read_questions(d, exam):
                 P.err(where, "\"d\" (its domain) must be a domain number")
         if q.get("series") or q.get("case"):
             item["g"] = str(q.get("series") or "case-" + str(q["case"]))
+        if q.get("obj"):
+            item["ob"], item["lv"] = q["obj"], q.get("lvl", 2)
         out.append(item)
     if out:
         no_why = sum(1 for q in out if "w" not in q)
@@ -607,13 +609,15 @@ def add_practice(d, pack, questions, study):
     by = {}
     for i, q in enumerate((load_json(d / "questions.json") or {}).get("questions", [])):
         by.setdefault(q.get("obj"), []).append(i)
+    refs = load_json(d / "refs.json") if (d / "refs.json").exists() else {}
+    pack["refsChecked"] = "2026-12-25"
     out = []
     for oid, name in re.findall(r"^- (\d\.\d\.\d) (.+?)(?: → .*)?$", text, re.M):
         idx = by.get(oid, [])
         secs = [questions[i]["s"] for i in idx]
         top = max(set(secs), key=secs.count) if secs else None
         ch = next((n for n, c in enumerate(study.get("chapters", [])) if top in c.get("sections", [])), -1)
-        out.append({"id": oid, "nm": name, "dom": int(oid[0]) - 1, "q": idx, "ch": ch,
+        out.append({"id": oid, "nm": name, "dom": int(oid[0]) - 1, "q": idx, "ch": ch, "ref": refs.get(oid, ""),
                     "ex": [x["id"] for x in items if x.get("obj") == oid]})
     pack["syllabus"] = out
 
@@ -624,7 +628,7 @@ ROAD_TASKS = {
     "read": ["ch"], "quiz": ["ch", "min"], "answered": ["n"], "date": [], "sec": ["dom", "n"],
     "sit": ["n", "min"], "known": ["n"], "review": ["n"], "dom": ["min", "a"], "papers": ["n", "min"],
     "ready": ["min"], "allPapers": [], "seen": ["pct"], "mock": ["min"], "run": ["n", "min"],
-    "quizAll": ["min"],
+    "quizAll": ["min"], "hands": ["n"],
 }
 
 
@@ -801,6 +805,7 @@ def main():
         return
 
     page = ENGINE.read_text(encoding="utf-8")
+    page = page.replace("/*{ui}*/", "\n".join(f.read_text(encoding="utf-8") for f in sorted((ENGINE.parent / "ui").glob("*.js"))))
     page = page.replace("/*{src}*/", "\n".join((ENGINE.parent / "src" / f).read_text(encoding="utf-8") for f in ("scoring.js", "cond.js", "net.js", "rbac.js", "cmd.js", "kql.js", "readiness.js")))
     for k, v in fills.items():
         page = page.replace("{{%s}}" % k, html.escape(str(v), quote=True))

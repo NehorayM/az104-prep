@@ -5974,7 +5974,7 @@
   },
   {
    "s": 0,
-   "q": "You try to remove a Microsoft 365 license from a user in the Microsoft Entra admin center, but the remove option is unavailable. The user's license shows that it is inherited. What should you do?",
+   "q": "You try to remove a Microsoft 365 license from a user in the Microsoft 365 admin center, but the remove option is unavailable. The user's license shows that it is inherited. What should you do?",
    "o": [
     [
      "A",

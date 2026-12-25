@@ -1485,6 +1485,8 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 .exz select{background:var(--bg2);color:inherit;border:1px solid var(--line2);border-radius:8px;padding:6px;max-width:100%}
 .exz .exq{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
 .exz .good{color:var(--lime)}.exz .bad{color:var(--red)}
+.stustar{background:none;border:0;color:var(--gold);font-size:20px;padding:4px 10px;cursor:pointer}
+.exz .minichip.on{border-color:var(--cyan);color:var(--cyan)}
 .exz .meta{font-size:12px;color:var(--dim)}
 </style>
 </head>
@@ -1601,6 +1603,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
       <button class="tile hero-tile" id="simOpen"><span class="ic">🧪</span><b>Random mock exam</b><span id="simOpenSub">{{paperLen}} drawn fresh to the real domain weights</span></button>
       <button class="tile hero-tile" id="paperOpen"><span class="ic">📄</span><b>Practice Exams</b><span id="paperOpenSub">The whole bank as numbered papers · {{paperLen}} questions</span></button>
       <button class="tile hero-tile" id="courseOpen"><span class="ic">🎓</span><b>Learn a Subject</b><span>Module by module · read a part, prove you got it, then a 10-question exam on what you learned</span></button>
+      <button class="tile hero-tile" id="refOpen"><span class="ic">🔎</span><b>Search &amp; reference</b><span>All chapters, commands, AWS → Azure, exam traps</span></button>
       <button class="tile hero-tile" id="exOpen"><span class="ic">🛠️</span><b>Hands-on exercises</b><span>CLI, PowerShell, KQL, network faults, access puzzles</span></button>
       <button class="tile hero-tile" id="sylOpen"><span class="ic">✅</span><b>Syllabus tracker</b><span>Every official objective and where you stand</span></button>
       <button class="tile" id="studyModeOpen"><span class="ic">🧠</span><b>Briefed drill</b><span>A briefing before each question</span></button>
@@ -1809,6 +1812,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 
   <!-- STUDY TIMER -->
   <div id="exScreen" class="screen hidden"><button class="backbtn" id="exBack" aria-label="Back">‹</button><h2 id="exHead">Hands-on exercises</h2><div id="exBody" class="exz"></div></div>
+  <div id="refScreen" class="screen hidden"><button class="backbtn" id="refBack" aria-label="Back">‹</button><h2>Search &amp; reference</h2><div id="refBody" class="exz"></div></div>
   <div id="sylScreen" class="screen hidden"><button class="backbtn" id="sylBack" aria-label="Back">‹</button><h2>Syllabus tracker</h2><div id="sylBody" class="exz"></div></div>
   <div id="timerScreen" class="screen hidden">
     <button class="backbtn" id="timerBack" aria-label="Back from the study timer">‹</button>
@@ -2850,7 +2854,7 @@ let loaded=false;
 const P_COLLECTIONS={
   obj:['seen','secStats','upgrades','highs','inv','sr','study','papers','courses',
        'login','day','quests','simSave','runs','examHist','road','ex','qa'],
-  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog','finals']
+  arr:['wrong','badges','marks','examLog','mockLog','simLog','rHist','known','runsDone','sitLog','finals','stuMarks']
 };
 const P_NUMBERS=['xp','coins','answered','correct','streak','bestStreak','gamesPlayed',
                  'charge','bossesBeaten','gamesSinceBoss','skill','playMs','mocks',
@@ -3086,7 +3090,7 @@ const sfx={
 };
 
 // ---------- routing ----------
-const SCREENS=['mistakeScreen','redoScreen','homeScreen','quizScreen','reelScreen','gameScreen','gresScreen','shopScreen','achScreen','flashScreen','recScreen','sumScreen','pickScreen','logScreen','briefScreen','studyPickScreen','readyScreen','themeScreen','voiceScreen','pathScreen','bankScreen','simRevScreen','simDoneScreen','paperScreen','stuPickScreen','stuReadScreen','exScreen','sylScreen','timerScreen',
+const SCREENS=['mistakeScreen','redoScreen','homeScreen','quizScreen','reelScreen','gameScreen','gresScreen','shopScreen','achScreen','flashScreen','recScreen','sumScreen','pickScreen','logScreen','briefScreen','studyPickScreen','readyScreen','themeScreen','voiceScreen','pathScreen','bankScreen','simRevScreen','simDoneScreen','paperScreen','stuPickScreen','stuReadScreen','exScreen','sylScreen','refScreen','timerScreen',
   'learnPickScreen','learnMapScreen','learnReadScreen','learnQuizScreen','learnRecapScreen','learnSimScreen','learnDoneScreen','authScreen','casinoScreen'];
 let route='homeScreen';
 // Walking away from a mini-game used to leave its animation loop running: still stepping
@@ -5762,6 +5766,9 @@ function roadTask(t){
     case 'quizAll': { const c=STU_CH.filter((x,i)=>stuBest(i)>=t.min).length;
       return {cur:c,goal:STU_CH.length,label:'"Check yourself" at '+t.min+'%+ in all '+STU_CH.length+' chapters',
         go:()=>{ const i=STU_CH.findIndex((x,i)=>!(stuBest(i)>=t.min)); stuOpen(i<0?0:i); },btn:'Quiz'}; }
+    case 'hands': { const pool=EXS.filter(x=>(!t.kind||x.kind===t.kind)&&(!t.obj||t.obj.some(o=>x.obj.startsWith(o)))&&(!t.trouble||x.trouble)), ok=pool.filter(x=>exRec(x.id)&&!exRec(x.id).h);
+      return {cur:ok.length,goal:Math.min(t.n,pool.length),label:'Solve '+Math.min(t.n,pool.length)+' '+(t.nm||'hands-on')+' exercises without hints',
+        go:()=>{ const x=pool.find(x=>!ok.includes(x)); x?exShow(x):exList(); },btn:'Practise'}; }
     case 'answered': return {cur:P.answered||0,goal:t.n,label:'Answer '+t.n+' practice questions',
         go:()=>$('practiceTile').click(),btn:'Practice'};
     case 'date': return {cur:P.examDate?1:0,goal:1,label:'Set your exam date (Readiness screen)',
@@ -9610,6 +9617,8 @@ function renderExplain(q,picked,ok,timedOut){
   }
   if(e.cue) bits.push('<div class="excue">💡 Exam cue — if a question says '+esc(e.cue.c)+' think <b>'+esc(e.cue.a)+'</b></div>');
 
+  { const o=SYL.find(z=>z.id===q.ob); if(o) bits.push('<div class="exfoot">Objective '+o.id+' · '+esc(o.nm)+' · '+['','easy','medium','hard'][q.lv||2]+
+      (o.ch>=0?' · chapter '+(o.ch+1):'')+(o.ref?' · <a href="'+esc(o.ref)+'" target="_blank" rel="noopener">Microsoft Learn ›</a>':'')+'</div>'); }
   if(simTeaches()){
     if(sim) bits.push(cheerHTML(sim.i,sim.qs.length));
     bits.push('<div class="exfoot">Practice mode explains each answer as you go.</div>');
@@ -9821,6 +9830,7 @@ function mergeProfiles(a,b,opts){
   Object.entries(b.ex||{}).forEach(([k,v])=>{ if(v&&!v.h) out.ex[k]=v; });
   out.qa={}; new Set([...Object.keys(a.qa||{}),...Object.keys(b.qa||{})]).forEach(k=>out.qa[k]=qaMerge((a.qa||{})[k],(b.qa||{})[k]));
   if(a.qaSeeded||b.qaSeeded) out.qaSeeded=1;
+  { const m={}; [...(a.stuMarks||[]),...(b.stuMarks||[])].forEach(x=>{ if(Array.isArray(x)) m[x.join()]=x; }); out.stuMarks=aNewer?(a.stuMarks||[]):(b.stuMarks||[]); if(!out.stuMarks.length) out.stuMarks=Object.values(m); }
   uniteLog('finals',40,true);
   uniteLog('examLog',20,true);
   uniteLog('mockLog',15,true);
@@ -11945,7 +11955,7 @@ function renderStudyPick(){
       '<div class="smeta">'+c.topics.length+' topics · '+c.min+' min read · '+
       c.quiz.length+' checks'+(stuBest(i)?' · check '+(stuBest(i)|0)+'%'+(stuBest(i)>=STU_PASS?' ✓':''):'')+'</div>'+
       stuWeightHTML(i)+'</span>'+
-      (rec&&rec.read?'<span class="studone">✓ read</span>':'');
+      '<span class="studone">'+STU_STATES[stuState(i)]+'</span>';
     b.onclick=()=>stuOpen(i);
     L.appendChild(b);
   });
@@ -11988,7 +11998,8 @@ function stuOpen(i){
     '<section class="stutopic" id="stuT'+k+'"><h2>'+esc(t.nm)+'</h2>'+studyBlocksHTML(t.blocks)+'</section>'
   ).join('');
   $('stuBody').querySelectorAll('.parread').forEach(b=>{ b.onclick=()=>paraRead(b); });
-  stuRenderQuiz(c);
+  stuRenderQuiz(c); stuMarkStars(i);
+  { P.study=P.study||{}; const r=P.study[i]=P.study[i]||{read:0,best:0}; if(!r.op){ r.op=1; saveProfile(); } }
   { let b=$('stuReadBtn'); if(!b){ b=document.createElement('button'); b.id='stuReadBtn'; b.className='btn ghost sm'; $('stuBody').after(b); }
     const paint=()=>{ const d=stuRec(i)&&stuRec(i).read; b.textContent=d?'✓ Marked as read':'I finished reading this chapter'; b.disabled=!!d; };
     b.onclick=()=>{ stuMarkRead(i); paint(); }; paint(); }
@@ -12230,7 +12241,7 @@ function sylState(o){
 function sylOpen(){
   const b=$('sylBody'); b.innerHTML='';
   const full=SYL.filter(o=>o.ch>=0&&o.q.length&&o.ex.length).length;
-  b.appendChild(el('div',SYL.length+' objectives from the official skills outline ('+esc(PACK.syllabusDate||'')+'). '+full+' have a chapter, questions and an exercise; '+(SYL.length-full)+' have no interactive exercise yet. A chapter and questions do not prove full coverage.','meta'));
+  b.appendChild(el('div',SYL.length+' objectives from the official skills outline ('+esc(PACK.syllabusDate||'')+', links checked '+esc(PACK.refsChecked||'')+'). '+full+' have a chapter, questions and an exercise; '+(SYL.length-full)+' have no interactive exercise yet. A chapter and questions do not prove full coverage.','meta'));
   b.appendChild(el('a','Official study guide ›','meta')).href='https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104';
   DOMAINS.forEach(d=>{
     b.appendChild(el('div',d.nm,'sechead'));
@@ -12240,6 +12251,7 @@ function sylOpen(){
       const c=el('div','<b>'+o.id+'</b> '+esc(o.nm)+'<div class="meta">'+status+' · '+o.q.length+' questions · '+o.ex.length+' exercises · you: '+you+'</div>','card');
       const row=el('div',null,'row');
       if(o.ch>=0){ const r=el('button','Read','buy'); r.onclick=()=>stuOpen(o.ch); row.appendChild(r); }
+      if(o.ref){ const l=el('a','Microsoft Learn ›','meta'); l.href=o.ref; l.target='_blank'; l.rel='noopener'; row.appendChild(l); }
       if(o.ex.length){ const r=el('button','Exercise','buy'); r.onclick=()=>exShow(EXS.find(x=>x.id===o.ex[0])); row.appendChild(r); }
       c.appendChild(row); b.appendChild(c);
     });
@@ -12250,6 +12262,7 @@ $('exOpen').onclick=exList; $('sylOpen').onclick=sylOpen;
 $('exBack').onclick=()=>{ if($('exHead').textContent!=='Hands-on exercises') exList(); else { go('homeScreen'); renderHome(); } };
 $('sylBack').onclick=()=>{ go('homeScreen'); renderHome(); };
 
+/*{ui}*/
 // ================= BOOT =================
 // the tiles say what the clock actually is, from the one constant it reads
 (()=>{ const m=Math.floor(SIM_QSEC/60), sec=SIM_QSEC%60, per=m+':'+String(sec).padStart(2,'0');
@@ -12362,7 +12375,7 @@ if(TEST){
     clockEnsure, get clockIv(){return clockIv;},
     get simQIv(){return simQIv;},
     get simQLeft(){return simQLeft;},
-    SIM_LEN, SIM_MIN, SIM_PASS, qaSeed, qaNote, renderRdyWhy, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
+    SIM_LEN, SIM_MIN, SIM_PASS, findRun, refOpen, stuState, STU_STATES, roadTask, qaSeed, qaNote, renderRdyWhy, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
     PAPER_LEN, PAPER_MIN, PAPER_COUNT, paperQs, startPaper, renderPapers, paperRec,
     EXAM_CHEER, examCheer, BANK_STATS, renderBankStats,
     EXPLAIN_PAPERS, simTeaches, simReveal, simRevealed, simScore, simPaintRevealed,

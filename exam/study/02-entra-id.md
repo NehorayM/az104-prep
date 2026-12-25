@@ -67,7 +67,7 @@ Deleted users and deleted Microsoft 365 groups stay in a deleted state for **30 
 
 ## Licenses
 
-Licenses can be assigned directly to a user or through **group-based licensing**, where every member of a security group (or Microsoft 365 group) gets the license. When you assign a license to a group you can turn off individual service plans, such as Exchange Online, for all members at once.
+Licenses can be assigned directly to a user or through **group-based licensing**, where every member of a security group (or Microsoft 365 group) gets the license. When you assign a license to a group you can turn off individual service plans, such as Exchange Online, for all members at once. You assign and remove licenses in the **Microsoft 365 admin center**.
 
 Things that go wrong, and why:
 
