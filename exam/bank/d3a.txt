@@ -1,0 +1,217 @@
+@13 4.1.1 2
+Q A subnet has the range 10.1.1.0/27. How many addresses can your resources use?
++ 27 :: A /27 has 32 addresses, and Azure keeps 5
+- 32, which is the full size of the range :: Five addresses are reserved
+- 30, as in a normal network :: Azure keeps five and not two
+- 11, after the addresses for a gateway :: That is the number for a /28
+@13 4.1.1 2
+Q What is the smallest subnet that Azure accepts for IPv4?
++ /29 :: It has 8 addresses, and 3 are free after the five that Azure keeps
+- /30, with four addresses :: Azure keeps five addresses, so it is too small
+- /32, for a single virtual machine :: A subnet cannot be one address
+- /24, with 256 addresses :: Smaller subnets are allowed
+@13 4.1.1 2
+Q You add a new address range to a virtual network that has a peering. What must you do for the peering?
++ Sync it :: The other side learns the new range only after a sync
+- Delete both networks and start again :: The networks stay as they are
+- Nothing, because new ranges are always sent at once :: The peering needs a sync
+- Move the peering to another region :: A peering has no region to move
+@13 4.1.1 2
+Q In which scope does a virtual network live?
++ One region and one subscription :: It spans all zones of the region, and peering connects it to others
+- One availability zone and one subscription :: A VNet and its subnets span all zones
+- All regions of one subscription :: Each region needs its own network
+- One resource group in every region :: A resource group does not spread a network
+@13 4.1.1 2
+Q You want to change the range of a subnet, but the option is refused. What is the usual reason?
++ Resources still use addresses in it :: You must move or delete them first, unless the new range still holds them
+- The network has a tag with the old range :: Tags do not block changes
+- The network was created in the portal :: The tool makes no difference
+- The subscription has no Owner :: Roles would give an authorization error
+@13 4.1.2 2
+Q VNet A is peered with B, and B with C. A VM in A must reach a VM in C directly, with no appliance. What do you do?
++ Peer A with C :: Peering is not transitive, so each pair needs its own
+- Turn on gateway transit between A and B :: It shares a VPN gateway and does not join A to C
+- Add an NSG rule for the range of C :: The rule allows traffic but gives no path
+- Use the same address range in A and C :: Overlapping ranges cannot be peered
+@13 4.1.2 2
+Q A peering shows the state Initiated. What is missing?
++ The peering from the other network :: Both sides must exist before the state becomes Connected
+- A VPN gateway in both networks :: Peering needs no gateway
+- A route table on every subnet :: The routes are added by Azure
+- A public IP address in each network :: Peering uses private addresses
+@13 4.1.2 3
+Q A spoke must use the hub's VPN gateway. Which two settings do you turn on? (Select TWO.)
++ Gateway transit on the hub's peering :: The hub then shares its gateway
++ Use remote gateways on the spoke's peering :: The spoke then sends on-premises traffic through the hub
+- A second VPN gateway in the spoke :: A spoke with its own gateway cannot use the remote one
+- A NAT gateway in the hub's gateway subnet :: It is for outbound internet traffic
+@13 4.1.2 2
+Q Can two virtual networks in different regions and different subscriptions be peered?
++ Yes, if their ranges do not overlap :: Global peering works across regions, and also across subscriptions
+- No, peering works in one region only :: Global peering connects regions
+- No, peering works in one subscription only :: The subscriptions can differ
+- Yes, but only through a VPN gateway :: Peering uses Microsoft's backbone with no gateway
+@13 4.1.3 2
+Q A public IP address must never change, even when the VM is deallocated. What do you create?
++ A Standard SKU address, which is static :: It stays yours until you delete it
+- A dynamic address with a DNS label :: A dynamic address can change
+- A private address with a static setting :: It is not reachable from the internet
+- A new subnet with a larger range :: Subnets hold private addresses
+@13 4.1.3 2
+Q Many VMs with no public IP must reach the internet from one fixed address. What do you use?
++ A NAT gateway on the subnet :: All outbound traffic then leaves from its public address
+- A public IP address on each of the VMs :: Each VM would have its own address
+- A service endpoint for the internet :: Service endpoints are for Azure services
+- An internal load balancer in the subnet :: It has no public address
+@13 4.1.3 2
+Q You need eight public addresses that follow each other, so that a partner can allow one range. What do you create?
++ A public IP prefix :: It reserves a block of neighboring addresses
+- Eight addresses, created one after the other :: They may not be neighbors
+- A larger subnet in the virtual network :: It holds private addresses
+- An application security group with eight members :: It groups network interfaces
+@13 4.1.1 2 hot
+Q A VNet has the range 10.2.0.0/16. Choose whether each action is possible.
+C Possible|Not possible
+R Add a subnet 10.2.4.0/24 = Possible
+R Add a subnet 10.3.0.0/24 without another change = Not possible
+R Add a second address range to the VNet = Possible
+R Peer it with a VNet that uses 10.2.0.0/20 = Not possible
+W A subnet must be inside the network's ranges, and you can add ranges. Networks with overlapping ranges cannot be peered.
+@13 4.1.3 2 match
+Q Match each need to the resource.
+C NAT gateway|Public IP prefix|Static private address|VNet peering
+R One address for all outbound traffic of a subnet = NAT gateway
+R A block of neighboring public addresses = Public IP prefix
+R A DNS server that always has the same internal address = Static private address
+R A private path between two networks = VNet peering
+W NAT is for outbound traffic, and a prefix is a block of public addresses. A static private address does not change, and peering joins networks.
+@14 4.1.4 2
+Q All internet traffic from a subnet must go through a firewall appliance at 10.0.1.4. What do you create?
++ A route for 0.0.0.0/0 to a virtual appliance :: The route table on the subnet sends the traffic to the appliance's address
+- An NSG rule that denies the internet :: It blocks the traffic and does not redirect it
+- A peering between the subnet and the appliance :: Peering joins networks, not subnets
+- A DNS record that points to the appliance :: DNS does not choose a path
+@14 4.1.4 2
+Q Traffic is sent to a firewall VM by a route, but the VM drops all packets that are not for itself. What do you turn on?
++ IP forwarding on its network interface :: Azure then lets the NIC receive traffic for other addresses, and the system in the VM must forward it too
+- Accelerated networking on its interface :: It makes the network faster
+- A second public IP address on the VM :: It does not allow forwarding
+- Boot diagnostics for the VM :: It shows the console
+@14 4.1.4 2
+Q A subnet has a system route, a BGP route and a user-defined route for the same prefix. Which one wins?
++ The user-defined route :: For the same prefix the order is user-defined, then BGP, then system
+- The BGP route, because it is dynamic :: It comes second
+- The system route, because Azure made it :: It comes last
+- All three, with the traffic shared :: One route is chosen
+@14 4.1.4 2
+Q You need to block a subnet from reaching the range 10.9.0.0/16 by routing only. Which next hop do you choose?
++ None :: Traffic to that prefix is dropped
+- Virtual network :: It sends the traffic inside the network
+- Internet :: It sends the traffic out of the network
+- Virtual network gateway :: It sends the traffic to the gateway
+@14 4.1.4 3
+Q A route table has routes for 10.0.0.0/8 through the firewall and for 10.5.0.0/16 through the VPN gateway. Where does traffic to 10.5.1.7 go?
++ To the VPN gateway :: The longest matching prefix wins, and /16 is longer than /8
+- To the firewall, because /8 covers more :: The wider prefix loses
+- To both, one packet to each :: One route is chosen
+- Nowhere, because the routes overlap :: Overlapping routes are allowed
+@14 4.1.5 2
+Q A VM cannot reach another VM. You want to see all the routes that apply to its NIC, including those from Azure. What do you open?
++ Effective routes :: It shows system, BGP and user-defined routes together
+- The route table's own page :: It shows only the routes you made
+- The activity log of the VM :: It shows operations on the VM
+- The metrics page of the subnet :: It has no list of routes
+@14 4.1.5 2
+Q You must check whether a TCP connection from VM1 to port 1433 on VM2 works now, and where it stops. Which tool do you use?
++ Connection troubleshoot :: It tries the connection and shows the hop with the problem
+- Cost analysis, filtered by VM1 :: It shows costs
+- The metrics of the storage account :: They do not test this path
+- Azure Advisor's reliability page :: It gives general advice
+@14 4.1.5 2 match
+Q Match each question to the tool in Network Watcher.
+C IP flow verify|Next hop|Packet capture|Connection monitor
+R Which security rule blocks this packet? = IP flow verify
+R Where does the route send this packet? = Next hop
+R What is inside the packets? = Packet capture
+R Is the path healthy all the time? = Connection monitor
+W IP flow verify checks rules and Next hop checks routes. A capture records traffic, and the monitor tests again and again.
+@14 4.1.4 2 order
+Q You want a spoke's internet traffic to go through a firewall VM in the hub. Put the steps in order.
+S Create the firewall VM with IP forwarding|Create a route table|Add a route 0.0.0.0/0 to the VM's address|Associate the table with the spoke's subnet|Check the effective routes
+W The next hop must exist first. A route has no effect until its table is on a subnet, and effective routes prove the result.
+@15 4.2.1 2
+Q A new NSG has no custom rules. What happens to traffic from the internet to a VM behind it?
++ It is denied :: The default rules allow only the VNet and the load balancer, and then deny the rest
+- It is allowed on ports 80 and 443 :: No web port is open by default
+- It is allowed until you add a rule :: The last default rule denies it
+- It is allowed for one hour after creation :: There is no such period
+@15 4.2.1 2
+Q Two inbound rules match the same traffic. Priority 200 denies it, and priority 300 allows it. What happens?
++ It is denied :: The lower number is checked first, and the check stops there
+- It is allowed, because 300 is higher :: A higher number is checked later
+- It is allowed, because Allow wins :: Only the order matters
+- It is logged and then allowed :: The first match decides
+@15 4.2.1 2
+Q You want a rule for all web servers without listing their IP addresses. What do you use?
++ An application security group :: You put the servers' NICs in the group and use it in the rule
+- A public IP prefix with their addresses :: It is a block of public addresses
+- A resource group for the web servers :: NSG rules cannot use resource groups
+- A route table for the web servers :: It controls paths and not access
+@15 4.2.1 2
+Q An NSG rule must allow Azure Storage in one region. What do you use as the destination?
++ A service tag :: Microsoft keeps its address list up to date
+- A list of addresses that you copy each month :: The list changes and is easy to miss
+- The name of the storage account :: NSG rules do not use names
+- An application security group for Storage :: It holds your own network interfaces
+@15 4.2.1 2
+Q You allow port 443 inbound to a VM. Do you need an outbound rule for the replies?
++ No, NSGs are stateful :: Replies of an allowed connection pass by themselves
+- Yes, for the high ports of each client :: The connection is remembered
+- Yes, but only for traffic from the internet :: The source does not matter
+- No, because outbound rules do not exist :: They exist but are not needed here
+@15 4.2.2 2
+Q You need to know which rules apply to a NIC from both its own NSG and its subnet's NSG. Where do you look?
++ Effective security rules :: It shows the rules of both levels for the NIC
+- The overview page of one NSG :: It shows the rules of one group only
+- The access control page of the VM :: It shows Azure roles
+- The deployment history of the group :: It shows deployments
+@15 4.2.2 2
+Q The subnet's NSG allows port 22, and the NIC's NSG denies it. Can you connect by SSH from the internet?
++ No, both must allow it :: Inbound traffic passes the subnet's NSG and then the NIC's
+- Yes, one Allow is enough :: Each NSG is checked by itself
+- Yes, the subnet's NSG is stronger :: Neither one overrides the other
+- No, because SSH needs Bastion :: SSH can work without Bastion
+@15 4.2.3 2
+Q Administrators must open RDP to VMs with no public IP, from the browser. What do you deploy?
++ Azure Bastion :: It connects through the portal over TLS to the VM's private address
+- A NAT gateway on the VMs' subnet :: It is for outbound traffic
+- A public load balancer with an RDP rule :: It opens RDP to the internet
+- A service endpoint on the VMs' subnet :: It is for Azure services
+@15 4.2.3 2
+Q What must the subnet of Azure Bastion be called?
++ AzureBastionSubnet :: The service works only in a subnet with this exact name
+- GatewaySubnet, with a range of /27 :: It is for VPN and ExpressRoute gateways
+- BastionSubnet, or any name with this word :: The name must be exact
+- Any name, if the NSG allows port 443 :: The name is fixed
+@15 4.2.3 2
+Q You want to use your own SSH client through Azure Bastion. Which SKU do you need at least?
++ Standard :: Native client support starts in this SKU
+- Basic, with a larger subnet :: It works through the browser only
+- Developer, which is free of charge :: It works through the browser only
+- Any SKU, with a public IP on the VM :: The VM does not need a public address
+@15 4.2.1 2 hot
+Q An NSG has two custom inbound rules: 100 allows TCP 443 from the internet, and 200 denies all from the internet. Choose the result.
+C Allowed|Denied
+R HTTPS from the internet = Allowed
+R RDP from the internet = Denied
+R RDP from another VM in the same VNet = Allowed
+W Rule 100 is checked first for HTTPS. RDP from the internet meets rule 200. Traffic in the VNet passes by a default rule.
+@15 4.2.1 2 match
+Q Match each source or destination to the right object in an NSG rule.
+C Service tag|Application security group|IP address range|Any
+R All your database servers, also future ones = Application security group
+R Addresses of Azure Backup = Service tag
+R Your office's public range = IP address range
+R Every source on the internet and inside = Any
+W Microsoft updates service tags, and you update the members of an application security group. A range is a fixed list.

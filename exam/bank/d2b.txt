@@ -1,0 +1,296 @@
+@11 3.3.1 1
+Q Where do you store private container images in Azure so that your services can pull them?
++ Azure Container Registry :: It is a private registry for images and other artifacts
+- Azure Container Instances, in a container group :: It runs containers and does not store images
+- Azure Queue Storage, one message for each layer :: It holds messages
+- Azure Compute Gallery, as an image version :: It stores VM images
+@11 3.3.1 2
+Q A registry must have a copy in two regions under one name. Which tier do you need?
++ Premium :: Geo-replication is a feature of this tier only
+- Standard, with a larger storage limit :: It has no geo-replication
+- Basic, with a second registry in the other region :: Two registries have two names
+- Any tier, because replication is always on :: You turn it on in the Premium tier
+@11 3.3.1 2
+Q A container app must pull images from a registry without any password. What do you use?
++ A managed identity with the AcrPull role :: The identity can pull images and nothing more
+- The registry's admin user, saved as a secret :: It is a shared account with a password
+- The Owner role for every developer :: The app itself still has no identity
+- Anonymous pull for the whole registry :: Everyone could read the images
+@11 3.3.1 2
+Q You want Azure to build an image from a Dockerfile without Docker on your computer. What do you use?
++ ACR Tasks :: It builds the image in the cloud and stores it in the registry
+- A new container group in Azure Container Instances :: It runs images that already exist
+- The Bicep build command on the Dockerfile :: It turns Bicep into JSON
+- An App Service deployment slot :: It holds a version of a web app
+@11 3.3.1 2
+Q Which role lets a build server push images to a registry and also pull them, but not manage access?
++ AcrPush :: It includes pushing and pulling images
+- AcrPull, which is made for servers :: It can only pull
+- AcrDelete, together with Reader :: It can delete images
+- User Access Administrator on the registry :: It manages access, and does not push images
+@11 3.3.2 2
+Q A script in a container must run once for ten minutes and then stop costing money. What fits best?
++ Azure Container Instances :: It starts one container quickly, and you pay while it runs
+- A virtual machine that runs all day :: You pay for all the time it is allocated
+- An App Service plan in the Premium tier :: The plan costs money all the time
+- A scale set with a minimum of two instances :: Two VMs would run all day
+@11 3.3.2 2
+Q Your batch container in ACI finishes with success, but starts again and again. What do you change?
++ The restart policy, to OnFailure or Never :: The default is Always, so the container restarts after every end
+- The number of CPU cores for the container :: More CPU only makes it finish earlier
+- The DNS name label of the container group :: A name does not cause restarts
+- The image tag, to the word latest :: The tag chooses the image
+@11 3.3.2 2
+Q What do containers in the same ACI container group share?
++ The IP address and the lifecycle :: They run on one host and can talk over localhost
+- The image, which must be the same for all :: Each container has its own image
+- The subscription's whole CPU quota :: Each group asks for its own CPU and memory
+- One managed disk of the host machine :: They can share volumes, not the host's disk
+@11 3.3.2 2
+Q Data written in an ACI container must stay after the container restarts. What do you mount?
++ An Azure file share :: It keeps the files outside the container
+- The container's own writable layer :: Its state is lost when the container stops
+- An availability set for the container :: It is a feature of VMs
+- A secret volume with the data inside :: It is for small secrets and lives in memory
+@11 3.3.2 3
+Q You must change the CPU and memory of a running ACI container group. What happens?
++ The group must be deleted and created again :: CPU, memory and restart policy cannot be changed in place
+- The change applies at once with no restart :: Azure cannot resize the running group
+- The change applies on the next day :: There is no nightly update
+- A second container is added automatically :: ACI does not scale by itself
+@11 3.3.3 2
+Q A web API in a container has no traffic at night and must cost as little as possible then. Which service scales it to zero?
++ Azure Container Apps :: Scale rules can go down to zero replicas and start again on a request
+- App Service in the Basic tier :: The plan runs and costs money all night
+- A virtual machine scale set with a minimum of one :: One VM always runs
+- Azure Container Instances with restart policy Always :: The container runs all night
+@11 3.3.3 2
+Q Two versions of a container app must each get part of the traffic. What do you use?
++ Multiple revisions with traffic weights :: Each version is a revision, and you set a percentage for each one
+- Two deployment slots with auto swap :: Slots belong to App Service
+- Two container groups with one IP address :: This is ACI, which does not split traffic
+- Two registries with geo-replication :: A registry stores images only
+@11 3.3.3 2
+Q Several container apps must talk to each other privately and write logs to one place. What do they share?
++ A Container Apps environment :: It is the common boundary for the network and the logs
+- A container group with one restart policy :: It is part of ACI
+- An App Service plan with three instances :: It hosts web apps
+- An availability set with three fault domains :: It is for VMs
+@11 3.3.3 2
+Q A container app must be reached only by other apps in its environment. Which ingress setting do you choose?
++ Internal :: Only apps in the environment can reach it
+- External, with the HTTPS port closed :: External opens it to outside callers
+- Disabled, with a scale rule for HTTP :: With no ingress, nobody can call it over HTTP
+- Any, with a password in the address :: There is no such setting
+@11 3.3.4 2
+Q A container app processes messages from a queue. What should its scale rule watch?
++ The length of the queue :: An event-driven rule adds replicas when messages wait
+- The number of HTTP requests from users :: The app receives no requests
+- The size of the image in the registry :: The size does not show load
+- The day's cost in Cost analysis :: Cost is not a scale trigger
+@11 3.3.4 2 match
+Q Match each need to the best service.
+C Azure Container Registry|Azure Container Instances|Azure Container Apps|App Service
+R Store private images = Azure Container Registry
+R Run one short job in a container = Azure Container Instances
+R Microservices that scale to zero = Azure Container Apps
+R A website from code, with slots = App Service
+W The registry stores and the other three run. ACI is the simplest, Container Apps scales by events, and App Service is made for web apps.
+@11 3.3.1 2 order
+Q You want to run your own image in Azure Container Instances. Put the steps in order.
+S Create the registry|Build and push the image|Give the identity AcrPull|Create the container group|Open the container's address
+W The image must be in the registry, and the identity must be able to pull it, before the group is created.
+@12 3.4.1 2
+Q Ten web apps run in one App Service plan with two instances. How is the price set?
++ By the plan's tier and instances :: All apps in the plan share its machines, so the number of apps does not change the price
+- By the number of apps in the plan :: More apps in one plan cost the same
+- By the number of visitors to each app :: Visitors do not change the plan's price
+- By the size of the code of all the apps :: Code size is not billed
+@12 3.4.1 2
+Q A web app needs five deployment slots and autoscale at the lowest price. Which tier do you choose?
++ Standard :: It has up to five slots and supports autoscale
+- Basic, with three instances :: It has no slots and no autoscale
+- Free, with one slot for each day :: It has no slots
+- Premium, which has twenty slots :: It works but costs more than you need
+@12 3.4.2 2
+Q One app in a shared plan uses nearly all the CPU and slows the others. What is the cleanest solution?
++ Move that app to its own plan :: It gets its own machines, and the others are free again
+- Restart the plan every hour :: The problem comes back
+- Add a custom domain to that app :: A name does not change the load
+- Delete the other apps' slots :: They may use little of the CPU
+@12 3.4.2 2
+Q What is the difference between scaling up and scaling out an App Service plan?
++ Up changes the tier, out adds instances :: Up gives stronger machines or more features, and out gives more machines
+- Up adds instances, out changes the tier :: It is the other way around
+- Up is for Windows apps, out is for Linux apps :: Both work for both systems
+- Up is automatic, out is always by hand :: Scaling out can be automatic
+@12 3.4.3 2
+Q You create a web app and must choose a runtime such as .NET or Python. What does this choice set?
++ The software that runs your code :: App Service prepares the platform with that language version
+- The region where the app runs :: The region comes from the plan
+- The number of instances of the plan :: You set it in the scale settings
+- The domain name that visitors use :: The name comes from the app's name or a custom domain
+@12 3.4.1 2
+Q You want to move an existing web app to another App Service plan. What must match?
++ Region and resource group of the plan :: The plan must be in the same region and resource group as the current plan, on the same kind of infrastructure
+- The number of instances of both plans :: The number can differ
+- The tier of both plans, for example Basic :: The tier can differ
+- The custom domains of all apps in the plan :: Domains belong to each app
+@12 3.4.5 2
+Q You add a custom domain to a web app. Which DNS record proves that you own the domain?
++ A TXT record with the verification ID :: App Service checks it at the asuid name before it accepts the domain
+- An MX record with the app's address :: It directs email
+- A PTR record with the plan's name :: It maps addresses to names
+- An NS record for the region of the app :: It delegates a DNS zone
+@12 3.4.5 2
+Q You must use the root domain shop.example for a web app. Which record type do you create at a normal DNS provider?
++ An A record :: A root domain cannot be a CNAME, so it points to the app's IP address
+- A CNAME record at the root :: DNS rules do not allow it at the root
+- An SRV record with port 443 :: Browsers do not use it for websites
+- An SOA record with the app's name :: It holds data about the zone
+@12 3.4.4 2
+Q Visitors who type http must be sent to https. What do you change?
++ Turn on HTTPS Only :: App Service redirects every HTTP request
+- Set the minimum TLS version to 1.2 :: It sets the version for encrypted connections only
+- Delete port 80 from the app's NSG :: App Service has no NSG of its own
+- Buy a wildcard certificate for the domain :: A certificate does not redirect
+@12 3.4.4 2
+Q A free managed certificate in App Service must cover *.shop.example. What is the problem?
++ It does not support wildcard names :: You need to buy or upload a wildcard certificate
+- It works only on the Free tier :: It needs Basic or higher
+- It must be renewed by hand each month :: App Service renews it by itself
+- It works only without a custom domain :: It is made for custom domains
+@12 3.4.6 2
+Q You want to back up a web app with its database settings on your own schedule. What do you need?
++ A storage account for custom backups :: The backups go to a container that you choose
+- A Recovery Services vault for the app :: App Service backups do not use it
+- A second App Service plan in another region :: A backup does not need another plan
+- A deployment slot for each backup :: A slot is a running version and not a backup
+@12 3.4.6 2
+Q From which App Service tier up are automatic backups included?
++ Basic :: They are made by the platform with no setup
+- Free, with a daily limit :: The Free tier has no backups
+- Shared, for custom domains only :: The Shared tier has no backups
+- Isolated, in your own environment only :: Lower tiers have them too
+@12 3.4.7 2
+Q A web app must be reached only from your office's public IP address. What do you set?
++ An access restriction that allows this address :: All other addresses are then refused
+- VNet integration with the office's address :: It covers traffic that leaves the app
+- A deployment slot for office users only :: A slot has a public address too
+- An outbound rule in the app's plan :: Plans have no such rules
+@12 3.4.7 2
+Q Which feature lets a web app reach a database VM on its private address?
++ VNet integration :: It sends the app's outbound traffic into a subnet
+- A private endpoint for the web app :: It brings private traffic into the app, not out of it
+- An access restriction for the database's address :: It filters calls to the app
+- A custom domain for the database :: A name does not open a path
+@12 3.4.7 2
+Q What does a private endpoint for a web app give you?
++ A private address for calls to the app :: Clients in the VNet reach the app without the internet
+- A private address for calls from the app :: This is what VNet integration is for
+- A free certificate for the app's private name :: Certificates are set separately
+- More instances inside the virtual network :: It does not scale the app
+@12 3.4.8 2
+Q You swapped staging and production, and the new version is broken. What is the fastest way back?
++ Swap again :: The old version is still in the other slot, warm and ready
+- Restore the app from last night's backup :: It is slower and may lose changes
+- Create a new plan and deploy the old code :: It takes much longer
+- Delete the staging slot :: It would delete the good version
+@12 3.4.8 2
+Q You want one in ten users to see the staging version before the swap. What do you use?
++ Traffic percentage on the slots :: You send a share of the production traffic to the slot
+- Two custom domains on production :: Both lead to the same version
+- Autoscale with ten instances :: All instances run the same version
+- An access restriction for one address in ten :: It blocks users and does not split them
+@12 3.4.8 2 hot
+Q You swap staging into production. Choose what happens to each item.
+C Moves with the app|Stays with the slot
+R The code = Moves with the app
+R A normal app setting = Moves with the app
+R An app setting marked as a slot setting = Stays with the slot
+R The custom domain name = Stays with the slot
+W A swap moves the content and normal settings. Slot settings, domains and scale settings belong to the slot.
+@12 3.4.1 2 match
+Q Match each need to the lowest App Service tier that has it.
+C Free|Basic|Standard|Premium
+R A test page with no custom domain = Free
+R A custom domain and manual scaling = Basic
+R Autoscale and five slots = Standard
+R More than ten instances and twenty slots = Premium
+W Each tier adds features to the one below. Choose the lowest tier that has all you need.
+@12 3.4.7 2 match
+Q Match each networking need of a web app to a feature.
+C VNet integration|Private endpoint|Access restrictions|Hybrid Connections
+R The app calls a private database in a VNet = VNet integration
+R Users in a VNet call the app privately = Private endpoint
+R Only some public addresses may call the app = Access restrictions
+R The app calls one on-premises host and port, with no VPN = Hybrid Connections
+W Integration and Hybrid Connections are for traffic that leaves the app. Private endpoints and access restrictions are for traffic that comes in.
+@12 3.4.8 2 order
+Q Release a new version with deployment slots. Put the steps in order.
+S Create a staging slot|Deploy the new version to staging|Test the staging address|Swap staging with production|Watch the live app
+W The version is tested while it is not live. The swap comes after the test, and the old version stays ready for a swap back.
+#case J a design studio|A design studio moves to Azure. Requirements: • A Windows server for drawings needs 64 GB of memory and little CPU. • Two web VMs must have an SLA of 99.99% and must grow with CPU load. • All environments are built from the same files, and only names and sizes differ. • Disks must be encrypted with the studio's own key. • A nightly conversion job runs in a container for 15 minutes.
+@9 3.2.4 1
+Q Which size family fits the drawing server?
++ Memory optimized, such as E-series :: It gives much memory for each vCPU
+- Compute optimized, such as F-series :: You would pay for CPU you do not use
+- Burstable, such as B-series with the smallest size :: Small sizes have too little memory
+- High performance computing, such as H-series :: It is made for simulations
+@10 3.2.7 2
+Q How do you run the web VMs?
++ A scale set across zones with autoscale :: Zones give the SLA, and autoscale follows the CPU
+- An availability set with two VMs of a bigger size :: Its SLA is 99.95%, and it does not grow
+- One VM with premium disks and a larger size :: Its SLA is 99.9%
+- Two VMs in one zone with a proximity group :: One zone failure stops both
+@8 3.1.2 2
+Q How do you describe the environments?
++ One Bicep file and a parameter file for each :: The resources are defined once, and only the values change
+- One exported template for each environment :: Three copies drift apart
+- Portal steps in a document for the team :: Work by hand gives different results
+- One VM image for each environment :: An image does not describe networks and sizes
+@9 3.2.2 2
+Q What do you set up for the disks?
++ A disk encryption set with a Key Vault key :: The managed disks then use the studio's key
+- Secure transfer on the diagnostics account :: It is about connections to storage
+- Platform-managed keys, which are the default :: The key would be Microsoft's
+- A SAS for each disk with the studio's key :: A SAS gives access and does not encrypt
+@11 3.3.2 2
+Q Where does the nightly job run at the lowest cost?
++ Azure Container Instances with restart policy Never :: You pay only for the minutes it runs
+- A new VM that runs only Docker all day :: You pay for all the hours
+- An App Service plan in the Standard tier :: The plan costs money all day
+- The web scale set, with one more instance :: One more VM costs more than 15 minutes
+#end
+#case K a school network|A school runs a learning site. Requirements: • The site runs on App Service with Python and must have a custom domain with HTTPS. • New versions are tested on real settings before students see them, at the lowest suitable tier. • The site reaches a database on a private address in VNet School. • Only the school's public address may open the staging version. • The site must return to the state of last week if files are lost.
+@12 3.4.1 2
+Q Which tier is the lowest that fits?
++ Standard :: It is the first tier with deployment slots
+- Basic, which has custom domains and TLS :: It has no deployment slots
+- Free, with a second app for testing :: It has no custom domain
+- Isolated, which runs inside a virtual network :: It costs far more than needed
+@12 3.4.7 2
+Q How does the site reach the database?
++ VNet integration :: The outbound traffic of the app then enters VNet School
+- A private endpoint for the site :: It is for traffic into the site
+- A public IP address on the database :: The database should stay private
+- An access restriction for the VNet's range :: It filters calls to the site
+@12 3.4.7 2
+Q How do you limit the staging version?
++ An access restriction on the staging slot :: Each slot can have its own rules
+- An access restriction on production only :: Staging would stay open
+- A CanNotDelete lock on the staging slot :: A lock does not filter visitors
+- A new resource group for the staging slot :: A group does not filter visitors
+@12 3.4.6 2
+Q How do you return to last week's files?
++ Restore an App Service backup :: The Standard tier has automatic backups that you can restore
+- Swap the slots once more :: The other slot may hold another version, not last week's files
+- Restore a VM from the vault :: The site does not run on your VM
+- Restart the app from the portal :: A restart does not bring files back
+@12 3.4.4 2
+Q What is the cheapest way to get HTTPS on the custom domain?
++ A free App Service managed certificate :: It covers the custom domain and renews by itself
+- A wildcard certificate that you buy :: One name does not need it
+- The default certificate of the azurewebsites.net name :: It does not cover your own domain
+- A self-signed certificate that you upload :: Browsers would show a warning
+#end

@@ -1,0 +1,297 @@
+@16 4.2.4 2
+Q Where do you turn on a service endpoint?
++ On the subnet :: All resources in the subnet then reach the service over Microsoft's backbone with their VNet identity
+- On the network interface of each VM :: The setting belongs to the subnet
+- On the storage account's container :: The account only gets a network rule
+- On the subscription's resource provider :: Registering a provider does not add an endpoint
+@16 4.2.4 2
+Q After you turn on a service endpoint for Azure Storage, what address does the storage account have?
++ Its public address :: The endpoint changes the path and the source identity, but not the account's address
+- A private address in your subnet :: This is what a private endpoint gives
+- No address, only a name :: The name still resolves to an address
+- The address of the subnet's gateway :: The gateway is not involved
+@16 4.2.4 2
+Q You turned on a service endpoint, but the storage account still accepts traffic from everywhere. What did you forget?
++ A network rule on the storage account :: The endpoint alone does not limit access, so you must allow only the subnet
+- A public IP address on the VMs :: It is not needed for the endpoint
+- A private DNS zone for storage :: Private endpoints need it, not service endpoints
+- A restart of the storage account :: Accounts have no restart
+@16 4.2.4 2
+Q On-premises computers connect by VPN and must use a storage account privately. Why is a service endpoint not enough?
++ It works only for subnets in Azure :: On-premises clients need a private endpoint, which has an address they can reach
+- It works only with premium accounts :: It works with standard accounts too
+- It needs a gateway of its own in the subnet :: It needs no gateway
+- It allows reading but not writing :: It does not limit operations
+@16 4.2.4 3
+Q A service endpoint policy is on a subnet with an endpoint for Azure Storage. What does it do?
++ It allows only the storage accounts you list :: It stops data from being sent from the subnet to other accounts
+- It gives each VM a role on the account :: Roles are given with Azure RBAC
+- It encrypts the traffic with your own key :: Encryption is not part of it
+- It gives the account a private address :: A private endpoint does that
+@16 4.2.5 2
+Q What do you get when you create a private endpoint for a storage account's blobs?
++ A network interface with a private address :: It is in your subnet and leads to that one service
+- A public IP address with a firewall rule :: Private endpoints have no public address
+- A route table for the storage service :: DNS and the interface are enough
+- A VPN gateway to the storage service :: No gateway is created
+@16 4.2.5 2
+Q You created a private endpoint, but a VM still connects to the public address of the account. What is most likely wrong?
++ DNS :: The name must resolve to the private address, usually with a private DNS zone linked to the VNet
+- The size of the VM :: The size does not choose the address
+- The access tier of the blobs :: The tier has no effect on the path
+- The redundancy of the account :: The copies do not change the name
+@16 4.2.5 2
+Q An app uses both blobs and files of one storage account through private endpoints. How many endpoints do you need?
++ Two :: Each sub-resource, such as blob and file, needs its own private endpoint
+- One, because it is one storage account :: An endpoint covers one sub-resource
+- Four, one for each service of the account :: Only the services you use need one
+- One for each VM that connects :: All clients share the endpoint
+@16 4.2.5 2
+Q Which name does the private DNS zone for blob private endpoints have?
++ privatelink.blob.core.windows.net :: Azure's names for the service point to this zone
+- blob.core.windows.net, as in public DNS :: This zone would hide all other accounts
+- private.storage.azure.local :: Azure does not use this name
+- The name of your company's domain :: The service's name would not match
+@16 4.2.5 2
+Q With a private endpoint in place, is the public address of the storage account closed?
++ No, you must disable public access yourself :: The endpoint adds a private path and does not remove the public one
+- Yes, it closes as soon as the endpoint is approved :: The public path stays until you change the setting
+- Yes, but only for users outside your tenant :: The tenant makes no difference
+- No, and it can never be closed :: The networking settings can close it
+@16 4.2.5 2
+Q Your private endpoint to a partner's service shows the state Pending. What is needed?
++ Approval by the partner :: The owner of the target resource must accept the connection
+- A peering with the partner's network :: Private Link does not need peering
+- A larger subnet for the endpoint :: One free address is enough
+- A role for the partner in your tenant :: The partner approves in their own subscription
+@16 4.2.5 2 match
+Q Match each statement to the feature.
+C Service endpoint|Private endpoint
+R The service keeps its public address = Service endpoint
+R It has an address in your subnet = Private endpoint
+R On-premises clients can use it over VPN = Private endpoint
+R It has no extra charge = Service endpoint
+W A service endpoint improves the path to a public service at no cost. A private endpoint brings one resource into your network, for a price.
+@16 4.2.5 2 order
+Q Make a storage account's blobs reachable only in private. Put the steps in order.
+S Create a private endpoint for blob|Link the private DNS zone to the VNet|Check that the name gives the private address|Disable public network access
+W First build and test the private path, and then close the public one. Closing first would cut off the clients.
+@17 4.3.1 2
+Q You created a public zone for shop.example in Azure DNS, but the internet does not see your records. What is missing?
++ The name servers at the registrar :: The domain must be delegated to the four Azure name servers
+- A private endpoint for the zone :: Public zones are reached over the internet
+- A link from the zone to a VNet :: Links are for private zones
+- A larger TTL on the records :: The TTL sets how long answers are cached
+@17 4.3.1 2
+Q VMs in two networks must find each other by name in the zone corp.internal. What do you create?
++ A private DNS zone linked to both networks :: Every linked network can resolve its records
+- A public DNS zone for corp.internal :: Internal names should not be public
+- A hosts file in the storage account :: VMs do not read it
+- An NSG rule for port 53 between them :: It does not create names
+@17 4.3.1 2
+Q New VMs must get a record in a private DNS zone by themselves. What do you turn on?
++ Auto-registration on the VNet link :: Azure adds and removes the records of the VMs
+- A wildcard record in the zone :: It gives one answer for all names
+- Diagnostic settings on the zone :: They send logs
+- Gateway transit on the peering :: It shares a gateway
+@17 4.3.1 2
+Q To how many private zones can one virtual network be linked with auto-registration?
++ One :: A network can have one registration zone, and more zones for resolution only
+- Two, one for each address family :: The limit is one
+- Ten, as for all links of a network :: The limit for registration is lower
+- As many as you like :: The limit is one
+@17 4.3.1 2
+Q The root of shop.example must point to a Standard public IP resource and follow it if the address changes. What do you use?
++ An alias record :: It points to the Azure resource and is allowed at the root of the zone
+- A CNAME record at the root of the zone :: DNS does not allow it there
+- An A record with the address typed in :: It does not follow changes
+- A TXT record with the resource's ID :: It holds text and does not point anywhere
+@17 4.3.1 2
+Q You will change the address of a site tomorrow and want users to see it quickly. What do you do today?
++ Lower the TTL of the record :: Resolvers then keep the old answer for a shorter time
+- Raise the TTL of the record :: Old answers would stay longer
+- Delete the zone and create it again :: The name servers may change and the site would stop
+- Add a second zone with the same name :: It would not be asked
+@17 4.3.1 2
+Q Which record type directs email for your domain to a mail service?
++ MX :: It names the mail servers and their priority
+- CNAME, at the root of the zone :: It gives another name for a host
+- PTR, in the reverse zone :: It maps an address to a name
+- SOA, which every zone has :: It holds the zone's own data
+@17 4.3.1 2
+Q A virtual network must use your own DNS servers. Where do you set them for all its VMs?
++ In the DNS settings of the virtual network :: The VMs get the servers when they renew their address
+- In the NSG of each subnet :: It filters traffic
+- In the route table of each subnet :: It chooses paths
+- In the tags of the virtual network :: Tags do not configure anything
+@17 4.3.1 2
+Q You want the team in London to manage only the zone london.shop.example. What do you do in the parent zone?
++ Add NS records for the child zone :: They delegate the child zone to its own name servers
+- Add an MX record for the child zone :: It is for email
+- Add a peering to the child zone :: Zones are not peered
+- Add a link to London's network :: Links are for private zones
+@17 4.3.1 2 match
+Q Match each need to a DNS record type.
+C A|CNAME|TXT|NS
+R A name for an IPv4 address = A
+R www is another name for the app's host name = CNAME
+R Prove that you own the domain = TXT
+R Delegate a child zone = NS
+W An A record gives an address, and a CNAME gives another name. TXT holds text for checks, and NS names the servers of a zone.
+@17 4.3.1 2 hot
+Q A private zone corp.internal is linked to VNet1 with auto-registration. VNet2 is peered with VNet1 but has no link. Choose the result.
+C Yes|No
+R A new VM in VNet1 gets a record = Yes
+R A VM in VNet2 can resolve corp.internal with Azure DNS = No
+R A computer on the internet can resolve corp.internal = No
+W Links and not peerings give access to a private zone. The internet never sees it.
+@18 4.3.2 2
+Q Traffic to a database tier must be balanced inside the network only. What do you create?
++ An internal load balancer :: Its frontend has a private address
+- A public load balancer with an NSG :: Its frontend has a public address
+- A NAT gateway on the database subnet :: It is for outbound traffic
+- A Traffic Manager profile for the VMs :: It works with DNS and public endpoints
+@18 4.3.2 2
+Q At which layer does Azure Load Balancer work?
++ Layer 4 :: It uses addresses, ports and TCP or UDP, and does not read web requests
+- Layer 7, with paths and host names :: Application Gateway does this
+- Layer 3 only, with no ports :: Its rules use ports
+- Layer 2, with hardware addresses :: Azure networks do not work this way
+@18 4.3.2 2
+Q You must send /images to one group of servers and /video to another. Which service do you need?
++ Application Gateway :: It reads the web request and routes by path
+- Azure Load Balancer with two rules :: It does not see the path
+- A NAT gateway with two addresses :: It is for outbound traffic
+- An availability set with two groups :: It does not route requests
+@18 4.3.2 2
+Q Users must reach RDP on three VMs behind one public address, each on another port. What do you configure?
++ Inbound NAT rules :: Each rule sends one frontend port to one VM
+- Three load balancing rules for port 3389 :: They would spread the sessions over all VMs
+- A health probe for each user :: It checks VMs
+- A session persistence rule for RDP :: It keeps a client on one VM of the pool
+@18 4.3.2 2
+Q A user must stay on the same server during a session behind Azure Load Balancer. What do you change?
++ Session persistence, to Client IP :: Connections from one address then go to the same VM
+- The idle timeout, to 30 minutes :: It keeps quiet connections open
+- The health probe interval, to 60 seconds :: It changes how fast failures are found
+- Floating IP, to Enabled :: It is for special cases such as SQL clusters
+@18 4.3.2 2
+Q Which VMs can be in the backend pool of a Standard load balancer?
++ VMs in one virtual network :: A Standard pool is not limited to one availability set
+- Only VMs in one availability set :: This was the limit of the Basic SKU
+- VMs in any region with no peering :: The pool stays in one network
+- Only VMs that have public addresses :: Backend VMs need no public address
+@18 4.3.3 2
+Q One VM behind the load balancer gets no traffic, and the application on it works when you test it locally. What do you check first?
++ The health probe :: If the probe is blocked or uses a wrong port or path, the VM is marked as down
+- The VM's boot diagnostics :: The VM runs and the application answers
+- The VM's managed identity :: The load balancer does not use it
+- The VM's backup policy :: Backups do not affect the traffic
+@18 4.3.3 2
+Q From which source does the health probe of Azure Load Balancer come?
++ 168.63.129.16 :: An NSG that blocks it, or the AzureLoadBalancer tag, makes all VMs look down
+- The public address of the load balancer :: The probe uses a special platform address
+- The first address of the VM's subnet :: It is the subnet's gateway
+- A random address in the region :: The address is always the same
+@18 4.3.3 2
+Q You created a public Standard load balancer with a pool, a probe and a rule, but clients get no answer. The VMs have no NSG. Why?
++ Standard blocks inbound traffic without an NSG rule :: You must allow the traffic with an NSG on the subnet or NIC
+- Standard needs a public address on each VM :: Backend VMs need none
+- Standard works only with one VM in the pool :: It works with many
+- Standard needs 24 hours to start :: It works after it is created
+@18 4.3.3 2
+Q VMs in the pool of an internal Standard load balancer cannot reach the internet. What do you add?
++ A NAT gateway on their subnet :: An internal load balancer gives no outbound access
+- A second health probe on port 443 :: Probes do not give outbound access
+- A private DNS zone for the internet :: It only resolves names
+- A larger backend pool :: Its size does not matter
+@18 4.3.2 2 order
+Q Build a public load balancer for two web VMs. Put the steps in order.
+S Create the load balancer with a public frontend|Add the VMs to a backend pool|Create a health probe|Create a rule that uses the pool and the probe|Test the frontend address
+W The rule joins the frontend, the pool and the probe, so they must exist before it.
+@18 4.3.2 2 match
+Q Match each part of a load balancer to its job.
+C Frontend IP|Backend pool|Health probe|Load balancing rule
+R The address that clients use = Frontend IP
+R The VMs that get the traffic = Backend pool
+R Finds VMs that do not answer = Health probe
+R Joins a frontend port to the pool = Load balancing rule
+W Clients reach the frontend, and the rule sends them to the pool. The probe removes sick VMs.
+@18 4.3.3 2 hot
+Q A probe checks HTTP path /health on port 80. Choose how the load balancer sees each VM.
+C Up|Down
+R /health returns 200 = Up
+R /health returns 404 = Down
+R The VM runs, but its web service is stopped = Down
+R /health returns a redirect 302 = Down
+W An HTTP probe accepts only status 200. A running VM is not enough.
+@14 4.1.5 2
+Q A peered network cannot be reached, and Next hop shows None for the address. What does this mean?
++ No route leads there :: The packet is dropped, so check the peering and the user-defined routes
+- An NSG rule blocks the packet :: Next hop does not check security rules
+- The VM has no public address :: Peering uses private addresses
+- The answer comes later :: The result is final
+@15 4.2.2 2
+Q An NSG change made a VM unreachable. You want to test one packet against the rules without sending traffic. What do you use?
++ IP flow verify :: It says whether the packet is allowed and names the rule
+- A packet capture for one hour :: It needs real traffic
+- Connection monitor with a new test :: It sends real test traffic
+- A second NSG with the old rules :: It changes the network
+#case L a delivery company|A delivery company has a hub network 10.0.0.0/16 and two spokes, Orders 10.1.0.0/16 and Drivers 10.2.0.0/16. Requirements: • Both spokes reach the office through the VPN gateway in the hub. • Orders and Drivers must reach each other only through a firewall VM in the hub. • Administrators connect to VMs with no public addresses. • The Orders database is used privately, also from the office. • Names in company.internal must work in all networks.
+@13 4.1.2 2
+Q How do the spokes use the gateway in the hub?
++ Gateway transit and remote gateways :: The hub shares its gateway, and each spoke uses it through its peering
+- A new VPN gateway in each spoke :: It costs more and is not needed
+- A NAT gateway in the hub :: It is for outbound internet traffic
+- A peering between the two spokes :: It does not lead to the office
+@14 4.1.4 2
+Q How do you send traffic between the spokes through the firewall?
++ A route table in each spoke, with the firewall as next hop :: The firewall VM also needs IP forwarding
+- An NSG in each spoke that allows the other :: It gives no path and does not use the firewall
+- A direct peering between the spokes :: Traffic would skip the firewall
+- A private DNS zone with the firewall's name :: DNS does not choose the path
+@15 4.2.3 2
+Q How do administrators connect to VMs in all three networks?
++ Azure Bastion in the hub :: One Bastion also serves peered networks
+- A public address on each VM, with an NSG :: The VMs must have no public addresses
+- A load balancer with NAT rules for RDP :: It opens RDP to the internet
+- Azure Bastion in every subnet with VMs :: It needs one special subnet only
+@16 4.2.5 2
+Q How do you make the managed database reachable from the office?
++ A private endpoint in the Orders network :: Its private address can be reached over the VPN
+- A service endpoint on the Orders subnet :: It does not serve on-premises clients
+- A firewall rule for the office's public address :: The traffic would use the public path
+- A peering with the database service :: You cannot peer with a managed service
+@17 4.3.1 2
+Q What do you do for company.internal?
++ Link one private DNS zone to all three networks :: Every linked network can resolve the names
+- Create one public zone for the company :: Internal names would be public
+- Link the zone to the hub only :: Peered networks do not get access by themselves
+- Create three zones with different records :: They must be kept the same by hand
+#end
+#case M a ticket shop|A ticket shop sells online. Requirements: • Four web VMs in subnet Web share the traffic on port 443, and sick VMs get none. • Only the web VMs may reach the database VMs on port 1433. • New web VMs must get the right access without a change of rules. • All VMs reach the internet from one known address. • The team must be told when the path from Web to the database is broken.
+@18 4.3.2 2
+Q What spreads the traffic?
++ A public Standard load balancer with a probe :: It shares TCP 443 and skips VMs that fail the probe
+- A NAT gateway with four addresses :: It is for outbound traffic
+- An internal load balancer with a probe :: Customers cannot reach a private address
+- A public DNS record with four addresses :: DNS does not check the VMs' health
+@15 4.2.1 2
+Q How do you write the rule for the database?
++ Allow 1433 from an application security group, then deny the rest :: The group holds the web VMs, so new members get access at once
+- Allow 1433 from the VirtualNetwork tag :: Every VM in the network would have access
+- Allow 1433 from the address of each web VM :: The rule must change for each new VM
+- Rely on the default inbound rules :: They allow all traffic inside the network
+@13 4.1.3 2
+Q How do the VMs reach the internet from one address?
++ A NAT gateway with one public address :: You attach it to the subnets, and all outbound traffic uses it
+- A public address on every VM :: There would be many addresses
+- A service endpoint on every subnet :: It leads only to Azure services
+- The database's private address :: It cannot be used on the internet
+@14 4.1.5 2
+Q What watches the path to the database?
++ Connection monitor with an alert :: It tests the connection all the time and can raise an alert
+- One run of IP flow verify each week :: It checks rules and only when you run it
+- A packet capture that never ends :: Captures have limits and send no alert
+- The topology view of the network :: It shows a drawing
+#end

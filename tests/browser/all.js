@@ -1,0 +1,2 @@
+// Runs every browser suite in turn. Load ?test=1, eval, await ALL()
+window.ALL=async function(names){ const o={}; for(const n of names||['rows','reference','scoring','exercises','smoke']){ (0,eval)(await (await fetch('tests/browser/'+n+'.js?'+Date.now())).text()); const f=window[n.toUpperCase()], r=await f(); const l=Array.isArray(r)?r:(r.all||r.out||r.log||[]); o[n]={ok:l.filter(x=>/^ok/i.test(x)).length,fail:(r.fail||l.filter(x=>/^FAIL/.test(x))),raw:l.length?undefined:JSON.stringify(r).slice(0,600)}; } return o; };

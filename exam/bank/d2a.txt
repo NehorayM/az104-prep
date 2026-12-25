@@ -34,43 +34,43 @@ Q A password is needed in a template deployment and must not appear in the param
 - A variable with the password inside the template :: Anyone who reads the template sees it
 - An output that returns the password at the end :: Outputs are stored in the deployment history
 - A default value for a parameter of type string :: It is plain text in the file
-@8 3.1.2 2
+@8 3.1.3 2
 Q You must deploy three storage accounts with nearly the same settings from one template. What is the cleanest way?
 + A loop over a list of names :: The copy element, or a for loop in Bicep, repeats one definition
 - The same resource written three times by hand :: It works, but every change must be made three times
 - Three resource groups with one template each :: The accounts can share a template
 - Complete mode, which repeats each resource :: The mode controls deletion and not repetition
-@8 3.1.3 2
+@8 3.1.4 2
 Q A deployment runs in Incremental mode, and the template leaves out a VM that exists in the resource group. What happens to the VM?
 + Nothing :: Resources that are not in the template stay as they are
 - It is deleted :: That is what Complete mode does
 - It is stopped and deallocated :: A deployment does not stop resources it does not name
 - It is moved to another resource group :: A deployment does not move resources
-@8 3.1.3 3
+@8 3.1.4 3
 Q A template in Incremental mode lists an existing resource but leaves out one of its properties. What can happen to that property?
 + It can return to its default value :: The template describes the resource's whole state, so missing properties are not merged
 - It always keeps its current value :: Incremental refers to whole resources and not to properties
 - It blocks the deployment with an error :: A property that is optional may be left out
 - It is copied from the last deployment :: Azure does not merge old templates
-@8 3.1.3 2
+@8 3.1.4 2
 Q You want to see what a deployment will create, change and delete before you run it. What do you use?
 + The what-if operation :: It compares the template with the current state and changes nothing
 - The deployment history of the resource group :: It shows deployments that already ran
 - The Azure Advisor recommendations page :: It does not read your template
 - A second deployment in Complete mode :: It would make real changes
-@8 3.1.3 2
+@8 3.1.4 2
 Q A Bicep file must create a resource group and a storage account in it. At which scope do you start the deployment?
 + Subscription :: Resource groups are created at the subscription, and a module then targets the group
 - Resource group, with the new group's name :: The group does not exist yet
 - Tenant, because groups belong to a directory :: Resource groups belong to a subscription
 - Resource, with the storage account's name :: Deployments do not start at a single resource
-@8 3.1.4 2
+@8 3.1.5 2
 Q You export a template from a resource group. What should you expect?
 + It may need editing before reuse :: Values are fixed in the file, and some resource types are not exported
 - It contains the data in the storage accounts :: A template describes settings and not data
 - It contains every secret in plain text :: Secrets are not exported
 - It deletes the resources after the export :: Exporting only reads
-@8 3.1.4 2
+@8 3.1.5 2
 Q You want the exact template and parameters of a deployment that ran last week. Where do you look?
 + Deployments, in the resource group :: The history keeps the template and inputs of each deployment
 - Export template, in the resource group :: It builds a template from today's state
@@ -82,7 +82,7 @@ Q Which tool turns an existing JSON template into Bicep?
 - The build command, run on the JSON file :: It goes the other way, from Bicep to JSON
 - The what-if command, run with the file :: It previews a deployment
 - The export button of the resource group :: It exports resources and does not convert your file
-@8 3.1.5 2
+@8 3.1.3 2
 Q You want to reuse the same Bicep code for a network in five projects. What do you create?
 + A module :: It is a Bicep file with inputs that other files call, and it can be shared through a registry
 - A resource lock on the first network :: A lock only blocks changes
@@ -96,7 +96,7 @@ R Turn a Bicep file into JSON = Build
 R Preview the changes = What-if
 R Get a template from existing resources = Export template
 W Decompile and build translate between the two languages. What-if previews, and export reads what is already deployed.
-@8 3.1.3 2 hot
+@8 3.1.4 2 hot
 Q A resource group has VM1 and VNet1. A template that lists only VNet1 is deployed. Choose the result for VM1.
 C Stays|Is deleted
 R Incremental mode = Stays
@@ -113,7 +113,7 @@ R Values returned at the end = outputs
 W Inputs, helpers, the resources and the results each have a section. Only resources is required among the four.
 @9 3.2.1 2
 Q You must create a VM and install a web server on it at first start, without signing in. What do you use?
-+ Custom data or a Custom Script Extension :: Both run your setup without a manual sign-in
++ A Custom Script Extension :: It downloads your script to the VM and runs it with no manual sign-in
 - Boot diagnostics with a storage account :: It shows the console and screenshots
 - A proximity placement group for the VM :: It keeps VMs close to each other
 - An Azure Policy with the Audit effect :: It reports and installs nothing
@@ -122,7 +122,7 @@ Q A VM fails to start after an operating system change, and you cannot connect. 
 + Boot diagnostics :: It shows a screenshot and the serial log of the VM
 - Connection troubleshoot in Network Watcher :: It tests the network path
 - The activity log of the subscription :: It shows operations in Azure and not the VM's screen
-- VM insights, on its Map tab :: It needs a running agent inside the VM
+- VM insights, on its Performance tab :: It needs a running agent inside the VM
 @9 3.2.1 2
 Q Which of these cannot be changed after a VM is created?
 + The virtual network it belongs to :: You must create the VM again from its disks to change the VNet

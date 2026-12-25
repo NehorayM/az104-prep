@@ -121,11 +121,14 @@ keep = [q for q in data["questions"] if not str(q.get("id", "")).startswith("v3-
 DN = [d["name"] for d in exam["domains"]] + [d["short"] for d in exam["domains"]]
 sec_dom = {i: (s["domain"] if isinstance(s["domain"], int) else DN.index(s["domain"]) % len(exam["domains"])) for i, s in enumerate(exam["sections"])}
 rnd = random.Random(104)
+OBJ = set(re.findall(r"^- (\d\.\d\.\d) ", (R / "inbox/objectives.md").read_text(encoding="utf-8"), re.M))
 drafts = [q for f in sorted((R / "exam/bank").glob("*.txt")) for q in parse(f)]
 norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
 seen = {norm(q["q"]): q["id"] for q in keep}
 units, cases, load = [], {}, {}
 for d in drafts:
+    if d["obj"] not in OBJ:
+        errs.append(d["at"] + ": unknown objective " + d["obj"])
     it = build(d, rnd, load)
     it.update(obj=d["obj"], lvl=d["lvl"], src="authored", at=d["at"])
     key = norm((d["case"]["key"] if d["case"] else "") + d["q"])

@@ -651,7 +651,7 @@ def add_practice(d, pack, questions, study):
 ROAD_TASKS = {
     "read": ["ch"], "quiz": ["ch", "min"], "answered": ["n"], "date": [], "sec": ["dom", "n"],
     "sit": ["n", "min"], "known": ["n"], "review": ["n"], "dom": ["min", "a"], "papers": ["n", "min"],
-    "ready": ["min"], "allPapers": [], "seen": ["pct"], "mock": ["min"], "run": ["n", "min"],
+    "ready": ["min"], "allPapers": [], "seen": ["pct"], "mock": ["min"], "final": ["n", "min"], "run": ["n", "min"],
     "quizAll": ["min"], "hands": ["n"],
 }
 

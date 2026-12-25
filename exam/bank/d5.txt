@@ -1,0 +1,494 @@
+@0 1.1.1 2
+Q You must create 300 users from a list this afternoon, with no code. What do you use?
++ Bulk create with a CSV file :: You fill in the template and upload it in the Entra admin center
+- 300 invitations to guest users :: These people are employees and need member accounts
+- A dynamic group with 300 rules :: A group does not create users
+- An administrative unit with 300 places :: A unit groups users that exist
+@0 1.1.1 2
+Q A user was deleted 20 days ago. Can you get the account back?
++ Yes, it can be restored for 30 days :: Deleted users wait in the recycle area with their groups and licenses
+- No, deletion is always final :: It becomes final only after 30 days
+- Yes, but only as a guest user :: The type of the user stays the same
+- No, unless the tenant has a backup vault :: Vaults do not hold users
+@0 1.1.1 2
+Q You block sign-in for a user who leaves the company. What happens to the user's Azure role assignments?
++ They stay, but the user cannot sign in to use them :: Blocking does not remove roles, so clean them up later
+- They are deleted at once :: Blocking changes only sign-in
+- They move to the user's manager :: Roles are never moved by themselves
+- They change to the Reader role :: The roles do not change
+@0 1.1.1 2
+Q What does a device that is Microsoft Entra joined mean?
++ Users sign in to it with their Entra account :: The device belongs to the organization and has an identity in the tenant
+- It is joined to AD DS only :: That is a domain join
+- It is a virtual machine in Azure :: Physical computers can be joined too
+- It has a public IP address in Azure :: Joining gives no address
+@0 1.1.2 2
+Q You need a group that can hold a team mailbox and a shared SharePoint site. Which type do you create?
++ Microsoft 365 :: It gives its members shared services such as a mailbox and a site
+- Security, with assigned membership :: It gives access to resources and has no mailbox
+- Security, with dynamic devices :: It holds devices
+- An administrative unit :: It limits the scope of roles
+@0 1.1.2 2
+Q Can one dynamic group hold both users and devices?
++ No, a rule is for users or for devices :: You create two groups if you need both
+- Yes, if the rule names both of them :: One rule cannot mix them
+- Yes, but only in a Microsoft 365 group :: These groups hold users only
+- No, because devices cannot be in groups :: Security groups can hold devices
+@0 1.1.2 2
+Q You try to add a user by hand to a group with dynamic membership. What happens?
++ You cannot do it :: The rule alone decides who is a member
+- The user is added for 24 hours :: There is no such period
+- The user is added, and the rule is deleted :: The rule stays
+- The user becomes an owner of the group :: Owners are set separately
+@0 1.1.3 2
+Q Group-based licensing reports an error for some members. What is a common cause?
++ There are not enough licenses :: The group's members are processed until the free licenses end
+- The group has more than one owner :: Owners do not affect licenses
+- The members have Azure roles :: Roles do not affect licenses
+- The group's name is too short :: Names do not affect licenses
+@0 1.1.3 2
+Q You want to remove only one service, such as Viva Engage, from a product license. What do you do?
++ Turn off its service plan in the assignment :: A product is made of service plans that you can switch one by one
+- Delete the user and create it again :: The license would have the same plans
+- Buy a new tenant without the service :: It is not needed
+- Assign the Reader role to the user :: Azure roles do not control product services
+@0 1.1.4 2
+Q You want guests to see as little as possible of your directory. What do you change?
++ Guest user access restrictions :: In external collaboration settings you can limit guests to their own objects
+- The resource locks on the subscription :: Locks do not hide the directory
+- The guests' usage location :: It is for licenses
+- The access tier of the tenant :: Tenants have no access tier
+@0 1.1.4 2
+Q Who can invite guests when the setting allows only users with specific admin roles?
++ A user with the Guest Inviter role :: The role exists for this single task
+- Any member of the tenant :: The setting stops them
+- Any owner of a subscription :: Azure roles do not count here
+- Every guest that has already accepted :: The setting stops guests too
+@0 1.1.5 2
+Q SSPR is set to Selected with one group. Who can reset their own password?
++ Members of that group :: The option limits SSPR to the group you choose
+- Every user in the tenant :: That is the option All
+- Only owners of the group :: Owners who are not members are not included
+- Nobody, until the option is All :: The feature works for the group
+@0 1.1.5 2 hot
+Q SSPR is on for the group Sales only. Choose whether each person can use it with the policy of this group.
+C Yes|No
+R A cloud user in Sales with registered methods = Yes
+R A cloud user in Finance = No
+R A user in Sales with no registered method = No
+W The user must be in the group and must have registered the methods. Being in the tenant is not enough.
+@0 1.1.4 2 order
+Q You bring a partner's employee into your tenant and give access to one resource group. Put the steps in order.
+S Invite the external user|The person accepts the invitation|Add the guest to a group|Assign a role to the group on the resource group|The guest signs in and tests
+W The guest object comes first. Access through a group keeps the assignments simple.
+@1 1.2.1 2
+Q What is the difference between Actions and DataActions in a role?
++ Actions manage the resource, DataActions use its data :: Creating a storage account is an action, and reading a blob is a data action
+- Actions are for users, DataActions are for groups :: Both apply to any principal
+- Actions allow, DataActions deny :: Both allow
+- Actions are built in, DataActions are only custom :: Built-in roles have both
+@1 1.2.1 2
+Q Where can you see which operations a built-in role allows?
++ In the role's permissions in Access control (IAM) :: The Roles tab shows the details of each role
+- In the user's sign-in log :: It shows sign-ins
+- In the resource's activity log :: It shows what was done, not what is allowed
+- In the subscription's usage and quotas :: It shows limits
+@1 1.2.1 2
+Q You must build a custom role from an existing role. What is the easiest start in the portal?
++ Clone the role :: You copy its permissions and then add or remove some
+- Rename the built-in role :: Built-in roles cannot be changed
+- Assign the role twice :: It makes no new role
+- Export the resource group's template :: It describes resources
+@1 1.2.1 3
+Q You try to delete a custom role, but Azure refuses. What is the usual reason?
++ The role is still assigned :: Remove all of its assignments first
+- The role has a description :: Text does not block deletion
+- The role was made more than a day ago :: Age does not matter
+- The role has only read permissions :: The permissions do not matter
+@1 1.2.2 2
+Q A user is Owner of a resource group. Can the user give a colleague Contributor on the whole subscription?
++ No, only at the resource group or below :: The right to assign roles ends at the scope of the user's own role
+- Yes, Owner is valid everywhere :: The role is valid at its scope
+- Yes, but only for 24 hours :: There is no such limit
+- No, because Owners cannot assign roles :: They can, inside their scope
+@1 1.2.2 2
+Q You want an administrator to assign only the Reader role to others. What do you use?
++ A condition on their role assignment :: It limits which roles they may assign
+- A CanNotDelete lock on the subscription :: It blocks deletion
+- An Azure Policy with the Append effect :: It adds fields to resources
+- A budget for the administrator :: It watches costs
+@1 1.2.3 2
+Q You must list everyone who has access to one storage account, with inherited access. Where do you look?
++ The Role assignments tab of the account :: It shows direct and inherited assignments
+- The storage account's keys page :: It shows keys and not people
+- The network page of the account :: It shows network rules
+- The resource group's deployments :: They show templates
+@1 1.2.3 2
+Q A Global Administrator cannot see any subscription. What can they do to get access in an emergency?
++ Elevate access in the Entra properties :: It gives User Access Administrator at the root scope, and must be turned off afterwards
+- Create a new tenant and move the users :: It does not open the subscriptions
+- Reset the passwords of all Owners :: It is harmful and not needed
+- Ask for a larger quota :: Quotas do not give access
+@1 1.2.2 2
+Q A managed identity of a VM must read secrets from a key vault that uses Azure RBAC. What do you assign?
++ Key Vault Secrets User :: It can read the contents of secrets
+- Key Vault Reader, on the vault :: It reads the vault's details but not the secret values
+- Contributor, on the vault :: It manages the vault and has no data access with RBAC
+- Reader, on the resource group :: It sees the vault but not the secrets
+@1 1.2.2 2 hot
+Q A group has Contributor on RG1. User1 is in the group and also has Reader on RG1. Choose the result.
+C Yes|No
+R User1 can create a VM in RG1 = Yes
+R User1 can assign roles in RG1 = No
+R User1 keeps Reader after leaving the group = Yes
+W Rights add up, so Contributor works together with Reader. Neither role assigns roles, and the direct assignment stays.
+@2 1.3.1 2
+Q How do you exclude one resource group from a policy at the subscription, for all time?
++ Add it to the assignment's excluded scopes :: The policy then does not evaluate that group
+- Add a ReadOnly lock to the group :: Locks and policies are separate
+- Give the group's team the Owner role :: Policy applies to Owners
+- Rename the resource group :: A name does not stop a policy
+@2 1.3.1 2
+Q You want to test a Deny policy on real resources without blocking anyone. What do you do first?
++ Turn off enforcement in the assignment :: Compliance is still reported, but the effect does not run
+- Assign it at the root and wait for complaints :: It would block people
+- Add a budget to the subscription :: Budgets do not test policies
+- Remove all roles from the users :: It blocks everyone's work
+@2 1.3.1 2
+Q Which order does Azure Policy use when several effects could apply to one request?
++ Disabled, Append and Modify, Deny, Audit :: Changes are made first, and then Deny is checked before Audit
+- Audit, Deny, Modify, Disabled :: Disabled is checked first
+- Deny, Disabled, Audit, Modify :: Modify comes before Deny
+- In the order of the assignment dates :: Dates do not matter
+@2 1.3.2 2
+Q Who can move a VM out of a resource group that has a ReadOnly lock?
++ Nobody, until the lock is removed :: A move writes to the group, and the lock blocks it
+- Any Owner of the group :: Locks apply to Owners
+- Any Contributor of the VM :: Locks apply to Contributors
+- The person who made the lock, with no change :: The lock applies to its creator too
+@2 1.3.2 2
+Q A lock is placed on a virtual network. What is protected?
++ The network and its child resources, such as subnets :: Locks are inherited by child resources
+- Every VM in the same region :: The lock covers its scope only
+- Every network in the subscription :: The scope is one network
+- Only the network's name :: The whole resource is protected
+@2 1.3.3 2
+Q Resources must get the tag Environment from their resource group. The tag must also reach existing resources. What do you use?
++ A Modify policy that inherits the tag, with remediation :: New resources get the tag at creation, and the task fixes the old ones
+- The tag on the resource group alone :: Tags are not inherited by themselves
+- An Audit policy with a reminder :: It changes nothing
+- A lock with the tag's name :: Locks do not add tags
+@3 1.3.4 2
+Q A resource group is in West Europe. Can it hold a VM in North Europe?
++ Yes :: The group's region is only the place of its metadata
+- No, all resources must be in the group's region :: Resources can be in any region
+- Yes, but only with a global peering :: Peering joins networks
+- No, unless the group is Premium :: Groups have no tiers
+@3 1.3.4 2
+Q You want to move a VM to another subscription. What must be true about the two subscriptions?
++ They are in the same Entra tenant :: A move between tenants needs other steps
+- They have the same budget :: Budgets do not matter
+- They have the same number of resources :: Numbers matter only for quotas
+- They have the same name prefix :: Names do not matter
+@3 1.3.5 2
+Q You must deploy 40 more vCPUs of one VM family, but the deployment says that the quota is exceeded. What do you do?
++ Request a quota increase for the region :: vCPU limits are set for each region and VM family
+- Add a second resource group :: The quota is not for a group
+- Buy a reservation for the VMs :: It changes the price only
+- Assign yourself the Owner role :: A role does not raise a limit
+@3 1.3.5 2
+Q You change the directory of a subscription to another tenant. What happens to the role assignments?
++ They are deleted :: Principals of the old tenant do not exist in the new one, so you assign roles again
+- They are copied to the new tenant :: Identities are not copied
+- They work for both tenants :: A subscription trusts one tenant
+- They change to Reader :: They do not change to another role
+@3 1.3.6 2
+Q Can a budget stop resources by itself when the limit is reached?
++ No, but its alert can start an action :: An action group can call automation that you built
+- Yes, it deletes the newest resources :: A budget never deletes
+- Yes, it stops every VM at 100 percent :: A budget only sends alerts
+- No, and it cannot send alerts either :: Alerts are its main purpose
+@3 1.3.6 2
+Q You have Windows Server licenses with active Software Assurance. How do you lower the cost of Windows VMs?
++ Azure Hybrid Benefit :: You use your own licenses and pay the base price of the VM
+- A larger VM with fewer disks :: It may cost more
+- A budget with a low limit :: It only sends alerts
+- An availability set for the VMs :: It is free but does not lower the price
+@3 1.3.7 2
+Q How many parents can a management group have?
++ One :: The hierarchy is a tree, and each group or subscription has a single parent
+- Two, for a primary and a backup :: Only one is allowed
+- Six, one for each level :: Six is the depth of the tree
+- As many as you need :: The limit is one
+@3 1.3.7 2
+Q A new subscription is created, and nobody chose a management group. Where is it?
++ Under the root management group :: This is the default place unless you set another one
+- Outside of any hierarchy :: Every subscription of the tenant is under the root
+- In the group of its creator's department :: Azure does not know departments
+- In a new group with its own name :: No group is created
+@3 1.3.7 2 hot
+Q A policy with Deny is on management group Corp. Subscription S1 is under Corp, and S2 is directly under the root. Choose whether the policy applies.
+C Applies|Does not apply
+R A new VM in S1 = Applies
+R A new VM in S2 = Does not apply
+R A new VM in a resource group of S1 = Applies
+R S1 after it was moved directly under the root = Does not apply
+W Policy flows down from Corp to everything below it. S2 is not below Corp, and S1 leaves the policy when it moves.
+@4 2.2.1 2
+Q Which storage account setting can never be changed after creation?
++ The performance type, Standard or Premium :: You must create a new account and copy the data
+- The default access tier :: You can change it at any time
+- The tags on the account :: You can change them at any time
+- The minimum TLS version :: You can change it at any time
+@4 2.2.1 2
+Q You plan a data lake with real folders and permissions for each folder. What do you turn on?
++ Hierarchical namespace :: It makes the account a Data Lake Storage account with true directories
+- Large file shares :: It is for Azure Files
+- Blob versioning :: It keeps old versions
+- Infrastructure encryption :: It adds a second layer of encryption
+@4 2.2.2 2
+Q After a customer-managed planned failover of a storage account, which data is lost?
++ None, when it ends well :: A planned failover first finishes the replication and then swaps the regions
+- All data of the last 24 hours :: The regions are in step before the swap
+- All data in the Cool tier :: The tier does not matter
+- All blobs without a snapshot :: Snapshots are not required
+@4 2.2.5 2
+Q AzCopy must copy blobs between two storage accounts. Where does the data flow?
++ Directly between the accounts :: The copy runs on the server side and not through your computer
+- Through the disk of your computer :: The data does not pass there
+- Through a Recovery Services vault :: No vault is used
+- Through a queue in the source account :: No queue is used
+@5 2.1.1 2
+Q A storage account must be reached from one subnet only, and a service endpoint is on. In what order do the checks work for a request from that subnet?
++ Network first, then authorization :: The firewall must let the source in, and the request still needs a key, SAS or role
+- Authorization only, because the subnet is trusted :: A network rule gives no data rights
+- Network only, because the rule gives access :: The request still needs authorization
+- Neither, because the endpoint opens everything :: The endpoint opens nothing by itself
+@5 2.1.2 2
+Q A SAS address was sent to the wrong person. It was signed with key1 and has no stored policy. How do you stop it now?
++ Regenerate key1 :: Every SAS signed with this key stops working, so check which apps use the key
+- Move the blob to another access tier :: The tier does not end a SAS
+- Send a second SAS with fewer rights :: The first one still works
+- Remove the person's Azure roles :: A SAS works with no role
+@5 2.1.2 2 hot
+Q A service SAS for container photos allows Read only, is valid today and is signed with key2. Choose the result.
+C Works|Fails
+R Read a blob in photos today = Works
+R Upload a blob to photos today = Fails
+R Read a blob in container docs = Fails
+R Read a blob in photos after key2 is regenerated = Fails
+W A SAS works only for its container, rights and time. It ends when the key that signed it is regenerated.
+@6 2.3.2 2
+Q What is an append blob made for?
++ Logs :: New data is always added at the end
+- Disks of virtual machines :: They use page blobs
+- Videos that are read by many users :: Block blobs fit files that are read
+- Files that ten users edit together :: A file share fits better
+@6 2.3.4 2
+Q Can you restore a container after soft delete's retention period has passed?
++ No, it is gone for good :: Choose a period that is longer than the time you need to notice a mistake
+- Yes, for a higher price :: No such option exists
+- Yes, from the activity log :: The log holds operations and not data
+- No, but its blobs move to Archive :: Nothing is kept
+@6 2.3.7 2
+Q You overwrite the same blob 100 times in one day with versioning on. How many versions can this create?
++ 100, one for each write :: Every write keeps the state before it, and each version costs storage
+- One, for the last write of the day :: Versions are not made once a day
+- None, until you create a snapshot :: Versions are created by themselves
+- Ten, which is the limit for each day :: There is no such limit
+@6 2.3.6 2
+Q What can a lifecycle rule not do?
++ Move a blob from Archive to Hot by its age :: Rules move to cooler tiers or delete, and rehydration is a separate action
+- Delete old snapshots of blobs :: Rules can delete snapshots
+- Move blobs to Cool after 30 days :: This is a common rule
+- Delete blobs after a number of days :: This is a common rule
+@7 2.3.1 2
+Q A standard file share is used for a few files that are rarely opened. Which access tier has the lowest storage price?
++ Cool :: You pay less for storage and more for each operation
+- Transaction optimized :: It has the highest storage price of the standard tiers
+- Hot :: It is in the middle
+- Archive :: File shares have no Archive tier
+@7 2.3.5 2
+Q Which feature returns a whole Azure file share that was deleted yesterday?
++ Soft delete for file shares :: The deleted share is kept for the days you set
+- Blob soft delete :: It is for blobs
+- Object replication :: It is for block blobs
+- A stored access policy :: It limits a SAS
+@7 2.1.5 2
+Q Users of hybrid identities sign in to Entra-joined laptops and must open a share without contact with a domain controller. Which identity source fits?
++ Microsoft Entra Kerberos :: Entra ID issues the Kerberos tickets for the share
+- AD DS, with a trust to every laptop :: The clients need contact with a domain controller
+- A local user on each of the laptops :: Local accounts are not known to the service
+- The storage account key :: It is not an identity
+@7 2.3.1 2
+Q In Azure File Sync, what must you create first in Azure for the servers?
++ A Storage Sync Service :: The servers register with it, and sync groups live in it
+- A Recovery Services vault :: It is for backups
+- A VPN gateway :: Sync can use HTTPS over the internet
+- A virtual machine for each server :: The agent runs on your own servers
+@8 3.1.3 2
+Q A Bicep parameter must accept only names of 3 to 24 characters. What do you add?
++ Length decorators on the parameter :: minLength and maxLength are checked before the deployment
+- An output with the length of the name :: Outputs come after the deployment
+- A comment that explains the limit :: Comments are not checked
+- A resource lock with the limit :: Locks do not check values
+@8 3.1.3 2
+Q How do you refer in Bicep to a storage account that already exists and must not be created?
++ With the existing keyword :: You can then read its properties without deploying it
+- With a second definition of the same account :: It would deploy the account again
+- With a parameter of type object that holds the account :: It is not a reference to the resource
+- With Complete mode for the deployment :: It could delete other resources
+@9 3.2.2 2
+Q Azure Disk Encryption is used on a VM. Where are its keys kept?
++ In Azure Key Vault :: The vault must allow disk encryption and be in the VM's region
+- On the VM's temporary disk :: Data there can be lost
+- In the storage account's access keys :: They are for access to storage
+- In the resource group's tags :: Tags are plain text
+@9 3.2.3 2
+Q You want to move a VM to another subscription, and its disks and network interface are in the same resource group. What do you move?
++ The VM together with its dependent resources :: Dependent resources must be moved with it
+- Only the VM, and the rest will follow :: You must choose the resources
+- Only the disks, and a new VM is made :: It is more work
+- The backup vault with the VM's name :: It does not move the VM
+@9 3.2.5 2
+Q Which is the best way to make 20 VMs from one prepared Windows VM, in three regions?
++ An image version in Azure Compute Gallery :: You run Sysprep, capture the VM and replicate the version to the regions
+- A snapshot of the OS disk for each VM :: You would create every disk by hand
+- An export of the VM's template :: It does not hold the software in the VM
+- A backup policy with 20 copies :: It is for recovery
+@10 3.2.7 2
+Q What is the difference between Spot instances and normal ones in a scale set?
++ Azure can take Spot VMs back at any time :: They are cheap, and fit work that can be interrupted
+- Spot VMs have a higher SLA :: They have no SLA
+- Spot VMs cost more but start faster :: They cost less
+- Spot VMs work only in one zone :: They are not limited in this way
+@11 3.3.4 2
+Q A container app must always answer the first request quickly. What do you change?
++ The minimum replicas, to 1 or more :: With zero replicas the first request waits for a start
+- The maximum replicas, to 0 :: Nothing would run
+- The image tag, to an older one :: The tag does not keep the app awake
+- The registry tier, to Premium :: It affects the storage of images
+@12 3.4.3 2
+Q Your web app sleeps after a quiet time, and the first visitor waits. What do you turn on?
++ Always On :: It keeps the app loaded, from the Basic tier up
+- HTTPS Only :: It redirects HTTP requests
+- Session affinity :: It keeps a client on one instance
+- Auto swap :: It swaps slots after a deployment
+@12 3.4.4 2
+Q You moved your site's name to App Service with a CNAME for www. The certificate warning still appears. What is missing?
++ A TLS binding for the custom domain :: The domain needs its own certificate, and a DNS record gives none
+- A second CNAME for the same name :: One name has one CNAME
+- A new App Service plan for the domain :: The plan can stay
+- An MX record for www :: It is for email
+@12 3.4.8 2
+Q What does auto swap do?
++ It swaps a slot into production after each deployment :: The new version is warmed up first, with no work by hand
+- It swaps two regions during an outage :: It works between slots of one app
+- It swaps the plan's tier at night :: Tiers do not change by themselves
+- It swaps the TLS certificate each year :: Managed certificates renew by themselves
+@14 4.1.4 2
+Q You associate a route table with a subnet. Which traffic uses its routes?
++ Traffic that leaves the subnet's resources :: Routes are applied to outbound packets
+- Traffic that comes into the subnet from users :: Its path was chosen at the source
+- Only traffic to the internet :: Traffic inside Azure is covered too
+- Only traffic between two VMs in the subnet :: Other destinations are covered too
+@15 4.2.1 2
+Q How many NSGs can be on one subnet at the same time?
++ One :: But the same NSG can be used on many subnets
+- Two, one for each direction :: One NSG has inbound and outbound rules
+- Five, checked by their priority :: Priorities are for rules in one NSG
+- As many as there are VMs :: A NIC can have its own NSG
+@18 4.3.2 2
+Q A public IP address must work with a Standard load balancer. Which SKU must it have?
++ Standard :: The SKUs of the address and the load balancer must match
+- Basic, with a dynamic address :: It does not match the load balancer
+- Any SKU, with a DNS label :: A label does not change the SKU
+- Premium, with zone redundancy :: This SKU does not exist for addresses
+@19 5.1.1 2
+Q How long does Azure Monitor keep platform metrics?
++ 93 days :: For a longer time, send them to a workspace or a storage account
+- 7 days :: They are kept longer
+- One year :: They are kept for a shorter time
+- 30 days, the default of a workspace :: This is the default for logs
+@19 5.1.3 2
+Q What does the KQL line where TimeGenerated > ago(1h) return?
++ Rows from the last hour :: ago(1h) is the time one hour before now
+- Rows that are older than one hour :: The sign would have to be the other way
+- One row for each hour :: This needs summarize with bin
+- Rows from one o'clock :: It is a length of time
+@20 5.1.4 2
+Q An alert rule is evaluated every five minutes over the last 15 minutes. What are the 15 minutes called?
++ The lookback period :: It is the window of data that each check uses
+- The frequency of evaluation :: This is the five minutes
+- The retention period :: It is how long data is kept
+- The cooldown period :: It belongs to autoscale
+@20 5.1.4 2 match
+Q Match each event to the type of alert.
+C Metric alert|Log search alert|Activity log alert|Service health alert
+R Free disk space is under 10% in the log table = Log search alert
+R CPU is above 90% = Metric alert
+R Someone deleted a network = Activity log alert
+R Azure has a problem in your region = Service health alert
+W The data source decides the type. Numbers use metric alerts, queries use log alerts, and operations use the activity log.
+@21 5.1.6 2
+Q What does traffic analytics need besides flow logs?
++ A Log Analytics workspace :: It processes the logs there and shows maps and top talkers
+- A public load balancer :: It is not needed
+- A Recovery Services vault :: It is for backups
+- An agent on every user's laptop :: Flow logs come from the network
+@22 5.2.4 2
+Q You restore a VM to its original place with Replace existing. What happens to the present disks?
++ They are replaced, and a copy is kept first :: Azure Backup saves the current disks before it swaps them
+- They are deleted before the restore starts :: They are saved first
+- They become data disks of the same VM :: They are not attached
+- Nothing, because a new VM is created :: This is the option Create new
+@22 5.2.2 2
+Q Operational backup for blobs is on. Where is the backup data?
++ In the same storage account :: It uses versioning, change feed and soft delete in the account itself
+- In the vault, as a full copy :: This is vaulted backup
+- In the paired region, always :: It follows the account's redundancy
+- On the computer that started the backup :: The service does it all
+@23 5.2.5 2
+Q What do you use so that database servers start before web servers in a failover?
++ A recovery plan :: It puts machines in groups that start in order, and can run scripts
+- An availability set :: It spreads VMs over hardware
+- A backup policy with two schedules :: It is for backups
+- A priority in the network security group :: It is for rules
+@23 5.2.5 2
+Q You see the replication health of a VM as Critical in Site Recovery. What is at risk?
++ The recovery point may be old :: You could lose more data in a failover, so fix the replication errors
+- The source VM will be stopped :: Replication does not stop the VM
+- The backups in the vault are deleted :: Backups are separate
+- The VM loses its public address :: Replication does not change addresses
+#case O a law firm|A law firm moves its files and servers to Azure. Requirements: • Employees in the office use a shared drive with their AD DS accounts and existing file permissions. • Closed cases are kept for ten years and may take hours to open. • Clients get a link to one document that works for two days. • Deleted files on the shared drive must be recoverable by the user. • Only two administrators may delete resources in production, and not by accident.
+@7 2.1.5 2
+Q What gives the employees their shared drive?
++ An Azure file share with AD DS authentication :: Users keep their accounts and NTFS permissions
+- A blob container for each employee :: It has no NTFS permissions or drive letter
+- An Azure file share mounted with the account key :: Everyone would have full access
+- A managed disk that all computers share :: Office computers cannot attach it
+@6 2.3.3 2
+Q Where do the closed cases go?
++ To blobs in the Archive tier :: It is the cheapest storage, and waiting for hours is allowed
+- To blobs in the Hot tier with a lock :: Storage costs much more
+- To a premium file share :: It is the most expensive choice
+- To a Log Analytics workspace :: It is for logs
+@5 2.1.2 2
+Q What do clients receive?
++ A read-only SAS for one blob, for two days :: It gives access to one document and then ends
+- Guest accounts with Reader on the subscription :: They would see far too much
+- The second key of the storage account :: It opens the whole account
+- Anonymous access to the container :: Everyone could open every document
+@7 2.3.5 2
+Q How do users get deleted files back by themselves?
++ Share snapshots, through Previous versions :: Windows shows the snapshots of the share to the user
+- Blob soft delete on the storage account :: It does not cover file shares
+- A failover to the second region :: The deletion exists there too
+- Site Recovery for the office computers :: It is for servers
+@2 1.3.2 2
+Q What prevents a deletion by accident in production?
++ A CanNotDelete lock on the resource group :: An administrator must remove it first, which is a clear second step
+- An Audit policy on the resource group :: It only reports
+- A tag with the value Do not delete :: Tags block nothing
+- A budget for the resource group :: It watches costs
+#end

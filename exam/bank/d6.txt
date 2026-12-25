@@ -1,0 +1,36 @@
+@15 4.2.3 2
+Q What does Azure Bastion remove the need for? (Select TWO.)
++ Public IP addresses on the VMs :: Bastion connects to their private addresses
++ Open RDP and SSH ports to the internet :: Only Bastion itself is reached from outside, over port 443
+- Accounts and passwords on the VMs :: You still sign in to the VM
+- Network interfaces on the VMs :: Bastion connects through them
+@20 5.1.4 2
+Q Which two can an action group do when an alert fires? (Select TWO.)
++ Call a webhook :: It is one of the action types
++ Send an SMS message :: It is one of the notification types
+- Change the threshold of the alert rule :: The rule does not change by itself
+- Raise the subscription's quota :: Quotas are raised by request
+@22 5.2.3 2
+Q A VM needs a backup right now, before an update. Which two facts are true? (Select TWO.)
++ Backup now makes a recovery point at once :: An on-demand backup does not wait for the schedule
++ You choose how long this point is kept :: You set a date for an on-demand backup
+- The VM must be deallocated first :: Running VMs can be backed up
+- The backup policy is deleted afterwards :: The policy stays
+@13 4.1.2 2
+Q Which two facts about virtual network peering are true? (Select TWO.)
++ Traffic stays on Microsoft's private network :: It does not go over the public internet
++ The address ranges must not overlap :: Networks with overlapping ranges cannot be peered
+- It encrypts all traffic with IPsec by default :: This is what a VPN gateway does
+- It passes traffic on to a third network by itself :: Peering is not transitive
+@10 3.2.7 2
+Q Which two can start an autoscale action in a scale set? (Select TWO.)
++ A metric that passes a threshold :: For example, the average CPU
++ A date or time in a schedule :: A profile can start at a fixed time
+- A tag that is added to the scale set :: Tags do not start scaling
+- A new Azure role for the scale set :: Roles do not start scaling
+@19 5.1.2 2
+Q Which two facts about the activity log are true? (Select TWO.)
++ It records who changed a resource :: Each management operation has a caller and a time
++ It is kept for 90 days with no setup :: Export it if you need it for longer
+- It records every blob that a user reads :: Resource logs of the storage account do this
+- It records the memory use of each VM :: Memory is a guest counter or a metric

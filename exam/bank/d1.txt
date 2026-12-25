@@ -1,100 +1,100 @@
-@4 2.2.2 1
+@4 2.2.1 1
 Q You need a storage account for blobs, files, queues and tables at standard performance. Which kind do you create?
 + General-purpose v2 :: It supports all four services and is the default choice
 - Premium block blobs :: It stores block and append blobs only
 - Premium file shares :: It stores file shares only
 - Premium page blobs, with a hierarchical namespace :: It stores page blobs only
-@4 2.2.2 2
+@4 2.2.1 2
 Q Someone else already uses the storage account name you chose, in another tenant. What can you do?
 + Choose another name :: Storage account names are unique across all of Azure
 - Create it in another region with the same name :: The name is global, so the region does not help
 - Create it in another resource group with the same name :: The group does not make the name unique
 - Ask an owner of your subscription to release the name :: The name belongs to another customer
-@4 2.2.3 2
+@4 2.2.2 2
 Q Data must survive the loss of one datacenter, and must stay in one region for legal reasons. What is the least costly choice that fits?
 + ZRS :: It keeps three copies in three zones of the same region
 - LRS, with three copies of the data :: All its copies are in one datacenter
 - GRS, with a copy in the paired region :: It sends data to a second region
 - GZRS, with copies in zones and in a second region :: It also sends data to a second region
-@4 2.2.3 2
+@4 2.2.2 2
 Q An application must read data from the secondary region at any time, also when the primary works. What do you need?
 + RA-GRS :: Read access to the secondary is open all the time through the -secondary address
 - GRS without a failover of the account :: The secondary can be read only after a failover
 - ZRS with a private endpoint in each zone :: ZRS has no secondary region
 - LRS with a lifecycle rule for old data :: LRS has one datacenter only
-@4 2.2.3 3
+@4 2.2.2 3
 Q You start an unplanned customer-managed failover of a GRS account. What is the account's redundancy right after it ends?
 + LRS :: The old secondary becomes a locally redundant primary, and you must turn on geo-redundancy again
 - GRS in the opposite direction :: Replication back does not start by itself after an unplanned failover
 - ZRS in the new region :: A failover does not create zone copies
 - RA-GRS until the old region is back :: There is no secondary to read from
-@4 2.2.3 2
+@4 2.2.2 2
 Q How do you know which recent writes may be lost if you fail over a geo-redundant account now?
 + Check Last Sync Time :: Writes made before that time are already in the secondary region
 - Check the account's creation date and region :: It says nothing about replication
 - Check the lifecycle policy's last run :: It moves or deletes blobs and does not replicate
 - Check the access tier of the newest blobs :: The tier is about cost and access speed
-@4 2.2.5 2
+@4 2.2.4 2
 Q Encryption at rest must use a key that your company rotates. What do you need besides the storage account?
 + A key in Azure Key Vault and an identity that may use it :: Customer-managed keys live in Key Vault or Managed HSM, and the account reads them with a managed identity
 - An account key that you regenerate every month :: Account keys give access and do not encrypt the data
 - A SAS token with a stored access policy :: A SAS gives access and does not encrypt
 - Azure Disk Encryption on the storage account :: That feature encrypts VM disks from inside the VM
-@4 2.2.5 2
+@4 2.2.4 2
 Q What must be turned on in Key Vault before a storage account can use a customer-managed key from it?
 + Soft delete and purge protection :: Both protect the key, because losing it makes the data unreadable
 - Public access for every network and every tenant :: Trusted access can work with a firewall
 - A second vault in the paired region with the same name :: Vault names are unique, and a second vault is not required
 - The premium tier with keys in hardware modules :: The standard tier is enough
-@4 2.2.5 2
+@4 2.2.4 2
 Q Is data in a new storage account encrypted at rest if you configure nothing?
 + Yes, with Microsoft-managed keys :: Storage encryption is always on and cannot be switched off
 - No, you must turn it on for each container :: There is nothing to turn on
 - Only blobs are, while files and queues are not :: All services in the account are encrypted
 - Only in accounts with premium performance :: Performance does not matter for encryption
-@4 2.2.4 2
+@4 2.2.3 2
 Q You turn on object replication between two accounts. What must be on? (Select TWO.)
 + Blob versioning on both accounts :: Replication copies versions, so both sides need it
 + Change feed on the source account :: Replication reads the changes from it
 - A hierarchical namespace on both accounts :: Object replication does not support it
 - Geo-redundant storage on the source account :: Object replication works with any redundancy
-@4 2.2.4 2
+@4 2.2.3 2
 Q An application writes a blob to the destination container of an object replication rule. What happens?
 + The write fails :: While the rule is active, the destination container is read-only for clients
 - The write succeeds and is copied back to the source :: Replication goes one way
 - The write succeeds and stops the rule :: A client write does not change the rule
 - The blob is written to the source instead :: Requests are not redirected
-@4 2.2.4 2
+@4 2.2.3 2
 Q Which data can object replication copy?
 + Block blobs :: The feature works on block blobs only
 - Azure file shares and their snapshots :: Files have other tools, such as File Sync
 - Queue messages and table entities :: They are not covered by the feature
 - Page blobs that hold VM disks :: Page blobs are not supported
-@4 2.2.6 2
+@4 2.2.5 2
 Q You must copy a folder with subfolders from a server to a container from a script that runs every night. What fits best?
 + AzCopy :: It is a command-line tool that copies folders recursively and can compare changes
 - Azure Storage Explorer on the server's desktop :: It is a graphical tool for work by hand
 - The portal's upload button in the container :: It needs a person each night
 - A Data Box order for each night's changes :: It is a device for large offline transfers
-@4 2.2.6 2
+@4 2.2.5 2
 Q You ran AzCopy sync from a local folder to a container. A file that was deleted locally is still in the container. Why?
 + Deleting at the destination is off by default :: You must ask for it with the delete-destination option
 - AzCopy sync works only between two containers :: It also works between a local folder and a container
 - The container needs versioning for deletes to pass :: Versioning is not required
 - The file is in the Hot tier and cannot be deleted :: The tier does not block deletion
-@4 2.2.7 2
+@4 2.2.5 2
 Q You sign in to AzCopy with your Entra account as subscription Owner, but uploading a blob fails with an authorization error. What is missing?
 + A data role such as Storage Blob Data Contributor :: Owner manages the account but has no data rights over its blobs
 - A resource lock on the storage account :: A lock would only add limits
 - A public IP address on the computer :: The request already reached the service
 - A premium storage account with zone redundancy :: The kind of account does not cause this error
-@4 2.2.7 2
+@4 2.2.5 2
 Q You connect Azure Storage Explorer with only a SAS for one container. What do you see?
 + Only that container :: The SAS limits what the tool can reach
 - Every container in the storage account :: The SAS does not cover the others
 - Every storage account in the subscription :: That needs a sign-in with an Azure role
 - Nothing, because the tool needs an account key :: A SAS is one of the supported ways to connect
-@4 2.2.6 2 match
+@4 2.2.5 2 match
 Q Match each task to the best tool.
 C AzCopy|Storage Explorer|Azure Data Box|Azure File Sync
 R Copy containers between accounts from a script = AzCopy
@@ -102,7 +102,7 @@ R Browse blobs and edit them by hand = Storage Explorer
 R Move 80 TB over a very slow line = Azure Data Box
 R Keep a file server and a cloud share the same = Azure File Sync
 W AzCopy fits scripts and Storage Explorer fits work by hand. Data Box moves large data on a device, and File Sync keeps servers and a share in step.
-@4 2.2.3 2 match
+@4 2.2.2 2 match
 Q Match each requirement to the cheapest redundancy that meets it.
 C LRS|ZRS|GRS|RA-GRS
 R Protect only from a failed disk or rack = LRS
@@ -110,14 +110,14 @@ R Keep working when one zone fails = ZRS
 R Survive a regional disaster, no reads before failover = GRS
 R Read from the second region at any time = RA-GRS
 W LRS stays in one datacenter and ZRS uses three zones. GRS adds a second region, and RA-GRS also opens it for reading.
-@4 2.2.3 2 hot
+@4 2.2.2 2 hot
 Q You try to change the redundancy of an existing general-purpose v2 account. Choose whether a customer can start each change without copying the data by hand.
 C Yes|No
 R LRS to GRS = Yes
 R LRS to ZRS, where zones are supported = Yes
 R Standard LRS to Premium file shares = No
 W Adding a second region is a setting, and a zone change is a conversion that you can request. The performance type is fixed when the account is created.
-@4 2.2.4 2 order
+@4 2.2.3 2 order
 Q You set up object replication between two accounts. Put the steps in order.
 S Turn on change feed and versioning|Create the containers in both accounts|Create the replication policy with a rule|Check the replication status of a source blob
 W The features and the containers must exist before the policy. The status on a source blob shows whether the copy worked.
@@ -206,19 +206,19 @@ R From a VM in subnet A = Allowed
 R From a VM in subnet B of the same VNet = Blocked
 R From a laptop on the internet = Blocked
 W The rule names one subnet, so another subnet in the same network is refused too. A key does not replace a network rule.
-@6 2.3.1 1
+@6 2.3.2 1
 Q What do you create in a storage account before you can upload a block blob?
 + A container :: Every blob lives in a container
 - A file share with the same name :: Shares hold files, not blobs
 - A virtual network with a service endpoint :: A network is optional
 - A lifecycle management policy with one rule :: It is optional and manages existing blobs
-@6 2.3.1 2
+@6 2.3.2 2
 Q A container's access level will not change to Blob, and the option is disabled. What is the reason?
 + Anonymous access is off for the account :: The account setting overrides every container
 - The container already holds some blobs :: The level can be changed at any time
 - The account uses locally redundant storage :: Redundancy does not control access
 - The container's name has a hyphen in it :: Hyphens are allowed
-@6 2.3.1 2
+@6 2.3.2 2
 Q What is the difference between the access levels Blob and Container for anonymous users?
 + Container also lets them list the blobs :: With Blob they must know the full address of each blob
 - Container also lets them write new blobs :: Anonymous access is read-only
@@ -260,37 +260,37 @@ Q Blob soft delete is on for 14 days, and versioning is off. A user overwrites a
 - No, soft delete covers deletions only :: It covers overwrites too
 - Yes, but only after a failover of the account :: The failover plays no part here
 - No, because the container must be deleted first :: Nothing has to be deleted
-@6 2.3.6 2
+@6 2.3.7 2
 Q With versioning on, what happens when you delete a blob without naming a version?
 + The current version becomes a previous one :: The data stays and can be restored
 - All its versions are removed at once :: Each version must be deleted by itself
 - The delete is refused until you turn versioning off :: Deleting is allowed
 - The blob is moved to the Archive tier :: Tiers are not changed by a delete
-@6 2.3.6 2
+@6 2.3.7 2
 Q Versioning makes storage costs grow every month. What is the best fix that keeps recent protection?
 + A lifecycle rule for old versions :: It moves or deletes previous versions after a number of days
 - Turning versioning off for the whole account :: New changes would lose their protection
 - A bigger quota for the storage account :: It does not reduce the cost
 - A ReadOnly lock on the storage account :: A lock does not delete old versions
-@6 2.3.5 2
+@6 2.3.6 2
 Q A lifecycle rule must move blobs that nobody has read for 60 days. What must be on?
 + Last access time tracking :: Without it, rules can use only creation and modification times
 - Blob versioning and change feed :: They record changes, not reads
 - The premium performance tier :: Tiering needs a standard account
 - A diagnostic setting for read requests :: Lifecycle rules do not read logs
-@6 2.3.5 2
+@6 2.3.6 2
 Q You created a lifecycle rule an hour ago, and no blob has moved. What is the most likely reason?
 + The policy has not run yet :: It can take up to 24 hours for a new policy to take effect
 - The policy must be started by hand each day :: It runs by itself
 - The policy works only on empty containers :: It acts on blobs that match its filters
 - The policy needs a virtual machine to run on :: It is part of the storage service
-@6 2.3.5 2
+@6 2.3.6 2
 Q A lifecycle rule should act only on blobs whose names start with logs/. What do you set?
 + A prefix match filter :: It starts with the container's name and limits the rule by path
 - A resource tag on the storage account :: The rule reads blob index tags, not resource tags
 - A network rule for the logs folder :: Network rules control sources
 - A second storage account for the other blobs :: A filter does this in one account
-@6 2.3.5 3
+@6 2.3.6 3
 Q One rule says to move a blob to Cool and also to delete it, and both conditions are met on the same day. What happens?
 + The blob is deleted :: The policy applies the cheapest action, and delete is cheaper than tiering
 - The blob moves to Cool and stays there :: Tiering is not the cheapest action
@@ -320,37 +320,37 @@ R Download its content = Fails
 R Delete it = Works
 R Start a change to Hot = Works
 W Only the content is offline. Properties can be read, and you may delete the blob or start a rehydration.
-@7 2.3.2 2
+@7 2.3.1 2
 Q Users must mount an Azure file share from home over SMB, and their provider blocks TCP port 445. What helps?
 + A VPN to the virtual network with a private endpoint :: The traffic then goes through the tunnel and not over the open internet
 - A new share with a larger quota :: The size does not change the port
 - A move of the share to the cool access tier :: The tier does not change the protocol
 - A public IP address for the storage account's key :: Keys have no addresses
-@7 2.3.2 2
+@7 2.3.1 2
 Q Which share type do you need for the NFS protocol?
-+ A premium file share :: NFS shares need the premium (SSD) kind and a network path that is not public
++ A premium file share :: NFS is generally available on premium (SSD) shares, and it needs a network path that is not public
 - A standard share in the hot access tier :: Standard shares use SMB
 - A standard share in the transaction optimized tier :: It uses SMB as well
 - A blob container with anonymous read access :: A container is not a file share
-@7 2.3.2 2
+@7 2.3.1 2
 Q What does the quota of a standard file share set?
 + The largest size that the share may reach :: You can change it later within the limits
 - The number of users who may connect :: The quota counts data, not users
 - The speed of each user's connection :: It does not set a speed for a user
 - The number of days that deleted files are kept :: Soft delete has its own setting
-@7 2.3.7 2
+@7 2.3.5 2
 Q A user deleted one file from a share yesterday. Snapshots are taken every night. What is the simplest way back?
 + Copy the file from the last snapshot :: On Windows it is also under Previous versions
 - Restore the whole share from soft delete :: Soft delete covers deleted shares, not one file
 - Fail over the storage account to the other region :: The deletion is copied there too
 - Create a new share and ask users to upload again :: The data exists in the snapshot
-@7 2.3.7 2
+@7 2.3.5 2
 Q How are share snapshots stored?
 + As changes since the last snapshot :: Each one is incremental, but you can restore from any of them
 - As a full copy of the share every time :: Only the changes take space
 - In a different subscription for safety :: They live with the share
 - On the client that asked for the snapshot :: The service keeps them
-@7 2.3.7 2
+@7 2.3.5 2
 Q You try to delete a file share, and Azure refuses because of its snapshots. What does this mean?
 + The snapshots must be deleted together with the share :: You must agree to delete them too
 - The share must be moved to Archive first :: File shares have no Archive tier
@@ -372,7 +372,7 @@ Q Which role lets a user read, write and delete files in a share over SMB, but n
 Q Give on-premises users identity-based access to a share. Put the steps in order.
 S Sync the users to Entra ID|Turn on AD DS authentication for the account|Assign the share-level role|Set the NTFS permissions|Mount the share as a user
 W Roles need identities that exist in Entra ID, and share access must work before file permissions matter. The user's mount is the test.
-@7 2.3.2 2 match
+@7 2.3.1 2 match
 Q Match each need to a storage service.
 C Azure Files|Blob Storage|Azure Queue Storage|Managed disk
 R A shared drive letter for ten users = Azure Files
@@ -380,20 +380,20 @@ R Millions of images behind a website = Blob Storage
 R Messages between two parts of an app = Azure Queue Storage
 R The system volume of a VM = Managed disk
 W Files gives a shared drive over SMB or NFS and blobs hold objects. Queues hold messages, and disks belong to VMs.
-@7 2.3.2 2
+@7 2.3.1 2
 Q Azure File Sync is set up, and cloud tiering is on. A user opens a file that is not on the server's disk. What happens?
 + The file is downloaded when it is opened :: Tiered files look normal, and their content comes from the share
 - The user gets an error until night :: The recall is immediate and automatic
 - The user must open the Azure portal :: The user works with the server as usual
 - The file opens from another server in the group :: The content comes from the cloud share
 #case I a photo service|A photo service keeps images in one general-purpose v2 account with LRS in one region. Requirements: • Images must stay available when one zone fails, and must not leave the region. • Images are read daily for a month, and rarely after that. They must open at once for one year, and are then deleted. • A deleted image must be recoverable for 14 days. • A print partner uploads files into one container for a week, and signing must not use the account key. • The web servers in subnet Web are the only source allowed through the account's firewall.
-@4 2.2.3 2
+@4 2.2.2 2
 Q Which redundancy do you choose?
 + ZRS :: It survives the loss of a zone and stays in the region
 - LRS with a second account in the same zone :: One zone failure can stop both
 - GRS, which copies data to the paired region :: The images would leave the region
 - RA-GZRS, which has zones and a readable copy :: The second copy is in another region
-@6 2.3.5 2
+@6 2.3.6 2
 Q How do you meet the needs for old images at the lowest cost?
 + Cool or Cold after 30 days, delete after 365 :: Both tiers are online, and a lifecycle rule does this by itself
 - Archive after 30 days, delete after 365 :: Archived images do not open at once

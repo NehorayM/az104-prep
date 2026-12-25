@@ -1,0 +1,315 @@
+@19 5.1.1 2
+Q You want to see the average CPU of a VM during the last day as a chart. What do you open?
++ Metrics :: Platform metrics such as CPU are collected without any setup
+- Logs, with a query on SigninLogs :: This table holds sign-ins
+- The activity log of the VM :: It holds operations on the resource
+- Access control (IAM) for the VM :: It shows role assignments
+@19 5.1.1 2
+Q Memory use inside a VM does not appear among the detailed guest counters. What do you need to collect it with Azure Monitor?
++ The Azure Monitor Agent and a data collection rule :: The agent reads guest counters, and the rule says what to collect and where to send it
+- A larger VM size with more memory :: The size does not collect data
+- Boot diagnostics with a storage account :: It keeps the console log and screenshots
+- A budget with an alert for the VM :: It watches costs
+@19 5.1.1 2
+Q A metric has a dimension called Instance. What can you do with it?
++ Split or filter the chart by instance :: Dimensions let you see each value separately
+- Restart one instance from the chart :: Metrics only show data
+- Give a role for one instance :: Roles are given in access control
+- Store the metric for ten years :: Dimensions do not change retention
+@19 5.1.2 2
+Q You must keep a resource's logs for queries in a workspace. What do you create on the resource?
++ A diagnostic setting :: It chooses the log categories and the destination
+- An action group with your email :: It sends notifications
+- A lock of the type ReadOnly :: It blocks changes
+- A tag with the workspace's name :: Tags do not send data
+@19 5.1.2 2
+Q To which places can a diagnostic setting send data? (Select TWO.)
++ A Log Analytics workspace :: There you can query the data
++ A storage account :: There you can keep it cheaply for a long time
+- A Recovery Services vault :: It holds backups
+- An Azure Container Registry :: It holds images
+@19 5.1.2 2
+Q You need the activity log for longer than 90 days. What do you do?
++ Send it to a workspace or a storage account :: A diagnostic setting on the subscription exports it
+- Nothing, because it is kept for one year :: It is kept for 90 days
+- Raise its retention in the activity log page :: The 90 days cannot be changed
+- Turn on versioning for the subscription :: Subscriptions have no versioning
+@19 5.1.2 2
+Q Logs from one resource must not be read by a team that can read the rest of the workspace. What is the simplest first step to consider?
++ Resource-context access :: Users then see only logs of resources to which they have access
+- One subscription for each log table :: Tables do not need subscriptions
+- A CanNotDelete lock on the workspace :: A lock does not hide data
+- A shorter retention for the whole workspace :: It deletes data for everyone
+@19 5.1.3 2
+Q In KQL, which operator keeps only the rows that match a condition?
++ where :: It filters rows
+- project :: It chooses columns
+- summarize :: It groups rows and calculates
+- render :: It draws a chart
+@19 5.1.3 2
+Q In KQL, which operator counts events for each computer?
++ summarize :: With count() by Computer it gives one row for each computer
+- extend :: It adds a calculated column to each row
+- take :: It returns a few rows
+- sort :: It changes the order of the rows
+@19 5.1.3 2
+Q You want the number of errors for each hour as a line chart. What do you add to summarize?
++ bin(TimeGenerated, 1h), and then render :: bin puts the times into hours, and render draws the chart
+- top 60 by TimeGenerated, and then project :: It returns the 60 newest rows
+- distinct TimeGenerated, and then count :: It counts different times
+- ago(1h), and then join :: It is a point in time
+@19 5.1.3 2
+Q A query on a very large table is slow. What usually helps most?
++ Filter by time first :: Less data is read when the time range comes early in the query
+- Add more columns with extend :: It adds work
+- Sort all the rows at the start :: Sorting a large table is slow
+- Remove the where lines :: More data would be read
+@19 5.1.3 2
+Q Which table shows whether an agent is still sending data to the workspace?
++ Heartbeat :: Each agent writes a row about every minute
+- Usage :: It shows the amount of data in each table
+- AzureActivity :: It holds the activity log
+- Syslog :: It holds messages of Linux systems
+@19 5.1.3 2 match
+Q Match each task to a KQL operator.
+C where|summarize|project|join
+R Keep rows from the last hour = where
+R Average CPU for each computer = summarize
+R Show only two columns = project
+R Combine rows of two tables by computer = join
+W where filters rows and project chooses columns. summarize groups, and join connects tables.
+@19 5.1.3 2 order
+Q A query must show the five computers with the most errors today. Put the parts in order.
+S Name the table|Keep only today's rows|Keep only errors|Count by computer|Take the top five
+W Data flows from line to line. Filter before you group, and take the top only after the count exists.
+@19 5.1.2 2 match
+Q Match each kind of data to its source.
+C Platform metrics|Activity log|Resource logs|Guest logs
+R CPU percentage of a VM = Platform metrics
+R Who deleted a VM = Activity log
+R Requests to a key vault = Resource logs
+R Windows events inside a VM = Guest logs
+W Metrics and the activity log exist without setup. Resource logs need a diagnostic setting, and guest logs need the agent.
+@20 5.1.4 2
+Q An alert must send an email and also open a ticket through a webhook. What do you create once and use in many alerts?
++ An action group :: It holds the notifications and actions
+- An alert processing rule for each user :: It changes alerts that already fired
+- A workbook with two pages :: It shows data
+- A diagnostic setting with two targets :: It sends logs
+@20 5.1.4 2
+Q During a planned update tonight, alerts must still be recorded, but nobody should get messages. What do you use?
++ An alert processing rule :: It suppresses the action groups during a time window
+- A deleted alert rule, to be created again tomorrow :: Nothing would be recorded
+- A budget with a higher limit :: It has nothing to do with these alerts
+- A lock on the action group :: The messages would still be sent
+@20 5.1.4 2
+Q You must know when anyone deletes a VM. Which type of alert do you create?
++ An activity log alert :: Deleting is a management operation in the activity log
+- A metric alert on the VM's CPU :: It does not name the operation
+- A smart detection alert :: It belongs to Application Insights
+- A cost alert for the VM :: It watches money
+@20 5.1.4 2
+Q An alert must fire when a query finds more than ten failed logins in five minutes. Which type do you create?
++ A log search alert :: It runs a query on a schedule and checks the result
+- A metric alert with a static limit :: The logins are rows in a log table
+- A service health alert :: It reports problems in Azure
+- A budget alert with ten steps :: It watches costs
+@20 5.1.4 2
+Q A metric's normal value changes with the hour of the day. Which kind of threshold learns this?
++ Dynamic :: It learns from the history and sets the limits by itself
+- Static, with a high value :: It is the same all day
+- Forecasted, as in a budget :: It is for costs
+- Manual, changed by the team each hour :: It is not a type of threshold
+@20 5.1.4 2
+Q You want to hear about Azure outages in your regions and services. What do you create?
++ A service health alert :: It covers incidents, maintenance and advisories that affect you
+- A metric alert on every VM :: It watches your resources only
+- A Connection monitor test :: It tests network paths
+- An Advisor alert about costs :: It is about recommendations
+@20 5.1.4 2 hot
+Q An alert fired. Choose whether each change happens without a person.
+C By itself|Only by a person
+R The monitor condition of a metric alert goes to Resolved = By itself
+R The alert's user response goes to Acknowledged = Only by a person
+R The action group sends its emails = By itself
+R The alert's user response goes to Closed = Only by a person
+W Azure sets the monitor condition and runs the actions. The user response is set by people.
+@20 5.1.5 2
+Q You must compare CPU, memory and disk trends of 30 VMs in one place. What do you turn on?
++ VM insights :: It collects guest data with the Azure Monitor Agent and shows performance charts for many VMs
+- Boot diagnostics on each VM :: It shows the console
+- Azure Advisor for the subscription :: It gives recommendations
+- Cost analysis by resource :: It shows costs
+@20 5.1.5 2
+Q Which tool shows the health, capacity and performance of all your storage accounts in one view, with no setup?
++ Storage insights :: It is a ready workbook on the accounts' metrics
+- Azure Storage Explorer :: It manages the data
+- AzCopy, with its log files :: It copies data
+- The lifecycle management page :: It manages rules
+@20 5.1.5 2
+Q Which insights feature shows a picture of your network resources with their health and alerts?
++ Network insights :: It shows topology, health and connectivity in one place
+- Container insights :: It is for containers
+- Application Insights :: It is for the code of applications
+- Key Vault insights :: It is for vaults
+@21 5.1.6 2
+Q You must check all the time that a branch office can reach a VM in Azure, and see the delay. What do you use?
++ Connection monitor :: It tests from sources in and outside Azure and keeps the history
+- IP flow verify, once a day :: It checks rules for one packet
+- Next hop, for the VM's subnet :: It shows one route
+- The effective routes of the VM :: They show routes and no delay
+@21 5.1.6 2
+Q What must be installed on a VM before it can be a source in Connection monitor?
++ The Network Watcher extension :: It sends the tests from the VM
+- A public IP address and a DNS name :: Private paths can be tested too
+- The Azure Backup extension :: It is for backups
+- A second network interface :: One is enough
+@21 5.1.6 2
+Q You need new logs of the traffic that passes a virtual network, for analysis. What do you turn on?
++ Virtual network flow logs :: They record traffic at the network level, and new NSG flow logs can no longer be created
+- Boot diagnostics for all the VMs :: It records the console
+- The activity log of the network :: It records operations and not traffic
+- Metrics of the public address :: They have totals and not flows
+@21 5.1.6 2
+Q Where does a virtual network flow log store its records?
++ In a storage account :: From there, traffic analytics can process them into a workspace
+- In a Recovery Services vault :: It holds backups
+- In the virtual network itself :: A network does not store data
+- In the activity log for 90 days :: It holds management operations
+@21 5.1.6 2 order
+Q A VM cannot reach a web server in another subnet. Put the checks in a sensible order.
+S Run Connection troubleshoot to see the failing hop|Check the security rule with IP flow verify|Check the route with Next hop|Capture packets on the VM
+W Start with the tool that shows where it fails, and then check rules and routes. A capture is the most detailed step and comes last.
+@22 5.2.1 2
+Q You must back up Azure VMs. Which vault do you create?
++ A Recovery Services vault :: It holds backups of VMs, Azure Files and SQL in VMs
+- A Backup vault, in the region of the blobs :: It is for blobs, disks and other newer sources
+- A key vault with soft delete :: It holds keys and secrets
+- A storage account with a backup container :: Azure Backup uses a vault
+@22 5.2.2 2
+Q Which data source is protected with a Backup vault?
++ Azure Blob Storage :: Blobs and managed disks use the newer Backup vault
+- Azure virtual machines :: They use a Recovery Services vault
+- SQL Server in an Azure VM :: It uses a Recovery Services vault
+- Files backed up by the MARS agent :: The agent uses a Recovery Services vault
+@22 5.2.1 3
+Q You try to change a vault's redundancy from geo-redundant to locally redundant, but the option is closed. Why?
++ The vault already protects items :: You can change the type only before the first backup
+- The vault is less than 24 hours old :: Its age does not matter
+- The vault has no tags :: Tags do not matter
+- The vault is in a paired region :: The region does not close the option
+@22 5.2.3 2
+Q You need daily VM backups for 30 days and one from each month for a year. Where do you set it?
++ In one backup policy :: It holds the schedule and the daily, weekly, monthly and yearly retention
+- In a lifecycle policy of a storage account :: It manages blobs
+- In two vaults with one schedule each :: One policy is enough
+- In an autoscale profile of the VM :: It changes the number of instances
+@22 5.2.3 2
+Q What does the Enhanced policy for VM backup add?
++ Several backups in a day :: It also supports zone-resilient snapshots and Trusted Launch VMs
+- Backups of the temporary disk :: The temporary disk is not backed up
+- Free storage in the vault :: Storage is still billed
+- Backups without a vault :: A vault is needed
+@22 5.2.4 2
+Q You need one file from a VM backup of last week. What is the fastest way?
++ File Recovery :: It mounts the recovery point as a drive, and you copy the file
+- Restore the whole VM and copy the file :: It works but takes longer
+- Replace the existing disks of the VM :: It would bring the whole VM back in time
+- Fail over the VM to another region :: It has nothing to do with backups
+@22 5.2.4 2
+Q You restore a VM backup in the paired region. What must be on in the vault? (Select TWO.)
++ Geo-redundant storage :: The data must exist in the second region
++ Cross Region Restore :: It lets you restore there at any time
+- Locally redundant storage :: The data is in one region only
+- Immutability in the locked state :: It protects backups from deletion
+@22 5.2.4 2
+Q You delete the backup data of a VM by mistake. The vault has default settings. What saves you?
++ Soft delete :: Deleted backup data is kept for at least 14 days, and you can undelete it
+- The VM's activity log :: It shows who did it and cannot restore data
+- The vault's tags :: Tags hold no backups
+- An alert processing rule :: It handles alerts
+@22 5.2.1 2 order
+Q You must delete a Recovery Services vault that protects one VM. Put the steps in order.
+S Stop the protection and delete the backup data|Handle the soft-deleted items|Remove other registrations|Delete the vault
+W A vault with protected or soft-deleted items cannot be deleted. All of them must be gone first.
+@22 5.2.2 2 match
+Q Match each source to the vault type that protects it.
+C Recovery Services vault|Backup vault
+R An Azure VM = Recovery Services vault
+R A managed disk by itself = Backup vault
+R Blobs with vaulted backup = Backup vault
+R SQL Server in an Azure VM = Recovery Services vault
+W The Recovery Services vault covers VMs and the workloads in them. The Backup vault covers disks, blobs and newer sources.
+@23 5.2.5 2
+Q What does Azure Site Recovery do for an Azure VM?
++ It copies the VM to another region all the time :: You can start it there when the first region fails
+- It keeps daily backups for ten years :: Azure Backup is for long retention
+- It adds VMs when the load is high :: Autoscale does this
+- It repairs files that users deleted :: You need a backup for that
+@23 5.2.6 2
+Q You want to test disaster recovery without touching production. What do you run?
++ A test failover to an isolated network :: Copies of the VMs start there, and replication goes on
+- A planned failover on a work day :: It moves production
+- An unplanned failover followed by a restore :: It moves production too
+- A restart of the source VM :: It tests nothing in the second region
+@23 5.2.6 2
+Q After a failover the VMs run in the second region. What must you do before you can fail back?
++ Reprotect the VMs :: Replication then runs in the other direction
+- Delete the recovery plan :: The plan can be used again
+- Create a new vault in the first region :: The same vault is used
+- Turn off soft delete in the vault :: It is a backup setting
+@23 5.2.6 2 order
+Q Move production to the second region and back with Site Recovery. Put the steps in order.
+S Run a failover|Commit the failover|Reprotect the VMs|Fail over back to the first region|Reprotect again
+W Commit fixes the recovery point that you chose. Reprotect turns the replication around, before and after the way back.
+@23 5.2.5 2 match
+Q Match each need to the service.
+C Azure Backup|Azure Site Recovery|Availability zones
+R Get last month's version of a database file = Azure Backup
+R Run in another region an hour after a disaster = Azure Site Recovery
+R Keep working when one datacenter fails = Availability zones
+W Backup brings old data back, and Site Recovery starts the servers elsewhere. Zones protect inside one region.
+@22 5.2.7 2
+Q You need reports on backup use and trends across many vaults for a year. What do you set up?
++ Backup reports with a Log Analytics workspace :: The vaults send their data to the workspace through diagnostic settings
+- The Backup jobs page of each vault :: It shows recent jobs in one vault
+- A budget for each of the vaults :: It shows costs
+- An export of the activity log :: It holds operations and not backup use
+@22 5.2.7 2
+Q Someone must hear about failed backup jobs by email. What do you use?
++ Azure Monitor alerts with an action group :: Built-in backup alerts can be sent through it
+- Soft delete with a longer retention :: It keeps deleted data
+- Cross Region Restore with a schedule :: It is a way to restore
+- A lock on the Recovery Services vault :: It blocks deletion
+#case N an insurance office|An insurance office runs five VMs, a file share and a web app. Requirements: • VMs are backed up every day and kept for 60 days. • If the region fails, the VMs must run in another region within two hours. • Managers want an email when a VM's CPU is above 90% for ten minutes. • Failed sign-ins on the servers must be found with queries for 90 days. • Alerts must be quiet during the update on Sunday night.
+@22 5.2.3 2
+Q What sets the daily backups and the 60 days?
++ A backup policy in a Recovery Services vault :: The policy holds the schedule and the retention
+- A snapshot that the team takes each day :: It needs work by hand and has no retention rule
+- A lifecycle rule on the disks :: Lifecycle rules are for blobs
+- A replication policy of Site Recovery :: It keeps recovery points for a short time
+@23 5.2.5 2
+Q What meets the need for a second region?
++ Azure Site Recovery with a recovery plan :: The VMs are replicated and start in the right order
+- Daily backups with local redundancy :: The backups are lost with the region
+- Availability zones for all five VMs :: They are all in one region
+- A larger size for each of the VMs :: It does not help when a region fails
+@20 5.1.4 2
+Q What tells the managers about the CPU?
++ A metric alert with an action group :: CPU is a metric, and the group sends the email
+- A log search alert on the activity log :: CPU is not there
+- A workbook that managers open each day :: It sends no email
+- A budget alert at 90 percent :: It is about costs
+@19 5.1.2 2
+Q How do you keep the sign-in events for queries?
++ The Azure Monitor Agent sends them to a workspace with 90 days of retention :: The agent collects Windows events, and the workspace keeps them for KQL
+- Boot diagnostics saves them in a storage account :: It saves console output
+- Metrics keep them for 93 days :: Events are logs and not metrics
+- The activity log keeps them for 90 days :: It holds Azure operations and not events in the servers
+@20 5.1.4 2
+Q How do you make Sunday night quiet?
++ An alert processing rule with a weekly schedule :: It holds back the notifications in that window
+- Deleting the alert rules each Sunday :: It needs work and can be forgotten
+- A higher CPU limit for the whole week :: Real problems could be missed
+- Removing managers from the action group :: They would get no alerts on other days
+#end
