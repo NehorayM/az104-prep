@@ -34,7 +34,7 @@ Blobs live in **containers**. Container names are 3 to 63 characters: lowercase 
 | Cold | Yes | 90 days | Lower still | Higher still | Read about once a quarter, needed immediately |
 | Archive | No (offline) | 180 days | Lowest | Highest, plus rehydration | Kept for years, can wait hours |
 
-Deleting or moving a blob before its minimum period incurs an **early deletion** charge for the remaining days. The account's default tier is Hot or Cool; Archive is set per blob (at upload, with Set Blob Tier, or by a lifecycle rule) and is not supported with zone-redundant accounts.
+Deleting or moving a blob before its minimum period incurs an **early deletion** charge for the remaining days. The account's default tier is Hot, Cool or Cold; Archive is set per blob (at upload, with Set Blob Tier, or by a lifecycle rule) and is not supported with zone-redundant accounts.
 
 Archived data cannot be read until it is **rehydrated** to an online tier. You can change the blob's tier (the original leaves Archive) or **copy** it to a new blob in an online tier (the archived copy stays). Rehydration priority is **Standard** (up to about 15 hours) or **High** (under an hour for most blobs smaller than 10 GB).
 
@@ -42,6 +42,8 @@ Archived data cannot be read until it is **rehydrated** to an online tier. You c
 ? Kept seven years, almost never read → Archive
 ? Archived report needed within an hour → rehydrate with High priority
 ? Need an online copy but keep the archived one → copy to a new blob in Hot
+
+**Smart tier** is an account default for zone-redundant accounts: Azure moves block blobs between Hot, Cool and Cold by how they are used, with no lifecycle rule. It never uses Archive.
 
 > **Must know:** minimum periods: Cool 30, Cold 90, Archive 180 days.
 
@@ -124,7 +126,7 @@ Choose an identity source → Grant a share-level role → Keep or set NTFS perm
 |---|---|
 | On-premises AD DS | Clients joined to AD DS with line of sight to a domain controller |
 | Microsoft Entra Domain Services | Clients joined to the managed domain |
-| Microsoft Entra Kerberos | Hybrid identities on Microsoft Entra joined devices, no domain controller needed |
+| Microsoft Entra Kerberos | Hybrid or cloud-only identities on Microsoft Entra joined devices, no domain controller needed |
 
 | Share-level role | Allows |
 |---|---|

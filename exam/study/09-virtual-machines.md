@@ -71,7 +71,7 @@ A VM has an **OS disk**, optional **data disks**, and usually a **temporary disk
 | Make a disk bigger | Increase the size in Azure, then extend the volume in the OS |
 | Make a disk smaller | Not possible; create a smaller disk and copy |
 | Quick point-in-time copy | Snapshot |
-| One disk on two clustered VMs | Shared disk (Premium SSD, Premium SSD v2 or Ultra) |
+| One disk on two clustered VMs | Shared disk (Standard SSD, Premium SSD, Premium SSD v2 or Ultra) |
 | Host caching | OS disk ReadWrite; read-heavy data ReadOnly; database log disks None |
 
 > **Must know:** managed disks can grow but never shrink.

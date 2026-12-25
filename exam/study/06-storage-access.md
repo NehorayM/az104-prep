@@ -57,7 +57,7 @@ A **SAS** is a token appended to a URL that grants limited access for a limited 
 |---|---|---|---|
 | Account SAS | An account key | One or more services (blob, file, queue, table), service- and object-level operations | Regenerating the key |
 | Service SAS | An account key | One service, for example one container | A stored access policy, or regenerating the key |
-| User delegation SAS | A user delegation key from Microsoft Entra ID | Blob Storage only | Revoking user delegation keys, or removing the user's role |
+| User delegation SAS | A user delegation key from Microsoft Entra ID | One service: blob, queue, table or file | Revoking user delegation keys, or removing the user's role |
 
 A user delegation SAS is the most secure choice: no account key is involved, and it keeps working when shared key access is disabled. It is valid for at most 7 days. The user who creates it needs a role that allows getting a user delegation key and the data actions being delegated.
 
@@ -70,7 +70,7 @@ What you can restrict in a SAS:
 | Allowed IP range | Only the partner's public range |
 | Allowed protocols | HTTPS only |
 
-> **Must know:** user delegation SAS = Entra ID-signed, blobs only, up to 7 days, works with shared key disabled.
+> **Must know:** user delegation SAS = signed through Entra ID, up to 7 days, works with shared key disabled. It started as a blob-only feature; Microsoft now supports queues, tables and Azure Files too, so older study material may still say "blobs only".
 
 > **Exam trap:** a SAS cannot be limited to a virtual network, and it cannot require MFA.
 

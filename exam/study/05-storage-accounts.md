@@ -14,7 +14,7 @@ A storage account is the container for blobs, files, queues and tables, and the 
 | Standard general-purpose v2 | Standard (HDD-based) | Blobs, files, queues, tables | Almost everything; the default |
 | Premium block blobs | Premium (SSD) | Block and append blobs | Low-latency, high-transaction blob workloads |
 | Premium file shares (FileStorage) | Premium (SSD) | Azure Files only | High-performance SMB/NFS shares |
-| Premium page blobs | Premium (SSD) | Page blobs | Unmanaged VM disks, page-blob apps |
+| Premium page blobs | Premium (SSD) | Page blobs | Apps that read and write page blobs directly (unmanaged VM disks retired on March 31, 2026) |
 
 Some choices are fixed at creation: the name, the performance tier and infrastructure encryption. To go from Standard to Premium you create a new account and copy the data. Redundancy, the default access tier, TLS settings and network rules can change later.
 
@@ -93,7 +93,7 @@ If you reference a customer-managed key **without a version**, the account picks
 | Minimum TLS version | Rejects clients using older TLS (set 1.2) |
 | Allow Blob anonymous access | Off means no container can be made public |
 | Allow storage account key access | Off means only Microsoft Entra ID (and user delegation SAS) |
-| Default access tier | Hot or Cool for blobs uploaded without a tier |
+| Default access tier | Hot, Cool or Cold for blobs uploaded without a tier (or smart tier, on zone-redundant accounts) |
 
 > **Must know:** the default access tier applies to new blobs uploaded without an explicit tier; Archive can never be the default.
 

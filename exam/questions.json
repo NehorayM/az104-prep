@@ -7327,7 +7327,7 @@
    "a": [
     "A"
    ],
-   "w": "VNet flow logs are the current Network Watcher feature for logging all IP traffic in a virtual network (A). NSG flow logs retire on September 30 (C), 2027, and new ones can no longer be created. Packet capture is a time-limited capture on individual VMs (B), not continuous audit logging for a network. Connection monitor tests reachability and latency between endpoints and does not log all traffic (D).",
+   "w": "VNet flow logs are the current Network Watcher feature for logging all IP traffic in a virtual network (A). NSG flow logs (C) retire on September 30, 2027, and new ones can no longer be created. Packet capture is a time-limited capture on individual VMs (B), not continuous audit logging for a network. Connection monitor tests reachability and latency between endpoints and does not log all traffic (D).",
    "x": "New flow logging means VNet flow logs. NSG flow logs: no new ones, retired on September 30, 2027.",
    "id": "wb-135",
    "src": "workbook #135",
@@ -9353,7 +9353,7 @@
    "a": [
     "C"
    ],
-   "w": "Modify can add or replace a tag and (C), through a remediation task that runs with the assignment's managed identity, fix resources that already exist, so you pick the definition, assign it with an identity, let evaluation find the non-compliant resources, then remediate. Sequence (D) creates the remediation task before there is an assignment, and a remediation task always belongs to an assignment. Sequence (B) waits for an evaluation before assigning, but nothing is evaluated until the policy is assigned. Sequence (A) uses Append, which acts only when a resource is created or updated and cannot be remediated on existing resources.",
+   "w": "Modify (C) can add or replace a tag and, through a remediation task that runs with the assignment's managed identity, fix resources that already exist, so you pick the definition, assign it with an identity, let evaluation find the non-compliant resources, then remediate. Sequence (D) creates the remediation task before there is an assignment, and a remediation task always belongs to an assignment. Sequence (B) waits for an evaluation before assigning, but nothing is evaluated until the policy is assigned. Sequence (A) uses Append, which acts only when a resource is created or updated and cannot be remediated on existing resources.",
    "x": "Existing resources are fixed only by a remediation task (Modify or DeployIfNotExists).",
    "id": "wb-201",
    "src": "workbook #201",
@@ -9866,7 +9866,7 @@
    "a": [
     "B"
    ],
-   "w": "An account SAS (B) can grant access to one or more storage services in a single token. The service SAS (D) is limited to one service. The user delegation SAS (C) works only for Blob Storage. The stored access policy (A) is not a token. It constrains service SAS tokens.",
+   "w": "An account SAS (B) can grant access to one or more storage services in a single token. The service SAS (D) is limited to one service. The user delegation SAS (C) also covers a single service per token. The stored access policy (A) is not a token. It constrains service SAS tokens.",
    "x": "Several services in one token → account SAS.",
    "id": "au-407",
    "src": "authored",
