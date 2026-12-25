@@ -1,0 +1,159 @@
+{
+ "id": "sim-14",
+ "obj": "4.2.5",
+ "title": "Private access to storage",
+ "story": "A VM must read blobs without the public internet.",
+ "stages": [
+  {
+   "t": "Private endpoint",
+   "task": "The app uses blobs only.",
+   "fields": [
+    {
+     "id": "sub",
+     "label": "Target sub-resource",
+     "type": "select",
+     "opts": [
+      "file",
+      "blob",
+      "queue",
+      "table"
+     ],
+     "def": ""
+    },
+    {
+     "id": "zone",
+     "label": "Private DNS zone",
+     "type": "select",
+     "opts": [
+      "privatelink.file.core.windows.net",
+      "privatelink.blob.core.windows.net",
+      "blob.core.windows.net"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "sub",
+      "op": "ne",
+      "v": "blob"
+     },
+     "msg": "The endpoint does not serve blobs."
+    },
+    {
+     "when": {
+      "f": "zone",
+      "op": "ne",
+      "v": "privatelink.blob.core.windows.net"
+     },
+     "msg": "The name of the account does not resolve through this zone."
+    }
+   ],
+   "ok": "The endpoint has an address in your subnet.",
+   "answer": {
+    "sub": "blob",
+    "zone": "privatelink.blob.core.windows.net"
+   }
+  },
+  {
+   "t": "Repair the name",
+   "task": "The VM still connects to a public address.",
+   "fields": [
+    {
+     "id": "link",
+     "label": "Link the zone to",
+     "type": "select",
+     "opts": [
+      "No network",
+      "The network of the VM",
+      "A network in another tenant"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "link",
+      "op": "ne",
+      "v": "The network of the VM"
+     },
+     "msg": "nslookup still returns 20.60.1.10."
+    }
+   ],
+   "ok": "The name gives 10.0.3.5.",
+   "answer": {
+    "link": "The network of the VM"
+   },
+   "tools": [
+    {
+     "label": "nslookup on the VM",
+     "out": "stshop104.blob.core.windows.net → 20.60.1.10"
+    }
+   ]
+  },
+  {
+   "t": "Close the public path",
+   "task": "Only the private endpoint may be used.",
+   "fields": [
+    {
+     "id": "pub",
+     "label": "Public network access",
+     "type": "select",
+     "opts": [
+      "Enabled from all networks",
+      "Enabled from selected networks",
+      "Disabled"
+     ],
+     "def": ""
+    },
+    {
+     "id": "auth",
+     "label": "Access for the app",
+     "type": "select",
+     "opts": [
+      "Account key in the code",
+      "Managed identity with Storage Blob Data Reader",
+      "Anonymous access"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "pub",
+      "op": "ne",
+      "v": "Disabled"
+     },
+     "msg": "The public endpoint still accepts connections."
+    },
+    {
+     "when": {
+      "f": "auth",
+      "op": "eq",
+      "v": "Account key in the code"
+     },
+     "msg": "A scan found a key in the source code."
+    },
+    {
+     "when": {
+      "f": "auth",
+      "op": "in",
+      "v": [
+       "Anonymous access",
+       ""
+      ]
+     },
+     "msg": "The app gets 403, or everyone can read the data."
+    }
+   ],
+   "ok": "Only the private path is open, and the app has read rights only.",
+   "answer": {
+    "pub": "Disabled",
+    "auth": "Managed identity with Storage Blob Data Reader"
+   }
+  }
+ ]
+}

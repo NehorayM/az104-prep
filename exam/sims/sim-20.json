@@ -1,0 +1,168 @@
+{
+ "id": "sim-20",
+ "obj": "5.2.4",
+ "title": "Backup and disaster recovery",
+ "story": "A VM in West Europe needs a backup and a way to run in North Europe.",
+ "stages": [
+  {
+   "t": "Backup vault",
+   "task": "Choose the vault for the daily VM backup.",
+   "fields": [
+    {
+     "id": "vt",
+     "label": "Vault type",
+     "type": "select",
+     "opts": [
+      "Backup vault",
+      "Recovery Services vault",
+      "Key vault"
+     ],
+     "def": ""
+    },
+    {
+     "id": "vr",
+     "label": "Region",
+     "type": "select",
+     "opts": [
+      "West Europe",
+      "North Europe"
+     ],
+     "def": ""
+    },
+    {
+     "id": "ret",
+     "label": "Daily points to keep (30 are needed)",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "vt",
+      "op": "ne",
+      "v": "Recovery Services vault"
+     },
+     "msg": "The VM is not a supported source for this vault."
+    },
+    {
+     "when": {
+      "f": "vr",
+      "op": "ne",
+      "v": "West Europe"
+     },
+     "msg": "The VM is not on the list: it is in another region."
+    },
+    {
+     "when": {
+      "f": "ret",
+      "op": "lt",
+      "v": 30
+     },
+     "msg": "A restore from day 28 is not possible."
+    },
+    {
+     "when": {
+      "f": "ret",
+      "op": "gt",
+      "v": 30
+     },
+     "msg": "The storage cost is higher than planned."
+    }
+   ],
+   "ok": "The first backup can run.",
+   "answer": {
+    "vt": "Recovery Services vault",
+    "vr": "West Europe",
+    "ret": "30"
+   }
+  },
+  {
+   "t": "Replication",
+   "task": "Prepare the VM to run in North Europe.",
+   "fields": [
+    {
+     "id": "rv",
+     "label": "Region of the Site Recovery vault",
+     "type": "select",
+     "opts": [
+      "West Europe",
+      "North Europe"
+     ],
+     "def": ""
+    },
+    {
+     "id": "net",
+     "label": "Network for the test failover",
+     "type": "select",
+     "opts": [
+      "Production network",
+      "Isolated network"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "rv",
+      "op": "ne",
+      "v": "North Europe"
+     },
+     "msg": "If West Europe fails, the vault fails with it."
+    },
+    {
+     "when": {
+      "f": "net",
+      "op": "ne",
+      "v": "Isolated network"
+     },
+     "msg": "The test copy registered itself in production."
+    }
+   ],
+   "ok": "The test failover does not touch production.",
+   "answer": {
+    "rv": "North Europe",
+    "net": "Isolated network"
+   }
+  },
+  {
+   "t": "Repair the way back",
+   "task": "A failover was done. Now the team wants to return, but Failback is not available.",
+   "fields": [
+    {
+     "id": "nxt",
+     "label": "Next action",
+     "type": "select",
+     "opts": [
+      "Test failover",
+      "Commit and reprotect",
+      "Delete the vault",
+      "Create a new backup policy"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "nxt",
+      "op": "ne",
+      "v": "Commit and reprotect"
+     },
+     "msg": "Replication does not run toward West Europe yet."
+    }
+   ],
+   "ok": "Replication runs back to West Europe, and the return is possible.",
+   "answer": {
+    "nxt": "Commit and reprotect"
+   },
+   "tools": [
+    {
+     "label": "Replicated item",
+     "out": "Status: Failover completed · Replication: not active"
+    }
+   ]
+  }
+ ]
+}

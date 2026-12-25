@@ -1,0 +1,170 @@
+{
+ "id": "sim-04",
+ "obj": "1.3.1",
+ "title": "Rules for a subscription",
+ "story": "Finance wants every resource to carry a cost center, and nobody may delete production by accident.",
+ "stages": [
+  {
+   "t": "Require the tag",
+   "task": "New resources without the tag CostCenter must be refused in every resource group.",
+   "fields": [
+    {
+     "id": "eff",
+     "label": "Effect",
+     "type": "select",
+     "opts": [
+      "Audit",
+      "Deny",
+      "Modify",
+      "Disabled"
+     ],
+     "def": ""
+    },
+    {
+     "id": "scope",
+     "label": "Scope",
+     "type": "select",
+     "opts": [
+      "One resource group",
+      "Subscription",
+      "One storage account"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "eff",
+      "op": "eq",
+      "v": "Audit"
+     },
+     "msg": "A new storage account without the tag was created and only reported."
+    },
+    {
+     "when": {
+      "f": "eff",
+      "op": "in",
+      "v": [
+       "Modify",
+       "Disabled",
+       ""
+      ]
+     },
+     "msg": "A resource without the tag was not refused."
+    },
+    {
+     "when": {
+      "f": "scope",
+      "op": "ne",
+      "v": "Subscription"
+     },
+     "msg": "A resource without the tag was created in another resource group."
+    }
+   ],
+   "ok": "Requests without the tag are refused everywhere.",
+   "answer": {
+    "eff": "Deny",
+    "scope": "Subscription"
+   }
+  },
+  {
+   "t": "Fix the old resources",
+   "task": "A second policy copies the tag from the resource group. 40 older resources still have no tag.",
+   "fields": [
+    {
+     "id": "id",
+     "label": "Managed identity of the assignment",
+     "type": "select",
+     "opts": [
+      "None",
+      "System assigned"
+     ],
+     "def": ""
+    },
+    {
+     "id": "rem",
+     "label": "Create a remediation task",
+     "type": "check",
+     "def": false
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "id",
+      "op": "ne",
+      "v": "System assigned"
+     },
+     "msg": "The remediation cannot start: the assignment has no identity."
+    },
+    {
+     "when": {
+      "f": "rem",
+      "op": "eq",
+      "v": false
+     },
+     "msg": "The compliance page still shows 40 non-compliant resources."
+    }
+   ],
+   "ok": "The task tagged the older resources.",
+   "answer": {
+    "id": "System assigned",
+    "rem": true
+   }
+  },
+  {
+   "t": "Repair the lock",
+   "task": "The team cannot restart a VM in production, and deletion must stay blocked. Read the evidence and choose the lock.",
+   "fields": [
+    {
+     "id": "lock",
+     "label": "Lock on rg-prod",
+     "type": "select",
+     "opts": [
+      "None",
+      "Delete",
+      "Read-only"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "lock",
+      "op": "eq",
+      "v": "Read-only"
+     },
+     "msg": "ScopeLocked: the restart is refused because the scope is locked."
+    },
+    {
+     "when": {
+      "f": "lock",
+      "op": "eq",
+      "v": "None"
+     },
+     "msg": "A VM was deleted by accident."
+    },
+    {
+     "when": {
+      "f": "lock",
+      "op": "eq",
+      "v": ""
+     },
+     "msg": "Choose a lock type."
+    }
+   ],
+   "ok": "Restart works, and deletion is refused.",
+   "answer": {
+    "lock": "Delete"
+   },
+   "tools": [
+    {
+     "label": "Activity log",
+     "out": "Restart Virtual Machine · Failed · ScopeLocked · lock: prod-lock (Read-only)"
+    }
+   ]
+  }
+ ]
+}

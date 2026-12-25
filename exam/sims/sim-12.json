@@ -1,0 +1,184 @@
+{
+ "id": "sim-12",
+ "obj": "4.1.2",
+ "title": "Connect two spokes",
+ "story": "Two spoke networks are peered with a hub 10.0.0.0/16. The hub has a firewall VM at 10.0.1.4.",
+ "stages": [
+  {
+   "t": "Add a spoke",
+   "task": "Choose a range for the new spoke. Spoke A uses 10.1.0.0/16.",
+   "fields": [
+    {
+     "id": "cidr",
+     "label": "Address space of spoke B",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "cidr",
+      "op": "ncidr",
+      "v": null
+     },
+     "msg": "The address space is not valid."
+    },
+    {
+     "when": {
+      "f": "cidr",
+      "op": "overlap",
+      "v": "10.0.0.0/16"
+     },
+     "msg": "The peering cannot be created: the address space overlaps with vnet-hub."
+    },
+    {
+     "when": {
+      "f": "cidr",
+      "op": "overlap",
+      "v": "10.1.0.0/16"
+     },
+     "msg": "The address space overlaps with spoke A, so no route can tell them apart."
+    }
+   ],
+   "ok": "The spoke can be peered.",
+   "answer": {
+    "cidr": "10.2.0.0/16"
+   }
+  },
+  {
+   "t": "Peer it",
+   "task": "The spoke must also use the VPN gateway of the hub.",
+   "fields": [
+    {
+     "id": "both",
+     "label": "Create the peering on both sides",
+     "type": "check",
+     "def": false
+    },
+    {
+     "id": "hubs",
+     "label": "Hub side",
+     "type": "select",
+     "opts": [
+      "No gateway setting",
+      "Allow gateway transit",
+      "Use remote gateways"
+     ],
+     "def": ""
+    },
+    {
+     "id": "spks",
+     "label": "Spoke side",
+     "type": "select",
+     "opts": [
+      "No gateway setting",
+      "Allow gateway transit",
+      "Use remote gateways"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "both",
+      "op": "eq",
+      "v": false
+     },
+     "msg": "Peering state: Initiated."
+    },
+    {
+     "when": {
+      "f": "hubs",
+      "op": "ne",
+      "v": "Allow gateway transit"
+     },
+     "msg": "The hub does not share its gateway."
+    },
+    {
+     "when": {
+      "f": "spks",
+      "op": "ne",
+      "v": "Use remote gateways"
+     },
+     "msg": "The office cannot be reached from the spoke."
+    }
+   ],
+   "ok": "The state is Connected, and the office can be reached.",
+   "answer": {
+    "both": true,
+    "hubs": "Allow gateway transit",
+    "spks": "Use remote gateways"
+   }
+  },
+  {
+   "t": "Repair the path between spokes",
+   "task": "Spoke A must reach spoke B through the firewall VM. The routes exist in both spokes, but the packets disappear.",
+   "fields": [
+    {
+     "id": "hop",
+     "label": "Next hop type",
+     "type": "select",
+     "opts": [
+      "Virtual network",
+      "Virtual appliance",
+      "Internet",
+      "None"
+     ],
+     "def": ""
+    },
+    {
+     "id": "ip",
+     "label": "Next hop address",
+     "type": "text",
+     "def": ""
+    },
+    {
+     "id": "fwd",
+     "label": "IP forwarding on the firewall interface",
+     "type": "check",
+     "def": false
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "hop",
+      "op": "ne",
+      "v": "Virtual appliance"
+     },
+     "msg": "Next hop does not lead to the firewall VM."
+    },
+    {
+     "when": {
+      "f": "ip",
+      "op": "ne",
+      "v": "10.0.1.4"
+     },
+     "msg": "The next hop address does not answer."
+    },
+    {
+     "when": {
+      "f": "fwd",
+      "op": "eq",
+      "v": false
+     },
+     "msg": "The packets reach the interface of the firewall VM and are dropped there."
+    }
+   ],
+   "ok": "Traffic between the spokes goes through the firewall.",
+   "answer": {
+    "hop": "Virtual appliance",
+    "ip": "10.0.1.4",
+    "fwd": true
+   },
+   "tools": [
+    {
+     "label": "Connection troubleshoot",
+     "out": "vm-a → 10.0.1.4 → (no answer) · Status: Unreachable"
+    }
+   ]
+  }
+ ]
+}

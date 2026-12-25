@@ -1,0 +1,198 @@
+{
+ "id": "sim-10",
+ "obj": "3.3.4",
+ "title": "Containers that cost less",
+ "story": "A company runs an API and a nightly job in containers.",
+ "stages": [
+  {
+   "t": "Nightly job",
+   "task": "The job runs once and must not start again.",
+   "fields": [
+    {
+     "id": "svc",
+     "label": "Service",
+     "type": "select",
+     "opts": [
+      "Azure Container Instances",
+      "Azure Container Registry",
+      "App Service"
+     ],
+     "def": ""
+    },
+    {
+     "id": "rp",
+     "label": "Restart policy",
+     "type": "select",
+     "opts": [
+      "Always",
+      "OnFailure",
+      "Never"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "svc",
+      "op": "ne",
+      "v": "Azure Container Instances"
+     },
+     "msg": "This service does not run a single short container job at the lowest cost."
+    },
+    {
+     "when": {
+      "f": "rp",
+      "op": "in",
+      "v": [
+       "Always",
+       ""
+      ]
+     },
+     "msg": "The job finished and started again 14 times."
+    },
+    {
+     "when": {
+      "f": "rp",
+      "op": "eq",
+      "v": "OnFailure"
+     },
+     "msg": "A failed job was started again. The task says that it runs once."
+    }
+   ],
+   "ok": "The job ends, and billing stops.",
+   "answer": {
+    "svc": "Azure Container Instances",
+    "rp": "Never"
+   }
+  },
+  {
+   "t": "API scaling",
+   "task": "The API has no traffic at night, and up to 8 replicas are needed by day. It must cost nothing for compute when idle.",
+   "fields": [
+    {
+     "id": "minr",
+     "label": "Minimum replicas",
+     "type": "num",
+     "def": ""
+    },
+    {
+     "id": "maxr",
+     "label": "Maximum replicas",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "minr",
+      "op": "empty",
+      "v": null
+     },
+     "msg": "Enter the minimum number of replicas."
+    },
+    {
+     "when": {
+      "f": "minr",
+      "op": "gt",
+      "v": 0
+     },
+     "msg": "The bill shows replicas that ran all night with no requests."
+    },
+    {
+     "when": {
+      "f": "maxr",
+      "op": "lt",
+      "v": 8
+     },
+     "msg": "Requests fail at noon: the app cannot scale far enough."
+    },
+    {
+     "when": {
+      "f": "maxr",
+      "op": "gt",
+      "v": 8
+     },
+     "msg": "The app went above the agreed number of replicas."
+    }
+   ],
+   "ok": "The API scales from zero to eight.",
+   "answer": {
+    "minr": "0",
+    "maxr": "8"
+   }
+  },
+  {
+   "t": "Repair the image pull",
+   "task": "The new revision does not start. Use the least privileged access.",
+   "fields": [
+    {
+     "id": "idn",
+     "label": "Identity of the app",
+     "type": "select",
+     "opts": [
+      "None",
+      "Managed identity"
+     ],
+     "def": ""
+    },
+    {
+     "id": "role",
+     "label": "Role on the registry",
+     "type": "select",
+     "opts": [
+      "None",
+      "AcrPull",
+      "AcrPush",
+      "Owner"
+     ],
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "idn",
+      "op": "ne",
+      "v": "Managed identity"
+     },
+     "msg": "ImagePullBackOff: the app has no identity to sign in with."
+    },
+    {
+     "when": {
+      "f": "role",
+      "op": "in",
+      "v": [
+       "None",
+       ""
+      ]
+     },
+     "msg": "UNAUTHORIZED: authentication required."
+    },
+    {
+     "when": {
+      "f": "role",
+      "op": "in",
+      "v": [
+       "AcrPush",
+       "Owner"
+      ]
+     },
+     "msg": "It works, but a security review reports too many rights."
+    }
+   ],
+   "ok": "The image is pulled with a managed identity.",
+   "answer": {
+    "idn": "Managed identity",
+    "role": "AcrPull"
+   },
+   "tools": [
+    {
+     "label": "Revision log",
+     "out": "Failed to pull image acrshop.azurecr.io/api:v2 — UNAUTHORIZED"
+    }
+   ]
+  }
+ ]
+}

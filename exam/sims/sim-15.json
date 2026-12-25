@@ -1,0 +1,174 @@
+{
+ "id": "sim-15",
+ "obj": "4.3.3",
+ "title": "A load balancer that works",
+ "story": "Two web VMs sit behind a public Standard load balancer.",
+ "stages": [
+  {
+   "t": "Rule and probe",
+   "task": "The site answers on port 80, and /health returns 200.",
+   "fields": [
+    {
+     "id": "port",
+     "label": "Backend port",
+     "type": "num",
+     "def": ""
+    },
+    {
+     "id": "proto",
+     "label": "Probe protocol",
+     "type": "select",
+     "opts": [
+      "TCP",
+      "HTTP"
+     ],
+     "def": ""
+    },
+    {
+     "id": "path",
+     "label": "Probe path",
+     "type": "text",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "port",
+      "op": "ne",
+      "v": 80
+     },
+     "msg": "The connection is refused by the VMs."
+    },
+    {
+     "when": {
+      "f": "proto",
+      "op": "ne",
+      "v": "HTTP"
+     },
+     "msg": "The probe stays up when the web app returns errors."
+    },
+    {
+     "when": {
+      "f": "path",
+      "op": "nre",
+      "v": "^/health$"
+     },
+     "msg": "The probe gets status 302 or 404, so both VMs are down."
+    }
+   ],
+   "ok": "Both VMs are healthy.",
+   "answer": {
+    "port": "80",
+    "proto": "HTTP",
+    "path": "/health"
+   }
+  },
+  {
+   "t": "Let clients in",
+   "task": "Clients get no answer, although the probe is healthy.",
+   "fields": [
+    {
+     "id": "src",
+     "label": "Source of the NSG rule",
+     "type": "select",
+     "opts": [
+      "VirtualNetwork",
+      "AzureLoadBalancer",
+      "Internet"
+     ],
+     "def": ""
+    },
+    {
+     "id": "dport",
+     "label": "Destination port",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "src",
+      "op": "ne",
+      "v": "Internet"
+     },
+     "msg": "Clients on the internet still get a timeout."
+    },
+    {
+     "when": {
+      "f": "dport",
+      "op": "ne",
+      "v": 80
+     },
+     "msg": "The rule does not cover the port of the site."
+    }
+   ],
+   "ok": "Clients see the site.",
+   "answer": {
+    "src": "Internet",
+    "dport": "80"
+   }
+  },
+  {
+   "t": "Repair after a change",
+   "task": "Someone added a rule at priority 200 that denies all inbound traffic. Both VMs went down. Add one allow rule.",
+   "fields": [
+    {
+     "id": "tag",
+     "label": "Source service tag",
+     "type": "select",
+     "opts": [
+      "Internet",
+      "AzureLoadBalancer",
+      "Storage"
+     ],
+     "def": ""
+    },
+    {
+     "id": "prio",
+     "label": "Priority",
+     "type": "num",
+     "def": ""
+    }
+   ],
+   "rules": [
+    {
+     "when": {
+      "f": "tag",
+      "op": "ne",
+      "v": "AzureLoadBalancer"
+     },
+     "msg": "The probe is still blocked."
+    },
+    {
+     "when": {
+      "f": "prio",
+      "op": "gt",
+      "v": 199
+     },
+     "msg": "The deny rule is checked first."
+    },
+    {
+     "when": {
+      "f": "prio",
+      "op": "lt",
+      "v": 100
+     },
+     "msg": "The priority must be between 100 and 4096."
+    }
+   ],
+   "ok": "The probe gets through, and the VMs are healthy.",
+   "answer": {
+    "tag": "AzureLoadBalancer",
+    "prio": "150"
+   },
+   "tools": [
+    {
+     "label": "Health probe status",
+     "out": "vm-1: 0% · vm-2: 0% · probe source 168.63.129.16"
+    }
+   ]
+  }
+ ]
+}

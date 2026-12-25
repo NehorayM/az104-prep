@@ -19,6 +19,18 @@ Avoid a surprise bill, and learn budgets and action groups. You need your own su
 
 > **Must know:** This is how you see who spends money. Tags let you split costs by department or project, and you will see this again in lab 4.
 
+### Lab card
+
+Cost Management → Budget → Alert condition → Action group → Email
+
+| | |
+|---|---|
+| Cost | Free |
+| Licence | None. You need Owner or Cost Management Contributor on the subscription |
+| Challenge | Add a second budget that covers only the resource group rg-az104-lab1 |
+| Done when | The budget list shows two budgets with two different scopes |
+| Proof of cleanup | Keep the budget. Nothing in this lab is billed |
+
 ## Lab 2: Users, groups and password reset
 
 Get to know Entra ID from the admin side. You need the Global Administrator role in the tenant. This lab costs nothing. The P2 trial is free for a limited time.
@@ -37,6 +49,18 @@ Get to know Entra ID from the admin side. You need the Global Administrator role
 
 > **Must know:** None, Selected or All. The exam asks how to enable SSPR for only some users, and the answer is Selected with a group.
 
+### Lab card
+
+User → Department property → Dynamic group → SSPR
+
+| | |
+|---|---|
+| Cost | Free during the trial |
+| Licence | Entra ID P1 for dynamic groups and for administrators of an administrative unit. The P2 trial covers both |
+| Challenge | Give a Helpdesk Administrator rights over au-sales only, and check that they cannot reset a user outside it |
+| Done when | The reset works for Dana and fails for a user outside the unit |
+| Proof of cleanup | Users and Deleted users hold no lab accounts, and the trial is set not to become a paid plan |
+
 ## Lab 3: Permissions at several levels
 
 Understand permission inheritance and the difference between roles. You need the users from lab 2. Very small cost: an empty storage account.
@@ -52,6 +76,18 @@ Understand permission inheritance and the difference between roles. You need the
 | Data plane versus management plane | Storage account › Containers › + Container › open container | As admin, create a container named data and upload a file. As yossi, open the container. Next to Authentication method, click Switch to Microsoft Entra user account. As admin, give yossi Storage Blob Data Reader on the storage account, wait a few minutes and try again. |
 
 > **Must know:** Contributor controls the resource, not the data in it. For data you need a data role, like Storage Blob Data Reader.
+
+### Lab card
+
+Subscription: Reader → Resource group: Contributor → Storage account: Blob Data Reader
+
+| | |
+|---|---|
+| Cost | Close to zero |
+| Licence | None |
+| Challenge | Let yossi start a VM in one group but not create one, with your custom role only |
+| Done when | Start works and Create gives an authorization error |
+| Proof of cleanup | No role assignment for yossi is left at any scope, and the custom role is deleted |
 
 ## Lab 4: Policy, tags and locks
 
@@ -69,6 +105,18 @@ See a denying policy, a remediating policy and a lock in action. This lab costs 
 | Remove | Locks › Delete | Delete the lock. In Policy › Assignments, delete both assignments. |
 
 > **Must know:** A policy fixes new resources by itself. Existing resources are fixed only by a remediation task.
+
+### Lab card
+
+Policy definition → Assignment → Compliance → Remediation task
+
+| | |
+|---|---|
+| Cost | Close to zero |
+| Licence | None |
+| Challenge | Exclude one resource group from the location policy with an exemption that ends in a week |
+| Done when | The group shows as Exempt in the compliance view |
+| Proof of cleanup | Policy › Assignments shows no lab assignment, Locks is empty, and the group can be deleted |
 
 ## Lab 5: Storage account and blobs
 
@@ -88,6 +136,18 @@ Practice redundancy, tiers, lifecycle, data protection and SAS. Very small cost.
 
 > **Must know:** The rule runs once a day. Lifecycle does not move back from Cool to Hot by last modified. There is a last access condition for that.
 
+### Lab card
+
+Storage account → Container → Blob → Tier → Lifecycle rule
+
+| | |
+|---|---|
+| Cost | A few cents |
+| Licence | None |
+| Challenge | Give a friend read access to one blob for one hour, in a way that you can cancel early |
+| Done when | The link works, and stops when you change the stored access policy |
+| Proof of cleanup | The resource group is gone, and Deleted accounts in Storage accounts shows only accounts that you meant to delete |
+
 ## Lab 6: File share
 
 Get to know file shares, snapshots and soft delete. There is a Windows VM here, so there is a cost. Stop and delete it right at the end. You can use the storage account from lab 5, after you set its firewall back to all networks.
@@ -103,6 +163,18 @@ Get to know file shares, snapshots and soft delete. There is a Windows VM here, 
 | Identity-based access: read | Storage account › Data storage › File shares › Identity-based access | Open the screen and go over the three sources: AD DS, Microsoft Entra Domain Services and Microsoft Entra Kerberos. In share1 › Access control (IAM), search for the roles that start with Storage File Data SMB Share. |
 
 > **Must know:** Three layers: an authentication source for the account, a share-level role, and NTFS permissions on folders and files. You come back to this in lab 18.
+
+### Lab card
+
+Storage account → File share → Snapshot → Mounted drive on the VM
+
+| | |
+|---|---|
+| Cost | A small VM by the hour |
+| Licence | None |
+| Challenge | Delete one file on the mounted drive and bring it back without the portal |
+| Done when | Previous versions in Windows shows the file, and it opens again |
+| Proof of cleanup | No VM, disk or public address is left in the group |
 
 ## Lab 7: Deployment template
 
@@ -120,6 +192,18 @@ Read a real template, deploy it, export it and convert it. Almost no cost: one s
 
 > **Must know:** Parameters come from outside. Variables are computed inside. Resources are what gets created. Outputs are what comes back at the end.
 
+### Lab card
+
+Template → Parameters → Deployment → Export → Bicep
+
+| | |
+|---|---|
+| Cost | Close to zero |
+| Licence | None |
+| Challenge | Deploy the same template again with another redundancy, and predict the result with what-if first |
+| Done when | What-if shows one change and no new resource |
+| Proof of cleanup | The resource group is deleted. The deployment history goes with it |
+
 ## Lab 8: VMs, disks and availability
 
 Get to know the VM lifecycle and the availability options. Two small VMs, so there is a cost. Stop them at the end of each session and delete at the end. Pick a region with availability zones, like West Europe.
@@ -136,6 +220,18 @@ Get to know the VM lifecycle and the availability options. Two small VMs, so the
 
 > **Must know:** While the VM runs, only sizes on the current hardware cluster are offered. After deallocate, all sizes in the region are. Resizing restarts the VM.
 
+### Lab card
+
+VM → Data disk → Resize → Availability zone
+
+| | |
+|---|---|
+| Cost | Two small VMs by the hour |
+| Licence | None |
+| Challenge | Move a data disk from the first VM to the second without losing a file |
+| Done when | The file opens on the second VM |
+| Proof of cleanup | The group has no VM, disk, network interface or public address. Disks can stay after a VM is deleted |
+
 ## Lab 9: Scale set with autoscale
 
 Configure scale out and scale in by a metric. Up to three small VMs, so there is a cost. Delete the resource group at the end.
@@ -151,6 +247,18 @@ Configure scale out and scale in by a metric. Up to three small VMs, so there is
 
 > **Must know:** An extension runs a script after the VM starts, like installing a web server. On new instances it runs by itself.
 
+### Lab card
+
+Scale set → Metric → Rule → New instance
+
+| | |
+|---|---|
+| Cost | Up to three small VMs by the hour |
+| Licence | None |
+| Challenge | Add a schedule that keeps two instances between 08:00 and 10:00 |
+| Done when | The Run history of autoscale shows the change at 08:00 |
+| Proof of cleanup | The scale set and its load balancer are gone |
+
 ## Lab 10: Containers
 
 Get to know the three container services on the exam. A small cost. A Basic registry costs a few dollars a month, so delete it at the end.
@@ -165,6 +273,18 @@ Get to know the three container services on the exam. A small cost. A Basic regi
 | Traffic split | ca-hello › Application › Revisions and replicas | Revision mode: Multiple; Traffic: 80 · 20 |
 
 > **Must know:** A container app scales by itself, even to zero. A container instance does not scale by itself.
+
+### Lab card
+
+Image → Registry → Container Instances or Container Apps
+
+| | |
+|---|---|
+| Cost | A few dollars a month if you forget the registry |
+| Licence | None |
+| Challenge | Run a container that ends by itself and never starts again |
+| Done when | The state is Terminated with exit code 0, and the restart count is 0 |
+| Proof of cleanup | The registry, the container group and the Container Apps environment are deleted |
 
 ## Lab 11: Web app
 
@@ -183,6 +303,18 @@ Practice tiers, deployment slots, scaling and access. Standard tier costs money 
 
 > **Must know:** A swap moves the code and normal settings. Ticked settings stay put, like a connection string to a test database.
 
+### Lab card
+
+Plan → Web app → Staging slot → Swap
+
+| | |
+|---|---|
+| Cost | Standard tier by the hour, also when the app is stopped |
+| Licence | None |
+| Challenge | Make one setting stay on staging in a swap, and prove it |
+| Done when | After the swap the value on production did not change |
+| Proof of cleanup | The App Service plan is deleted. Deleting only the app leaves the plan and its cost |
+
 ## Lab 12: Networks and peering
 
 See for yourself that peering is not transitive, and play with routing. Three small VMs with no public IP. Delete the resource group at the end. Lab 13 can use the same networks.
@@ -198,6 +330,18 @@ See for yourself that peering is not transitive, and play with routing. Three sm
 
 > **Must know:** A route table is associated with a subnet, not a network. A user route beats a system route with the same range.
 
+### Lab card
+
+vnet1 ↔ vnet2 ↔ vnet3, no direct path → Route table → Appliance
+
+| | |
+|---|---|
+| Cost | Three small VMs by the hour, and a few cents for peering traffic |
+| Licence | None |
+| Challenge | Let vnet1 reach vnet3 without a peering between them |
+| Done when | Next hop shows the appliance, and the connection test succeeds |
+| Proof of cleanup | No VMs, peerings or route tables are left |
+
 ## Lab 13: Network security groups and IP flow verify
 
 Understand priorities, effective rules and the diagnostic tools. You can use vnet1 and vm1 from lab 12. If you deleted them, create a network with one VM and no public IP.
@@ -212,6 +356,18 @@ Understand priorities, effective rules and the diagnostic tools. You can use vne
 | Effective security rules | vm1 NIC › Help › Effective security rules | Switch between the two NSGs in the list. |
 
 > **Must know:** An ASG is a name for a group of servers. The rule does not depend on addresses, and a new server gets it when added to the group.
+
+### Lab card
+
+Internet → NSG of the subnet → NSG of the interface → VM
+
+| | |
+|---|---|
+| Cost | One small VM by the hour |
+| Licence | None |
+| Challenge | Allow HTTPS from your address only, with an application security group as the destination |
+| Done when | IP flow verify names your rule for your address and the default deny rule for another one |
+| Proof of cleanup | The NSG is not used by any subnet or interface, and the group is deleted |
 
 ## Lab 14: Private access: Bastion, endpoints and DNS
 
@@ -229,6 +385,18 @@ Connect to VMs with no public IP and reach a service on a private address. Basti
 
 > **Must know:** A service endpoint keeps the service's public address, and identifies the subnet as the source. A private endpoint gives a private IP in the network, and works from on-premises too.
 
+### Lab card
+
+VM → Private DNS zone → Private endpoint → Storage account
+
+| | |
+|---|---|
+| Cost | Azure Bastion by the hour, also when idle, and a small price for the endpoint |
+| Licence | None |
+| Challenge | Close public access to the storage account and still read a blob from the VM |
+| Done when | nslookup on the VM gives a private address, and the same name fails from home |
+| Proof of cleanup | No Bastion, private endpoint or public address is left. Check Bastion first, because it costs the most |
+
 ## Lab 15: Load balancer
 
 Build a load balancer, and see what happens when a health probe fails. Two VMs and a Standard load balancer, so there is a cost. Delete the resource group at the end.
@@ -244,6 +412,18 @@ Build a load balancer, and see what happens when a health probe fails. Two VMs a
 | Inbound NAT rule | lb-lab15 › Settings › Inbound NAT rules › + Add | Name: ssh-web1; Type: Azure virtual machine; Target virtual machine: vm-web1; Frontend port: 50001; Backend port / Protocol: 22 · TCP |
 
 > **Must know:** When probes are blocked, all VMs look unhealthy, and the site goes down. Even when the servers are fine.
+
+### Lab card
+
+Client → Frontend address → Rule → Probe → Backend pool
+
+| | |
+|---|---|
+| Cost | Two small VMs and a Standard load balancer by the hour |
+| Licence | None |
+| Challenge | Break the probe on purpose, read the metric, and repair it |
+| Done when | The health probe status goes down to 0 and back to 100 |
+| Proof of cleanup | The load balancer, both VMs and the public address are gone |
 
 ## Lab 16: Monitoring, backup and restore
 
@@ -263,6 +443,18 @@ Collect data, query it, alert and back up. You need one small VM, a storage acco
 
 > **Must know:** Enabling installs the Azure Monitor Agent and creates a data collection rule. Without the agent there are no logs from inside the OS.
 
+### Lab card
+
+VM → Agent and data collection rule → Workspace → Alert → Action group
+
+| | |
+|---|---|
+| Cost | A small VM, log data and backup storage |
+| Licence | None |
+| Challenge | Get an email when no heartbeat arrives for ten minutes |
+| Done when | You stop the VM and the email comes |
+| Proof of cleanup | Backup data is deleted, soft-deleted items are cleared, and the vault and workspace are gone |
+
 ## Lab 17: Reading and deploying templates, and log queries
 
 Read templates on your own, change and deploy them, and write queries based on ready-made ones. Without writing code from scratch. You need law-lab16 from lab 16. You write no code from scratch. You read ready templates and queries, and change values.
@@ -280,6 +472,18 @@ Read templates on your own, change and deploy them, and write queries based on r
 
 > **Must know:** A resource group deployment is at group level. A deployment that creates resource groups is at subscription level.
 
+### Lab card
+
+Template → What-if → Deployment · Table → where → summarize
+
+| | |
+|---|---|
+| Cost | Close to zero |
+| Licence | None |
+| Challenge | Predict on paper what a changed template will do, and then compare with what-if |
+| Done when | Your list and the what-if list are the same |
+| Proof of cleanup | The resource group is deleted |
+
 ## Lab 18: Advanced storage: copy, replication and identity-based access
 
 Practice AzCopy, object replication between accounts, and identity-based access settings for a file share. Two small storage accounts in different regions. Very small cost. AzCopy is already installed in Cloud Shell.
@@ -295,6 +499,18 @@ Practice AzCopy, object replication between accounts, and identity-based access 
 | Identity-based access to a file share | stsrcxyz › Data storage › File shares › Identity-based access | Sources: AD DS · Microsoft Entra Domain Services · Microsoft Entra Kerberos; Default share-level permissions: Enable permissions for all authenticated users and groups; share › Access control (IAM): Storage File Data SMB Share Reader |
 
 > **Must know:** The share-level role decides whether you get into the share. NTFS permissions decide what is allowed in each folder and file. You need both.
+
+### Lab card
+
+Source account → Replication policy → Target account
+
+| | |
+|---|---|
+| Cost | Two small accounts, and traffic between regions |
+| Licence | None |
+| Challenge | Try to write to the target container, and explain the error |
+| Done when | The write is refused while the policy exists |
+| Proof of cleanup | The replication policy is deleted, and then both accounts |
 
 ## Lab 19: Web app: backup, restore and network integration
 
@@ -312,6 +528,18 @@ Back up and restore an app, and connect it to a virtual network so it can reach 
 
 > **Must know:** VNet integration is outbound from the app only. To reach the app on a private address, you need a private endpoint.
 
+### Lab card
+
+Web app → VNet integration → Subnet → VM with a private address
+
+| | |
+|---|---|
+| Cost | Standard tier and one small VM by the hour |
+| Licence | None |
+| Challenge | Restore a backup to a slot and not over the live app |
+| Done when | The slot shows the old version, and production did not change |
+| Proof of cleanup | The plan, the VM, the backup container and the network are deleted |
+
 ## Lab 20: Backup vault and disaster recovery
 
 Get to know the newer Backup vault, and run a test failover all the way through. There is a cost for replication, disks and a test VM. After the test, disable replication and delete everything. You need a small VM and a storage account.
@@ -327,6 +555,18 @@ Get to know the newer Backup vault, and run a test failover all the way through.
 | Cleanup and real failover order | VM › Disaster recovery › Cleanup test failover | Testing is complete: ✓ |
 
 > **Must know:** A Backup vault backs up blobs, managed disks and more. A Recovery Services vault backs up VMs and is used by Site Recovery.
+
+### Lab card
+
+Source region → Replication → Test failover → Clean up
+
+| | |
+|---|---|
+| Cost | Replication for each VM, disks in two regions, and a test VM |
+| Licence | None. Site Recovery is free for the first 31 days of each protected machine |
+| Challenge | Write a recovery plan that starts the database before the web server |
+| Done when | The job of the test failover shows the groups in the right order |
+| Proof of cleanup | Replication is disabled, the test failover is cleaned up, and no disks are left in the second region |
 
 ## Check yourself
 
