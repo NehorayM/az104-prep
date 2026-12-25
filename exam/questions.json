@@ -424,7 +424,7 @@
    "o": [
     [
      "A",
-     "Delete the public IP and create a new one with the same address on VM2"
+     "Delete the public IP from VM1, and create a new public IP with the same address on VM2's network interface"
     ],
     [
      "B",
@@ -456,7 +456,7 @@
    "o": [
     [
      "A",
-     "Change the VM's availability setting while it is deallocated"
+     "Change the VM's availability setting in the portal while the VM is deallocated"
     ],
     [
      "B",
@@ -520,7 +520,7 @@
    "o": [
     [
      "A",
-     "Assign the policy to every resource group except development"
+     "Assign the policy separately to every resource group in the subscription except development"
     ],
     [
      "B",
@@ -624,7 +624,7 @@
     ],
     [
      "C",
-     "Use the Sum aggregation with 1-day granularity"
+     "Use the Sum aggregation with 1-day granularity, so that all of the CPU usage is added up"
     ],
     [
      "D",
@@ -767,7 +767,7 @@
     ],
     [
      "D",
-     "The group is not in an administrative unit"
+     "The group is not a member of any administrative unit in the tenant"
     ]
    ],
    "a": [
@@ -827,7 +827,7 @@
     ],
     [
      "C",
-     "Restrict the SAS to HTTPS only"
+     "Restrict the SAS to HTTPS only, so that the client's clock is no longer checked"
     ],
     [
      "D",
@@ -1094,7 +1094,7 @@
     ],
     [
      "D",
-     "A public zone with A records for the VMs"
+     "A public DNS zone with A records for each VM"
     ]
    ],
    "a": [
@@ -1158,7 +1158,7 @@
     ],
     [
      "D",
-     "Move the VM to another resource group"
+     "Move the VM to another resource group, and check there"
     ]
    ],
    "a": [
@@ -1833,7 +1833,7 @@
     ],
     [
      "D",
-     "Stop the VM, then retry the move"
+     "Stop and deallocate the VM and detach its disks, then retry the move between the subscriptions"
     ]
    ],
    "a": [
@@ -1884,7 +1884,7 @@
    "o": [
     [
      "A",
-     "More CPU and memory"
+     "More CPU and memory for every replica of the app"
     ],
     [
      "B",
@@ -2351,7 +2351,7 @@
     ],
     [
      "D",
-     "Declare it as a new resource with the same name, so the deployment overwrites it"
+     "Declare it as a new resource with the same name and location, so that the deployment overwrites the account"
     ]
    ],
    "a": [
@@ -2379,7 +2379,7 @@
     ],
     [
      "C",
-     "The container is empty and has no blobs"
+     "The container is empty, and access can be set only with blobs"
     ],
     [
      "D",
@@ -2543,7 +2543,7 @@
     ],
     [
      "D",
-     "Create a service endpoint for the office network"
+     "Create a service endpoint for the office network, and allow it on sa1"
     ]
    ],
    "a": [
@@ -3246,7 +3246,7 @@
     ],
     [
      "B",
-     "On the storage account's networking page only"
+     "On the storage account's networking page only, where the service endpoint is created for the subnet"
     ],
     [
      "C",
@@ -3278,7 +3278,7 @@
     ],
     [
      "B",
-     "A longer container soft delete retention"
+     "A longer container soft delete retention period"
     ],
     [
      "C",
@@ -3421,7 +3421,7 @@
     "C"
    ],
    "w": "The Map feature of VM insights (C) uses the Dependency agent to discover the processes running on each VM and the connections between them, and draws them as a diagram. Diagnostic settings (A) export platform logs and metrics and draw no diagram of processes. Platform metrics (B) are host-level numbers such as CPU percentage and network bytes, with no process or connection details. The activity log (D) records control-plane operations on resources, not processes or network connections inside VMs.",
-   "x": "VM insights Map is being retired (no new onboarding since Sep 30, 2025; retires Jun 30, 2028).",
+   "x": "VM insights Map shows processes and connections. Microsoft has deprecated Map and the Dependency Agent; both retire on June 30, 2028.",
    "id": "wb-145",
    "src": "workbook #145",
    "obj": "5.1.5",
@@ -3636,7 +3636,7 @@
     ],
     [
      "D",
-     "Assign User3 the Reader role on the resource group"
+     "Assign User3 the Reader role on the resource group that contains sa1"
     ]
    ],
    "a": [
@@ -3796,7 +3796,7 @@
     ],
     [
      "D",
-     "A ReadOnly lock"
+     "A ReadOnly lock on the alert rules"
     ]
    ],
    "a": [
@@ -4276,7 +4276,7 @@
    "o": [
     [
      "A",
-     "Resize an existing subnet that has VMs in it to a larger prefix"
+     "Resize an existing subnet that has VMs in it to a larger prefix, and split it into three subnets"
     ],
     [
      "B",
@@ -4316,7 +4316,7 @@
     ],
     [
      "C",
-     "An NS record and an A record"
+     "An NS record and an A record that both point to the app"
     ],
     [
      "D",
@@ -4435,7 +4435,7 @@
    "o": [
     [
      "A",
-     "Storage Account Contributor on the storage account"
+     "Storage Account Contributor on the storage account and on its resource group"
     ],
     [
      "B",
@@ -4571,7 +4571,7 @@
     ],
     [
      "C",
-     "The third VM is stopped and deallocated"
+     "The third VM is stopped and deallocated, but it is kept"
     ],
     [
      "D",
@@ -4691,7 +4691,7 @@
    "o": [
     [
      "A",
-     "A copy element on the resource declaration"
+     "A copy element with a count on the resource declaration"
     ],
     [
      "B",
@@ -4958,7 +4958,7 @@
     ],
     [
      "D",
-     "project"
+     "project-away"
     ]
    ],
    "a": [
@@ -5021,7 +5021,7 @@
     ],
     [
      "D",
-     "It is encrypted only if you configure customer-managed keys"
+     "It is encrypted only if you configure customer-managed keys from Azure Key Vault for the account"
     ]
    ],
    "a": [
@@ -5570,7 +5570,7 @@
     ],
     [
      "C",
-     "GroupA keeps Reader on Sub1 for 30 days, then loses it"
+     "GroupA keeps Reader on Sub1 for a 30-day grace period after the move, and then loses the access"
     ],
     [
      "D",
@@ -5722,7 +5722,7 @@
    "o": [
     [
      "A",
-     "Upgrading the account to premium"
+     "Upgrading the storage account to premium performance"
     ],
     [
      "B",
@@ -5854,7 +5854,7 @@
     ],
     [
      "B",
-     "It is in a different region from its resource group"
+     "It is in a different region from its resource group, so the vault and the group must first be moved together"
     ],
     [
      "C",
@@ -5925,7 +5925,7 @@
     ],
     [
      "D",
-     "Turn off customer-managed key encryption on the account"
+     "Turn off customer-managed key encryption on the storage account"
     ]
    ],
    "a": [
@@ -5990,7 +5990,7 @@
     ],
     [
      "D",
-     "Change the user's usage location"
+     "Change the user's usage location, and then remove the license directly"
     ]
    ],
    "a": [
@@ -6038,7 +6038,7 @@
   },
   {
    "s": 15,
-   "q": "Employees connect to VMs through Azure Bastion Basic, in the browser. Now they want to connect from the native client installed on their computer. What do you do?",
+   "q": "Azure Bastion Basic runs on a fixed two instances, and at busy times new sessions are refused. You must be able to raise the number of instances. What do you do?",
    "o": [
     [
      "A",
@@ -6060,8 +6060,8 @@
    "a": [
     "D"
    ],
-   "w": "Native client connections require the Standard or Premium SKU (D), so you upgrade Bastion to Standard and then enable Native Client Support on its Configuration page. The public IP on each VM (B) exposes the VMs directly, defeats the purpose of Bastion, and does not add native client support. The larger AzureBastionSubnet (C) helps host scaling, but the SKU, not the subnet size, controls native client support. Opening port 3389 in the VMs' subnet NSG (A) does not add native client support to Bastion and exposes RDP.",
-   "x": "Bastion Basic is browser-only; native client, shareable links, custom ports and host scaling need Standard or higher.",
+   "w": "Host scaling, which lets you choose the number of instances, needs the Standard SKU or higher (D). Opening port 3389 (A) exposes the VMs and does not add Bastion capacity. A public IP on each VM (B) bypasses Bastion. A larger subnet (C) gives room for instances, but Basic still cannot add them.",
+   "x": "Bastion host scaling: Standard SKU or higher.",
    "id": "wb-236",
    "src": "workbook #236",
    "obj": "4.2.3",
@@ -6082,7 +6082,7 @@
     ],
     [
      "C",
-     "bin(TimeGenerated, 24h)"
+     "bin(TimeGenerated, 24h) == 1"
     ],
     [
      "D",
@@ -6378,7 +6378,7 @@
     ],
     [
      "D",
-     "Export template from the partner's resource group"
+     "Export template from the partner's resource group after a test deployment there"
     ]
    ],
    "a": [
@@ -6498,7 +6498,7 @@
     ],
     [
      "B",
-     "Enable Allow gateway transit on VNet1"
+     "Enable Allow gateway transit on VNet1, and then on VNet2 as soon as its peering link is created again"
     ],
     [
      "C",
@@ -6534,7 +6534,7 @@
     ],
     [
      "C",
-     "Create an activity log alert on the VMs"
+     "Create an activity log alert on the VMs that fires when the free space on a drive changes"
     ],
     [
      "D",
@@ -6672,7 +6672,7 @@
     ],
     [
      "D",
-     "Regenerate both account keys"
+     "Regenerate both of the account keys every day with a script"
     ]
    ],
    "a": [
@@ -6768,7 +6768,7 @@
     ],
     [
      "D",
-     "A lifecycle rule with the prefix app1/"
+     "A lifecycle rule with the prefix app1/ that copies matching blobs to sa2"
     ]
    ],
    "a": [
@@ -6992,7 +6992,7 @@
     ],
     [
      "D",
-     "Assign the Reader role to all users at the root management group"
+     "Assign the Reader role to all users at the root management group, so that nobody can write there"
     ]
    ],
    "a": [
@@ -7182,7 +7182,7 @@
    "o": [
     [
      "A",
-     "Storage Account Contributor"
+     "Storage Account Contributor, limited to the sa1 account"
     ],
     [
      "B",
@@ -7349,7 +7349,7 @@
     ],
     [
      "C",
-     "A Conditional Access policy for guest users that requires MFA"
+     "A Conditional Access policy for guest users that requires MFA before they can open the directory pages"
     ],
     [
      "D",
@@ -7546,7 +7546,7 @@
     ],
     [
      "D",
-     "User Access Administrator scoped to the resource group only"
+     "User Access Administrator scoped to the resource group only, without any conditions"
     ]
    ],
    "a": [
@@ -7631,7 +7631,7 @@
    "o": [
     [
      "A",
-     "VM insights"
+     "VM insights, for all of the VMs"
     ],
     [
      "B",
@@ -7663,7 +7663,7 @@
    "o": [
     [
      "A",
-     "On the user's page in Entra ID, in the roles tab"
+     "On the user's page in Microsoft Entra ID, in the tab that lists assigned roles"
     ],
     [
      "B",
@@ -7707,7 +7707,7 @@
     ],
     [
      "D",
-     "A reverse DNS zone in Azure DNS"
+     "A reverse DNS zone in Azure DNS for the address"
     ]
    ],
    "a": [
@@ -7858,7 +7858,7 @@
     ],
     [
      "B",
-     "An enhanced policy for all protected items"
+     "An enhanced backup policy for all of the protected items, stored in one central vault"
     ],
     [
      "C",
@@ -8620,7 +8620,7 @@
    "o": [
     [
      "A",
-     "Set the container's access tier to Archive"
+     "Set the access tier of the container to Archive before the upload"
     ],
     [
      "B",
@@ -8795,7 +8795,7 @@
     ],
     [
      "B",
-     "A service endpoint on the VM's subnet"
+     "A service endpoint for Microsoft.Storage on the VM's subnet"
     ],
     [
      "C",
@@ -8931,7 +8931,7 @@
     ],
     [
      "D",
-     "Yes, but only within 24 hours"
+     "Yes, but only within 24 hours, because a version is kept for one day after its blob is deleted"
     ]
    ],
    "a": [
@@ -9026,7 +9026,7 @@
     ],
     [
      "D",
-     "Add an inbound NAT rule for each VM"
+     "Add an inbound NAT rule for each VM, on a different port"
     ]
    ],
    "a": [
@@ -9151,7 +9151,7 @@
     ],
     [
      "C",
-     "The VM's disks are still billed"
+     "The VM's disks are still billed as compute hours"
     ],
     [
      "D",
@@ -9243,7 +9243,7 @@
     ],
     [
      "B",
-     "The private IP of the first VM in the backend pool"
+     "The private IP address of the first VM that joins the backend pool of the load balancer"
     ],
     [
      "C",
@@ -9508,7 +9508,7 @@
     ],
     [
      "D",
-     "Object replication requires both accounts to use premium page blobs"
+     "Object replication requires both accounts to use premium page blobs in the same region and redundancy"
     ]
    ],
    "a": [
@@ -9761,7 +9761,7 @@
     ],
     [
      "C",
-     "A remediation task is needed for Deny to apply"
+     "A remediation task must run once before the Deny effect starts to work"
     ],
     [
      "D",
@@ -9924,7 +9924,7 @@
     ],
     [
      "D",
-     "Move the subscription to another management group"
+     "Move the subscription to another management group whose vCPU limits are higher for that region"
     ]
    ],
    "a": [
@@ -9952,7 +9952,7 @@
     ],
     [
      "C",
-     "Moving the share to the premium tier for high performance"
+     "Moving the share to the premium tier for higher performance over the same port"
     ],
     [
      "D",
@@ -9984,7 +9984,7 @@
     ],
     [
      "C",
-     "You must first add a public IP to each NIC"
+     "You must first add a public IP address to each of the NICs"
     ],
     [
      "D",
@@ -10007,7 +10007,7 @@
    "o": [
     [
      "A",
-     "A public IP address on VM1"
+     "A public IP address on VM1 for the capture upload"
     ],
     [
      "B",
@@ -10138,7 +10138,7 @@
     ],
     [
      "B",
-     "contoso-registry"
+     "contoso-registry-prod"
     ],
     [
      "C",
@@ -10528,7 +10528,7 @@
    "o": [
     [
      "A",
-     "E, high memory-to-CPU ratio"
+     "E series, with a high memory-to-CPU ratio"
     ],
     [
      "B",
@@ -10728,7 +10728,7 @@
     ],
     [
      "D",
-     "Nothing until one of the two assignments is removed"
+     "Nothing until one of the two role assignments is removed, because assignments at different scopes conflict"
     ]
    ],
    "a": [
@@ -10752,7 +10752,7 @@
     ],
     [
      "B",
-     "Geo-redundant as before, with the old region as secondary"
+     "Geo-redundant as before, with the old primary region as its secondary"
     ],
     [
      "C",
@@ -10788,7 +10788,7 @@
     ],
     [
      "C",
-     "Stop-AzVM -NoWait"
+     "Stop-AzVM -NoWait -Force"
     ],
     [
      "D",
@@ -11328,7 +11328,7 @@
     ],
     [
      "B",
-     "The route table's Routes blade only"
+     "The route table's Routes blade only, for the subnet"
     ],
     [
      "C",
@@ -11456,7 +11456,7 @@
     ],
     [
      "B",
-     "A lifecycle management rule on the file share"
+     "A lifecycle management rule on the file share that deletes each snapshot after it is 30 days old"
     ],
     [
      "C",
@@ -11584,7 +11584,7 @@
     ],
     [
      "B",
-     "Enhanced soft delete with 180-day retention"
+     "Enhanced soft delete with an immutable 180-day retention"
     ],
     [
      "C",
@@ -11624,7 +11624,7 @@
     ],
     [
      "D",
-     "Microsoft.Compute/virtualMachines/powerOff/action"
+     "Microsoft.Compute/virtualMachines/powerOff/action, which stops the operating system"
     ]
    ],
    "a": [
@@ -11656,7 +11656,7 @@
     ],
     [
      "D",
-     "Enable HTTPS Only"
+     "Enable HTTPS Only on the app, and then add the custom domain and its certificate again"
     ]
    ],
    "a": [
@@ -11720,7 +11720,7 @@
     ],
     [
      "D",
-     "Create a new Microsoft 365 group with the same name and email address"
+     "Create a new Microsoft 365 group with the same name and email address, and add the members again"
     ]
    ],
    "a": [
@@ -11740,7 +11740,7 @@
    "o": [
     [
      "A",
-     "Export template on the target resource group"
+     "Export template on the target resource group, and then edit the exported template file"
     ],
     [
      "B",
@@ -11776,7 +11776,7 @@
     ],
     [
      "B",
-     "Change the location of RG-App in its properties"
+     "Change the location of RG-App in its properties from North Europe to West Europe"
     ],
     [
      "C",
@@ -12170,7 +12170,7 @@
     ],
     [
      "B",
-     "A CPU scale rule at 50 percent and a maximum of 10 replicas"
+     "A CPU scale rule at 50 percent of the requests, with a maximum of 10 replicas"
     ],
     [
      "C",
@@ -12467,7 +12467,7 @@
     ],
     [
      "D",
-     "Storage Blob Data Owner"
+     "Storage Blob Data Owner, assigned on the account"
     ]
    ],
    "a": [
@@ -12495,7 +12495,7 @@
     ],
     [
      "C",
-     "Create a new ZRS account and copy the data with AzCopy"
+     "Create a new storage account that uses ZRS, and copy all of the data to it with AzCopy"
     ],
     [
      "D",
@@ -12747,7 +12747,7 @@
     ],
     [
      "B",
-     "An inbound NAT rule for each VM"
+     "An inbound NAT rule for each backend VM"
     ],
     [
      "C",
@@ -13043,7 +13043,7 @@
     ],
     [
      "D",
-     "Boot diagnostics and a storage account"
+     "Boot diagnostics and a storage account in the same region, with a diagnostic setting on every VM"
     ]
    ],
    "a": [
@@ -13236,7 +13236,7 @@
     ],
     [
      "D",
-     "The activity log of each subscription"
+     "The activity log of each subscription, filtered to backup operations"
     ]
    ],
    "a": [
@@ -13759,7 +13759,7 @@
     ],
     [
      "D",
-     "A new Microsoft Entra tenant"
+     "A new Microsoft Entra tenant with its own subscription"
     ]
    ],
    "a": [
@@ -13815,7 +13815,7 @@
     ],
     [
      "B",
-     "Health Probe Status"
+     "Health Probe Status, split by VM"
     ],
     [
      "C",
@@ -14391,7 +14391,7 @@
     ],
     [
      "B",
-     "A policy assignment at MG-Sandbox with the Modify effect"
+     "A policy assignment at MG-Sandbox with the Modify effect that moves subscriptions"
     ],
     [
      "C",
@@ -14463,7 +14463,7 @@
     ],
     [
      "D",
-     "Owner"
+     "Owner, limited to the subscription scope"
     ]
    ],
    "a": [
@@ -14523,7 +14523,7 @@
     ],
     [
      "C",
-     "Restart VM3"
+     "Restart VM3 so that it reads all of the data collection rules in the workspace"
     ],
     [
      "D",
@@ -14622,7 +14622,7 @@
     ],
     [
      "D",
-     "On the App Service plan's Properties page, as the plan ID"
+     "On the App Service plan's Properties page, as the plan's resource ID and stamp name"
     ]
    ],
    "a": [
@@ -14952,7 +14952,7 @@
     ],
     [
      "D",
-     "VNet integration for the app"
+     "VNet integration for the app's outbound calls"
     ]
    ],
    "a": [
@@ -14972,7 +14972,7 @@
    "o": [
     [
      "A",
-     "Blob versioning on the storage account"
+     "Blob versioning on the storage account, shown in File Explorer"
     ],
     [
      "B",
@@ -15171,7 +15171,7 @@
     ],
     [
      "B",
-     "A higher minimum instance count"
+     "A higher minimum instance count for the whole scale set"
     ],
     [
      "C",
@@ -15207,7 +15207,7 @@
     ],
     [
      "C",
-     "Allowed locations"
+     "Allowed locations, assigned to the subscription"
     ],
     [
      "D",
@@ -15275,7 +15275,7 @@
     ],
     [
      "D",
-     "A rehydration charge for the full blob"
+     "A rehydration charge for the full size of the blob, at the high priority rate"
     ]
    ],
    "a": [
@@ -15487,7 +15487,7 @@
    "o": [
     [
      "A",
-     "RA-GRS"
+     "RA-GRS, the read-access version"
     ],
     [
      "B",
@@ -15749,7 +15749,7 @@
     ],
     [
      "B",
-     "A ReadOnly lock on the group"
+     "A ReadOnly lock on the resource group"
     ],
     [
      "C",
