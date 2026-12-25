@@ -361,7 +361,15 @@ h2.head{font-size:18px;font-weight:650;letter-spacing:.2px;margin-bottom:4px}
 .qprog i{display:block;height:100%;background:var(--cyan);transition:width .4s}
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
 .qtext{font-size:16.5px;line-height:1.7;color:var(--txt);letter-spacing:.1px;font-weight:400;
-  text-wrap:pretty;word-break:break-word}
+  text-wrap:pretty;word-break:break-word;white-space:pre-line}
+.grid{display:flex;flex-direction:column;gap:10px}
+.gridrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;align-items:center;padding:13px 15px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.04)}
+.gridrow label{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.gridrow select{width:100%;min-width:0;min-height:44px;font:inherit;font-size:15px;color:var(--txt);background:var(--panel,#1b232c);border:1px solid var(--line2);border-radius:9px;padding:8px 10px}
+.gridrow select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.gridrow.ok{border-color:var(--lime)} .gridrow.no{border-color:var(--red)}
+.gridnote{grid-column:1/-1;font-size:13.5px} .gridnote:empty{display:none}
+@media(max-width:620px){.gridrow{grid-template-columns:minmax(0,1fr)}}
 body[data-fs="s"] .qtext{font-size:15px} body[data-fs="l"] .qtext{font-size:19.5px;line-height:1.78}
 body[data-fs="s"] .opt{font-size:13.5px} body[data-fs="l"] .opt{font-size:16.5px;line-height:1.65}
 .multi{margin-top:10px;display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--gold);
@@ -2750,8 +2758,11 @@ let DEVICE_KIND=(()=>{
 const otherDevice=sv=>(sv&&sv.devKind)?('your '+sv.devKind):'your other device';
 
 // ---------- index questions by section ----------
+// Questions kept for the final exams sit at the end of the bank and stay out of every other pool.
+const QN=(i=>i<0?QS.length:i)(QS.findIndex(q=>q.f));
+const LTRS='ABCDEFGHIJ';
 const bySec={};
-QS.forEach((q,i)=>{ (bySec[q.s]=bySec[q.s]||[]).push(i); });
+QS.forEach((q,i)=>{ if(i<QN) (bySec[q.s]=bySec[q.s]||[]).push(i); });
 // Sectors used to get a hue each, which turned the grid into a colour wheel.
 // They are coloured by exam domain instead: four colours that mean something.
 const hueOf=i=>(i*47)%360;
@@ -3157,7 +3168,7 @@ function renderHome(){
   const mix=document.createElement('button');
   mix.className='seccard mixcard';
   mix.innerHTML='<div class="em">🎲</div><div style="flex:1"><div class="nm" style="min-height:0">Mixed Drill</div>'+
-    '<div class="cnt">All '+QS.length.toLocaleString()+' questions · every sector</div></div>';
+    '<div class="cnt">All '+QN.toLocaleString()+' questions · every sector</div></div>';
   mix.onclick=()=>startSession(-1);
   g.appendChild(mix);
   SECTIONS.forEach((name,i)=>{
@@ -3182,7 +3193,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 
 // ---------- session / question engine ----------
 let curSec=-1, curQ=-1, chosen=new Set(), answeredThis=false, eliminated=new Set(), sessionCount=0, reviewMode=false;
-function poolFor(sec){ return sec<0?QS.map((_,i)=>i):(bySec[sec]||[]); }
+function poolFor(sec){ return sec<0?QS.slice(0,QN).map((_,i)=>i):(bySec[sec]||[]); }
 function pickQuestion(){
   if(reviewMode){
     const due=dueForReview();
@@ -3222,9 +3233,11 @@ function loadQuestionInto(qi){
   $('qText').textContent=q.q;
   const need=q.a.length;
   $('qMulti').classList.toggle('hidden',need<2);
-  if(need>1) $('qMulti').textContent='Select '+plural(need,'answer')+'';
+  if(need>1) $('qMulti').textContent=q.rows?gridHow(q):'Select '+plural(need,'answer')+'';
   const box=$('qOpts'); box.innerHTML='';
-  q.o.forEach(([ltr,txt])=>{
+  const gridGo=()=>gridDraw(box,q,chosen,(row,v)=>{ if(answeredThis) return; const a=gridSet(chosen,row,v); chosen.clear(); a.forEach(l=>chosen.add(l)); sfx.tap(); });
+  if(q.rows) gridGo();
+  else q.o.forEach(([ltr,txt])=>{
     const b=document.createElement('button'); b.className='opt'; b.dataset.ltr=ltr;
     b.innerHTML='<span class="ltr">'+ltr+'</span><span>'+esc(txt)+'</span>';
     b.onclick=()=>toggleOpt(ltr,b);
@@ -3240,7 +3253,7 @@ function loadQuestionInto(qi){
   $('hintBtn').style.display='';
   $('exBrief').classList.add('hidden');
   ttsStop();
-  $('lifeFifty').disabled=!diff().lifelines;
+  $('lifeFifty').disabled=!diff().lifelines||!!q.rows;
   $('lifeSkip').disabled=false;
   hideExplain(); pendingAdvance=null;
   $('qConfirm').disabled=false; $('qConfirm').textContent='Lock in';
@@ -3273,7 +3286,7 @@ function submitAnswer(){
   if(answeredThis) return;
   if(curQ<0||!QS[curQ]) return;          // nothing loaded yet — ignore the tap
   const q=QS[curQ], need=q.a.length;
-  if(chosen.size!==need){ toast(need>1?('Pick '+plural(need,'answer')+''):'Pick an answer'); return; }
+  if(chosen.size!==need){ toast(q.rows?'Choose an answer in every row':need>1?('Pick '+plural(need,'answer')+''):'Pick an answer'); return; }
   answeredThis=true;
   const ok=q.a.every(a=>chosen.has(a))&&chosen.size===need;
   [...$('qOpts').children].forEach(el=>{
@@ -3282,6 +3295,7 @@ function submitAnswer(){
     if(q.a.includes(l)) el.classList.add('ok');
     else if(chosen.has(l)) el.classList.add('no');
   });
+  if(q.rows) gridPaint($('qOpts'),q,chosen);
   $('qConfirm').disabled=true;
   recordAnswer(q,ok);
 }
@@ -4897,6 +4911,7 @@ function speedBonus(){
 function useHint(){
   if(answeredThis||curQ<0||!QS[curQ]) return;
   if(sim&&sim.running){ toast('No hints during an exam'); return; }
+  if(QS[curQ].rows){ toast('No hints on row questions'); return; }
   if(invCount('hint')<1){ toast('No hints — buy one in the shop'); return; }
   const q=QS[curQ];
   const wrong=q.o.map(o=>o[0]).filter(l=>!q.a.includes(l)&&!eliminated.has(l));
@@ -5246,7 +5261,7 @@ function examDaysLeft(){
 }
 function dailyPace(){
   const left=examDaysLeft();
-  const remaining=Math.max(0,QS.length-Object.keys(P.seen||{}).length);
+  const remaining=Math.max(0,QN-Object.keys(P.seen||{}).filter(i=>i<QN).length);
   if(left===null||left<0) return {perDay:20,remaining,days:left};
   const days=Math.max(1,left);
   return {perDay:Math.ceil(Math.min(remaining,900)/days),remaining,days:left};
@@ -5306,7 +5321,7 @@ function startMock(){
     for(let i=0;i<perDom[d.id]&&pool.length;i++)
       qs.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
   });
-  while(qs.length<MOCK_LEN){ const i=Math.floor(Math.random()*QS.length); if(!qs.includes(i)) qs.push(i); }
+  while(qs.length<MOCK_LEN){ const i=Math.floor(Math.random()*QN); if(!qs.includes(i)) qs.push(i); }
   mock={qs:qs.slice(0,MOCK_LEN),i:0,correct:0,byDom:Object.fromEntries(DOMAINS.map(d=>[d.id,[0,0]])),
         started:Date.now(),marks:[]};
   exitStudyMode(); reviewMode=false; markMode=false;
@@ -5322,9 +5337,10 @@ function mockNext(){
   $('qProg').style.width=pctW(Math.round(mock.i/MOCK_LEN*100));
   $('qText').textContent=q.q;
   $('qMulti').classList.toggle('hidden',q.a.length<2);
-  if(q.a.length>1) $('qMulti').textContent='Select '+plural(q.a.length,'answer')+'';
+  if(q.a.length>1) $('qMulti').textContent=q.rows?gridHow(q):'Select '+plural(q.a.length,'answer')+'';
   const box=$('qOpts'); box.innerHTML='';
-  q.o.forEach(([ltr,txt])=>{
+  if(q.rows) gridDraw(box,q,chosen,(row,v)=>{ const a=gridSet(chosen,row,v); chosen.clear(); a.forEach(l=>chosen.add(l)); sfx.tap(); });
+  else q.o.forEach(([ltr,txt])=>{
     const b=document.createElement('button'); b.className='opt'; b.dataset.ltr=ltr;
     b.innerHTML='<span class="ltr">'+ltr+'</span><span>'+esc(txt)+'</span>';
     b.onclick=()=>toggleOpt(ltr,b); box.appendChild(b);
@@ -5751,8 +5767,8 @@ function roadMock(){ go('homeScreen'); const b=$('simOpen'); if(!b) return;
 function roadChName(i){ const c=STU_CH[i]; return c?c.nm:('Chapter '+(i+1)); }
 function roadChList(ch){ return ch.map(i=>(i+1)+'. '+roadChName(i)).join(' · '); }
 function roadSeenPct(){
-  const s=new Set(Object.keys(P.seen||{}).map(Number).filter(i=>i>=0&&i<QS.length));
-  return QS.length?Math.floor(s.size/QS.length*100):0;
+  const s=new Set(Object.keys(P.seen||{}).map(Number).filter(i=>i>=0&&i<QN));
+  return QN?Math.floor(s.size/QN*100):0;
 }
 function roadTask(t){
   const dom=Number.isInteger(t.dom)?DOMAINS[t.dom]:null;
@@ -5786,6 +5802,9 @@ function roadTask(t){
       (P.sitLog||[]).forEach(m=>{ if(m.pp>0) s.add(m.pp); });
       return {cur:s.size,goal:PAPER_COUNT,label:'Finish all '+PAPER_COUNT+' numbered practice exams',
         go:()=>$('paperOpen').click(),btn:'Exams'}; }
+    case 'final': { const c=new Set(roadSits().filter(m=>m.pp>PAPER_MAIN&&m.sc>=t.min).map(m=>m.pp)).size;
+      return {cur:c,goal:t.n,label:'Pass a final exam (questions kept unseen until then) with '+t.min+'+',
+        go:()=>$('paperOpen').click(),btn:'Final'}; }
     case 'mock': { const c=roadSits().filter(m=>m.pp===0&&m.sc>=t.min).length?1:0;
       return {cur:c,goal:1,label:'A random mock exam in exam mode with '+t.min+'+',
         go:()=>roadMock(),btn:'Mock'}; }
@@ -6354,6 +6373,8 @@ const SIM_MIN=simBudget(SIM_LEN);
 // every question is used exactly once and paper N is the same paper every time.
 const PAPER_LEN=PX.paperLen||65, PAPER_MIN=simBudget(PAPER_LEN);
 const PAPER_COUNT=Math.ceil(QS.length/PAPER_LEN);
+const PAPER_MAIN=QN<QS.length?Math.floor(QN/PAPER_LEN):PAPER_COUNT;   // papers after these are the final exams
+const paperName=n=>n>PAPER_MAIN?'Final exam '+(n-PAPER_MAIN):'Exam '+n;
 function paperQs(n){                       // n is 1-based
   // paperQs(0) used to hand back indices from -65 and paperQs(-1) from -130, which then
   // looked up QS[-65] and got undefined all the way down the call chain
@@ -6368,7 +6389,7 @@ let sim=null;
 function examLabel(o,the){
   o=o||{};
   if(o.kind==='mistakes') return the?'the mistakes exam':'Mistakes exam';
-  if(Number(o.paper)) return 'Exam '+(Number(o.paper)|0);
+  if(Number(o.paper)) return paperName(Number(o.paper)|0);
   return the?'the mock exam':'Mock exam';
 }
 const capFirst=t=>String(t).charAt(0).toUpperCase()+String(t).slice(1);
@@ -6618,7 +6639,7 @@ function simLoad(){
   const qi=sim.qs[sim.i], q=QS[qi];
   curQ=qi; answeredThis=false; eliminated.clear();
   chosen.clear(); (sim.ans[sim.i]||[]).forEach(l=>chosen.add(l));
-  $('qSector').textContent=(sim.kind==='mistakes'?'MISTAKES EXAM':sim.paper?('EXAM '+sim.paper):'EXAM SIM')+
+  $('qSector').textContent=(sim.kind==='mistakes'?'MISTAKES EXAM':sim.paper?paperName(sim.paper).toUpperCase():'EXAM SIM')+
     (isRedo()?' \u00b7 REDO':isPractice()?' \u00b7 PRACTICE':'');
   { const ab=$('simAnsBtn'); if(ab) ab.classList.toggle('hidden',!isRedo()); }
   { const sb=$('simSubmit'); if(sb&&!sb.dataset.armed) sb.textContent=isRedo()?'Save & close':'Submit exam'; }
@@ -6628,9 +6649,10 @@ function simLoad(){
   $('qProg').style.width=pctW(Math.round((sim.i+1)/simLen()*100));
   $('qText').textContent=q.q;
   $('qMulti').classList.toggle('hidden',q.a.length<2);
-  if(q.a.length>1) $('qMulti').textContent='Select '+plural(q.a.length,'answer')+'';
+  if(q.a.length>1) $('qMulti').textContent=q.rows?gridHow(q):'Select '+plural(q.a.length,'answer')+'';
   const box=$('qOpts'); box.innerHTML='';
-  q.o.forEach(([ltr,txt])=>{
+  if(q.rows) gridDraw(box,q,chosen,simPickRow,!!(sim.locked&&sim.locked[sim.i]));
+  else q.o.forEach(([ltr,txt])=>{
     const b=document.createElement('button');
     b.className='opt'+(chosen.has(ltr)?' sel':''); b.dataset.ltr=ltr;
     b.innerHTML='<span class="ltr">'+ltr+'</span><span>'+esc(txt)+'</span>';
@@ -6663,7 +6685,8 @@ function simLoad(){
   simQStart();
   go('quizScreen');
 }
-function simPick(ltr){
+function simPickRow(row,val){ simPick(null,row,val); if(!simRevealed()&&QS[sim.qs[sim.i]].rows) { const b=$('qOpts'), k='#gr_'+(row-1), s=b.querySelector(k); const m=(sim.ans[sim.i]||[]).find(x=>gridRow(x)===row); if(s) s.value=m||''; } }
+function simPick(ltr,row,val){
   if(!sim) return;
   if(brkOn()) return;                        // a paused paper is paused for answering too
   if(sim.rev&&sim.rev[sim.i]) return;        // a revealed question is settled
@@ -6673,7 +6696,8 @@ function simPick(ltr){
   if(simQLeft<=0&&!brkOn()){ toast('\u23f1 Time ran out on this question \u2014 it can be read, not answered'); return; }
   const need=QS[sim.qs[sim.i]].a.length;
   const cur=new Set(sim.ans[sim.i]||[]);
-  if(cur.has(ltr)) cur.delete(ltr);
+  if(row){ const a=gridSet(cur,row,val); cur.clear(); a.forEach(l=>cur.add(l)); }
+  else if(cur.has(ltr)) cur.delete(ltr);
   else {
     if(need===1) cur.clear();
     if(cur.size>=need){ pickFull(need,[...$('qOpts').children].find(e=>e.dataset.ltr===ltr)); return; }
@@ -6705,6 +6729,7 @@ function simReveal(){
   simPersist();
 }
 function simPaintRevealed(q,picked){
+  if(q.rows){ gridPaint($('qOpts'),q,picked); return; }
   [...$('qOpts').children].forEach(el=>{
     const l=el.dataset.ltr;
     el.classList.remove('sel');
@@ -6898,7 +6923,7 @@ function simSubmit(auto){
     const rb=$('simRedoThis'); rb.dataset.hid=hid||''; rb.classList.toggle('hidden',!hid); }
   $('simHeb').innerHTML=hebHTML(passed?'pass':'fail');
   $('simAgain').textContent=kind==='mistakes'?'New mistakes exam ›':
-    paper?(paper<PAPER_COUNT?'Exam '+(paper+1)+' ›':'Back to exams'):'Run another';
+    paper?(paper<PAPER_COUNT?paperName(paper+1)+' ›':'Back to exams'):'Run another';
   const L=$('simDomList'); L.innerHTML='';
   DOMAINS.forEach(d=>{
     const b=byDom[d.id], p=b[1]?Math.round(b[0]/b[1]*100):0;
@@ -7475,6 +7500,7 @@ function mistakeCsv(){
 // set is covered exactly once across all papers and nothing repeats inside one.
 function startPaper(n,mode){
   if(n<1||n>PAPER_COUNT) return;
+  if(n>PAPER_MAIN&&!paperRec(n)) mode='exam';   // the first sitting of a final is always a simulation
   ensureAudio(); exitStudyMode();
   reviewMode=false; markMode=false; mock=null;
   const qs=paperQs(n);
@@ -8068,7 +8094,7 @@ function renderPapers(){
   const best=recs.length?Math.max(...recs.map(r=>r.best)):0;
   const passedN=Object.keys(P.papers||{}).filter(k=>paperSc(k,'best')>=SAA_PASS).length;
   const bestSc=Math.max(0,...Object.keys(P.papers||{}).map(k=>paperSc(k,'best')));
-  $('paperSub').textContent=PAPER_COUNT+' exams \u00b7 '+PAPER_LEN+' questions \u00b7 '+SIM_QSEC+' s a question';
+  $('paperSub').textContent=PAPER_MAIN+' exams'+(PAPER_COUNT>PAPER_MAIN?' + '+plural(PAPER_COUNT-PAPER_MAIN,'final'):'')+' \u00b7 '+PAPER_LEN+' questions \u00b7 '+SIM_QSEC+' s a question';
   const sv=simSaved(), rbtn=$('exResume');
   // sv.left is what was left when the save was written; a running paper has been spending
   // since. Show what a resume would actually hand back.
@@ -8105,13 +8131,13 @@ function renderPapers(){
          plural(simAnsweredIn(sv),'answer')+' \u00b7 '+fmtClock(svLeft)+' left')
       : rec
       ? rec.tries+' attempt'+(rec.tries>1?'s':'')+' \u00b7 last '+paperSc(n,'last')
-      : (len<PAPER_LEN?plural(len,'question')+' \u00b7 ':'')+'Not started';
+      : (len<PAPER_LEN?plural(len,'question')+' \u00b7 ':'')+(n>PAPER_MAIN?'Unseen questions, kept for the end. Simulation only':'Not started');
     const col=(sv&&(sv.paper||0)===n)?'var(--cyan)'
       :rec?(paperSc(n,'best')>=SAA_PASS?'var(--lime)':'var(--gold)'):'var(--line2)';
     row.style.setProperty('--dcol',col);
     if(sv&&(sv.paper||0)===n) row.classList.add('resuming');
     row.innerHTML='<div class="em">'+em+'</div><div style="flex:1;min-width:0">'+
-      '<div class="nm">Exam '+n+(len<PAPER_LEN?' · short paper ('+plural(len,'question')+')':'')+'</div>'+
+      '<div class="nm">'+paperName(n)+(len<PAPER_LEN?' · short paper ('+plural(len,'question')+')':'')+'</div>'+
       '<div class="ds">'+esc(meta)+'</div>'+
       (rec?'<div class="pbar"><i style="width:'+pctW(rec.best)+';background:'+col+'"></i></div>':'')+
       '</div>'+
@@ -8126,12 +8152,12 @@ function renderPapers(){
       const again=document.createElement('button');
       again.className='buy pstart';
       again.textContent='\u21bb';
-      again.title='Start Exam '+n+' again from the beginning';
-      again.setAttribute('aria-label','Start Exam '+n+' again from the beginning, '+
+      again.title='Start '+paperName(n)+' again from the beginning';
+      again.setAttribute('aria-label','Start '+paperName(n)+' again from the beginning, '+
         'discarding question '+((sv.i||0)+1)+' of '+sv.qs.length);
       again.onclick=()=>armed(again,
-        'Delete your progress on Exam '+n+' and start again?',
-        ()=>{ simClearSave(); modeAsk('Exam '+n,m=>startPaper(n,m)); });
+        'Delete your progress on '+paperName(n)+' and start again?',
+        ()=>{ simClearSave(); modeAsk(paperName(n),m=>startPaper(n,m)); });
       row.appendChild(again);
     }
     // the last paper, if it still has questions nobody got to, can be finished from its row
@@ -8140,7 +8166,7 @@ function renderPapers(){
       const fin=document.createElement('button');
       fin.className='buy pstart';
       fin.textContent='\u21a9 '+lpOpen;
-      fin.title='Finish Exam '+n+' \u2014 '+plural(lpOpen,'question')+' you did not reach';
+      fin.title='Finish '+paperName(n)+' \u2014 '+plural(lpOpen,'question')+' you did not reach';
       fin.setAttribute('aria-label',fin.title);
       fin.onclick=()=>simContinueAsk(fin);
       row.appendChild(fin);
@@ -8150,7 +8176,7 @@ function renderPapers(){
     b.textContent=savedHere?'Resume':(rec?'Retake':'Start');
     if(savedHere&&sv.mode==='practice') b.title='Resume \u2014 practice run, pauses freely';
     if(savedHere) b.setAttribute('aria-label',
-      'Resume Exam '+n+' at question '+((sv.i||0)+1)+' of '+sv.qs.length);
+      'Resume '+paperName(n)+' at question '+((sv.i||0)+1)+' of '+sv.qs.length);
     b.onclick=()=>{
       const open=simSaved();
       if(onBreak){ toast('☕ Break — the paper comes back in '+fmtClock(brkRemain()*1000)); return; }
@@ -8161,10 +8187,10 @@ function renderPapers(){
         const what=examLabel(open,1)+where+
           ' \u2014 question '+((open.i||0)+1)+' of '+open.qs.length;
         armed(b,'Delete your progress on '+what+'?',
-          ()=>modeAsk('Exam '+n,m=>startPaper(n,m)));
+          ()=>modeAsk(paperName(n),m=>startPaper(n,m)));
         return;
       }
-      modeAsk('Exam '+n,m=>startPaper(n,m));
+      modeAsk(paperName(n),m=>startPaper(n,m));
     };
     row.appendChild(b); L.appendChild(row);
   }
@@ -9078,6 +9104,7 @@ function syncLifeCosts(){
 const _useFifty=useFifty;
 useFifty=function(){
   if(answeredThis||curQ<0||!QS[curQ]) return;
+  if(QS[curQ].rows){ toast('No 50/50 on row questions'); return; }
   const q=QS[curQ];
   const wrong=q.o.map(o=>o[0]).filter(l=>!q.a.includes(l));
   const drop=wrong.sort(()=>Math.random()-.5).slice(0,Math.max(1,Math.floor(wrong.length/2)));
@@ -9515,6 +9542,8 @@ function renderExplain(q,picked,ok,timedOut){
   const box=$('explain');
   const bits=[];
   const ansL=e.correct.map(x=>x[0]).join(' + ');
+  if(q.rows){ e.full=true; bits.push(gridExplain(q,picked||[],ok,timedOut)); }
+  else {
   bits.push('<div class="exhead '+(ok?'ok':'no')+'">'+
             (timedOut?'\u23f1 Time ran out \u2014 the answer is '+ansL:ok?'\u2705 Correct \u2014 '+ansL:'\u274c Not quite \u2014 the answer is '+ansL)+
             '<span class="tag" style="margin-left:auto">'+esc(e.sector)+'</span></div>');
@@ -9588,6 +9617,7 @@ function renderExplain(q,picked,ok,timedOut){
     // the remainder (the sentences about no single option) opens the panel now, in the story
   }
 
+  }
   // How to tell questions of this shape apart in general — the sector's own decision rules.
   // These were only ever shown when nothing else matched; they are the most transferable thing
   // on the page and belong on every question.
@@ -10402,7 +10432,7 @@ let duelLeft=75, duelTotal=75;
 let duelExam=0;              // 0 = any exam, else a practice exam 1..PAPER_COUNT
 let duelV1=false;            // the database has not had supabase_duel_v2.sql: no exam choice
 let duelLastView=null;       // for the rematch and the recap
-try{ const n=Number(localStorage.getItem(NS+'duel_exam')); if(n>=0&&n<=PAPER_COUNT) duelExam=Math.floor(n)||0; }catch(e){}
+try{ const n=Number(localStorage.getItem(NS+'duel_exam')); if(n>=0&&n<=PAPER_MAIN) duelExam=Math.floor(n)||0; }catch(e){}
 
 // where a bank question lives among the practice exams
 const duelWhere=qi=>'Exam '+(Math.floor(qi/PAPER_LEN)+1)+' · Q'+(qi%PAPER_LEN+1);
@@ -10418,8 +10448,8 @@ function duelStop(){
 }
 function renderDuelLobby(){
   const sel=$('duelExam'); if(!sel) return;
-  const opts=['<option value="0">Any exam — all '+QS.length.toLocaleString()+' questions</option>'];
-  for(let n=1;n<=PAPER_COUNT;n++){
+  const opts=['<option value="0">Any exam — all '+QN.toLocaleString()+' questions</option>'];
+  for(let n=1;n<=PAPER_MAIN;n++){
     const p=(P.papers||{})[n];
     opts.push('<option value="'+n+'">Exam '+n+(p&&p.best?' — your best '+p.best+'%':'')+'</option>');
   }
@@ -10663,7 +10693,7 @@ async function duelResume(){
 // bots' answers and the payout. This draws what it is told and keeps a local clock in step.
 let tourBuyin=25, tourExam=0, tourView=null, tourTick=null, tourPicked=new Set(), tourLeftToday=null;
 let tourBase=0, tourBaseLeft=0, tourKey='', tourMissingSQL=false, tourAnswering=false, tourSyncT=null, tourSyncTries=0;
-try{ const n=Number(localStorage.getItem(NS+'tour_exam')); if(n>=0&&n<=PAPER_COUNT) tourExam=Math.floor(n)||0; }catch(e){}
+try{ const n=Number(localStorage.getItem(NS+'tour_exam')); if(n>=0&&n<=PAPER_MAIN) tourExam=Math.floor(n)||0; }catch(e){}
 const TOUR_ROUND=['Quarter-final','Semi-final','Final'];
 // every panel has its own message line: an error during a match went to the hidden lobby's
 function tourMsg(t,kind){ ['tourMsg','tourPlayMsg','tourBrMsg'].forEach(id=>{ const e=$(id); if(!e) return;
@@ -10681,8 +10711,8 @@ function tourMissing(){
 }
 function renderTourLobby(){
   const sel=$('tourExam');
-  const opts=['<option value="0">Any exam — all '+QS.length.toLocaleString()+' questions</option>'];
-  for(let n=1;n<=PAPER_COUNT;n++) opts.push('<option value="'+n+'">Exam '+n+'</option>');
+  const opts=['<option value="0">Any exam — all '+QN.toLocaleString()+' questions</option>'];
+  for(let n=1;n<=PAPER_MAIN;n++) opts.push('<option value="'+n+'">Exam '+n+'</option>');
   sel.innerHTML=opts.join(''); sel.value=String(tourExam);
   $('tourExamNote').textContent=tourExam?plural(paperQs(tourExam).length,'question')+' to draw from':'';
   renderBetRow('tourBuyins',tourBuyin,v=>{ tourBuyin=v; renderTourLobby(); });
@@ -10914,7 +10944,7 @@ const BOT_NAME='Byte', BOT_SKILL=0.62, DUEL_SECS=75;
 let bot=null;
 function botStart(){
   duelStop();
-  const pool=duelExam?paperQs(duelExam):QS.map((_,i)=>i);
+  const pool=(duelExam?paperQs(duelExam):QS.slice(0,QN).map((_,i)=>i)).filter(i=>!QS[i].rows);
   const qs=[]; const left=pool.slice();
   while(qs.length<5&&left.length) qs.push(left.splice(Math.floor(Math.random()*left.length),1)[0]);
   bot={id:'bot-'+Date.now(), qs, turn:0, exam:duelExam, status:'active', winner:null, reason:'',
@@ -11905,7 +11935,7 @@ const STU_SECS=STU_CH.map(c=>c.sections||[]);
 function stuWeight(i){
   const secs=STU_SECS[i]||[];
   const n=secs.reduce((a,s)=>a+((bySec[s]||[]).length),0);
-  return {n, pct:QS.length?Math.round(n/QS.length*1000)/10:0, secs};
+  return {n, pct:QN?Math.round(n/QN*1000)/10:0, secs};
 }
 // how well you have done on the sectors a chapter covers, and how much of it you have seen
 function stuMastery(i){
@@ -12376,7 +12406,7 @@ if(TEST){
     get simQIv(){return simQIv;},
     get simQLeft(){return simQLeft;},
     SIM_LEN, SIM_MIN, SIM_PASS, findRun, refOpen, stuState, STU_STATES, roadTask, qaSeed, qaNote, renderRdyWhy, EXS, SYL, exList, exShow, sylOpen, KQD, kqlRun, simBuild, paperSc, get sim(){return sim;},
-    PAPER_LEN, PAPER_MIN, PAPER_COUNT, paperQs, startPaper, renderPapers, paperRec,
+    PAPER_LEN, PAPER_MIN, PAPER_COUNT, PAPER_MAIN, QN, paperName, gridSet, gridDraw, gridPaint, gridText, paperQs, startPaper, renderPapers, paperRec,
     EXAM_CHEER, examCheer, BANK_STATS, renderBankStats,
     EXPLAIN_PAPERS, simTeaches, simReveal, simRevealed, simScore, simPaintRevealed,
     buildExplain, renderExplain, hideExplain,

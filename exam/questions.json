@@ -17419,6 +17419,2238 @@
    "lvl": 2,
    "type": "single",
    "case": "G"
+  },
+  {
+   "s": 1,
+   "q": "You want a team to read blobs in one container with their Entra accounts. Put the steps in order.",
+   "rows": [
+    {
+     "t": "Step 1",
+     "c": [
+      "Select Add role assignment",
+      "Review and assign",
+      "Choose Storage Blob Data Reader",
+      "Open the container's Access control (IAM) page",
+      "Select the team's group as the member"
+     ],
+     "a": 3
+    },
+    {
+     "t": "Step 2",
+     "c": [
+      "Select Add role assignment",
+      "Review and assign",
+      "Choose Storage Blob Data Reader",
+      "Open the container's Access control (IAM) page",
+      "Select the team's group as the member"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Step 3",
+     "c": [
+      "Select Add role assignment",
+      "Review and assign",
+      "Choose Storage Blob Data Reader",
+      "Open the container's Access control (IAM) page",
+      "Select the team's group as the member"
+     ],
+     "a": 2
+    },
+    {
+     "t": "Step 4",
+     "c": [
+      "Select Add role assignment",
+      "Review and assign",
+      "Choose Storage Blob Data Reader",
+      "Open the container's Access control (IAM) page",
+      "Select the team's group as the member"
+     ],
+     "a": 4
+    },
+    {
+     "t": "Step 5",
+     "c": [
+      "Select Add role assignment",
+      "Review and assign",
+      "Choose Storage Blob Data Reader",
+      "Open the container's Access control (IAM) page",
+      "Select the team's group as the member"
+     ],
+     "a": 1
+    }
+   ],
+   "w": "You start at the scope, then choose the role, then the member, and finish with the review. Starting at the container keeps the access narrow.",
+   "x": "You start at the scope, then choose the role, then the member, and finish with the review.",
+   "type": "order",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-001"
+  },
+  {
+   "s": 1,
+   "q": "User1 has Reader on the subscription and Contributor on RG1. There are no locks. For each action, choose the result.",
+   "rows": [
+    {
+     "t": "Create a VM in RG1",
+     "c": [
+      "Allowed",
+      "Denied"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Create a VM in RG2",
+     "c": [
+      "Allowed",
+      "Denied"
+     ],
+     "a": 1
+    },
+    {
+     "t": "View the resources in RG2",
+     "c": [
+      "Allowed",
+      "Denied"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Give a colleague Reader on RG1",
+     "c": [
+      "Allowed",
+      "Denied"
+     ],
+     "a": 1
+    }
+   ],
+   "w": "Contributor on RG1 allows creating there. In RG2 only the inherited Reader role applies, so viewing works and creating fails. Neither role can write role assignments.",
+   "x": "Contributor on RG1 allows creating there.",
+   "type": "hot",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-002"
+  },
+  {
+   "s": 3,
+   "q": "You check whether resources can be moved before you start. What does the validation step do?",
+   "o": [
+    [
+     "A",
+     "It tests the move without moving anything"
+    ],
+    [
+     "B",
+     "It stops the VMs for the check"
+    ],
+    [
+     "C",
+     "It copies the resources to the new group"
+    ],
+    [
+     "D",
+     "It moves the resources and then rolls back"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Azure reports blocking problems, and the resources stay where they are (A). The resources keep running (B). A move does not create copies (C). Nothing is moved during validation (D).",
+   "x": "Azure reports blocking problems, and the resources stay where they are.",
+   "type": "single",
+   "obj": "1.3.4",
+   "lvl": 3,
+   "src": "authored",
+   "id": "v3-003"
+  },
+  {
+   "s": 2,
+   "q": "Where can you put a tag so that Cost analysis can group the costs of one VM by it?",
+   "o": [
+    [
+     "A",
+     "On the VM itself"
+    ],
+    [
+     "B",
+     "On the VM's operating system"
+    ],
+    [
+     "C",
+     "On the user who created the VM"
+    ],
+    [
+     "D",
+     "On the management group"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Costs carry the tags of the resource that produced them, and tags are not inherited by default (A). The guest system is not read by Cost Management (B). Azure tags are placed on resources, not on people (C). Management groups do not take tags (D).",
+   "x": "Costs carry the tags of the resource that produced them, and tags are not inherited by default.",
+   "type": "single",
+   "obj": "1.3.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-004"
+  },
+  {
+   "s": 2,
+   "q": "RG1 has a CanNotDelete lock. VM1 is in RG1. An Owner tries each action. Choose the result.",
+   "rows": [
+    {
+     "t": "Delete VM1",
+     "c": [
+      "Succeeds",
+      "Fails"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Resize VM1",
+     "c": [
+      "Succeeds",
+      "Fails"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Delete RG1",
+     "c": [
+      "Succeeds",
+      "Fails"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Add a tag to VM1",
+     "c": [
+      "Succeeds",
+      "Fails"
+     ],
+     "a": 0
+    }
+   ],
+   "w": "The lock is inherited by VM1 and blocks every delete, for Owners too. Changes such as a resize or a tag stay allowed.",
+   "x": "The lock is inherited by VM1 and blocks every delete, for Owners too.",
+   "type": "hot",
+   "obj": "1.3.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-005"
+  },
+  {
+   "s": 0,
+   "q": "Members of group B must get everything that group A can access in Azure. Both are security groups. What do you do?",
+   "o": [
+    [
+     "A",
+     "Add group B as a member of group A"
+    ],
+    [
+     "B",
+     "Rename group B to match group A"
+    ],
+    [
+     "C",
+     "Convert group B to a Microsoft 365 group"
+    ],
+    [
+     "D",
+     "Give both groups the same owner"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Azure role assignments to a group also reach members of nested security groups (A). Names have no effect on access (B). The change of type does not connect the two groups (C). Owners manage membership and pass on no access (D).",
+   "x": "Azure role assignments to a group also reach members of nested security groups.",
+   "type": "single",
+   "obj": "1.1.2",
+   "lvl": 1,
+   "src": "authored",
+   "id": "v3-006"
+  },
+  {
+   "s": 1,
+   "q": "A user must restart a VM and connect through its public address, but must not manage the VNet. The user has Virtual Machine Contributor. Can this role also give someone else access to the VM?",
+   "o": [
+    [
+     "A",
+     "Yes, but only to guests"
+    ],
+    [
+     "B",
+     "Yes, because it covers everything on the VM"
+    ],
+    [
+     "C",
+     "Yes, after the VM is stopped"
+    ],
+    [
+     "D",
+     "No, it has no right to write role assignments"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Granting access needs Microsoft.Authorization write permission (D). The kind of user makes no difference (A). Its rights stop at managing the VM (B). Power state does not change permissions (C).",
+   "x": "Granting access needs Microsoft.Authorization write permission.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-007"
+  },
+  {
+   "s": 0,
+   "q": "Match each requirement to the right kind of group membership or feature.",
+   "rows": [
+    {
+     "t": "All users whose country is France, always up to date",
+     "c": [
+      "Assigned membership",
+      "Dynamic user membership",
+      "Dynamic device membership",
+      "Administrative unit"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Ten people you choose by hand",
+     "c": [
+      "Assigned membership",
+      "Dynamic user membership",
+      "Dynamic device membership",
+      "Administrative unit"
+     ],
+     "a": 0
+    },
+    {
+     "t": "All registered Windows devices",
+     "c": [
+      "Assigned membership",
+      "Dynamic user membership",
+      "Dynamic device membership",
+      "Administrative unit"
+     ],
+     "a": 2
+    },
+    {
+     "t": "Limit a Helpdesk Administrator to one branch",
+     "c": [
+      "Assigned membership",
+      "Dynamic user membership",
+      "Dynamic device membership",
+      "Administrative unit"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "Dynamic rules follow user or device properties. Assigned membership is edited by hand. An administrative unit limits the scope of a directory role and is not a group.",
+   "x": "Dynamic rules follow user or device properties.",
+   "type": "match",
+   "obj": "1.1.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-008"
+  },
+  {
+   "s": 3,
+   "q": "Your subscription has reached its spending limit. Which kind of subscription has this feature?",
+   "o": [
+    [
+     "A",
+     "Only a subscription in a management group"
+    ],
+    [
+     "B",
+     "Any pay-as-you-go subscription"
+    ],
+    [
+     "C",
+     "One with monthly credit, such as a free account"
+    ],
+    [
+     "D",
+     "Every Enterprise Agreement subscription"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The spending limit stops services when the credit is used up (C). The hierarchy has nothing to do with it (A). It has no spending limit, only budgets and alerts (B). It is billed by agreement and has no such limit (D).",
+   "x": "The spending limit stops services when the credit is used up.",
+   "type": "single",
+   "obj": "1.3.5",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-009"
+  },
+  {
+   "s": 2,
+   "q": "Developers may use only three VM sizes in one resource group. Which built-in policy do you assign?",
+   "o": [
+    [
+     "A",
+     "Allowed virtual machine size SKUs"
+    ],
+    [
+     "B",
+     "Inherit a tag from the resource group"
+    ],
+    [
+     "C",
+     "Allowed locations"
+    ],
+    [
+     "D",
+     "Allowed resource types"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It denies VMs whose size is not on the list (A). It copies tags (B). It limits regions, not sizes (C). It controls which kinds of resources can be created (D).",
+   "x": "It denies VMs whose size is not on the list.",
+   "type": "single",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-010"
+  },
+  {
+   "s": 0,
+   "q": "A new employee needs an account in your tenant and will never use on-premises systems. What do you create in the Microsoft Entra admin center?",
+   "o": [
+    [
+     "A",
+     "A service principal"
+    ],
+    [
+     "B",
+     "An internal user"
+    ],
+    [
+     "C",
+     "A computer account"
+    ],
+    [
+     "D",
+     "A guest user"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It is a cloud account that lives only in your tenant (B). That identity is for an application, not a person (A). Entra ID registers devices and has no such account for people (C). Guests are external people who sign in with their own organization (D).",
+   "x": "It is a cloud account that lives only in your tenant.",
+   "type": "single",
+   "obj": "1.1.1",
+   "lvl": 1,
+   "src": "authored",
+   "id": "v3-011"
+  },
+  {
+   "s": 0,
+   "q": "An administrator is assigned User Administrator with an administrative unit as the scope. The unit contains a group but not its members. Whose password can the administrator reset?",
+   "o": [
+    [
+     "A",
+     "Every user in the tenant"
+    ],
+    [
+     "B",
+     "Every member of the group"
+    ],
+    [
+     "C",
+     "Only the group's owners"
+    ],
+    [
+     "D",
+     "Nobody's, because only the group is in the unit"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Adding a group to a unit brings in the group object and not its members (D). The scope limits the role to the unit (A). The members would have to be added to the unit themselves (B). Owners are not in the unit either (C).",
+   "x": "Adding a group to a unit brings in the group object and not its members.",
+   "type": "single",
+   "obj": "1.1.1",
+   "lvl": 3,
+   "src": "authored",
+   "id": "v3-012"
+  },
+  {
+   "s": 1,
+   "q": "You try to delete a role assignment on a resource group, but the button is unavailable because the assignment is inherited. What do you do?",
+   "o": [
+    [
+     "A",
+     "Remove it at the scope where it was made"
+    ],
+    [
+     "B",
+     "Move the user to another group type"
+    ],
+    [
+     "C",
+     "Add a second assignment with Reader"
+    ],
+    [
+     "D",
+     "Delete and re-create the resource group"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "An inherited assignment can be removed only at its own scope (A). The assignment stays in place (B). Roles add up, so the first one still applies (C). The new group inherits the same assignment (D).",
+   "x": "An inherited assignment can be removed only at its own scope.",
+   "type": "single",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-013"
+  },
+  {
+   "s": 2,
+   "q": "A policy assigned at the subscription denies public IP addresses. One resource group needs them for two months. What is the cleanest solution?",
+   "o": [
+    [
+     "A",
+     "Add a CanNotDelete lock to the group"
+    ],
+    [
+     "B",
+     "A policy exemption with an expiry date"
+    ],
+    [
+     "C",
+     "Make the team Owners of the group"
+    ],
+    [
+     "D",
+     "Delete the policy for two months"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It excuses the scope for a known time and stays visible in compliance results (B). A lock does not switch policy off (A). Policy applies to Owners too (C). Every other resource group would lose the protection (D).",
+   "x": "It excuses the scope for a known time and stays visible in compliance results.",
+   "type": "single",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-014"
+  },
+  {
+   "s": 2,
+   "q": "A policy with DeployIfNotExists was assigned, and nothing changed on older VMs. What is missing?",
+   "o": [
+    [
+     "A",
+     "A restart of the VMs"
+    ],
+    [
+     "B",
+     "A second assignment with Audit"
+    ],
+    [
+     "C",
+     "A remediation task"
+    ],
+    [
+     "D",
+     "An Owner role for the VM users"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The effect runs on create and update, and existing resources need remediation (C). Policy does not wait for a restart (A). Audit only reports (B). Users' roles are not used by the policy (D).",
+   "x": "The effect runs on create and update, and existing resources need remediation.",
+   "type": "single",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-015"
+  },
+  {
+   "s": 1,
+   "q": "A user says they lost access to a resource group yesterday. How do you find who removed the role assignment?",
+   "o": [
+    [
+     "A",
+     "In the resource group's tags"
+    ],
+    [
+     "B",
+     "In the user's sign-in logs"
+    ],
+    [
+     "C",
+     "In Azure Advisor"
+    ],
+    [
+     "D",
+     "In the subscription's activity log"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Deleting a role assignment is a management operation and is logged with the caller (D). Tags do not record changes (A). They show sign-ins, not changes to Azure roles (B). It gives recommendations (C).",
+   "x": "Deleting a role assignment is a management operation and is logged with the caller.",
+   "type": "single",
+   "obj": "1.2.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-016"
+  },
+  {
+   "s": 1,
+   "q": "Match each job to the least privileged built-in role.",
+   "rows": [
+    {
+     "t": "Create and resize virtual machines",
+     "c": [
+      "Virtual Machine Contributor",
+      "Network Contributor",
+      "Storage Blob Data Contributor",
+      "User Access Administrator"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Change route tables and NSGs",
+     "c": [
+      "Virtual Machine Contributor",
+      "Network Contributor",
+      "Storage Blob Data Contributor",
+      "User Access Administrator"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Upload and delete blobs with an Entra account",
+     "c": [
+      "Virtual Machine Contributor",
+      "Network Contributor",
+      "Storage Blob Data Contributor",
+      "User Access Administrator"
+     ],
+     "a": 2
+    },
+    {
+     "t": "Assign roles to others",
+     "c": [
+      "Virtual Machine Contributor",
+      "Network Contributor",
+      "Storage Blob Data Contributor",
+      "User Access Administrator"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "Each role covers one kind of work. The blob role is a data role, and User Access Administrator manages access without managing resources.",
+   "x": "Each role covers one kind of work.",
+   "type": "match",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-017"
+  },
+  {
+   "s": 0,
+   "q": "You need to change the job title of a user who is synchronized from on-premises AD DS. Where do you change it?",
+   "o": [
+    [
+     "A",
+     "In the subscription's Access control (IAM)"
+    ],
+    [
+     "B",
+     "In the user's My Account page"
+    ],
+    [
+     "C",
+     "In on-premises AD DS"
+    ],
+    [
+     "D",
+     "In the Microsoft Entra admin center"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The on-premises directory is the source for synchronized users, and the change then syncs to the cloud (C). That page holds Azure roles, not user properties (A). Users cannot edit synchronized job data there (B). The property is read-only there for synchronized users (D).",
+   "x": "The on-premises directory is the source for synchronized users, and the change then syncs to the cloud.",
+   "type": "single",
+   "obj": "1.1.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-018"
+  },
+  {
+   "s": 3,
+   "q": "What can you assign at a management group? (Select TWO.)",
+   "o": [
+    [
+     "A",
+     "Azure Policy initiatives"
+    ],
+    [
+     "B",
+     "Tags for cost reports"
+    ],
+    [
+     "C",
+     "Resource locks"
+    ],
+    [
+     "D",
+     "Azure role assignments"
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "w": "They are inherited by all subscriptions below (A). They are inherited in the same way (D). Management groups do not support tags (B). Locks cannot be added to management groups (C).",
+   "x": "They are inherited by all subscriptions below. They are inherited in the same way.",
+   "type": "multi",
+   "obj": "1.3.7",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-019"
+  },
+  {
+   "s": 3,
+   "q": "A resource cannot be moved because the target resource group already holds a resource of the same type and name. What must change?",
+   "o": [
+    [
+     "A",
+     "The user's license in Entra ID"
+    ],
+    [
+     "B",
+     "The region of the target group"
+    ],
+    [
+     "C",
+     "The tags on the resource"
+    ],
+    [
+     "D",
+     "The name conflict in the target group"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Two resources of one type cannot share a name in a resource group (D). Licenses play no part in moving resources (A). A group's region does not block a move (B). Tags do not affect a move (C).",
+   "x": "Two resources of one type cannot share a name in a resource group.",
+   "type": "single",
+   "obj": "1.3.4",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-020"
+  },
+  {
+   "s": 3,
+   "q": "Advisor recommends a reservation for several VMs. What does the reservation change?",
+   "o": [
+    [
+     "A",
+     "The SLA of the VMs"
+    ],
+    [
+     "B",
+     "The price, in return for a commitment"
+    ],
+    [
+     "C",
+     "The size of the VMs"
+    ],
+    [
+     "D",
+     "The region of the VMs"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "You commit to one or three years, and the running VMs get a discount (B). Availability depends on how they are deployed (A). The VMs stay the same (C). Nothing is moved (D).",
+   "x": "You commit to one or three years, and the running VMs get a discount.",
+   "type": "single",
+   "obj": "1.3.6",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-021"
+  },
+  {
+   "s": 0,
+   "q": "Where does a user go to reset a forgotten password with SSPR?",
+   "o": [
+    [
+     "A",
+     "The Azure portal's Cost Management page"
+    ],
+    [
+     "B",
+     "The Access control (IAM) page of a subscription"
+    ],
+    [
+     "C",
+     "The Microsoft Entra Connect server"
+    ],
+    [
+     "D",
+     "The \"Can't access your account?\" link at sign-in"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "It opens the password reset portal, where the user proves their identity (D). That page shows spending (A). It manages Azure roles (B). It synchronizes directories and is not used by employees (C).",
+   "x": "It opens the password reset portal, where the user proves their identity.",
+   "type": "single",
+   "obj": "1.1.5",
+   "lvl": 1,
+   "src": "authored",
+   "id": "v3-022"
+  },
+  {
+   "s": 3,
+   "q": "You want an alert when costs are expected to pass the budget, before the money is spent. Which budget alert do you use?",
+   "o": [
+    [
+     "A",
+     "A forecasted cost alert"
+    ],
+    [
+     "B",
+     "A quota alert on vCPUs"
+    ],
+    [
+     "C",
+     "A service health alert"
+    ],
+    [
+     "D",
+     "An actual cost alert"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It fires when the forecast passes the threshold (A). It watches limits, not money (B). It reports Azure problems (C). It fires only after the cost has reached the threshold (D).",
+   "x": "It fires when the forecast passes the threshold.",
+   "type": "single",
+   "obj": "1.3.6",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-023"
+  },
+  {
+   "s": 3,
+   "q": "Match each cost question to the tool that answers it.",
+   "rows": [
+    {
+     "t": "What did each department spend last month?",
+     "c": [
+      "Cost analysis",
+      "Budget",
+      "Azure Advisor",
+      "Pricing calculator"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Tell me when spending reaches 80 percent",
+     "c": [
+      "Cost analysis",
+      "Budget",
+      "Azure Advisor",
+      "Pricing calculator"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Which VMs are too large for their load?",
+     "c": [
+      "Cost analysis",
+      "Budget",
+      "Azure Advisor",
+      "Pricing calculator"
+     ],
+     "a": 2
+    },
+    {
+     "t": "What will a planned design cost?",
+     "c": [
+      "Cost analysis",
+      "Budget",
+      "Azure Advisor",
+      "Pricing calculator"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "Cost analysis shows past costs, a budget sends alerts, Advisor recommends savings, and the calculator estimates planned resources.",
+   "x": "Cost analysis shows past costs, a budget sends alerts, Advisor recommends savings, and the calculator estimates planned resources.",
+   "type": "match",
+   "obj": "1.3.6",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-024"
+  },
+  {
+   "s": 0,
+   "q": "Case study 8 (a hospital group), question 1 of 5 — A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created. Question: What makes a cloud password reset work on premises?",
+   "o": [
+    [
+     "A",
+     "Password writeback"
+    ],
+    [
+     "B",
+     "A dynamic group for nurses"
+    ],
+    [
+     "C",
+     "Password hash synchronization alone"
+    ],
+    [
+     "D",
+     "A second Entra tenant"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It sends the new password back to AD DS (A). It selects users and does not move passwords (B). It copies hashes from AD DS to the cloud, in the other direction (C). It would separate the users (D).",
+   "x": "It sends the new password back to AD DS.",
+   "type": "single",
+   "obj": "1.1.5",
+   "lvl": 2,
+   "src": "authored",
+   "case": "H",
+   "id": "v3-025"
+  },
+  {
+   "s": 0,
+   "q": "Case study 8 (a hospital group), question 2 of 5 — A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created. Question: How do you limit each IT team to its own staff?",
+   "o": [
+    [
+     "A",
+     "An Azure role on each subscription"
+    ],
+    [
+     "B",
+     "Administrative units with a scoped role"
+    ],
+    [
+     "C",
+     "A resource lock on the subscription"
+    ],
+    [
+     "D",
+     "User Administrator for the whole tenant"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The directory role then works only for the users in the unit (B). Azure roles do not manage users' passwords (A). A lock protects resources, not users (C). Each team could manage all staff (D).",
+   "x": "The directory role then works only for the users in the unit.",
+   "type": "single",
+   "obj": "1.1.1",
+   "lvl": 2,
+   "src": "authored",
+   "case": "H",
+   "id": "v3-026"
+  },
+  {
+   "s": 1,
+   "q": "Case study 8 (a hospital group), question 3 of 5 — A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created. Question: What do you give the auditors, with the fewest assignments?",
+   "o": [
+    [
+     "A",
+     "Global Reader in Entra ID"
+    ],
+    [
+     "B",
+     "Contributor at the Hospitals management group"
+    ],
+    [
+     "C",
+     "Reader on every resource group"
+    ],
+    [
+     "D",
+     "Reader at the Hospitals management group"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Reader views resources and costs, and all subscriptions inherit it (D). It reads the directory and not Azure resources (A). It can change resources (B). It needs many assignments (C).",
+   "x": "Reader views resources and costs, and all subscriptions inherit it.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "case": "H",
+   "id": "v3-027"
+  },
+  {
+   "s": 0,
+   "q": "Case study 8 (a hospital group), question 4 of 5 — A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created. Question: How do you control where external doctors come from?",
+   "o": [
+    [
+     "A",
+     "Collaboration restrictions with an allowed domain"
+    ],
+    [
+     "B",
+     "Guest invite settings set to no one"
+    ],
+    [
+     "C",
+     "A network security group rule"
+    ],
+    [
+     "D",
+     "A Conditional Access policy for guests"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Invitations then work only for the domains on the list (A). Nobody could invite the doctors (B). It filters network traffic (C). It controls how guests sign in, not who is invited (D).",
+   "x": "Invitations then work only for the domains on the list.",
+   "type": "single",
+   "obj": "1.1.4",
+   "lvl": 2,
+   "src": "authored",
+   "case": "H",
+   "id": "v3-028"
+  },
+  {
+   "s": 2,
+   "q": "Case study 8 (a hospital group), question 5 of 5 — A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created. Question: How do you enforce the Owner tag?",
+   "o": [
+    [
+     "A",
+     "A budget filtered by the tag"
+    ],
+    [
+     "B",
+     "A tag on each subscription"
+    ],
+    [
+     "C",
+     "A tag policy with Deny on the management group"
+    ],
+    [
+     "D",
+     "A ReadOnly lock on each subscription"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Resources without the tag are refused in every subscription (C). It reports cost and blocks nothing (A). Resources do not inherit it (B). It would block all changes (D).",
+   "x": "Resources without the tag are refused in every subscription.",
+   "type": "single",
+   "obj": "1.3.3",
+   "lvl": 2,
+   "src": "authored",
+   "case": "H",
+   "id": "v3-029"
+  },
+  {
+   "s": 1,
+   "q": "A support team must open and update support tickets in Azure and change nothing else. Which role do you assign?",
+   "o": [
+    [
+     "A",
+     "Reader"
+    ],
+    [
+     "B",
+     "Support Request Contributor"
+    ],
+    [
+     "C",
+     "Contributor"
+    ],
+    [
+     "D",
+     "User Access Administrator"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It creates and manages support requests and gives no rights to change resources (B). It views resources and cannot create a support request (A). It can change every resource (C). It manages role assignments (D).",
+   "x": "It creates and manages support requests and gives no rights to change resources.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-030"
+  },
+  {
+   "s": 2,
+   "q": "A VM is in a resource group with a ReadOnly lock. What can an Owner do without removing the lock?",
+   "o": [
+    [
+     "A",
+     "Resize the VM"
+    ],
+    [
+     "B",
+     "View the VM's settings"
+    ],
+    [
+     "C",
+     "Delete the VM"
+    ],
+    [
+     "D",
+     "Restart the VM from the portal"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The lock allows reads and blocks changes on the control plane (B). Resizing is a change (A). The lock blocks deletion too (C). Start and restart are POST actions, and the lock blocks them (D).",
+   "x": "The lock allows reads and blocks changes on the control plane.",
+   "type": "single",
+   "obj": "1.3.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-031"
+  },
+  {
+   "s": 2,
+   "q": "Two policies apply to the same subscription. One allows only West Europe, the other allows only North Europe, both with Deny. Where can you create a storage account?",
+   "o": [
+    [
+     "A",
+     "In both regions"
+    ],
+    [
+     "B",
+     "Only in West Europe"
+    ],
+    [
+     "C",
+     "In the region of the newest policy"
+    ],
+    [
+     "D",
+     "In neither region"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Each request must satisfy every Deny policy, and no region satisfies both (D). Policies do not merge their lists (A). The second policy denies it (B). Assignment date gives no priority (C).",
+   "x": "Each request must satisfy every Deny policy, and no region satisfies both.",
+   "type": "single",
+   "obj": "1.3.1",
+   "lvl": 3,
+   "src": "authored",
+   "id": "v3-032"
+  },
+  {
+   "s": 1,
+   "q": "What does an eligible assignment in Privileged Identity Management mean?",
+   "o": [
+    [
+     "A",
+     "The user may assign the role to others"
+    ],
+    [
+     "B",
+     "The role is waiting to be deleted"
+    ],
+    [
+     "C",
+     "The user has the role all the time"
+    ],
+    [
+     "D",
+     "The user can activate the role when needed"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "The role is inactive until the user activates it, often with approval or MFA (D). Eligibility gives no right to delegate (A). The word describes who may activate it (B). That is an active assignment (C).",
+   "x": "The role is inactive until the user activates it, often with approval or MFA.",
+   "type": "single",
+   "obj": "1.2.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-033"
+  },
+  {
+   "s": 1,
+   "q": "A monitoring team must read all monitoring data and edit alert rules and diagnostic settings, but not manage resources. Which role do you give?",
+   "o": [
+    [
+     "A",
+     "Monitoring Reader"
+    ],
+    [
+     "B",
+     "Log Analytics Reader"
+    ],
+    [
+     "C",
+     "Monitoring Contributor"
+    ],
+    [
+     "D",
+     "Contributor"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "It reads monitoring data and edits monitoring settings (C). It only reads the data (A). It reads logs and cannot edit alert rules (B). It manages every resource as well (D).",
+   "x": "It reads monitoring data and edits monitoring settings.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-034"
+  },
+  {
+   "s": 0,
+   "q": "A user gets the same license directly and from a group. You remove the user from the group. What happens to the license?",
+   "o": [
+    [
+     "A",
+     "The user loses it at once"
+    ],
+    [
+     "B",
+     "The direct assignment is deleted too"
+    ],
+    [
+     "C",
+     "The user is billed twice from then on"
+    ],
+    [
+     "D",
+     "The user keeps it through the direct assignment"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "The two assignments are separate, and one is still in place (D). That happens only when no other assignment is left (A). Leaving a group does not touch direct assignments (B). One user uses one license for the same product (C).",
+   "x": "The two assignments are separate, and one is still in place.",
+   "type": "single",
+   "obj": "1.1.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-035"
+  },
+  {
+   "s": 2,
+   "q": "You must move cost reporting from resource groups to a CostCenter tag, and no new resource may be created without it. Which policy effect enforces this?",
+   "o": [
+    [
+     "A",
+     "AuditIfNotExists"
+    ],
+    [
+     "B",
+     "Disabled"
+    ],
+    [
+     "C",
+     "Deny"
+    ],
+    [
+     "D",
+     "Audit"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The request fails when the tag is missing (C). It reports missing related resources (A). The rule is switched off (B). The resource is created and only reported (D).",
+   "x": "The request fails when the tag is missing.",
+   "type": "single",
+   "obj": "1.3.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-036"
+  },
+  {
+   "s": 0,
+   "q": "You want to test a dynamic membership rule against a few users before you save it. What do you use?",
+   "o": [
+    [
+     "A",
+     "An access review"
+    ],
+    [
+     "B",
+     "The sign-in logs"
+    ],
+    [
+     "C",
+     "The Validate Rules tab"
+    ],
+    [
+     "D",
+     "A What If policy run"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "It shows whether chosen users or devices match the rule and why (C). It asks people to confirm existing membership (A). They record sign-ins, not rule results (B). That tool tests Conditional Access policies (D).",
+   "x": "It shows whether chosen users or devices match the rule and why.",
+   "type": "single",
+   "obj": "1.1.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-037"
+  },
+  {
+   "s": 3,
+   "q": "You want to delete a resource group, but the portal asks you to type its name. Why?",
+   "o": [
+    [
+     "A",
+     "To check that the name is unique"
+    ],
+    [
+     "B",
+     "To move the resources to another group"
+    ],
+    [
+     "C",
+     "To choose which resources to keep"
+    ],
+    [
+     "D",
+     "To confirm, because everything in it is deleted"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "The deletion removes all resources in the group and cannot be undone as one step (D). The name was checked when the group was created (A). Deleting does not move anything (B). No resource is kept (C).",
+   "x": "The deletion removes all resources in the group and cannot be undone as one step.",
+   "type": "single",
+   "obj": "1.3.4",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-038"
+  },
+  {
+   "s": 0,
+   "q": "You assign a license directly to a user who has no usage location. What happens?",
+   "o": [
+    [
+     "A",
+     "The license is assigned without email"
+    ],
+    [
+     "B",
+     "The assignment fails"
+    ],
+    [
+     "C",
+     "The license is assigned as a trial"
+    ],
+    [
+     "D",
+     "The user is moved to a default country"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A direct assignment needs a usage location because services differ by country (B). No service plan is dropped automatically (A). The product does not change to a trial (C). No country is chosen for you in a direct assignment (D).",
+   "x": "A direct assignment needs a usage location because services differ by country.",
+   "type": "single",
+   "obj": "1.1.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-039"
+  },
+  {
+   "s": 3,
+   "q": "Put the Azure scopes in order, from the widest to the narrowest.",
+   "rows": [
+    {
+     "t": "Step 1",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Resource",
+      "Management group"
+     ],
+     "a": 3
+    },
+    {
+     "t": "Step 2",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Resource",
+      "Management group"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Step 3",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Resource",
+      "Management group"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Step 4",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Resource",
+      "Management group"
+     ],
+     "a": 2
+    }
+   ],
+   "w": "Access and policy flow from the management group down to the single resource.",
+   "x": "Access and policy flow from the management group down to the single resource.",
+   "type": "order",
+   "obj": "1.3.7",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-040"
+  },
+  {
+   "s": 1,
+   "q": "A custom role contains Microsoft.Compute/virtualMachines/* in Actions and Microsoft.Compute/virtualMachines/delete in NotActions. The user also has Contributor on the same resource group. Can the user delete a VM there?",
+   "o": [
+    [
+     "A",
+     "No, because two roles cancel each other"
+    ],
+    [
+     "B",
+     "Only while the VM is deallocated"
+    ],
+    [
+     "C",
+     "Yes, because Contributor grants the delete"
+    ],
+    [
+     "D",
+     "No, because NotActions always wins"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "NotActions only trims its own role, and another role can still give the action (C). Assignments add up (A). Power state does not matter for permissions (B). NotActions is not a deny across roles (D).",
+   "x": "NotActions only trims its own role, and another role can still give the action.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 3,
+   "src": "authored",
+   "id": "v3-041"
+  },
+  {
+   "s": 1,
+   "q": "Assignments for one subscription are close to the limit. What reduces their number without changing anyone's access?",
+   "o": [
+    [
+     "A",
+     "Assign roles to groups instead of users"
+    ],
+    [
+     "B",
+     "Put a ReadOnly lock on the subscription"
+    ],
+    [
+     "C",
+     "Assign the same roles on each resource"
+    ],
+    [
+     "D",
+     "Give everyone Owner at the subscription"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "One assignment to a group replaces many assignments to its members (A). A lock does not remove assignments (B). That creates many more assignments (C). That changes access and removes least privilege (D).",
+   "x": "One assignment to a group replaces many assignments to its members.",
+   "type": "single",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-042"
+  },
+  {
+   "s": 3,
+   "q": "You must learn why last week's cost jumped. Which tool do you open first?",
+   "o": [
+    [
+     "A",
+     "Resource Health"
+    ],
+    [
+     "B",
+     "The pricing calculator"
+    ],
+    [
+     "C",
+     "Cost analysis"
+    ],
+    [
+     "D",
+     "The activity log"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "It breaks down actual costs by day, service, resource and tag (C). It shows whether a resource is working (A). It estimates the price of future resources (B). It lists operations without costs (D).",
+   "x": "It breaks down actual costs by day, service, resource and tag.",
+   "type": "single",
+   "obj": "1.3.6",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-043"
+  },
+  {
+   "s": 0,
+   "q": "Who, by default, can sign in with their own company's password after accepting your B2B invitation?",
+   "o": [
+    [
+     "A",
+     "Only users you first add to AD DS"
+    ],
+    [
+     "B",
+     "Only people with a new password from you"
+    ],
+    [
+     "C",
+     "A user from another Entra tenant"
+    ],
+    [
+     "D",
+     "Anyone who knows your tenant ID"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The home tenant checks the password, and your tenant trusts the result (C). B2B does not need your on-premises directory (A). You never set a password for these guests (B). The tenant ID is not a credential, and an invitation is needed (D).",
+   "x": "The home tenant checks the password, and your tenant trusts the result.",
+   "type": "single",
+   "obj": "1.1.4",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-044"
+  },
+  {
+   "s": 3,
+   "q": "Which object can be a direct child of a management group?",
+   "o": [
+    [
+     "A",
+     "A user account"
+    ],
+    [
+     "B",
+     "A virtual machine"
+    ],
+    [
+     "C",
+     "A subscription"
+    ],
+    [
+     "D",
+     "A resource group"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "Management groups hold subscriptions and other management groups (C). Users belong to the Entra tenant (A). It lives inside a resource group (B). It lives inside a subscription (D).",
+   "x": "Management groups hold subscriptions and other management groups.",
+   "type": "single",
+   "obj": "1.3.7",
+   "lvl": 1,
+   "src": "authored",
+   "id": "v3-045"
+  },
+  {
+   "s": 0,
+   "q": "Match each SSPR need to the setting that covers it.",
+   "rows": [
+    {
+     "t": "Reset also works for on-premises sign-in",
+     "c": [
+      "Password writeback",
+      "Number of methods required",
+      "Registration settings",
+      "Notifications"
+     ],
+     "a": 0
+    },
+    {
+     "t": "Users must prove identity in two ways",
+     "c": [
+      "Password writeback",
+      "Number of methods required",
+      "Registration settings",
+      "Notifications"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Users are asked to confirm their details every 180 days",
+     "c": [
+      "Password writeback",
+      "Number of methods required",
+      "Registration settings",
+      "Notifications"
+     ],
+     "a": 2
+    },
+    {
+     "t": "All admins are told when another admin resets",
+     "c": [
+      "Password writeback",
+      "Number of methods required",
+      "Registration settings",
+      "Notifications"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "Writeback sends the new password to AD DS. The number of methods sets how many proofs are needed. Registration settings hold the reconfirmation period. Notifications send the emails.",
+   "x": "Writeback sends the new password to AD DS.",
+   "type": "match",
+   "obj": "1.1.5",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-046"
+  },
+  {
+   "s": 2,
+   "q": "A storage account has a CanNotDelete lock. A user with Storage Blob Data Contributor deletes a blob in it. What happens?",
+   "o": [
+    [
+     "A",
+     "The blob is deleted"
+    ],
+    [
+     "B",
+     "The whole account becomes read-only"
+    ],
+    [
+     "C",
+     "The lock is removed automatically"
+    ],
+    [
+     "D",
+     "The delete is blocked by the lock"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "The lock protects the account resource, and deleting a blob is a data operation (A). The lock type does not change (B). Only a person with lock permissions can remove it (C). Locks do not cover data operations (D).",
+   "x": "The lock protects the account resource, and deleting a blob is a data operation.",
+   "type": "single",
+   "obj": "1.3.2",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-047"
+  },
+  {
+   "s": 1,
+   "q": "A role was assigned a minute ago, but the user still gets an authorization error in the Azure CLI. What should the user try first?",
+   "o": [
+    [
+     "A",
+     "Delete the resource group"
+    ],
+    [
+     "B",
+     "Wait a few minutes and sign in again"
+    ],
+    [
+     "C",
+     "Switch to another region"
+    ],
+    [
+     "D",
+     "Ask for the Owner role"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "A new assignment can take several minutes to take effect, and a fresh sign-in gets a new token (B). The problem is a delay, not the resource (A). Role assignments are not regional (C). The role may already be right (D).",
+   "x": "A new assignment can take several minutes to take effect, and a fresh sign-in gets a new token.",
+   "type": "single",
+   "obj": "1.2.3",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-048"
+  },
+  {
+   "s": 3,
+   "q": "Match each need to what you create.",
+   "rows": [
+    {
+     "t": "A separate invoice and separate quotas",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Management group",
+      "Entra tenant"
+     ],
+     "a": 1
+    },
+    {
+     "t": "One place for all resources of a project",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Management group",
+      "Entra tenant"
+     ],
+     "a": 0
+    },
+    {
+     "t": "One policy over ten subscriptions",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Management group",
+      "Entra tenant"
+     ],
+     "a": 2
+    },
+    {
+     "t": "A fully separate directory of users",
+     "c": [
+      "Resource group",
+      "Subscription",
+      "Management group",
+      "Entra tenant"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "A subscription separates billing and quotas, a resource group holds one lifecycle, a management group sits above subscriptions, and a tenant is a directory.",
+   "x": "A subscription separates billing and quotas, a resource group holds one lifecycle, a management group sits above subscriptions, and a tenant is a directory.",
+   "type": "match",
+   "obj": "1.3.5",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-049"
+  },
+  {
+   "s": 0,
+   "q": "Which role is the least privileged one that can create users and reset the passwords of non-administrators?",
+   "o": [
+    [
+     "A",
+     "Owner of the subscription"
+    ],
+    [
+     "B",
+     "Global Administrator"
+    ],
+    [
+     "C",
+     "Helpdesk Administrator"
+    ],
+    [
+     "D",
+     "User Administrator"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "It manages users and groups and can reset passwords for non-administrators (D). That is an Azure role and gives no rights over directory users (A). It can do this and everything else in the tenant (B). It resets passwords but cannot create users (C).",
+   "x": "It manages users and groups and can reset passwords for non-administrators.",
+   "type": "single",
+   "obj": "1.1.1",
+   "lvl": 2,
+   "src": "authored",
+   "id": "v3-050"
+  },
+  {
+   "s": 3,
+   "q": "A subscription moves from management group A to B. Group A has a Deny policy, group B has none. What happens to the policy for that subscription?",
+   "o": [
+    [
+     "A",
+     "It keeps applying forever"
+    ],
+    [
+     "B",
+     "It blocks the move"
+    ],
+    [
+     "C",
+     "It becomes an Audit policy"
+    ],
+    [
+     "D",
+     "It stops applying after the move"
+    ]
+   ],
+   "a": [
+    "D"
+   ],
+   "w": "Policy is inherited from the current parents only (D). The link to group A is gone (A). A policy with Deny does not stop a subscription from moving (B). The effect does not change by itself (C).",
+   "x": "Policy is inherited from the current parents only.",
+   "type": "single",
+   "obj": "1.3.7",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-051"
+  },
+  {
+   "s": 1,
+   "q": "An operator must run backups and restores in a Recovery Services vault but must not delete the vault or give others access. Which role fits best?",
+   "o": [
+    [
+     "A",
+     "Backup Operator"
+    ],
+    [
+     "B",
+     "Backup Contributor"
+    ],
+    [
+     "C",
+     "Owner of the vault"
+    ],
+    [
+     "D",
+     "Backup Reader"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "It manages backups except removing backup data, creating vaults and giving access (A). It can also create vaults and delete backup data (B). It can delete the vault and grant access (C). It only views backup jobs and items (D).",
+   "x": "It manages backups except removing backup data, creating vaults and giving access.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-052"
+  },
+  {
+   "s": 2,
+   "q": "Match each goal to the policy effect.",
+   "rows": [
+    {
+     "t": "Stop public storage accounts from being created",
+     "c": [
+      "Deny",
+      "Audit",
+      "Modify",
+      "DeployIfNotExists"
+     ],
+     "a": 0
+    },
+    {
+     "t": "List resources without a tag, change nothing",
+     "c": [
+      "Deny",
+      "Audit",
+      "Modify",
+      "DeployIfNotExists"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Add a missing tag, also on existing resources",
+     "c": [
+      "Deny",
+      "Audit",
+      "Modify",
+      "DeployIfNotExists"
+     ],
+     "a": 2
+    },
+    {
+     "t": "Install a monitoring extension where it is missing",
+     "c": [
+      "Deny",
+      "Audit",
+      "Modify",
+      "DeployIfNotExists"
+     ],
+     "a": 3
+    }
+   ],
+   "w": "Deny blocks, Audit reports, Modify changes tags and some properties, and DeployIfNotExists adds a missing related resource. The last two fix existing resources with a remediation task.",
+   "x": "Deny blocks, Audit reports, Modify changes tags and some properties, and DeployIfNotExists adds a missing related resource.",
+   "type": "match",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-053"
+  },
+  {
+   "s": 1,
+   "q": "You must assign a role to an application that runs outside Azure and signs in with a certificate. What do you choose as the member of the assignment?",
+   "o": [
+    [
+     "A",
+     "The certificate file"
+    ],
+    [
+     "B",
+     "A system-assigned managed identity"
+    ],
+    [
+     "C",
+     "Its service principal"
+    ],
+    [
+     "D",
+     "The owner of the application"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "The application's identity in the tenant is a security principal that can hold roles (C). A certificate proves an identity and is not one (A). That identity belongs to an Azure resource (B). The person's rights are not used by the application (D).",
+   "x": "The application's identity in the tenant is a security principal that can hold roles.",
+   "type": "single",
+   "obj": "1.2.2",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-054"
+  },
+  {
+   "s": 0,
+   "q": "A dynamic group rule was just saved, but the group still looks empty. What is the most likely reason?",
+   "o": [
+    [
+     "A",
+     "The rule is still being processed"
+    ],
+    [
+     "B",
+     "Members appear only after they sign in"
+    ],
+    [
+     "C",
+     "Dynamic groups need an owner first"
+    ],
+    [
+     "D",
+     "The group must be deleted and restored"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "Membership is calculated in the background and can take time in a large tenant (A). The rule reads properties and does not wait for a sign-in (B). An owner is optional (C). Nothing has to be re-created (D).",
+   "x": "Membership is calculated in the background and can take time in a large tenant.",
+   "type": "single",
+   "obj": "1.1.2",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-055"
+  },
+  {
+   "s": 3,
+   "q": "A deployment fails because the resource provider is not registered. Which permission level lets a user register it?",
+   "o": [
+    [
+     "A",
+     "Contributor on one resource"
+    ],
+    [
+     "B",
+     "Contributor on the subscription"
+    ],
+    [
+     "C",
+     "Reader on the subscription"
+    ],
+    [
+     "D",
+     "Guest user in the tenant"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "Registering a provider is a subscription-level action that Contributor and Owner include (B). The action is on the subscription, not on a resource (A). Reader cannot run the register action (C). A guest without a role has no such right (D).",
+   "x": "Registering a provider is a subscription-level action that Contributor and Owner include.",
+   "type": "single",
+   "obj": "1.3.5",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-056"
+  },
+  {
+   "s": 1,
+   "q": "A user must sign in to a Linux VM with a Microsoft Entra account and have root rights. Which role do you assign on the VM?",
+   "o": [
+    [
+     "A",
+     "Virtual Machine Contributor"
+    ],
+    [
+     "B",
+     "Virtual Machine Administrator Login"
+    ],
+    [
+     "C",
+     "Virtual Machine User Login"
+    ],
+    [
+     "D",
+     "Owner"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It allows sign-in with administrator or root rights (B). It manages the VM resource and does not allow an Entra sign-in (A). It allows sign-in as a regular user only (C). It manages the resource, but signing in needs a login data action (D).",
+   "x": "It allows sign-in with administrator or root rights.",
+   "type": "single",
+   "obj": "1.2.1",
+   "lvl": 3,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-057"
+  },
+  {
+   "s": 2,
+   "q": "A colleague with Contributor cannot remove a lock from a resource group. Which built-in role would allow it, besides Owner?",
+   "o": [
+    [
+     "A",
+     "Network Contributor"
+    ],
+    [
+     "B",
+     "User Access Administrator"
+    ],
+    [
+     "C",
+     "Tag Contributor"
+    ],
+    [
+     "D",
+     "Virtual Machine Contributor"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "It includes Microsoft.Authorization permissions, which cover locks (B). It manages network resources (A). It manages tags (C). It manages VMs (D).",
+   "x": "It includes Microsoft.Authorization permissions, which cover locks.",
+   "type": "single",
+   "obj": "1.3.2",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-058"
+  },
+  {
+   "s": 0,
+   "q": "SSPR requires two methods to reset, but a user registered only one. What happens when they try to reset?",
+   "o": [
+    [
+     "A",
+     "They are asked for their old password instead"
+    ],
+    [
+     "B",
+     "They cannot reset until a second method is registered"
+    ],
+    [
+     "C",
+     "Their account is deleted for safety"
+    ],
+    [
+     "D",
+     "They reset with the one method they have"
+    ]
+   ],
+   "a": [
+    "B"
+   ],
+   "w": "The user must satisfy the number of methods that the policy requires (B). The reset flow is for people who forgot it (A). A failed reset does not delete accounts (C). The policy asks for two (D).",
+   "x": "The user must satisfy the number of methods that the policy requires.",
+   "type": "single",
+   "obj": "1.1.5",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-059"
+  },
+  {
+   "s": 2,
+   "q": "You want one compliance score for 20 security rules on all subscriptions. What do you assign, and where?",
+   "o": [
+    [
+     "A",
+     "A workbook on each subscription"
+    ],
+    [
+     "B",
+     "A budget at the management group"
+    ],
+    [
+     "C",
+     "An initiative at a management group"
+    ],
+    [
+     "D",
+     "Twenty policies on each resource group"
+    ]
+   ],
+   "a": [
+    "C"
+   ],
+   "w": "An initiative groups the rules, and the management group covers all the subscriptions (C). A workbook only shows data (A). A budget tracks cost (B). That is many assignments with no single score (D).",
+   "x": "An initiative groups the rules, and the management group covers all the subscriptions.",
+   "type": "single",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-060"
+  },
+  {
+   "s": 2,
+   "q": "You must add a tag to all existing resources with Azure Policy. Put the steps in order.",
+   "rows": [
+    {
+     "t": "Step 1",
+     "c": [
+      "Create a remediation task",
+      "Choose a definition with the Modify effect",
+      "Wait for the compliance evaluation",
+      "Assign it with a managed identity"
+     ],
+     "a": 1
+    },
+    {
+     "t": "Step 2",
+     "c": [
+      "Create a remediation task",
+      "Choose a definition with the Modify effect",
+      "Wait for the compliance evaluation",
+      "Assign it with a managed identity"
+     ],
+     "a": 3
+    },
+    {
+     "t": "Step 3",
+     "c": [
+      "Create a remediation task",
+      "Choose a definition with the Modify effect",
+      "Wait for the compliance evaluation",
+      "Assign it with a managed identity"
+     ],
+     "a": 2
+    },
+    {
+     "t": "Step 4",
+     "c": [
+      "Create a remediation task",
+      "Choose a definition with the Modify effect",
+      "Wait for the compliance evaluation",
+      "Assign it with a managed identity"
+     ],
+     "a": 0
+    }
+   ],
+   "w": "The task needs an assignment, and the assignment needs a definition. The evaluation finds the resources that the task then fixes.",
+   "x": "The task needs an assignment, and the assignment needs a definition.",
+   "type": "order",
+   "obj": "1.3.1",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-061"
+  },
+  {
+   "s": 0,
+   "q": "You invited a guest three weeks ago, and they lost the email. What is the quickest fix?",
+   "o": [
+    [
+     "A",
+     "Resend the invitation from the guest's account"
+    ],
+    [
+     "B",
+     "Assign the guest the Reader role"
+    ],
+    [
+     "C",
+     "Delete the guest and create a member"
+    ],
+    [
+     "D",
+     "Create a new tenant for the partner"
+    ]
+   ],
+   "a": [
+    "A"
+   ],
+   "w": "The existing guest object stays and only a new email is sent (A). A role does not complete the invitation (B). A member account makes you manage the person's credentials (C). The guest only needs to accept the invitation (D).",
+   "x": "The existing guest object stays and only a new email is sent.",
+   "type": "single",
+   "obj": "1.1.4",
+   "lvl": 2,
+   "src": "authored",
+   "final": 1,
+   "id": "v3-062"
   }
  ]
 }

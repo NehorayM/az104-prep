@@ -48,21 +48,22 @@ python3 build.py exam --out "$TMP/mine" --sql "$TMP/mine.sql" >/dev/null
 python3 - "$TMP/duel_v2_mine.sql" <<'PY'
 import json, sys
 qs = json.load(open('exam/questions.json'))['questions']
-n = len(qs); per = json.load(open('exam/exam.json'))['exam']['questionsPerExam']; e = -(-n // per)
+key = [i for i, q in enumerate(qs) if not q.get('final') and not q.get('rows')]   # what build.py puts in the answer key
+n, top = len(key), key[-1]; per = json.load(open('exam/exam.json'))['exam']['questionsPerExam']; e = top // per + 1
 arr = lambda a: "array[" + ",".join("'%s'" % x for x in a) + "]"
 src = open('tests/sql/duel_v2_suite.sql').read()
 src = src.replace("= 1201,", "= %d," % n)
 src = src.replace("public.duel_answers(862) = array['B','D'], 'question 862 has its corrected answer (B + D)'",
                   "public.duel_answers(0) = %s, 'question 0 has the answer in exam/questions.json'" % arr(qs[0]['a']))
 src = src.replace("public.duel_answers(1046) = array['C'], 'question 1046 has its corrected answer (C)'",
-                  "public.duel_answers(%d) = %s, 'the last question has the answer in exam/questions.json'" % (n - 1, arr(qs[-1]['a'])))
+                  "public.duel_answers(%d) = %s, 'the last question has the answer in exam/questions.json'" % (top, arr(qs[top]['a'])))
 src = src.replace("public.duel_exam_count() = 19, 'the bank cuts into 19 exams'",
                   "public.duel_exam_count() = %d, 'the bank cuts into %d exams'" % (e, e))
 src = src.replace("bool_and(x between 130 and 194)", "bool_and(x between %d and %d)" % (2 * per, 3 * per - 1))
 src = src.replace("'all five from exam 3 (questions 130-194)'", "'all five from exam 3 (questions %d-%d)'" % (2 * per, 3 * per - 1))
-last = n - (e - 1) * per
+last = sum(i >= (e - 1) * per for i in key)
 src = src.replace("public.duel_find(25, 19)", "public.duel_find(25, %d)" % e)
-src = src.replace("bool_and(x between 1170 and 1200)", "bool_and(x between %d and %d)" % ((e - 1) * per, n - 1))
+src = src.replace("bool_and(x between 1170 and 1200)", "bool_and(x between %d and %d)" % ((e - 1) * per, top))
 src = src.replace("'exam 19 draws from its 31 questions only'", "'exam %d draws from its %d questions only'" % (e, last))
 open(sys.argv[1], 'w').write(src)
 PY

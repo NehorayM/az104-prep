@@ -30,8 +30,9 @@ language sql immutable as $$ select {{PAPER_LEN}}; $$;
 create or replace function public.duel_exam_count() returns int
 language sql stable security definer set search_path = public
 as $$
-  select ceil((select count(*) from jsonb_object_keys((select ans from public.answer_key where id = 1)))::numeric
-              / public.duel_exam_len())::int;
+  -- by the highest number, not the count: questions answered row by row are not in the key
+  select coalesce((select max(k::int) from jsonb_object_keys((select ans from public.answer_key where id = 1)) as k)
+              / public.duel_exam_len() + 1, 0)::int;
 $$;
 
 -- five questions, from one exam or from all of them

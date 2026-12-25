@@ -180,6 +180,19 @@ def norm_answer(a):
     return sorted({str(c).strip().upper() for c in (a or [])})
 
 
+def read_rows(q, where):
+    """Row questions (matching, ordering, hot area): [{"t": label, "c": [choices], "a": index}]."""
+    rows = q.get("rows")
+    if not rows:
+        return None
+    for i, r in enumerate(rows):
+        if not (r.get("t") and isinstance(r.get("c"), list) and 2 <= len(r["c"]) <= len(LETTERS)
+                and isinstance(r.get("a"), int) and 0 <= r["a"] < len(r["c"])):
+            P.err(where, "row %d needs a label, 2+ choices and the number of the right one" % (i + 1))
+            return None
+    return rows
+
+
 def read_questions(d, exam):
     jf, cf = d / "questions.json", d / "questions.csv"
     raw = []
@@ -203,6 +216,10 @@ def read_questions(d, exam):
             P.err(where, "has no question text (\"q\")")
             continue
         opts = q.get("o") or []
+        rows = read_rows(q, where)
+        if rows:
+            opts = [[str(i + 1) + LETTERS[k], r["t"] + " \u2192 " + c] for i, r in enumerate(rows) for k, c in enumerate(r["c"])]
+            q = dict(q, a=[str(i + 1) + LETTERS[r["a"]] for i, r in enumerate(rows)])
         if opts and all(isinstance(o, str) for o in opts):
             opts = [[LETTERS[k], o] for k, o in enumerate(opts)]
         if len(opts) < 2 or not all(isinstance(o, list) and len(o) == 2 and str(o[1]).strip() for o in opts):
@@ -225,6 +242,13 @@ def read_questions(d, exam):
             P.err(where, "repeats %s word for word" % seen[key])
         seen[key] = where
         item = {"s": s, "q": stem, "o": opts, "a": ans, "v": 1}
+        if rows:
+            item["rows"] = [{"t": r["t"], "c": r["c"]} for r in rows]
+            item["k"] = q.get("type", "match")
+        if q.get("final"):
+            item["f"] = 1
+        elif out and out[-1].get("f"):
+            P.err(where, "comes after the final-exam questions; those must stay at the end of the bank")
         if str(q.get("w", "")).strip():
             item["w"] = str(q["w"]).strip()
         if str(q.get("x", "")).strip():
@@ -705,7 +729,7 @@ def make_icons(exam, out):
 # ====================================================================== the SQL
 def make_sql(exam, questions, paper_len):
     parts = sorted(SQL_SRC.glob("*.sql"))
-    key = {str(i): q["a"] for i, q in enumerate(questions)}
+    key = {str(i): q["a"] for i, q in enumerate(questions) if not q.get("f") and not q.get("rows")}   # finals and row questions never reach duels
     key_json = json.dumps(key, separators=(",", ":"))
     assert "'" not in key_json
     head = """-- ============================================================================
@@ -737,7 +761,7 @@ on conflict (id) do update set ans = excluded.ans;
 select (select count(*) from jsonb_object_keys((select ans from public.answer_key where id = 1))) as questions,
        public.duel_exam_count() as exams;
 select tablename, rowsecurity from pg_tables where schemaname = 'public' order by tablename;
-""" % (len(questions), key_json, len(questions), -(-len(questions) // paper_len)))
+""" % (len(key), key_json, len(key), max(map(int, key)) // paper_len + 1))
     return "".join(body)
 
 

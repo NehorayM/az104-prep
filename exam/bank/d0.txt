@@ -1,0 +1,384 @@
+@0 1.1.1 1
+Q A new employee needs an account in your tenant and will never use on-premises systems. What do you create in the Microsoft Entra admin center?
++ An internal user :: It is a cloud account that lives only in your tenant
+- A guest user :: Guests are external people who sign in with their own organization
+- A service principal :: That identity is for an application, not a person
+- A computer account :: Entra ID registers devices and has no such account for people
+@0 1.1.1 2
+Q You need to change the job title of a user who is synchronized from on-premises AD DS. Where do you change it?
++ In on-premises AD DS :: The on-premises directory is the source for synchronized users, and the change then syncs to the cloud
+- In the Microsoft Entra admin center :: The property is read-only there for synchronized users
+- In the subscription's Access control (IAM) :: That page holds Azure roles, not user properties
+- In the user's My Account page :: Users cannot edit synchronized job data there
+@0 1.1.1 2
+Q Which role is the least privileged one that can create users and reset the passwords of non-administrators?
++ User Administrator :: It manages users and groups and can reset passwords for non-administrators
+- Global Administrator :: It can do this and everything else in the tenant
+- Helpdesk Administrator :: It resets passwords but cannot create users
+- Owner of the subscription :: That is an Azure role and gives no rights over directory users
+@0 1.1.2 2
+Q A dynamic group rule was just saved, but the group still looks empty. What is the most likely reason?
++ The rule is still being processed :: Membership is calculated in the background and can take time in a large tenant
+- Dynamic groups need an owner first :: An owner is optional
+- Members appear only after they sign in :: The rule reads properties and does not wait for a sign-in
+- The group must be deleted and restored :: Nothing has to be re-created
+@0 1.1.2 2
+Q You want to test a dynamic membership rule against a few users before you save it. What do you use?
++ The Validate Rules tab :: It shows whether chosen users or devices match the rule and why
+- The sign-in logs :: They record sign-ins, not rule results
+- A What If policy run :: That tool tests Conditional Access policies
+- An access review :: It asks people to confirm existing membership
+@0 1.1.2 1
+Q Members of group B must get everything that group A can access in Azure. Both are security groups. What do you do?
++ Add group B as a member of group A :: Azure role assignments to a group also reach members of nested security groups
+- Give both groups the same owner :: Owners manage membership and pass on no access
+- Rename group B to match group A :: Names have no effect on access
+- Convert group B to a Microsoft 365 group :: The change of type does not connect the two groups
+@0 1.1.3 2
+Q You assign a license directly to a user who has no usage location. What happens?
++ The assignment fails :: A direct assignment needs a usage location because services differ by country
+- The license is assigned as a trial :: The product does not change to a trial
+- The license is assigned without email :: No service plan is dropped automatically
+- The user is moved to a default country :: No country is chosen for you in a direct assignment
+@0 1.1.3 2
+Q A user gets the same license directly and from a group. You remove the user from the group. What happens to the license?
++ The user keeps it through the direct assignment :: The two assignments are separate, and one is still in place
+- The user loses it at once :: That happens only when no other assignment is left
+- The direct assignment is deleted too :: Leaving a group does not touch direct assignments
+- The user is billed twice from then on :: One user uses one license for the same product
+@0 1.1.4 2
+Q You invited a guest three weeks ago, and they lost the email. What is the quickest fix?
++ Resend the invitation from the guest's account :: The existing guest object stays and only a new email is sent
+- Delete the guest and create a member :: A member account makes you manage the person's credentials
+- Assign the guest the Reader role :: A role does not complete the invitation
+- Create a new tenant for the partner :: The guest only needs to accept the invitation
+@0 1.1.4 2
+Q Who, by default, can sign in with their own company's password after accepting your B2B invitation?
++ A user from another Entra tenant :: The home tenant checks the password, and your tenant trusts the result
+- Only users you first add to AD DS :: B2B does not need your on-premises directory
+- Only people with a new password from you :: You never set a password for these guests
+- Anyone who knows your tenant ID :: The tenant ID is not a credential, and an invitation is needed
+@0 1.1.5 2
+Q SSPR requires two methods to reset, but a user registered only one. What happens when they try to reset?
++ They cannot reset until a second method is registered :: The user must satisfy the number of methods that the policy requires
+- They reset with the one method they have :: The policy asks for two
+- They are asked for their old password instead :: The reset flow is for people who forgot it
+- Their account is deleted for safety :: A failed reset does not delete accounts
+@0 1.1.5 1
+Q Where does a user go to reset a forgotten password with SSPR?
++ The "Can't access your account?" link at sign-in :: It opens the password reset portal, where the user proves their identity
+- The Azure portal's Cost Management page :: That page shows spending
+- The Access control (IAM) page of a subscription :: It manages Azure roles
+- The Microsoft Entra Connect server :: It synchronizes directories and is not used by employees
+@0 1.1.5 2 match
+Q Match each SSPR need to the setting that covers it.
+C Password writeback|Number of methods required|Registration settings|Notifications
+R Reset also works for on-premises sign-in = Password writeback
+R Users must prove identity in two ways = Number of methods required
+R Users are asked to confirm their details every 180 days = Registration settings
+R All admins are told when another admin resets = Notifications
+W Writeback sends the new password to AD DS. The number of methods sets how many proofs are needed. Registration settings hold the reconfirmation period. Notifications send the emails.
+@0 1.1.2 2 match
+Q Match each requirement to the right kind of group membership or feature.
+C Assigned membership|Dynamic user membership|Dynamic device membership|Administrative unit
+R All users whose country is France, always up to date = Dynamic user membership
+R Ten people you choose by hand = Assigned membership
+R All registered Windows devices = Dynamic device membership
+R Limit a Helpdesk Administrator to one branch = Administrative unit
+W Dynamic rules follow user or device properties. Assigned membership is edited by hand. An administrative unit limits the scope of a directory role and is not a group.
+@0 1.1.1 3
+Q An administrator is assigned User Administrator with an administrative unit as the scope. The unit contains a group but not its members. Whose password can the administrator reset?
++ Nobody's, because only the group is in the unit :: Adding a group to a unit brings in the group object and not its members
+- Every member of the group :: The members would have to be added to the unit themselves
+- Every user in the tenant :: The scope limits the role to the unit
+- Only the group's owners :: Owners are not in the unit either
+@1 1.2.1 2
+Q A support team must open and update support tickets in Azure and change nothing else. Which role do you assign?
++ Support Request Contributor :: It creates and manages support requests and gives no rights to change resources
+- Contributor :: It can change every resource
+- Reader :: It views resources and cannot create a support request
+- User Access Administrator :: It manages role assignments
+@1 1.2.1 2
+Q An operator must run backups and restores in a Recovery Services vault but must not delete the vault or give others access. Which role fits best?
++ Backup Operator :: It manages backups except removing backup data, creating vaults and giving access
+- Backup Contributor :: It can also create vaults and delete backup data
+- Backup Reader :: It only views backup jobs and items
+- Owner of the vault :: It can delete the vault and grant access
+@1 1.2.1 2
+Q A monitoring team must read all monitoring data and edit alert rules and diagnostic settings, but not manage resources. Which role do you give?
++ Monitoring Contributor :: It reads monitoring data and edits monitoring settings
+- Monitoring Reader :: It only reads the data
+- Log Analytics Reader :: It reads logs and cannot edit alert rules
+- Contributor :: It manages every resource as well
+@1 1.2.1 2
+Q A user must restart a VM and connect through its public address, but must not manage the VNet. The user has Virtual Machine Contributor. Can this role also give someone else access to the VM?
++ No, it has no right to write role assignments :: Granting access needs Microsoft.Authorization write permission
+- Yes, because it covers everything on the VM :: Its rights stop at managing the VM
+- Yes, but only to guests :: The kind of user makes no difference
+- Yes, after the VM is stopped :: Power state does not change permissions
+@1 1.2.1 3
+Q A user must sign in to a Linux VM with a Microsoft Entra account and have root rights. Which role do you assign on the VM?
++ Virtual Machine Administrator Login :: It allows sign-in with administrator or root rights
+- Virtual Machine User Login :: It allows sign-in as a regular user only
+- Virtual Machine Contributor :: It manages the VM resource and does not allow an Entra sign-in
+- Owner :: It manages the resource, but signing in needs a login data action
+@1 1.2.2 2
+Q You must assign a role to an application that runs outside Azure and signs in with a certificate. What do you choose as the member of the assignment?
++ Its service principal :: The application's identity in the tenant is a security principal that can hold roles
+- A system-assigned managed identity :: That identity belongs to an Azure resource
+- The certificate file :: A certificate proves an identity and is not one
+- The owner of the application :: The person's rights are not used by the application
+@1 1.2.2 2
+Q You try to delete a role assignment on a resource group, but the button is unavailable because the assignment is inherited. What do you do?
++ Remove it at the scope where it was made :: An inherited assignment can be removed only at its own scope
+- Add a second assignment with Reader :: Roles add up, so the first one still applies
+- Move the user to another group type :: The assignment stays in place
+- Delete and re-create the resource group :: The new group inherits the same assignment
+@1 1.2.2 2
+Q Assignments for one subscription are close to the limit. What reduces their number without changing anyone's access?
++ Assign roles to groups instead of users :: One assignment to a group replaces many assignments to its members
+- Assign the same roles on each resource :: That creates many more assignments
+- Give everyone Owner at the subscription :: That changes access and removes least privilege
+- Put a ReadOnly lock on the subscription :: A lock does not remove assignments
+@1 1.2.3 2
+Q A user says they lost access to a resource group yesterday. How do you find who removed the role assignment?
++ In the subscription's activity log :: Deleting a role assignment is a management operation and is logged with the caller
+- In the user's sign-in logs :: They show sign-ins, not changes to Azure roles
+- In Azure Advisor :: It gives recommendations
+- In the resource group's tags :: Tags do not record changes
+@1 1.2.3 2
+Q A role was assigned a minute ago, but the user still gets an authorization error in the Azure CLI. What should the user try first?
++ Wait a few minutes and sign in again :: A new assignment can take several minutes to take effect, and a fresh sign-in gets a new token
+- Ask for the Owner role :: The role may already be right
+- Delete the resource group :: The problem is a delay, not the resource
+- Switch to another region :: Role assignments are not regional
+@1 1.2.2 2 hot
+Q User1 has Reader on the subscription and Contributor on RG1. There are no locks. For each action, choose the result.
+C Allowed|Denied
+R Create a VM in RG1 = Allowed
+R Create a VM in RG2 = Denied
+R View the resources in RG2 = Allowed
+R Give a colleague Reader on RG1 = Denied
+W Contributor on RG1 allows creating there. In RG2 only the inherited Reader role applies, so viewing works and creating fails. Neither role can write role assignments.
+@1 1.2.1 2 match
+Q Match each job to the least privileged built-in role.
+C Virtual Machine Contributor|Network Contributor|Storage Blob Data Contributor|User Access Administrator
+R Create and resize virtual machines = Virtual Machine Contributor
+R Change route tables and NSGs = Network Contributor
+R Upload and delete blobs with an Entra account = Storage Blob Data Contributor
+R Assign roles to others = User Access Administrator
+W Each role covers one kind of work. The blob role is a data role, and User Access Administrator manages access without managing resources.
+@1 1.2.1 3
+Q A custom role contains Microsoft.Compute/virtualMachines/* in Actions and Microsoft.Compute/virtualMachines/delete in NotActions. The user also has Contributor on the same resource group. Can the user delete a VM there?
++ Yes, because Contributor grants the delete :: NotActions only trims its own role, and another role can still give the action
+- No, because NotActions always wins :: NotActions is not a deny across roles
+- No, because two roles cancel each other :: Assignments add up
+- Only while the VM is deallocated :: Power state does not matter for permissions
+@1 1.2.2 2 order
+Q You want a team to read blobs in one container with their Entra accounts. Put the steps in order.
+S Open the container's Access control (IAM) page|Select Add role assignment|Choose Storage Blob Data Reader|Select the team's group as the member|Review and assign
+W You start at the scope, then choose the role, then the member, and finish with the review. Starting at the container keeps the access narrow.
+@1 1.2.3 2
+Q What does an eligible assignment in Privileged Identity Management mean?
++ The user can activate the role when needed :: The role is inactive until the user activates it, often with approval or MFA
+- The user has the role all the time :: That is an active assignment
+- The user may assign the role to others :: Eligibility gives no right to delegate
+- The role is waiting to be deleted :: The word describes who may activate it
+@2 1.3.1 2
+Q Developers may use only three VM sizes in one resource group. Which built-in policy do you assign?
++ Allowed virtual machine size SKUs :: It denies VMs whose size is not on the list
+- Allowed locations :: It limits regions, not sizes
+- Allowed resource types :: It controls which kinds of resources can be created
+- Inherit a tag from the resource group :: It copies tags
+@2 1.3.1 2
+Q A policy assigned at the subscription denies public IP addresses. One resource group needs them for two months. What is the cleanest solution?
++ A policy exemption with an expiry date :: It excuses the scope for a known time and stays visible in compliance results
+- Delete the policy for two months :: Every other resource group would lose the protection
+- Make the team Owners of the group :: Policy applies to Owners too
+- Add a CanNotDelete lock to the group :: A lock does not switch policy off
+@2 1.3.1 2
+Q A policy with DeployIfNotExists was assigned, and nothing changed on older VMs. What is missing?
++ A remediation task :: The effect runs on create and update, and existing resources need remediation
+- A restart of the VMs :: Policy does not wait for a restart
+- An Owner role for the VM users :: Users' roles are not used by the policy
+- A second assignment with Audit :: Audit only reports
+@2 1.3.1 2
+Q You want one compliance score for 20 security rules on all subscriptions. What do you assign, and where?
++ An initiative at a management group :: An initiative groups the rules, and the management group covers all the subscriptions
+- Twenty policies on each resource group :: That is many assignments with no single score
+- A workbook on each subscription :: A workbook only shows data
+- A budget at the management group :: A budget tracks cost
+@2 1.3.1 3
+Q Two policies apply to the same subscription. One allows only West Europe, the other allows only North Europe, both with Deny. Where can you create a storage account?
++ In neither region :: Each request must satisfy every Deny policy, and no region satisfies both
+- In both regions :: Policies do not merge their lists
+- Only in West Europe :: The second policy denies it
+- In the region of the newest policy :: Assignment date gives no priority
+@2 1.3.2 2
+Q A VM is in a resource group with a ReadOnly lock. What can an Owner do without removing the lock?
++ View the VM's settings :: The lock allows reads and blocks changes on the control plane
+- Restart the VM from the portal :: Start and restart are POST actions, and the lock blocks them
+- Resize the VM :: Resizing is a change
+- Delete the VM :: The lock blocks deletion too
+@2 1.3.2 2
+Q A storage account has a CanNotDelete lock. A user with Storage Blob Data Contributor deletes a blob in it. What happens?
++ The blob is deleted :: The lock protects the account resource, and deleting a blob is a data operation
+- The delete is blocked by the lock :: Locks do not cover data operations
+- The whole account becomes read-only :: The lock type does not change
+- The lock is removed automatically :: Only a person with lock permissions can remove it
+@2 1.3.2 2
+Q A colleague with Contributor cannot remove a lock from a resource group. Which built-in role would allow it, besides Owner?
++ User Access Administrator :: It includes Microsoft.Authorization permissions, which cover locks
+- Network Contributor :: It manages network resources
+- Virtual Machine Contributor :: It manages VMs
+- Tag Contributor :: It manages tags
+@2 1.3.3 2
+Q You must move cost reporting from resource groups to a CostCenter tag, and no new resource may be created without it. Which policy effect enforces this?
++ Deny :: The request fails when the tag is missing
+- Audit :: The resource is created and only reported
+- Disabled :: The rule is switched off
+- AuditIfNotExists :: It reports missing related resources
+@2 1.3.3 2
+Q Where can you put a tag so that Cost analysis can group the costs of one VM by it?
++ On the VM itself :: Costs carry the tags of the resource that produced them, and tags are not inherited by default
+- On the user who created the VM :: Azure tags are placed on resources, not on people
+- On the VM's operating system :: The guest system is not read by Cost Management
+- On the management group :: Management groups do not take tags
+@2 1.3.1 2 match
+Q Match each goal to the policy effect.
+C Deny|Audit|Modify|DeployIfNotExists
+R Stop public storage accounts from being created = Deny
+R List resources without a tag, change nothing = Audit
+R Add a missing tag, also on existing resources = Modify
+R Install a monitoring extension where it is missing = DeployIfNotExists
+W Deny blocks, Audit reports, Modify changes tags and some properties, and DeployIfNotExists adds a missing related resource. The last two fix existing resources with a remediation task.
+@2 1.3.2 2 hot
+Q RG1 has a CanNotDelete lock. VM1 is in RG1. An Owner tries each action. Choose the result.
+C Succeeds|Fails
+R Delete VM1 = Fails
+R Resize VM1 = Succeeds
+R Delete RG1 = Fails
+R Add a tag to VM1 = Succeeds
+W The lock is inherited by VM1 and blocks every delete, for Owners too. Changes such as a resize or a tag stay allowed.
+@2 1.3.1 2 order
+Q You must add a tag to all existing resources with Azure Policy. Put the steps in order.
+S Choose a definition with the Modify effect|Assign it with a managed identity|Wait for the compliance evaluation|Create a remediation task
+W The task needs an assignment, and the assignment needs a definition. The evaluation finds the resources that the task then fixes.
+@3 1.3.4 2
+Q You want to delete a resource group, but the portal asks you to type its name. Why?
++ To confirm, because everything in it is deleted :: The deletion removes all resources in the group and cannot be undone as one step
+- To choose which resources to keep :: No resource is kept
+- To move the resources to another group :: Deleting does not move anything
+- To check that the name is unique :: The name was checked when the group was created
+@3 1.3.4 2
+Q A resource cannot be moved because the target resource group already holds a resource of the same type and name. What must change?
++ The name conflict in the target group :: Two resources of one type cannot share a name in a resource group
+- The region of the target group :: A group's region does not block a move
+- The tags on the resource :: Tags do not affect a move
+- The user's license in Entra ID :: Licenses play no part in moving resources
+@3 1.3.4 3
+Q You check whether resources can be moved before you start. What does the validation step do?
++ It tests the move without moving anything :: Azure reports blocking problems, and the resources stay where they are
+- It moves the resources and then rolls back :: Nothing is moved during validation
+- It copies the resources to the new group :: A move does not create copies
+- It stops the VMs for the check :: The resources keep running
+@3 1.3.5 2
+Q Your subscription has reached its spending limit. Which kind of subscription has this feature?
++ One with monthly credit, such as a free account :: The spending limit stops services when the credit is used up
+- Any pay-as-you-go subscription :: It has no spending limit, only budgets and alerts
+- Every Enterprise Agreement subscription :: It is billed by agreement and has no such limit
+- Only a subscription in a management group :: The hierarchy has nothing to do with it
+@3 1.3.5 2
+Q A deployment fails because the resource provider is not registered. Which permission level lets a user register it?
++ Contributor on the subscription :: Registering a provider is a subscription-level action that Contributor and Owner include
+- Reader on the subscription :: Reader cannot run the register action
+- Contributor on one resource :: The action is on the subscription, not on a resource
+- Guest user in the tenant :: A guest without a role has no such right
+@3 1.3.6 2
+Q You want an alert when costs are expected to pass the budget, before the money is spent. Which budget alert do you use?
++ A forecasted cost alert :: It fires when the forecast passes the threshold
+- An actual cost alert :: It fires only after the cost has reached the threshold
+- A service health alert :: It reports Azure problems
+- A quota alert on vCPUs :: It watches limits, not money
+@3 1.3.6 2
+Q You must learn why last week's cost jumped. Which tool do you open first?
++ Cost analysis :: It breaks down actual costs by day, service, resource and tag
+- The pricing calculator :: It estimates the price of future resources
+- The activity log :: It lists operations without costs
+- Resource Health :: It shows whether a resource is working
+@3 1.3.6 2
+Q Advisor recommends a reservation for several VMs. What does the reservation change?
++ The price, in return for a commitment :: You commit to one or three years, and the running VMs get a discount
+- The size of the VMs :: The VMs stay the same
+- The region of the VMs :: Nothing is moved
+- The SLA of the VMs :: Availability depends on how they are deployed
+@3 1.3.6 2 match
+Q Match each cost question to the tool that answers it.
+C Cost analysis|Budget|Azure Advisor|Pricing calculator
+R What did each department spend last month? = Cost analysis
+R Tell me when spending reaches 80 percent = Budget
+R Which VMs are too large for their load? = Azure Advisor
+R What will a planned design cost? = Pricing calculator
+W Cost analysis shows past costs, a budget sends alerts, Advisor recommends savings, and the calculator estimates planned resources.
+@3 1.3.7 2
+Q A subscription moves from management group A to B. Group A has a Deny policy, group B has none. What happens to the policy for that subscription?
++ It stops applying after the move :: Policy is inherited from the current parents only
+- It keeps applying forever :: The link to group A is gone
+- It becomes an Audit policy :: The effect does not change by itself
+- It blocks the move :: A policy with Deny does not stop a subscription from moving
+@3 1.3.7 2
+Q What can you assign at a management group? (Select TWO.)
++ Azure Policy initiatives :: They are inherited by all subscriptions below
++ Azure role assignments :: They are inherited in the same way
+- Resource locks :: Locks cannot be added to management groups
+- Tags for cost reports :: Management groups do not support tags
+@3 1.3.7 1
+Q Which object can be a direct child of a management group?
++ A subscription :: Management groups hold subscriptions and other management groups
+- A resource group :: It lives inside a subscription
+- A virtual machine :: It lives inside a resource group
+- A user account :: Users belong to the Entra tenant
+@3 1.3.7 2 order
+Q Put the Azure scopes in order, from the widest to the narrowest.
+S Management group|Subscription|Resource group|Resource
+W Access and policy flow from the management group down to the single resource.
+@3 1.3.5 2 match
+Q Match each need to what you create.
+C Resource group|Subscription|Management group|Entra tenant
+R A separate invoice and separate quotas = Subscription
+R One place for all resources of a project = Resource group
+R One policy over ten subscriptions = Management group
+R A fully separate directory of users = Entra tenant
+W A subscription separates billing and quotas, a resource group holds one lifecycle, a management group sits above subscriptions, and a tenant is a directory.
+#case H a hospital group|A hospital group has one Entra tenant that syncs users from AD DS, and one subscription per hospital under the management group Hospitals. Requirements: • Nurses reset their own passwords, and the new password also works on premises. • Each hospital's IT team resets passwords only for its own staff. • Auditors see all resources and all costs, and change nothing. • External doctors may be invited only from the domain clinic.example. • Every resource must have the tag Owner, or it is not created.
+@0 1.1.5 2
+Q What makes a cloud password reset work on premises?
++ Password writeback :: It sends the new password back to AD DS
+- Password hash synchronization alone :: It copies hashes from AD DS to the cloud, in the other direction
+- A dynamic group for nurses :: It selects users and does not move passwords
+- A second Entra tenant :: It would separate the users
+@0 1.1.1 2
+Q How do you limit each IT team to its own staff?
++ Administrative units with a scoped role :: The directory role then works only for the users in the unit
+- An Azure role on each subscription :: Azure roles do not manage users' passwords
+- User Administrator for the whole tenant :: Each team could manage all staff
+- A resource lock on the subscription :: A lock protects resources, not users
+@1 1.2.1 2
+Q What do you give the auditors, with the fewest assignments?
++ Reader at the Hospitals management group :: Reader views resources and costs, and all subscriptions inherit it
+- Contributor at the Hospitals management group :: It can change resources
+- Reader on every resource group :: It needs many assignments
+- Global Reader in Entra ID :: It reads the directory and not Azure resources
+@0 1.1.4 2
+Q How do you control where external doctors come from?
++ Collaboration restrictions with an allowed domain :: Invitations then work only for the domains on the list
+- A network security group rule :: It filters network traffic
+- A Conditional Access policy for guests :: It controls how guests sign in, not who is invited
+- Guest invite settings set to no one :: Nobody could invite the doctors
+@2 1.3.3 2
+Q How do you enforce the Owner tag?
++ A tag policy with Deny on the management group :: Resources without the tag are refused in every subscription
+- A tag on each subscription :: Resources do not inherit it
+- A budget filtered by the tag :: It reports cost and blocks nothing
+- A ReadOnly lock on each subscription :: It would block all changes
+#end
