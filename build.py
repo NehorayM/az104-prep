@@ -461,6 +461,13 @@ def parse_chapter(f, exam):
                 q = q[0].upper() + q[1:]      # a note has no label in front of it, so it opens the sentence
             block({"t": kind, "x": q})
             continue
+        m = re.match(r"exercise:\s*(\S+)$", st)
+        if m:
+            block({"t": "ex", "id": m.group(1)})
+            i += 1
+            continue
+        if st.startswith("? ") and "→" not in st:
+            P.err(f.name, "a decision line needs an arrow: " + st[:60])
         if st.startswith("? ") and "→" in st:
             rows = []
             while i < len(lines) and lines[i].strip().startswith("? ") and "→" in lines[i]:
@@ -621,6 +628,12 @@ def add_practice(d, pack, questions, study):
     for f in sorted((d / "sims").glob("*.json")):
         items.append(dict(load_json(f), kind="sim"))
     pack["exercises"] = items
+    known = {x["id"] for x in items}
+    for c in study.get("chapters", []):
+        for tp in c.get("topics", []):
+            for b in tp.get("blocks", []):
+                if b.get("t") == "ex" and b["id"] not in known:
+                    P.err(c.get("title", "study"), "no exercise called " + b["id"])
     if (d / "kql_data.json").exists():
         pack["kql"] = load_json(d / "kql_data.json")
     src = d / "exam.json"
@@ -640,7 +653,9 @@ def add_practice(d, pack, questions, study):
         idx = by.get(oid, [])
         secs = [questions[i]["s"] for i in idx]
         top = max(set(secs), key=secs.count) if secs else None
-        ch = next((n for n, c in enumerate(study.get("chapters", [])) if top in c.get("sections", [])), -1)
+        # the chapter that is about this section, not an overview that also mentions it
+        own = [(len(c["sections"]), n) for n, c in enumerate(study.get("chapters", [])) if top in c.get("sections", [])]
+        ch = min(own)[1] if own else -1
         out.append({"id": oid, "nm": name, "dom": int(oid[0]) - 1, "q": idx, "ch": ch, "ref": refs.get(oid, ""),
                     "ex": [x["id"] for x in items if x.get("obj") == oid]})
     pack["syllabus"] = out

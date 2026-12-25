@@ -22,3 +22,22 @@ Done: the answer key of all 500 older questions read one by one (no wrong key fo
 Tests: reference.js 34, scoring.js 19, smoke.js 304, exercises.js (51 items). Widths 360/390/768/1024/1440 on 17 screens. Real refresh in the middle of a simulation.
 Migration: P.stuMarks and P.study[i].op are new; old read marks, quiz scores, sittings and exercise records are reused, so met roadmap tasks tick again by themselves.
 Not done: explanations and chapters were not checked line by line against Microsoft Learn; 1,000 questions / 15 case studies (550 / 7); drag-and-drop, matching and hot-area exam items; reserved final pool; chapters for IaC, networks, governance, storage, compute, backup in depth; full lab template (cost, licence, diagram, challenge, cleanup) for the 20 labs; 48 objectives still without an exercise (see tracker); keyboard and screen-reader audit.
+
+## Round 6 (2026-12-25)
+Done:
+- Accuracy: the 550 older explanations and chapters 1-15 were checked against Microsoft Learn and corrected. Sensitive claims in the new material were compared with about 32 more Learn pages.
+- Bank: 1,000 questions in 20 papers and 15 case studies. New item types: match 31, hot area 18, order 17. All 82 objectives have 6 to 26 questions. The first 550 keep their id, text, options and key.
+- Reserved finals: the last two papers (100 questions) stay out of practice, random exams, duels and tournaments. The first sitting is exam mode.
+- Chapters 19-24, 98 exercises, 12 simulated labs, a lab card on each of the 20 guided labs, links from chapters 19-24 to 43 exercises.
+- Keyboard and screen reader: names, headings, focus after a screen change, chosen/right/wrong in words, spoken results, contrast (engine/ui/a11y.js).
+- Each objective now points to its own chapter; many used to point to the chapter 1 overview.
+
+How to add questions: write a draft in exam/bank/*.txt, run tools/import_bank.py --write, then build.py.
+Tests: tests/browser/all.js (rows, reference, scoring, exercises), a11y.js and smoke.js on localhost with ?test=1; tests/sql/run.sh; tools/validate.mjs (does not read the .txt drafts).
+
+Limits:
+- The rest of the new questions, chapters 19-24, the chapter 16 tables and chapters 17-18 were not checked line by line against Microsoft.
+- The guided labs were not run in a real Azure subscription.
+- Accessibility was checked by script and keyboard, not with a real screen reader. No test on a physical phone.
+- Row questions use pick lists, not dragging.
+- supabase/setup.sql must be run again by the owner after publishing, so duels and tournaments know the new answers.

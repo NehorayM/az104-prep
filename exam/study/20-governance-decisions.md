@@ -8,12 +8,12 @@ minutes: 13
 
 ## Which tool does the task ask for?
 
-? Who may do something? Azure RBAC
-? What may be created, and how? Azure Policy
-? Protect from deletion or change by accident? A resource lock
-? Report costs by department? Tags and Cost analysis
-? Warn about spending? A budget
-? Reset passwords or manage users? A Microsoft Entra role
+? Who may do something? → Azure RBAC
+? What may be created, and how? → Azure Policy
+? Protect from deletion or change by accident? → A resource lock
+? Report costs by department? → Tags and Cost analysis
+? Warn about spending? → A budget
+? Reset passwords or manage users? → A Microsoft Entra role
 
 > **Must know:** Entra roles manage the directory. Azure roles manage resources. A Global Administrator has no access to subscriptions until they elevate their access.
 

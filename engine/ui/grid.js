@@ -32,9 +32,9 @@ function gridPaint(box,q,picked){
 function gridExplain(q,picked,ok,timedOut){
   const p=new Set(picked);
   return '<div class="exhead '+(ok?'ok':'no')+'">'+(timedOut?'⏱ Time ran out':ok?'✅ Correct':'❌ Not quite')+'</div>'+
-    '<div class="exlbl">The right answer</div><div class="exwhy">'+q.rows.map((r,i)=>{
+    '<div class="exlbl">The right answer</div><div class="exwhy exeach">'+q.rows.map((r,i)=>{
       const c=q.a.find(x=>gridRow(x)===i+1), good=p.has(c), mine=[...p].find(x=>gridRow(x)===i+1);
       return '<div class="exitem exopt '+(good?'good':'bad')+'"><span class="k">'+(good?'✓':'✗')+'</span><span><b>'+esc(r.t)+'</b>'+
         '<i>'+esc(gridText(q,c))+(good||!mine?'':' (you chose '+esc(gridText(q,mine))+')')+'</i></span></div>'; }).join('')+'</div>'+
-    (q.w?'<div class="exlbl">Why</div><div class="exnote">'+esc(q.w)+'</div>':'')+(q.x?'<div class="exnote"><b>Remember</b> '+esc(q.x)+'</div>':'');
+    (q.w?'<div class="exlbl">Why</div><div class="exnote">'+esc(q.w)+'</div>':'')+(q.x&&!q.w.startsWith(q.x)?'<div class="exnote"><b>Remember</b> '+esc(q.x)+'</div>':'');
 }

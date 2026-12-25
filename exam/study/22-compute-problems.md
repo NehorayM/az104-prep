@@ -8,11 +8,11 @@ minutes: 14
 
 ## Choose where to run it
 
-? Full control of the operating system? A virtual machine
-? Many identical VMs that grow with load? A scale set
-? One short job in a container? Azure Container Instances
-? Containers that scale to zero or by events? Azure Container Apps
-? A website from code, with slots and no servers to manage? App Service
+? Full control of the operating system? → A virtual machine
+? Many identical VMs that grow with load? → A scale set
+? One short job in a container? → Azure Container Instances
+? Containers that scale to zero or by events? → Azure Container Apps
+? A website from code, with slots and no servers to manage? → App Service
 
 > **AWS bridge:** ACI is close to a single Fargate task. Container Apps is close to App Runner with event scaling. App Service is close to Elastic Beanstalk.
 

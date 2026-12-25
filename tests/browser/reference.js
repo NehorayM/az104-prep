@@ -9,6 +9,7 @@ window.REFERENCE=async function(){
     for(const k of ['search','cmd','aws','trap','marks']){ t.refOpen(k); await sleep(30); ok(t.route==='refScreen'&&clean('refScreen')&&$('refBody').children.length>1,k+' tab opens clean'); }
     t.refOpen('search'); const i=$('refBody').querySelector('input'); i.value='bastion'; i.oninput(); const hit=[...$('refBody').querySelectorAll('button.card')][0]; hit.click(); await sleep(150); ok(t.route!=='refScreen','a result opens its page ('+t.route+')');
     ok(t.SYL.every(o=>/^https:\/\/learn\.microsoft\.com\//.test(o.ref)),'every objective has an official link'); ok(t.QS.every(q=>t.SYL.some(o=>o.id===q.ob)&&q.w&&q.lv),'every question has an objective, a level and an explanation');
+    ok(t.SYL.every(o=>o.ch>0),'every objective points to its own chapter, not to the overview');
     wipe(); t.stuOpen(4); ok(t.stuState(4)===1,'opening a chapter is only Opened'); $('stuReadBtn').click(); ok(t.stuState(4)===2,'reading is Studying'); t.stuMarkQuiz(4,80); ok(t.stuState(4)===3,'the quiz is Knowledge check passed');
     const st=document.querySelector('#stuBody .stustar'); st.click(); ok(t.P.stuMarks.length===1,'a topic can be bookmarked'); st.click(); ok(!t.P.stuMarks.length,'and removed');
     wipe(); t.renderRoad(); ok(t.roadLevel()===0&&$('pathList').querySelectorAll('.stage').length===10,'a new learner starts at level 1 of 10');

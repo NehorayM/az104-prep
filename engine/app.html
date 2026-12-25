@@ -26,6 +26,7 @@
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--sans);
   overscroll-behavior:none;-webkit-font-smoothing:antialiased}
 body{user-select:none}
+a{color:var(--cyan)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 #app{position:relative;width:100vw;height:100dvh;overflow:hidden}
@@ -58,6 +59,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   color:var(--dim)}
 .pill.coin{color:var(--gold)} .pill.streak{color:var(--dim)}
 .pill.pop{animation:pillPop .4s ease}
+button.pill{cursor:pointer;-webkit-appearance:none;appearance:none}
+.sronly{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.screen:focus{outline:none}
+.exlink{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:12px 0;padding:13px 15px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--txt);font:inherit;cursor:pointer}
+.exlink b{display:block;font-size:14.5px} .exlink i{display:block;font-style:normal;font-size:13px;line-height:1.5;color:var(--dim);margin-top:3px}
+.exlink:hover{border-color:var(--cyan)}
 @keyframes nope{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .opt.nope{animation:nope .32s ease}
 .opt.locked{opacity:.62;cursor:default}
@@ -1521,7 +1528,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
     </button>
     <span class="timerchip hidden" id="timerChip"></span>
     <div class="pill streak" id="streakPill">🔥 <span id="streakVal">0</span></div>
-    <div class="pill coin" id="coinPill">🪙 <span id="coinVal">0</span></div>
+    <button type="button" class="pill coin" id="coinPill" title="Coins — open the shop">🪙 <span id="coinVal">0</span></button>
   </div>
 
   <div id="toasts"></div>
@@ -1669,6 +1676,7 @@ h3 .heb{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;
 
   <!-- QUIZ -->
   <div id="quizScreen" class="screen hidden">
+      <h1 class="sronly">Question</h1>
     <button class="backbtn" id="quizBack" aria-label="Leave this question">‹</button>
     <div class="qwrap">
       <div id="examBar"><span>🎓 EXAM MODE</span><span id="examProg"></span><span>no lifelines</span></div>
@@ -5412,6 +5420,7 @@ function renderReadiness(){
         '<div class="dt"><i style="width:'+pctW(acc)+'"></i></div>'+
         '<div class="dv">'+(d.a?acc+'% accurate':'not started')+' · '+cov+'% covered</div>';
       row.onclick=()=>startSession(d.secs[0]);
+      row.tabIndex=0; row.setAttribute('role','button'); row.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); row.click(); } };
       dom.appendChild(row);
     });
   }
@@ -11318,6 +11327,7 @@ function lbHTML(b){
     case 'trap':  return '<div class="lb-call trap"><span class="ic">⚠</span><span><strong>Exam trap — </strong>'+mdInline(b.x)+'</span></div>';
     case 'note':  return '<div class="lb-call note"><span class="ic">✎</span><span>'+mdInline(b.x)+'</span></div>';
     case 'code':  return '<pre class="lb-code">'+esc(b.x)+'</pre>'+lbCap(b);
+    case 'ex': { const x=EXS.find(e=>e.id===b.id); return x?'<button type="button" class="exlink" data-ex="'+esc(x.id)+'">🧪 <span><b>Practise: '+esc(x.title)+'</b><i>'+esc(x.task)+'</i></span></button>':''; }
     case 'dtree': return '<div class="lb-tree">'+b.x.map(r=>
       '<div class="r"><span class="q">'+mdInline(r[0])+'</span><span class="v">'+mdInline(r[1])+'</span></div>').join('')+'</div>'+lbCap(b);
     default:      return '';
@@ -12289,7 +12299,10 @@ function sylOpen(){
   go('sylScreen');
 }
 $('exOpen').onclick=exList; $('sylOpen').onclick=sylOpen;
-$('exBack').onclick=()=>{ if($('exHead').textContent!=='Hands-on exercises') exList(); else { go('homeScreen'); renderHome(); } };
+// an exercise opened from a chapter goes back to the same place in the chapter
+let exFrom=null;
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.exlink'); if(!b) return; const x=EXS.find(q=>q.id===b.dataset.ex); if(!x) return; const s=$('stuReadScreen'); exFrom={i:stuIdx,id:x.id,y:s?s.scrollTop:0,wy:window.scrollY}; exShow(x); go('exScreen'); });
+$('exBack').onclick=()=>{ if(exFrom&&$('exHead').textContent===(EXS.find(q=>q.id===exFrom.id)||{}).title){ const f=exFrom; exFrom=null; go('stuReadScreen'); const s=$('stuReadScreen'); if(s) s.scrollTop=f.y; window.scrollTo(0,f.wy); const l=document.querySelector('.exlink[data-ex="'+f.id+'"]'); if(l) l.focus({preventScroll:true}); return; } exFrom=null; if($('exHead').textContent!=='Hands-on exercises') exList(); else { go('homeScreen'); renderHome(); } };
 $('sylBack').onclick=()=>{ go('homeScreen'); renderHome(); };
 
 /*{ui}*/

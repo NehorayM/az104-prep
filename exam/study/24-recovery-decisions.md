@@ -8,10 +8,10 @@ minutes: 12
 
 ## Backup or Site Recovery?
 
-? Old data must come back? Azure Backup
-? The servers must run elsewhere after a disaster? Azure Site Recovery
-? One datacenter may fail? Availability zones
-? Someone deleted a blob or a file? Soft delete, versions or snapshots
+? Old data must come back? → Azure Backup
+? The servers must run elsewhere after a disaster? → Azure Site Recovery
+? One datacenter may fail? → Availability zones
+? Someone deleted a blob or a file? → Soft delete, versions or snapshots
 
 | Term | Question it answers |
 |---|---|

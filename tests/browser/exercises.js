@@ -28,6 +28,9 @@ window.EXERCISES=async function(){
     ok(r0===0&&t.readiness().pct===r1.pct,'repeating one question does not raise readiness ('+r0+', '+r1.pct+', '+t.readiness().pct+')');
     t.openReadiness(); ok($('rdyWhy').children.length>3&&!/undefined|NaN/.test($('rdyWhy').innerText),'readiness is explained');
     t.P.qa={}; t.P.qaSeeded=0; t.P.examHist={h:{qs:[0],ans:{0:q.a},mode:'exam',d0:1e12}}; t.qaSeed(); ok(t.P.qa[0]&&t.P.qa[0][0]===1,'first attempts are rebuilt from kept exams');
+    { const raw=[]; let links=0; for(let i=0;i<24;i++){ t.STUDY_T.stuOpen(i); const s=$('stuReadScreen'); links+=s.querySelectorAll('.exlink').length; if(/undefined|NaN|\[object|\*\*|^\? |exercise: /m.test(s.innerText)) raw.push(i+1); }
+      ok(!raw.length,'chapters show no raw text: '+raw); ok(links>=43,'chapters link to exercises: '+links);
+      t.STUDY_T.stuOpen(18); document.querySelector('.exlink').click(); ok(t.route==='exScreen','a chapter link opens the exercise'); $('exBack').click(); ok(t.route==='stuReadScreen','back returns to the chapter'); }
     t.exList(); ok($('exBody').querySelectorAll('button.card').length===t.EXS.length,'list shows all exercises');
   }catch(e){ out.push('FAIL '+e.stack); }
   finally{ Object.keys(t.P).forEach(k=>delete t.P[k]); Object.assign(t.P,JSON.parse(keep)); t.saveProfile(); }
